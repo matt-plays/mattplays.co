@@ -3,10 +3,10 @@
 Snake gallery
 ================================================================================
 Paired with components/SnakeGallery.tsx, which solves the geometry. Nothing
-here positions a tile: every x, y, width and height arrives as an inline
-calc() of two units -- a percentage of the stage's width, plus a number of
-gutters. This file only has to declare the stage as the container those
-percentages are measured against, and dress what lands in it.
+here decides where a tile goes: every x, y, width and height arrives as an
+inline custom property, once per band. This file declares the stage as the
+container those numbers are measured against, picks the band, dresses what
+lands in it, and runs the hover.
 ================================================================================
 */
 .snake {
@@ -78,55 +78,96 @@ against the nearest ancestor container, or the small viewport, and the
 composition would be wrong rather than merely different.
 */
 .snake__stage {
-  height: var(--snake-h);
   container-type: inline-size;
   position: relative;
   width: 100%;
 }
 
 /*
- * A row of the deal. It covers the whole stage so that its cards keep the
- * stage's coordinates, and takes no pointer events of its own -- otherwise
- * the topmost row would swallow every row beneath it. :hover still reaches
- * it from a card inside, which is the only reason it exists: it is what lets
- * one card's hover open the row it belongs to.
- *
- * It must not get a z-index: with `auto` it makes no stacking context, so the
- * cards' own z-indexes stay in one sequence across the whole gallery and the
- * last card dealt stays on top the whole way through.
+ * The stage's height, held open from inside. It cannot go on the stage
+ * itself: a container's own properties do not query that container, so a cqw
+ * written there measures the next container up -- here the viewport -- and
+ * the stage came out taller than its cards by the page margins' share. A
+ * pseudo-element is the stage's own content, so its cqw is the stage's.
  */
-.snake__row {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.snake__stage::before {
+  content: "";
+  display: block;
+  height: var(--snake-hw);
 }
 
+/*
+----------------
+The tile
+----------------
+Two boxes. The link is the hit area and the card inside it is the picture.
+
+The link never transforms. That is deliberate, and it is what keeps the hover
+honest: if the thing under the pointer moved when hovered, it could slide out
+from under the pointer, un-hover, slide back and start again. So the link sits
+where the card was dealt, takes the pointer, and stays there; everything that
+travels is the card inside, which takes no pointer events at all.
+
+Every card carries both bands' numbers (--xw and --xn, and so on). The
+aliases below choose one, so nothing after this has to know which band it is
+in.
+*/
 .snake__tile {
+  --x: var(--xw);
+  --y: var(--yw);
+  --w: var(--ww);
+  --h: var(--hw);
+  /* Where this card goes when it is the one hovered... */
+  --fx: var(--fxw);
+  --fy: var(--fyw);
+  /* ...when the card dealt before it is... */
+  --ax: var(--axw);
+  --ay: var(--ayw);
+  /* ...and when the card dealt after it is. */
+  --bx: var(--bxw);
+  --by: var(--byw);
+
   position: absolute;
-  pointer-events: auto;
-  /* The wide band; the media query below swaps in the narrow solve. */
   left: var(--x);
   top: var(--y);
   width: var(--w);
   height: var(--h);
-  /*
-   * Askew by a degree or two at rest, and translated as well while its row is
-   * open. Both are one transform, so opening and closing runs on the
-   * compositor -- the cards never re-layout, they only move -- and the
-   * overshoot in the curve is what makes a row bounce apart rather than
-   * slide.
-   */
-  transform: rotate(var(--rot, 0deg));
-  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
   display: block;
   border-radius: var(--radius-sm);
-  /* Slate/100 behind the image, the Image Placeholder's own fill, so a tile
-     still reads as a tile while its image is loading. */
-  background-color: var(--color-clay-200);
-  overflow: hidden;
+  /*
+   * The deal's order. It is a custom property rather than an inline z-index
+   * so that the hover can lift a card out of it, and the change is held back
+   * by one settle on the way down: a card that was on top stays on top until
+   * it is home, instead of dropping under its neighbours while still across
+   * them.
+   */
+  z-index: var(--z);
+  /* The focus ring belongs on the picture, which may not be where the link is. */
+  outline: none;
 }
 
-.snake__tile img {
+.snake__card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  border-radius: inherit;
+  /* Clay/200 behind the image, so a tile still reads as a tile while its
+     image is loading. */
+  background-color: var(--color-clay-200);
+  overflow: hidden;
+  /*
+   * One transform in every state, always the same three functions in the
+   * same order, so any state interpolates to any other without the browser
+   * falling back to matrix decomposition -- which is what makes a rotation
+   * take the long way round.
+   */
+  transform: translate(0px, 0px) rotate(var(--rot, 0deg)) scale(1);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.snake__card img {
   display: block;
   width: 100%;
   height: 100%;
@@ -146,13 +187,145 @@ composition would be wrong rather than merely different.
   background-color: color-mix(in srgb, var(--color-slate-900) 72%, transparent);
   color: var(--color-clay-100);
   opacity: 0;
-  transition: opacity 160ms ease;
-  pointer-events: none;
 }
 
 .snake__tile:hover .snake__caption,
 .snake__tile:focus-visible .snake__caption {
   opacity: 1;
+}
+
+/*
+----------------
+The motion
+----------------
+Stated apart from the rules above, and one class heavier, on purpose.
+
+theme.css animates the light/dark flip with
+`html[data-theme-ready] body * { transition: ... }`. That selector outranks
+any single class, and `transition` is a shorthand, so it does not add to a
+component's own transition -- it replaces it. Declared on `.snake__card`
+alone, the lines below never applied and every card snapped to its hover.
+Two classes outrank it.
+
+Order matters as well: the hover rules that follow change only the delay, at
+the same weight as these, so they have to come after.
+
+    card   transform on the spring the levers write to the stage,
+           shadow alongside it
+    tile   z-index, with no duration and one settle of delay -- see the
+           note on the tile
+*/
+.snake__stage .snake__tile {
+  transition: z-index 0s linear var(--snake-speed, 0s);
+}
+
+.snake__stage .snake__card {
+  transition:
+    transform var(--snake-speed, 500ms) var(--snake-ease, ease),
+    box-shadow var(--snake-speed, 500ms) ease;
+}
+
+.snake__stage .snake__caption {
+  transition: opacity 160ms ease;
+}
+
+/*
+----------------
+The hover
+----------------
+Three cards move and no others: the one under the pointer, the one dealt
+before it and the one dealt after it. The markup is flat and in deal order,
+so those are exactly `:hover`, `:has(+ :hover)` and `:hover +`.
+
+    the hovered card   straightens, grows, slides towards the middle, and
+                       comes to the top of the pile
+    its two neighbours part from it along the line between their centres,
+                       a beat later, opening the overlap into a gutter
+
+Where each of them goes was worked out in SnakeGallery and is waiting on the
+card as --fx/--fy, --ax/--ay and --bx/--by.
+
+Pointer and keyboard only. On a touch screen there is no hover to leave, so a
+card would open on the tap that follows its link and never close.
+*/
+.snake__tile:focus-visible {
+  z-index: 1000;
+  transition-delay: 0s;
+}
+
+.snake__tile:focus-visible .snake__card {
+  transform: translate(var(--fx), var(--fy)) rotate(0deg) scale(var(--snake-scale, 1));
+  outline: 2px solid var(--content-primary);
+  outline-offset: 3px;
+}
+
+.snake__tile:focus-visible + .snake__tile .snake__card {
+  transform: translate(var(--ax), var(--ay)) rotate(var(--rot, 0deg)) scale(1);
+  transition-delay: var(--snake-trail, 0ms);
+}
+
+.snake__tile:has(+ .snake__tile:focus-visible) .snake__card {
+  transform: translate(var(--bx), var(--by)) rotate(var(--rot, 0deg)) scale(1);
+  transition-delay: var(--snake-trail, 0ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .snake__tile:hover {
+    z-index: 1000;
+    transition-delay: 0s;
+  }
+
+  .snake__tile:hover .snake__card {
+    transform: translate(var(--fx), var(--fy)) rotate(0deg) scale(var(--snake-scale, 1));
+    /* elevation-l: the card has left the pile, so it casts further. */
+    box-shadow:
+      0px 8px 16px rgba(19, 32, 38, 0.02),
+      0px 16px 32px rgba(19, 32, 38, 0.04),
+      0px 24px 48px rgba(19, 32, 38, 0.06),
+      0px 32px 64px rgba(19, 32, 38, 0.08);
+  }
+
+  .snake__tile:hover + .snake__tile .snake__card {
+    transform: translate(var(--ax), var(--ay)) rotate(var(--rot, 0deg)) scale(1);
+    transition-delay: var(--snake-trail, 0ms);
+  }
+
+  .snake__tile:has(+ .snake__tile:hover) .snake__card {
+    transform: translate(var(--bx), var(--by)) rotate(var(--rot, 0deg)) scale(1);
+    transition-delay: var(--snake-trail, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snake__stage .snake__tile,
+  .snake__stage .snake__card,
+  .snake__stage .snake__caption {
+    transition: none;
+  }
+}
+
+/*
+ * The narrow band: two across, nothing hanging off the page. 767 is the
+ * site's own breakpoint, inherited from the Webflow export. Only the aliases
+ * change; the hover above is already written in terms of them.
+ */
+@media screen and (max-width: 767px) {
+  .snake__stage::before {
+    height: var(--snake-hn);
+  }
+
+  .snake__tile {
+    --x: var(--xn);
+    --y: var(--yn);
+    --w: var(--wn);
+    --h: var(--hn);
+    --fx: var(--fxn);
+    --fy: var(--fyn);
+    --ax: var(--axn);
+    --ay: var(--ayn);
+    --bx: var(--bxn);
+    --by: var(--byn);
+  }
 }
 
 /*
@@ -166,9 +339,9 @@ thing being looked at.
   position: fixed;
   right: 16px;
   bottom: 16px;
-  z-index: 40;
+  z-index: 2000;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: flex-end;
   gap: 8px;
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -176,7 +349,84 @@ thing being looked at.
 }
 
 .snake__panel-toggle,
-/* Reminder of the two units the geometry is stated in. */
+.snake__reset {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  color: #fff;
+  background-color: #111;
+  cursor: pointer;
+}
+
+.snake__reset {
+  align-self: flex-start;
+  color: #111;
+  background-color: #fff;
+}
+
+.snake__panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 260px;
+  /* The sliders are taller than a laptop; scroll inside the panel. */
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border-radius: 12px;
+  color: #fff;
+  background-color: rgba(17, 17, 17, 0.94);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.snake__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.snake__group legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.snake__knob {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.snake__knob > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 0.7;
+}
+
+.snake__knob b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.snake__knob input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: #fff;
+}
+
+/* Reminder of the units the geometry is stated in. */
 .snake__note {
   margin: 0;
   font-size: 11px;
@@ -188,69 +438,11 @@ thing being looked at.
   font-family: ui-monospace, monospace;
 }
 
-.snake__reset {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  color: #fff;
-  background-color: #111;
-  cursor: pointer;
-}
-
-.snake__panel-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 240px;
-  padding: 16px;
-  border-radius: 12px;
-  color: #fff;
-  background-color: rgba(17, 17, 17, 0.94);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-}
-
-.snake__knob {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.snake__knob > span {
-  display: flex;
-  justify-content: space-between;
-  opacity: 0.7;
-}
-
-.snake__knob b {
-  font-weight: 400;
-  opacity: 1;
-}
-
-.snake__knob input[type="range"] {
-  width: 100%;
-  accent-color: #fff;
-}
-
-.snake__segmented {
-  display: flex;
-  gap: 4px;
-}
-
-.snake__segmented button {
-  flex: 1;
-  padding: 6px 4px;
-  border: 0;
-  border-radius: 6px;
-  font: inherit;
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-}
-
-.snake__segmented button[aria-pressed="true"] {
-  color: #111;
-  background-color: #fff;
+@media screen and (max-width: 767px) {
+  .snake__panel {
+    right: 8px;
+    bottom: 8px;
+  }
 }
 
 /*
@@ -263,58 +455,4 @@ The statement
   max-width: 46ch;
   margin: 0;
   text-wrap: balance;
-}
-
-/*
- * Dealing a row back out. The overlap opens to a positive gutter: each card
- * knows how far it has to travel as --dx/--dy, worked out about the middle of
- * its row, so the row grows outwards from its centre and the page crops what
- * leaves the wrapper, rather than anything reflowing.
- *
- * Pointer only. On a touch screen there is no hover to leave, so a row would
- * open on the tap that follows a link and never close.
- */
-@media (hover: hover) and (pointer: fine) {
-  .snake__row:hover .snake__tile {
-    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snake__tile {
-    transition: none;
-  }
-}
-
-/*
- * The narrow band: two across, no turns. SnakeGallery solves the composition
- * once per band and hands both to every card; this is where the other one
- * gets chosen. 767 is the site's own breakpoint, inherited from the Webflow
- * export.
- *
- * Rows do not open down here. Which row a card belongs to is decided by the
- * wide solve, and down here it belongs to a different one.
- */
-@media screen and (max-width: 767px) {
-  .snake__stage {
-    height: var(--snake-hn);
-  }
-
-  .snake__tile {
-    left: var(--xn);
-    top: var(--yn);
-    width: var(--wn);
-    height: var(--hn);
-  }
-
-  .snake__row:hover .snake__tile {
-    transform: rotate(var(--rot, 0deg));
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .snake__panel {
-    right: 8px;
-    bottom: 8px;
-  }
 }

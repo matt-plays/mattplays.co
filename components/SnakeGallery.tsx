@@ -11,99 +11,92 @@ import {
   useState,
 } from "react";
 
-/**
- * The work on the home page: one run of it that snakes down the screen,
- * instead of the stack of separate image sections the Webflow site had.
+/*
+ * SnakeGallery
+ * ============================================================================
+ * The home page's work, dealt out along a switchback.
  *
- * ----------------------------------------------------------------------
  * The shape
- * ----------------------------------------------------------------------
- * It is a stack of cards, dealt. Three across the wrapper, overlapping each
- * other, bottom aligned on a shared baseline -- mixed ratios, so the
- * silhouette above that baseline is ragged. At the end of a row the stack
- * turns: a few cards step down the edge, overlapping the same way, and the
- * next row deals back the other way. Cards sit slightly askew, a degree or
- * two, the way a real stack does.
+ * ---------
+ * The wrapper is cut into `cols` lanes, and the path walks them: out to one
+ * side, turn, back to the other, turn.
  *
- * Overlap is the whole language here, so there is no clearance arithmetic
- * anywhere: the rows run flush from one edge of the wrapper to the other --
- * the first card's left edge lines up with the chips and the statement above
- * it -- and the turns hang off the page and crop. Every card is dealt onto
- * the one before it, which is what `z` is: a single sequence from the first
- * card to the last, so the last card is on top the whole way through, and no
- * two cards ever argue about which is in front.
+ *     L  M  R
+ *           R  M  L
+ *                 L  M  R ...
  *
- * Hovering a row deals it back out: the overlap opens from -24px to a
- * positive gutter, with a little overshoot, and closes again on leave. That
- * is a transform, never a re-layout -- each card knows how far it would have
- * to travel as `--dx`/`--dy`, so the browser can run it on the compositor.
+ * A card goes into the lane the path is in, directly under the last card in
+ * that lane, tucked up under it by `tuck`. That is the whole of the vertical
+ * rule, and it is why there are no holes: nothing is ever placed by a curve
+ * that cannot know how tall the cards on it are. The S is in the order the
+ * lanes are visited, not in a line the cards have to sit on.
  *
- * ----------------------------------------------------------------------
+ * The turns
+ * ---------
+ * The card the path turns on is the outside of the bend, so it is dealt
+ * bigger -- `out` percent of the wrapper wider, same ratio -- and the extra
+ * hangs past the wrapper, where the page crops it. Its inner edge stays on
+ * its lane, so nothing opens up beside it.
+ *
+ * `linger` is how round the bend is. Having turned, the path may deal one
+ * more card into the same lane before it heads back, which is what makes a
+ * switchback of it rather than a zig-zag: the path goes down the outside of
+ * the bend and the return pass comes back up alongside. At 0 it never does
+ * and turns on a point; at 1 it always does. In between it lingers only
+ * while that lane is not already running ahead of the one beside it, which
+ * keeps the lanes level -- the bigger turn cards would otherwise sink the
+ * two outside lanes.
+ *
+ * `slope` leans each pass: every lane starts that much lower than the one to
+ * its left.
+ *
+ * The end
+ * -------
+ * A path that simply stops leaves whichever lanes it was not in short, and
+ * the pile ends on a hole a card or two deep. So the last `close` cards are
+ * not dealt along the path: each goes to whichever lane is shortest, nearest
+ * first, and none of them is a turn. The bottom comes out level to within
+ * about one card, however many cards the filter leaves.
+ *
+ * The first card is never a turn. It sits flush with the wrapper's left edge
+ * and the top of the stage, in line with the chips above it. The last card
+ * dealt is on top the whole way through.
+ *
  * The units
- * ----------------------------------------------------------------------
- * Two, and only two.
+ * ---------
+ * A card's size is exact, in two units: a share of the wrapper (cqw) and a
+ * number of gutters (--space-xs, MPDS space-16). Where it sits is a plain
+ * percentage of the wrapper, because the walk above is a numerical solve and
+ * needs the gutter as a number -- it uses the gutter's size at the middle of
+ * each band. So the stage scales as one picture: no ResizeObserver, nothing
+ * measured, and the page stays statically rendered.
  *
- * Proportions are percentages of the container's width. The stage declares
- * `container-type: inline-size`, which makes `1cqw` exactly one percent of
- * that box, so the whole composition can be solved once on the server in
- * units that need no measuring: no ResizeObserver, no layout pass to read a
- * width back, and it scales with its container rather than being recomputed
- * per breakpoint. Card widths, how far a turn hangs off the page, and the
- * distance between rows are all stated this way -- they are relationships,
- * and relationships should not change size.
- *
- * Gutters are the design system's: `var(--space-xs)`, which is MPDS
- * space-16, a clamp from 11px at narrow widths to 16px from 1440 up. It is
- * the one length here that is NOT proportional, on purpose: a gutter is a
- * seam between two things and wants to stay the size the system says a seam
- * is, whatever the page is doing around it. The overlap and the gap it opens
- * to on hover are both stated in gutters for the same reason -- -1.5 of them
- * closed, +1 open, so the -24px Matt asked for is -24px exactly where the
- * clamp tops out, and tightens with everything else below that.
- *
- * Mixing them is the whole reason for `Len` below. Every length is carried as
- * a pair -- so many percent, plus so many gutters -- added and scaled
- * symbolically, and only turned into CSS at the very end, as
- *     calc(33.3333 * 1cqw + 1 * var(--space-xs))
- * which is a card width. Nothing ever has to know what a gutter is in
- * pixels, including this file: the browser resolves the clamp, at whatever
- * width it is being read, and the arithmetic still holds.
- *
- * ----------------------------------------------------------------------
- * The geometry
- * ----------------------------------------------------------------------
- * A row is `cols` cards and the overlaps between them, filling the wrapper:
- *     w = (100 - (cols - 1) * overlap) / cols
- * and because `overlap` is negative the cards come out wider than a third.
- * A card's height is w / (x/y) from its ratio. A row sits on one baseline and
- * the next row's baseline is
- *     next = baseline + nextTallest + rowGap
- * so `rowGap` is literally the clear air between the bottom of one row and
- * the top of the tallest card in the next -- the only thing governing the
- * vertical rhythm, and the number to turn when the rows feel wrong.
- *
- * A turn spans exactly that distance, `nextTallest + rowGap`, divided between
- * its steps in proportion to how tall each image would naturally be, so it
- * bridges the two rows at any rowGap instead of overshooting into the one
- * below.
- *
- * ----------------------------------------------------------------------
  * The bands
- * ----------------------------------------------------------------------
- * Three across is a desktop composition. Below 768 it drops to two with no
- * turns at all, which is the snake giving up and becoming a stack, which is
- * the right thing for it to do on a phone. Both solves reach every card as
- * custom properties and CSS picks between them with a media query. The
- * alternative was measuring the viewport in JavaScript, which would mean the
- * server could not know the answer: every card laid out twice on load, once
- * wrong.
+ * ---------
+ * Solved twice -- three across, and two across with nothing hanging off for
+ * narrow screens -- and both solves ride on every card as custom properties.
+ * A media query in snake.css picks one.
  *
- * ----------------------------------------------------------------------
+ * ---------------------------------------------------------------------------
+ * HOVER STORYBOARD
+ *
+ *     0ms   the pointer lands on a card, or it takes keyboard focus
+ *     0ms   that card straightens (tilt -> 0deg), grows to `scale`, slides
+ *           towards the middle of the frame and comes to the top of the pile
+ *  `trail`  the card dealt before it and the card dealt after it part from
+ *           it, opening the overlap to `open`. Nothing else moves.
+ *  `speed`  settled. Everything is a spring: `bounce` is how far it
+ *           overshoots on the way.
+ *   leave   the same in reverse, with no trail; the card keeps its place on
+ *           top until it is home.
+ *
+ * Only the picture inside a card moves. The link around it stays put, so
+ * what the pointer is over never changes because of what it caused.
+ * ---------------------------------------------------------------------------
+ *
  * The panel
- * ----------------------------------------------------------------------
- * Every one of those numbers is a lever, available on `/?levers`. It is not
- * part of the design -- it is the thing the design gets chosen with -- so it
- * stays out of the page unless it is asked for by name.
+ * ---------
+ * Every number above is a lever. Open the page with ?levers to get them.
  */
 
 export interface SnakeTile {
@@ -117,113 +110,115 @@ export interface SnakeTile {
   ratio: string;
 }
 
-type Align = "bottom" | "top" | "center";
-
 interface Knobs {
-  /** Cards across the wrapper. */
+  /* -- Path -------------------------------------------------------------- */
+  /** Cards across the wrapper. Sets how wide a card is. */
   cols: number;
   /** How far cards lie over each other, in gutters. Negative overlaps. */
   overlap: number;
-  /** What that opens to on hover, in gutters. */
-  open: number;
-  /** Clear air between one row and the next, in percent of wrapper width. */
-  rowGap: number;
-  /** Cards in a turn. 0 makes the snake plain rows. */
-  turn: number;
-  /** How far a turn hangs past the wrapper, in percent of its width. */
+  /** How much wider the card on a turn is, and so how far it hangs past
+      the wrapper, in percent. */
   out: number;
-  /** How far a turn starts above the baseline it descends from. */
-  lift: number;
-  /** Sideways wobble down a turn, as a fraction of one card. */
-  wobble: number;
+  /** How far a card tucks under the one above it, in gutters. */
+  tuck: number;
+  /** How readily the path deals a second card into a turn: 0 never, 1 always. */
+  linger: number;
+  /** How much lower each lane starts than the one to its left, in percent. */
+  slope: number;
+  /** How many of the last cards are dealt to level the bottom rather than
+      along the path. */
+  close: number;
   /** How far a card may lie askew, in degrees. */
   tilt: number;
-  /** Where cards sit within their row. The design is bottom. */
-  align: Align;
+  /* -- Hover ------------------------------------------------------------- */
+  /** What the overlap opens to beside a hovered card, in gutters. */
+  open: number;
+  /** How far a hovered card slides towards the middle, 0 to 1. */
+  focus: number;
+  /** How much a hovered card grows. */
+  scale: number;
+  /* -- Motion ------------------------------------------------------------ */
+  /** How long the spring takes to settle, in ms. */
+  speed: number;
+  /** How far the spring overshoots, 0 to 1. */
+  bounce: number;
+  /** How long the neighbours wait before they follow, in ms. */
+  trail: number;
 }
 
 const DEFAULTS: Knobs = {
   cols: 3,
   overlap: -1.5,
-  open: 1,
-  rowGap: 24,
-  turn: 3,
-  out: 12,
-  lift: 9,
-  wobble: 0.3,
+  out: 8,
+  tuck: -1.5,
+  linger: 0.75,
+  slope: 0,
+  close: 4,
   tilt: 1,
-  align: "bottom",
+  open: 1,
+  focus: 0.2,
+  scale: 1.04,
+  speed: 520,
+  bounce: 0.3,
+  trail: 40,
 };
 
-/**
- * A length: `c` percent of the wrapper's width, plus `g` gutters. Kept as a
- * pair so the two units can be added and scaled without either of them having
- * to be resolved to pixels -- see "The units" above.
- */
+/* A length in the two units a card is sized in: cqw, and gutters. */
 interface Len {
   c: number;
   g: number;
 }
 
 const len = (c = 0, g = 0): Len => ({ c, g });
-const add = (a: Len, b: Len): Len => ({ c: a.c + b.c, g: a.g + b.g });
-const sub = (a: Len, b: Len): Len => ({ c: a.c - b.c, g: a.g - b.g });
 const mul = (a: Len, k: number): Len => ({ c: a.c * k, g: a.g * k });
 
-/** The gutter. One token, behind every seam, horizontal and vertical. */
 const GUTTER = "var(--space-xs)";
 
 const trim = (n: number) => Number(n.toFixed(4));
 
-/** Renders a Len as the calc() that carries both of its units. */
 function css(x: Len): string {
   const terms: string[] = [];
-  const push = (n: number, unit: string) => {
-    if (Math.abs(n) < 1e-6) return;
-    const sign = n < 0 ? "-" : "+";
-    const body = `${trim(Math.abs(n))} * ${unit}`;
-    terms.push(terms.length === 0 ? (n < 0 ? `-${body}` : body) : `${sign} ${body}`);
-  };
-  push(x.c, "1cqw");
-  push(x.g, GUTTER);
-  if (!terms.length) return "0px";
-  return `calc(${terms.join(" ")})`;
+  if (x.c) terms.push(`${trim(x.c)} * 1cqw`);
+  if (x.g) terms.push(`${trim(x.g)} * ${GUTTER}`);
+  return terms.length ? `calc(${terms.join(" + ")})` : "0px";
 }
 
+/* One card, solved. Positions and hover travel are in percent of the wrapper;
+   the size is exact. */
 interface Placed {
   tile: SnakeTile;
-  x: Len;
-  y: Len;
+  x: number;
+  y: number;
   w: Len;
   h: Len;
-  /** Where this card travels to when its row is dealt out on hover. */
-  dx: Len;
-  dy: Len;
-  /** Which row owns it -- the unit that opens together. */
-  group: number;
+  /** Where it goes when it is the one hovered. */
+  focus: [number, number];
+  /** Where it goes when the card before it is hovered: [x, y, gutters x, gutters y]. */
+  after: Shift;
+  /** And when the card after it is. */
+  before: Shift;
 }
+
+/* A hover move: a slide in percent of the wrapper, plus a parting in gutters. */
+type Shift = [number, number, number, number];
 
 function ratioValue(ratio: string) {
   const [x, y] = ratio.split("/").map((n) => parseFloat(n.trim()));
   return !x || !y ? 1 : x / y;
 }
 
-/** FNV-1a, to 0..1. Keyed off the card's id so the server and the browser
- *  deal the same hand -- Math.random() here would mismatch on hydration. */
+/* FNV-1a, folded to 0..1. Tilt has to be the same on the server and in the
+   browser, so it is read off the tile's id rather than rolled. */
 function hashed(key: string) {
   let h = 2166136261;
-  for (let i = 0; i < key.length; i++) {
+  for (let i = 0; i < key.length; i += 1) {
     h ^= key.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
   return (h >>> 0) / 4294967296;
 }
 
-/**
- * How far askew a card lies. Most sit square; a good few are off by a
- * degree; a handful are off by two. The point is that the stack looks dealt
- * rather than placed, which only works if it is mostly square.
- */
+/* Most cards lie straight; some are a step askew, a few are two. */
 function tiltOf(id: string, max: number) {
   const pick = hashed(id);
   const sign = hashed(`${id}~`) < 0.5 ? -1 : 1;
@@ -236,133 +231,225 @@ interface Solved {
   height: string;
 }
 
-/** Solves the whole composition. See "The geometry" above. */
-function layout(tiles: SnakeTile[], k: Knobs): Solved {
-  const overlap = len(0, k.overlap);
-  // How far a card has to travel for the row to open from overlapped to
-  // gutter-spaced. Cards keep their size and spread about the row's middle,
-  // so the row grows outwards and the page crops it, rather than reflowing.
-  const spread = k.open - k.overlap;
+interface Box {
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+}
 
-  // w = (100 - (cols - 1) * overlap) / cols
-  const w = mul(sub(len(100), mul(overlap, k.cols - 1)), 1 / k.cols);
-  const step = add(w, overlap);
-  const tall = (tile: SnakeTile) => mul(w, 1 / ratioValue(tile.ratio));
-  const turns = Math.max(0, k.turn);
+/**
+ * Deal the tiles along the switchback. `gutter` is one gutter as a percentage
+ * of the wrapper, at the middle of the band being solved.
+ */
+function layout(tiles: SnakeTile[], k: Knobs, gutter: number): Solved {
+  if (!tiles.length) return { placed: [], height: "0px" };
 
-  const placed: Placed[] = [];
-  let i = 0;
-  let baseline = len();
-  let row = 0;
-  let lastTurnBottom = len();
+  const cols = Math.max(2, Math.round(k.cols));
+  const overlap = k.overlap * gutter;
+  const tuck = k.tuck * gutter;
+  const num = (l: Len) => l.c + l.g * gutter;
 
-  while (i < tiles.length) {
-    const cards = tiles.slice(i, i + k.cols);
-    i += cards.length;
-    const heights = cards.map(tall);
-    const tallest = heights.reduce((a, b) => (b.c > a.c ? b : a), heights[0]);
-    // The first row has nothing above it, so its baseline is just its height.
-    if (row === 0) baseline = tallest;
-    // Which way this row deals, and so which edge it turns at.
-    const rightward = row % 2 === 0;
+  /* `cols` cards and the overlaps between them fill the wrapper exactly. */
+  const w = len(100 / cols, (-(cols - 1) * k.overlap) / cols);
+  const w0 = num(w);
+  /* The card on a turn: wider by `out`, which is what hangs off. */
+  const wide = len(w.c + k.out, w.g);
+  /* One lane to the next. */
+  const pitch = w0 + overlap;
 
-    cards.forEach((tile, j) => {
-      const h = heights[j];
-      const column = rightward ? j : k.cols - 1 - j;
-      const top =
-        k.align === "top"
-          ? sub(baseline, tallest)
-          : k.align === "center"
-            ? sub(baseline, add(tallest, mul(sub(h, tallest), 0.5)))
-            : sub(baseline, h);
-      placed.push({
-        tile,
-        x: mul(step, column),
-        y: top,
-        w,
-        h,
-        dx: len(0, (column - (k.cols - 1) / 2) * spread),
-        dy: len(),
-        group: row,
-      });
-    });
+  /* Where each lane starts, and where its last card ends. */
+  const base = Array.from({ length: cols }, (_, c) => c * k.slope);
+  const bottom: (number | null)[] = base.map(() => null);
+  /* How far down a lane has got, from its own start. */
+  const depth = (c: number) => (bottom[c] ?? base[c]) - base[c];
 
-    const stair = turns > 0 ? tiles.slice(i, i + turns) : [];
-    i += stair.length;
+  const boxes: Box[] = [];
+  const widths: Len[] = [];
+  const heights: Len[] = [];
 
-    /*
-     * How far this turn has to descend: the distance to the next baseline.
-     * The last turn on the page has no next row to reach, so it is given a
-     * square card's worth of drop and left to trail off.
-     */
-    const next = tiles.slice(i, i + k.cols);
-    const nextTallest = next.length
-      ? next.map(tall).reduce((a, b) => (b.c > a.c ? b : a), tall(next[0]))
-      : w;
-    const span = add(nextTallest, len(k.rowGap));
+  /* Lanes within this much of each other, in cqw, count as level. */
+  const EVEN = 0.5;
 
-    if (stair.length) {
-      /*
-       * The turn. Its outer edge sits `out` past the wrapper, so it crops;
-       * it lies over the end of the row it came from, which is what makes it
-       * read as the same stack carrying on round the corner rather than a
-       * separate column. The steps divide the span in proportion to how tall
-       * each image would naturally be -- a portrait gets a taller step than a
-       * landscape -- so a turn keeps some of the ragged rhythm the rows have
-       * instead of being three identical strips. Those natural heights are
-       * all w/ratio, so the weights are just 1/ratio. The wobble nudges
-       * alternate steps further out, so the descent zigzags a little of its
-       * own accord.
-       */
-      const weights = stair.map((tile) => 1 / ratioValue(tile.ratio));
-      const total = weights.reduce((a, b) => a + b, 0);
-      const room = sub(span, mul(overlap, stair.length - 1));
-      const edge = rightward ? sub(len(100 + k.out), w) : len(-k.out);
-      let top = sub(baseline, len(k.lift));
-      stair.forEach((tile, j) => {
-        const away = (j % 2 === 1 ? k.wobble : 0) * (rightward ? 1 : -1);
-        const h = mul(room, weights[j] / total);
-        placed.push({
-          tile,
-          x: add(edge, mul(step, away)),
-          y: top,
-          w,
-          h,
-          dx: len(),
-          dy: len(0, (j - (stair.length - 1) / 2) * spread),
-          group: row,
-        });
-        lastTurnBottom = add(top, h);
-        top = add(lastTurnBottom, overlap);
-      });
+  let lane = 0;
+  let dir = 1;
+  /* Whether the last card was the second one dealt into a turn. */
+  let dwelt = false;
+
+  tiles.forEach((tile, i) => {
+    /* The end of the pile: fill the shortest lane, nearest one first. */
+    const closing = i > 0 && tiles.length - i <= k.close;
+    if (closing) {
+      const from = lane;
+      for (let c = 0; c < cols; c++) {
+        const gain = depth(lane) - depth(c);
+        const nearer = Math.abs(c - from) < Math.abs(lane - from);
+        if (gain > EVEN || (Math.abs(gain) <= EVEN && nearer)) lane = c;
+      }
     }
 
-    if (i >= tiles.length) break;
-    baseline = add(baseline, span);
-    row += 1;
-  }
+    const turning = lane + dir < 0 || lane + dir >= cols;
+    const turn = turning && !dwelt && !closing && i > 0;
+    const width = turn ? wide : w;
+    const height = mul(width, 1 / ratioValue(tile.ratio));
+    const bw = num(width);
+    const bh = num(height);
 
-  /*
-   * Rows and turns both descend monotonically, so the lowest edge on the
-   * stage is one of two things -- and which one depends on gutter pixels this
-   * file does not know, so the comparison is left to CSS.
-   */
-  const height = placed.length
-    ? `max(${css(baseline)}, ${css(lastTurnBottom)})`
-    : "0px";
+    /* Inner edge on the lane; on the left, that means starting `out` early. */
+    const left = lane * pitch - (turn && lane === 0 ? k.out : 0);
+    const last = bottom[lane];
+    const y = last === null ? base[lane] : last + tuck;
+    bottom[lane] = y + bh;
+
+    boxes.push({ cx: left + bw / 2, cy: y + bh / 2, w: bw, h: bh });
+    widths.push(width);
+    heights.push(height);
+
+    if (closing) return;
+
+    if (!turning) {
+      lane += dir;
+      dwelt = false;
+      return;
+    }
+
+    /* Turn round. Deal once more into this lane first if the path lingers
+       and the lane is not already ahead of the one it is turning back to. */
+    dir = -dir;
+    const lead = depth(lane) - depth(lane + dir);
+    const stay =
+      !dwelt && (k.linger >= 1 || (k.linger > 0 && lead <= (k.linger - 0.5) * 2 * w0));
+    if (stay) {
+      dwelt = true;
+    } else {
+      lane += dir;
+      dwelt = false;
+    }
+  });
+
+  const top = Math.min(...boxes.map((b) => b.cy - b.h / 2));
+  const spread = k.open - k.overlap;
+
+  /* Where a card goes when it is the one hovered: towards the middle, and
+     at least far enough to be wholly inside the wrapper. */
+  const focusOf = (b: Box): [number, number] => {
+    const pull = (50 - b.cx) * k.focus;
+    // Measured at the size it grows to, so the grown card is what stays inside.
+    const half = (b.w * Math.max(1, k.scale)) / 2;
+    const left = b.cx - half;
+    const right = b.cx + half;
+    const inside = left < 0 ? -left : right > 100 ? 100 - right : 0;
+    return [Math.abs(inside) > Math.abs(pull) ? inside : pull, 0];
+  };
+
+  /* Where a card goes when the one beside it in the deal is hovered: straight
+     away from it, and along with it if it is coming this way. */
+  const partFrom = (self: Box, lead: Box | undefined): Shift => {
+    if (!lead) return [0, 0, 0, 0];
+    const dx = self.cx - lead.cx;
+    const dy = self.cy - lead.cy;
+    const d = Math.hypot(dx, dy) || 1;
+    const [fx, fy] = focusOf(lead);
+    const follows = fx * dx + fy * dy > 0;
+    return [follows ? fx : 0, follows ? fy : 0, (dx / d) * spread, (dy / d) * spread];
+  };
+
+  const placed: Placed[] = tiles.map((tile, i) => ({
+    tile,
+    x: boxes[i].cx - boxes[i].w / 2,
+    y: boxes[i].cy - boxes[i].h / 2 - top,
+    w: widths[i],
+    h: heights[i],
+    focus: focusOf(boxes[i]),
+    after: partFrom(boxes[i], boxes[i - 1]),
+    before: partFrom(boxes[i], boxes[i + 1]),
+  }));
+
+  let lowest = 0;
+  placed.forEach((p, i) => {
+    if (p.y + boxes[i].h > placed[lowest].y + boxes[lowest].h) lowest = i;
+  });
+  const height = css(len(placed[lowest].y + placed[lowest].h.c, placed[lowest].h.g));
 
   return { placed, height };
 }
 
 /**
- * The two compositions, widest first. Only the first takes the levers: the
- * narrow one is the fallback and is not what is being tuned.
+ * A spring, written as a CSS linear() easing so the browser can run it on the
+ * compositor. `bounce` 0 is critically damped; more overshoots further. The
+ * curve always settles inside the duration it is given.
  */
-const BANDS = ["", "n"] as const;
+function spring(bounce: number): string {
+  const zeta = Math.min(0.98, Math.max(0.1, 1 - bounce));
+  const decay = 6.5;
+  const wd = (decay * Math.sqrt(1 - zeta * zeta)) / zeta;
+  const SAMPLES = 48;
+  const stops: number[] = [];
+  for (let i = 0; i <= SAMPLES; i += 1) {
+    const s = i / SAMPLES;
+    const x = 1 - Math.exp(-decay * s) * (Math.cos(wd * s) + (decay / wd) * Math.sin(wd * s));
+    stops.push(i === SAMPLES ? 1 : Number(x.toFixed(3)));
+  }
+  return `linear(${stops.join(", ")})`;
+}
 
-const bandKnobs = (k: Knobs): Knobs[] => [
-  k,
-  { ...k, cols: 2, turn: 0, rowGap: k.rowGap * 0.45 },
+/*
+ * The bands. `gutter` is --space-xs as a percentage of the wrapper at the
+ * middle of the band: 16px of a 1280 wrapper, and 11px of a 358 one.
+ */
+const BANDS = [
+  { key: "w", gutter: 1.25, tune: (k: Knobs): Knobs => k },
+  { key: "n", gutter: 3.1, tune: (k: Knobs): Knobs => ({ ...k, cols: 2, out: 0, slope: 0 }) },
+] as const;
+
+
+/*
+ * The panel, as data. Each lever names the knob it turns, the range it is
+ * worth turning through, and how to say its value out loud. Gutters are read
+ * out in pixels at 1440, where one gutter is 16.
+ */
+interface Lever {
+  key: keyof Knobs;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  say: (v: number) => string;
+}
+
+const px = (v: number) => `${(v * 16).toFixed(0)}px at 1440`;
+const fixed = (digits: number, unit = "") => (v: number) => `${v.toFixed(digits)}${unit}`;
+
+const LEVERS: { title: string; levers: Lever[] }[] = [
+  {
+    title: "Path",
+    levers: [
+      { key: "cols", label: "Cards across", min: 2, max: 6, step: 1, say: fixed(0) },
+      { key: "overlap", label: "Overlap", min: -4, max: 1, step: 0.125, say: px },
+      { key: "out", label: "Turn hangs off", min: 0, max: 30, step: 0.5, say: fixed(1, "%") },
+      { key: "tuck", label: "Tucks under", min: -4, max: 1, step: 0.125, say: px },
+      { key: "linger", label: "Lingers in turns", min: 0, max: 1, step: 0.05, say: fixed(2) },
+      { key: "slope", label: "Leans down", min: 0, max: 12, step: 0.5, say: fixed(1, "%") },
+      { key: "close", label: "Levels the last", min: 0, max: 8, step: 1, say: fixed(0) },
+      { key: "tilt", label: "Tilt", min: 0, max: 4, step: 0.25, say: fixed(2, "°") },
+    ],
+  },
+  {
+    title: "Hover",
+    levers: [
+      { key: "open", label: "Opens to", min: -2, max: 4, step: 0.125, say: px },
+      { key: "focus", label: "Pull to centre", min: 0, max: 1, step: 0.05, say: (v) => `${(v * 100).toFixed(0)}%` },
+      { key: "scale", label: "Grows to", min: 1, max: 1.2, step: 0.01, say: fixed(2, "×") },
+    ],
+  },
+  {
+    title: "Motion",
+    levers: [
+      { key: "speed", label: "Settle", min: 150, max: 1200, step: 10, say: fixed(0, "ms") },
+      { key: "bounce", label: "Bounce", min: 0, max: 0.8, step: 0.05, say: fixed(2) },
+      { key: "trail", label: "Neighbours trail", min: 0, max: 200, step: 5, say: fixed(0, "ms") },
+    ],
+  },
 ];
 
 export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
@@ -400,11 +487,11 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
 
   /*
    * One solve per band. The wide one drives the markup -- it decides the
-   * order cards are written in and which row owns each of them -- and the
+   * order cards are written in, which is the order they are dealt -- and the
    * narrow one is looked up by id to fill in its custom properties.
    */
   const bands = useMemo(
-    () => bandKnobs(knobs).map((k) => layout(visible, k)),
+    () => BANDS.map((band) => layout(visible, band.tune(knobs), band.gutter)),
     [visible, knobs],
   );
   const placed = bands[0].placed;
@@ -413,49 +500,58 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
     [bands],
   );
 
+  /*
+   * What the stylesheet needs to know that is not about any one card: how
+   * tall each band's stage is, and the hover's scale and spring. The spring
+   * is solved here and handed over as an easing, so the motion itself stays
+   * a plain CSS transition.
+   */
   const stageStyle = useMemo(() => {
-    const style: Record<string, string> = {};
+    const style: Record<string, string> = {
+      "--snake-scale": String(knobs.scale),
+      "--snake-speed": `${knobs.speed}ms`,
+      "--snake-trail": `${knobs.trail}ms`,
+      "--snake-ease": spring(knobs.bounce),
+    };
     bands.forEach((band, i) => {
-      style[`--snake-h${BANDS[i]}`] = band.height;
+      style[`--snake-h${BANDS[i].key}`] = band.height;
     });
     return style as CSSProperties;
-  }, [bands]);
+  }, [bands, knobs.scale, knobs.speed, knobs.trail, knobs.bounce]);
 
   /*
-   * Every band's box for one card, plus how far it travels when its row
-   * opens, plus the degree or two it lies askew. The tilt is keyed off the
-   * card's id, so it survives filtering and shuffling -- a card does not
-   * straighten up because something next to it was filtered away.
+   * Everything one card carries: its box in every band, the three places a
+   * hover can send it -- as the card hovered (f), as the one dealt after it
+   * (a), as the one dealt before it (b) -- and the degree or two it lies
+   * askew. The tilt is keyed off the card's id, so it survives filtering and
+   * shuffling: a card does not straighten up because something next to it
+   * was filtered away.
    */
   const cardStyle = useCallback(
-    (p: Placed) => {
+    (p: Placed, z: number) => {
       const style: Record<string, string> = {
-        "--x": css(p.x),
-        "--y": css(p.y),
-        "--w": css(p.w),
-        "--h": css(p.h),
-        "--dx": css(p.dx),
-        "--dy": css(p.dy),
+        "--z": String(z),
         "--rot": `${tiltOf(p.tile.id, knobs.tilt)}deg`,
       };
-      const q = narrow.get(p.tile.id) ?? p;
-      style["--xn"] = css(q.x);
-      style["--yn"] = css(q.y);
-      style["--wn"] = css(q.w);
-      style["--hn"] = css(q.h);
-      // No --dxn: rows do not open in the narrow band, because which row a
-      // card belongs to is decided by the wide solve.
+      const write = (q: Placed, band: string) => {
+        style[`--x${band}`] = `${trim(q.x)}cqw`;
+        style[`--y${band}`] = `${trim(q.y)}cqw`;
+        style[`--w${band}`] = css(q.w);
+        style[`--h${band}`] = css(q.h);
+        style[`--fx${band}`] = `${trim(q.focus[0])}cqw`;
+        style[`--fy${band}`] = `${trim(q.focus[1])}cqw`;
+        style[`--ax${band}`] = css(len(q.after[0], q.after[2]));
+        style[`--ay${band}`] = css(len(q.after[1], q.after[3]));
+        style[`--bx${band}`] = css(len(q.before[0], q.before[2]));
+        style[`--by${band}`] = css(len(q.before[1], q.before[3]));
+      };
+      write(p, BANDS[0].key);
+      write(narrow.get(p.tile.id) ?? p, BANDS[1].key);
       return style as CSSProperties;
     },
     [narrow, knobs.tilt],
   );
 
-  /** The cards grouped by the row that deals them, so a row opens together. */
-  const rows = useMemo(() => {
-    const out: Placed[][] = [];
-    for (const p of placed) (out[p.group] ??= []).push(p);
-    return out.filter(Boolean);
-  }, [placed]);
 
   const shuffle = useCallback(() => {
     setOrder((prev) => {
@@ -475,7 +571,7 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
    * viewport, so scrolling between two renders cannot be mistaken for a move.
    */
   const stageRef = useRef<HTMLDivElement>(null);
-  const previous = useRef(new Map<string, { x: number; y: number }>());
+  const previous = useRef(new Map<string, { x: number; y: number; w: number; h: number }>());
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -486,7 +582,7 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
     for (const node of stage.querySelectorAll<HTMLElement>("[data-tile]")) {
       const id = node.dataset.tile as string;
       const box = node.getBoundingClientRect();
-      const now = { x: box.left - origin.left, y: box.top - origin.top };
+      const now = { x: box.left - origin.left, y: box.top - origin.top, w: box.width, h: box.height };
       const was = previous.current.get(id);
       previous.current.set(id, now);
       if (reduced) continue;
@@ -500,9 +596,16 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
       }
       const dx = was.x - now.x;
       const dy = was.y - now.y;
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+      /* A card that becomes a turn, or stops being one, changes size too. */
+      const sx = now.w ? was.w / now.w : 1;
+      const sy = now.h ? was.h / now.h : 1;
+      const still = Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5;
+      if (still && Math.abs(sx - 1) < 0.005 && Math.abs(sy - 1) < 0.005) continue;
       node.animate(
-        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+        [
+          { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+          { transformOrigin: "0 0", transform: "translate(0px, 0px) scale(1, 1)" },
+        ],
         { duration: 460, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
       );
     }
@@ -556,32 +659,34 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
 
       {/*
         The stage is the box every proportion above is stated against -- 1cqw
-        is one percent of it, and a row runs its full width. Turns stand
-        outside it on purpose.
+        is one percent of it. The outside of each turn hangs past it on
+        purpose, and the section clips what does.
       */}
       <div className="container-width w-container">
         <div className="snake__stage" ref={stageRef} style={stageStyle}>
-          {rows.map((cards, row) => (
+          {placed.map((p) => (
             /*
-              A row is wrapped so that hovering any card in it opens the whole
-              row. The wrapper takes no pointer events of its own -- it covers
-              the stage, and would otherwise swallow every row below it -- but
-              :hover still reaches it from the card inside, which is the point.
+              Two boxes per card, and they do different jobs. The link is the
+              hit area: it sits where the card was dealt and never moves, so a
+              card cannot slide out from under the pointer that moved it. The
+              card inside is the picture, and it is the thing that travels.
+
+              They are flat siblings in deal order because the hover reads
+              that order straight off the markup: the card after this one is
+              `+`, the card before it is `:has(+ :hover)`.
             */
-            <div className="snake__row" key={row}>
-              {cards.map((p) => (
-                <Link
-                  key={p.tile.id}
-                  data-tile={p.tile.id}
-                  href={p.tile.href}
-                  className="snake__tile elevation-base hide-underline"
-                  style={{ ...cardStyle(p), zIndex: ++dealt }}
-                >
-                  <img src={p.tile.src} alt="" loading="lazy" decoding="async" />
-                  <span className="mono size-sm snake__caption">{p.tile.title}</span>
-                </Link>
-              ))}
-            </div>
+            <Link
+              key={p.tile.id}
+              data-tile={p.tile.id}
+              href={p.tile.href}
+              className="snake__tile hide-underline"
+              style={cardStyle(p, ++dealt)}
+            >
+              <span className="snake__card elevation-base">
+                <img src={p.tile.src} alt="" loading="lazy" decoding="async" />
+                <span className="mono size-sm snake__caption">{p.tile.title}</span>
+              </span>
+            </Link>
           ))}
         </div>
       </div>
@@ -598,154 +703,31 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
           </button>
           {panelOpen ? (
             <div className="snake__panel-body">
-              <label className="snake__knob">
-                <span>
-                  Cards across <b>{knobs.cols}</b>
-                </span>
-                <input
-                  type="range"
-                  min={2}
-                  max={6}
-                  step={1}
-                  value={knobs.cols}
-                  onChange={(e) => set("cols", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Overlap <b>{(knobs.overlap * 16).toFixed(0)}</b>px at 1440
-                </span>
-                <input
-                  type="range"
-                  min={-4}
-                  max={1}
-                  step={0.125}
-                  value={knobs.overlap}
-                  onChange={(e) => set("overlap", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Opens to <b>{(knobs.open * 16).toFixed(0)}</b>px at 1440
-                </span>
-                <input
-                  type="range"
-                  min={-2}
-                  max={4}
-                  step={0.125}
-                  value={knobs.open}
-                  onChange={(e) => set("open", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Tilt <b>&plusmn;{knobs.tilt.toFixed(1)}</b>&deg; / &plusmn;
-                  {(knobs.tilt * 2).toFixed(1)}&deg;
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={4}
-                  step={0.25}
-                  value={knobs.tilt}
-                  onChange={(e) => set("tilt", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Row gap <b>{knobs.rowGap.toFixed(1)}</b>% of wrapper
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={60}
-                  step={0.5}
-                  value={knobs.rowGap}
-                  onChange={(e) => set("rowGap", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Cards per turn <b>{knobs.turn}</b>
-                  {knobs.turn === 0 ? " (plain rows)" : ""}
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={5}
-                  step={1}
-                  value={knobs.turn}
-                  onChange={(e) => set("turn", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Hangs off page <b>{knobs.out.toFixed(1)}</b>%
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={30}
-                  step={0.5}
-                  value={knobs.out}
-                  onChange={(e) => set("out", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Turn lift <b>{knobs.lift.toFixed(1)}</b>%
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={30}
-                  step={0.5}
-                  value={knobs.lift}
-                  onChange={(e) => set("lift", Number(e.target.value))}
-                />
-              </label>
-
-              <label className="snake__knob">
-                <span>
-                  Wobble <b>{knobs.wobble.toFixed(2)}</b> card
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={knobs.wobble}
-                  onChange={(e) => set("wobble", Number(e.target.value))}
-                />
-              </label>
-
-              <div className="snake__knob">
-                <span>Align</span>
-                <div className="snake__segmented">
-                  {(["bottom", "top", "center"] as Align[]).map((value) => (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-pressed={knobs.align === value}
-                      onClick={() => set("align", value)}
-                    >
-                      {value}
-                    </button>
+              {LEVERS.map((group) => (
+                <fieldset className="snake__group" key={group.title}>
+                  <legend>{group.title}</legend>
+                  {group.levers.map((lever) => (
+                    <label className="snake__knob" key={lever.key}>
+                      <span>
+                        {lever.label} <b>{lever.say(knobs[lever.key])}</b>
+                      </span>
+                      <input
+                        type="range"
+                        min={lever.min}
+                        max={lever.max}
+                        step={lever.step}
+                        value={knobs[lever.key]}
+                        onChange={(e) => set(lever.key, Number(e.target.value))}
+                      />
+                    </label>
                   ))}
-                </div>
-              </div>
+                </fieldset>
+              ))}
 
               <p className="snake__note">
-                Overlap and gap are gutters &mdash; <code>--space-xs</code>, MPDS
-                space-16, 11&ndash;16px. Everything else is a percentage of the
-                wrapper.
+                Overlap and Opens to are gutters &mdash; <code>--space-xs</code>,
+                MPDS space-16, 11&ndash;16px. Pitch is card widths. Phones deal
+                two across and keep everything on the page.
               </p>
 
               <button
