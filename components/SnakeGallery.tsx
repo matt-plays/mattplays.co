@@ -14,52 +14,56 @@ import {
 /*
  * SnakeGallery
  * ============================================================================
- * The home page's work, dealt out along a switchback.
+ * The home page's work, dealt out along an S.
  *
  * The shape
  * ---------
- * The wrapper is cut into `cols` lanes, and the path walks them: out to one
- * side, turn, back to the other, turn.
+ * A row of cards runs across the page, the path turns down the side, and the
+ * next row runs back the other way.
  *
- *     L  M  R
- *           R  M  L
- *                 L  M  R ...
+ *          1   2   3   4
+ *                          5
+ *                            6
+ *                          7
+ *         11  10   9   8
+ *     12
+ *   13
+ *     14
+ *         15  16  17  18 ...
  *
- * A card goes into the lane the path is in, directly under the last card in
- * that lane, tucked up under it by `tuck`. That is the whole of the vertical
- * rule, and it is why there are no holes: nothing is ever placed by a curve
- * that cannot know how tall the cards on it are. The S is in the order the
- * lanes are visited, not in a line the cards have to sit on.
+ * The page is cut into columns: `across` of them for the rows, and one more
+ * at each side for the turns. Every card is one column wide, so the columns
+ * decide how big a card is -- the more of them, the smaller the cards.
+ *
+ * The rows
+ * --------
+ * A row stands on a baseline. Its cards are level along the bottom and their
+ * ratios draw the skyline along the top, so the space between two rows is
+ * never a hole: it is the inside of the S.
  *
  * The turns
  * ---------
- * The card the path turns on is the outside of the bend, so it is dealt
- * bigger -- `out` percent of the wrapper wider, same ratio -- and the extra
- * hangs past the wrapper, where the page crops it. Its inner edge stays on
- * its lane, so nothing opens up beside it.
+ * A turn is `turn` cards stacked down a side column. The side columns hang
+ * `out` past the wrapper, and the middle of the stack swells `bulge` further
+ * still, which is what rounds the corner off; the page crops what goes over
+ * its edge.
  *
- * `linger` is how round the bend is. Having turned, the path may deal one
- * more card into the same lane before it heads back, which is what makes a
- * switchback of it rather than a zig-zag: the path goes down the outside of
- * the bend and the return pass comes back up alongside. At 0 it never does
- * and turns on a point; at 1 it always does. In between it lingers only
- * while that lane is not already running ahead of the one beside it, which
- * keeps the lanes level -- the bigger turn cards would otherwise sink the
- * two outside lanes.
+ * The space between
+ * -----------------
+ * Rows are `apart` apart: that much clear page between one row's baseline
+ * and the top of the tallest card in the next. A turn then has to fit the
+ * rows it joins. It may start no higher than the top of the row it leaves
+ * and end no lower than the baseline of the row it leads to, and it has to
+ * lie alongside the last card of the one and the first card of the other by
+ * at least JOIN, so the path is never broken at a corner. `ride` is where it
+ * sits inside what that leaves: 0 as high as it will go, 1 as low.
  *
- * `slope` leans each pass: every lane starts that much lower than the one to
- * its left.
+ * The rows give way only when a turn cannot fit. A stack too long for the
+ * space pushes the next row down; one too short to reach pulls it up, though
+ * never into the row above.
  *
- * The end
- * -------
- * A path that simply stops leaves whichever lanes it was not in short, and
- * the pile ends on a hole a card or two deep. So the last `close` cards are
- * not dealt along the path: each goes to whichever lane is shortest, nearest
- * first, and none of them is a turn. The bottom comes out level to within
- * about one card, however many cards the filter leaves.
- *
- * The first card is never a turn. It sits flush with the wrapper's left edge
- * and the top of the stage, in line with the chips above it. The last card
+ * The first card is the top-left end of the S: one column in from the
+ * wrapper's edge, with the left turn column empty above it. The last card
  * dealt is on top the whole way through.
  *
  * The units
@@ -73,9 +77,10 @@ import {
  *
  * The bands
  * ---------
- * Solved twice -- three across, and two across with nothing hanging off for
- * narrow screens -- and both solves ride on every card as custom properties.
- * A media query in snake.css picks one.
+ * Solved twice, and both solves ride on every card as custom properties; a
+ * media query in snake.css picks one. Wide screens get the S. A phone has no
+ * room for six columns, so it gets two lanes instead: the path goes back and
+ * forth between them and each card sits under the last one in its lane.
  *
  * ---------------------------------------------------------------------------
  * HOVER STORYBOARD
@@ -112,22 +117,20 @@ export interface SnakeTile {
 
 interface Knobs {
   /* -- Path -------------------------------------------------------------- */
-  /** Cards across the wrapper. Sets how wide a card is. */
-  cols: number;
+  /** Cards in a row. With the two turn columns, sets how wide a card is. */
+  across: number;
+  /** Cards stacked in a turn. */
+  turn: number;
   /** How far cards lie over each other, in gutters. Negative overlaps. */
   overlap: number;
-  /** How much wider the card on a turn is, and so how far it hangs past
-      the wrapper, in percent. */
+  /** How far the turn columns hang past the wrapper, in percent. */
   out: number;
-  /** How far a card tucks under the one above it, in gutters. */
-  tuck: number;
-  /** How readily the path deals a second card into a turn: 0 never, 1 always. */
-  linger: number;
-  /** How much lower each lane starts than the one to its left, in percent. */
-  slope: number;
-  /** How many of the last cards are dealt to level the bottom rather than
-      along the path. */
-  close: number;
+  /** How much further the middle of a turn swells out, in percent. */
+  bulge: number;
+  /** Clear page between one row and the next, in card widths. */
+  apart: number;
+  /** Where a turn sits in the room it has: 0 high, 1 low. */
+  ride: number;
   /** How far a card may lie askew, in degrees. */
   tilt: number;
   /* -- Hover ------------------------------------------------------------- */
@@ -147,13 +150,13 @@ interface Knobs {
 }
 
 const DEFAULTS: Knobs = {
-  cols: 3,
+  across: 4,
+  turn: 3,
   overlap: -1.5,
-  out: 8,
-  tuck: -1.5,
-  linger: 0.75,
-  slope: 0,
-  close: 4,
+  out: 4,
+  bulge: 4,
+  apart: 0.8,
+  ride: 0.25,
   tilt: 1,
   open: 1,
   focus: 0.2,
@@ -238,35 +241,143 @@ interface Box {
   h: number;
 }
 
-/**
- * Deal the tiles along the switchback. `gutter` is one gutter as a percentage
- * of the wrapper, at the middle of the band being solved.
- */
-function layout(tiles: SnakeTile[], k: Knobs, gutter: number): Solved {
-  if (!tiles.length) return { placed: [], height: "0px" };
+/* A deal: where every card landed, in percent of the wrapper, and its exact
+   size. Any way of dealing can be finished into a Solved by `finish`. */
+interface Dealt {
+  boxes: Box[];
+  widths: Len[];
+  heights: Len[];
+}
 
-  const cols = Math.max(2, Math.round(k.cols));
-  const overlap = k.overlap * gutter;
-  const tuck = k.tuck * gutter;
+type Deal = (tiles: SnakeTile[], k: Knobs, gutter: number) => Dealt;
+
+/* A table to deal onto: `put` lays a card down by its top-left corner. */
+function table(gutter: number) {
+  const dealt: Dealt = { boxes: [], widths: [], heights: [] };
   const num = (l: Len) => l.c + l.g * gutter;
+  const put = (left: number, top: number, w: Len, h: Len) => {
+    const bw = num(w);
+    const bh = num(h);
+    dealt.boxes.push({ cx: left + bw / 2, cy: top + bh / 2, w: bw, h: bh });
+    dealt.widths.push(w);
+    dealt.heights.push(h);
+  };
+  return { dealt, num, put };
+}
+
+/* The least clear page between one row and the next, in gutters, when a
+   short turn has pulled them together. */
+const ROW_CLEAR = 2;
+
+/* How much of a card a turn has to lie alongside to count as joined to it,
+   in card widths. */
+const JOIN = 0.3;
+
+/**
+ * The S: rows of `across` on a baseline, joined by turns of `turn` stacked
+ * down alternate sides. `gutter` is one gutter as a percentage of the
+ * wrapper, at the middle of the band being solved.
+ */
+const snake: Deal = (tiles, k, gutter) => {
+  const { dealt, num, put } = table(gutter);
+
+  const across = Math.max(1, Math.round(k.across));
+  const turn = Math.max(1, Math.round(k.turn));
+  const overlap = k.overlap * gutter;
+
+  /* The rows' columns, a turn column each side, and the overlaps between
+     them span the wrapper and `out` beyond it at both ends. */
+  const cols = across + 2;
+  const w = len((100 + 2 * k.out) / cols, (-(cols - 1) * k.overlap) / cols);
+  const w0 = num(w);
+  const pitch = w0 + overlap;
+  const column = (c: number) => -k.out + c * pitch;
+
+  const heightOf = (tile: SnakeTile) => mul(w, 1 / ratioValue(tile.ratio));
+  /* The tallest card in the row that starts at tile `from`. */
+  const tallest = (from: number) =>
+    Math.max(...tiles.slice(from, from + across).map((t) => num(heightOf(t))));
+
+  const join = JOIN * w0;
+
+  let i = 0;
+  let dir = 1;
+  let baseline = tiles.length ? tallest(0) : 0;
+
+  while (i < tiles.length) {
+    /* The row, in the direction the path is heading. */
+    const rowTop = baseline - tallest(i);
+    for (let n = 0; n < across && i < tiles.length; n += 1, i += 1) {
+      const h = heightOf(tiles[i]);
+      put(column(dir > 0 ? 1 + n : across - n), baseline - num(h), w, h);
+    }
+
+    /* The turn: how long its stack is, and what comes after it. */
+    const stack = tiles.slice(i, i + turn).map(heightOf);
+    const length = stack.reduce((sum, h) => sum + num(h), 0) + (stack.length - 1) * overlap;
+    const after = i + stack.length;
+
+    /* The highest and lowest the stack's top may go. */
+    let high = rowTop;
+    let low = baseline - join;
+    let next = baseline;
+
+    if (after < tiles.length) {
+      const first = num(heightOf(tiles[after]));
+      const rowTall = tallest(after);
+      next = baseline + rowTall + k.apart * w0;
+      /* Too long to fit: the next row goes down to make room. */
+      next = Math.max(next, rowTop + length);
+      /* Too short to reach: the next row comes up to meet it. */
+      next = Math.min(next, baseline + length + first - 2 * join);
+      next = Math.max(next, baseline + rowTall + ROW_CLEAR * gutter);
+
+      high = Math.max(high, next - first + join - length);
+      low = Math.min(low, next - length);
+    }
+
+    /* Down the column the row was heading for. The middle of the stack
+       swells outwards; its first and last cards stay in line. */
+    const side = column(dir > 0 ? across + 1 : 0);
+    let y = high <= low ? high + (low - high) * k.ride : (high + low) / 2;
+    stack.forEach((h, n) => {
+      const swell = stack.length > 2 ? Math.sin((Math.PI * n) / (stack.length - 1)) : 0;
+      put(side + dir * k.bulge * swell, y, w, h);
+      y += num(h) + overlap;
+    });
+
+    i = after;
+    baseline = next;
+    dir = -dir;
+  }
+
+  return dealt;
+};
+
+/* The phone's deal. How many lanes, how readily the path deals a second card
+   into a lane before it heads back, and how many of the last cards go to the
+   shortest lane rather than along the path, to level the bottom. */
+const LANES = { cols: 2, linger: 0.75, close: 4 };
+
+/**
+ * Lanes: the wrapper cut into `LANES.cols`, the path walking back and forth
+ * across them, each card directly under the last one in its lane. Nothing
+ * hangs off the page and there are no holes, which is what a narrow screen
+ * needs; the S is only in the order the lanes are visited.
+ */
+const lanes: Deal = (tiles, k, gutter) => {
+  const { dealt, num, put } = table(gutter);
+  const { cols, linger, close } = LANES;
+  const overlap = k.overlap * gutter;
 
   /* `cols` cards and the overlaps between them fill the wrapper exactly. */
   const w = len(100 / cols, (-(cols - 1) * k.overlap) / cols);
   const w0 = num(w);
-  /* The card on a turn: wider by `out`, which is what hangs off. */
-  const wide = len(w.c + k.out, w.g);
-  /* One lane to the next. */
   const pitch = w0 + overlap;
 
-  /* Where each lane starts, and where its last card ends. */
-  const base = Array.from({ length: cols }, (_, c) => c * k.slope);
-  const bottom: (number | null)[] = base.map(() => null);
-  /* How far down a lane has got, from its own start. */
-  const depth = (c: number) => (bottom[c] ?? base[c]) - base[c];
-
-  const boxes: Box[] = [];
-  const widths: Len[] = [];
-  const heights: Len[] = [];
+  /* Where each lane's last card ends. */
+  const bottom: (number | null)[] = Array.from({ length: cols }, () => null);
+  const depth = (c: number) => bottom[c] ?? 0;
 
   /* Lanes within this much of each other, in cqw, count as level. */
   const EVEN = 0.5;
@@ -278,54 +389,52 @@ function layout(tiles: SnakeTile[], k: Knobs, gutter: number): Solved {
 
   tiles.forEach((tile, i) => {
     /* The end of the pile: fill the shortest lane, nearest one first. */
-    const closing = i > 0 && tiles.length - i <= k.close;
+    const closing = i > 0 && tiles.length - i <= close;
     if (closing) {
       const from = lane;
-      for (let c = 0; c < cols; c++) {
+      for (let c = 0; c < cols; c += 1) {
         const gain = depth(lane) - depth(c);
         const nearer = Math.abs(c - from) < Math.abs(lane - from);
         if (gain > EVEN || (Math.abs(gain) <= EVEN && nearer)) lane = c;
       }
     }
 
-    const turning = lane + dir < 0 || lane + dir >= cols;
-    const turn = turning && !dwelt && !closing && i > 0;
-    const width = turn ? wide : w;
-    const height = mul(width, 1 / ratioValue(tile.ratio));
-    const bw = num(width);
-    const bh = num(height);
-
-    /* Inner edge on the lane; on the left, that means starting `out` early. */
-    const left = lane * pitch - (turn && lane === 0 ? k.out : 0);
+    const h = mul(w, 1 / ratioValue(tile.ratio));
     const last = bottom[lane];
-    const y = last === null ? base[lane] : last + tuck;
-    bottom[lane] = y + bh;
-
-    boxes.push({ cx: left + bw / 2, cy: y + bh / 2, w: bw, h: bh });
-    widths.push(width);
-    heights.push(height);
+    const y = last === null ? 0 : last + overlap;
+    put(lane * pitch, y, w, h);
+    bottom[lane] = y + num(h);
 
     if (closing) return;
 
+    const turning = lane + dir < 0 || lane + dir >= cols;
     if (!turning) {
       lane += dir;
       dwelt = false;
       return;
     }
 
-    /* Turn round. Deal once more into this lane first if the path lingers
-       and the lane is not already ahead of the one it is turning back to. */
+    /* Turn round. Deal once more into this lane first if it is not already
+       ahead of the one the path is turning back to. */
     dir = -dir;
     const lead = depth(lane) - depth(lane + dir);
-    const stay =
-      !dwelt && (k.linger >= 1 || (k.linger > 0 && lead <= (k.linger - 0.5) * 2 * w0));
-    if (stay) {
+    if (!dwelt && lead <= (linger - 0.5) * 2 * w0) {
       dwelt = true;
     } else {
       lane += dir;
       dwelt = false;
     }
   });
+
+  return dealt;
+};
+
+/**
+ * Finish a deal: work out where each card goes on hover, move the whole pile
+ * up to the top of the stage, and measure it.
+ */
+function finish(tiles: SnakeTile[], { boxes, widths, heights }: Dealt, k: Knobs): Solved {
+  if (!tiles.length) return { placed: [], height: "0px" };
 
   const top = Math.min(...boxes.map((b) => b.cy - b.h / 2));
   const spread = k.open - k.overlap;
@@ -342,16 +451,26 @@ function layout(tiles: SnakeTile[], k: Knobs, gutter: number): Solved {
     return [Math.abs(inside) > Math.abs(pull) ? inside : pull, 0];
   };
 
-  /* Where a card goes when the one beside it in the deal is hovered: straight
-     away from it, and along with it if it is coming this way. */
+  /* Where a card goes when the one beside it in the deal is hovered: away
+     from it across whichever edge they share -- sideways for two cards in a
+     row, up or down for two in a turn -- and along with it if it is coming
+     this way. */
   const partFrom = (self: Box, lead: Box | undefined): Shift => {
     if (!lead) return [0, 0, 0, 0];
     const dx = self.cx - lead.cx;
     const dy = self.cy - lead.cy;
-    const d = Math.hypot(dx, dy) || 1;
+    /* The gap between the two on each axis; the wider one is the shared edge. */
+    const gapX = Math.abs(dx) - (self.w + lead.w) / 2;
+    const gapY = Math.abs(dy) - (self.h + lead.h) / 2;
+    const sideways = gapX >= gapY;
     const [fx, fy] = focusOf(lead);
     const follows = fx * dx + fy * dy > 0;
-    return [follows ? fx : 0, follows ? fy : 0, (dx / d) * spread, (dy / d) * spread];
+    return [
+      follows ? fx : 0,
+      follows ? fy : 0,
+      sideways ? Math.sign(dx) * spread : 0,
+      sideways ? 0 : Math.sign(dy) * spread,
+    ];
   };
 
   const placed: Placed[] = tiles.map((tile, i) => ({
@@ -397,11 +516,10 @@ function spring(bounce: number): string {
  * The bands. `gutter` is --space-xs as a percentage of the wrapper at the
  * middle of the band: 16px of a 1280 wrapper, and 11px of a 358 one.
  */
-const BANDS = [
-  { key: "w", gutter: 1.25, tune: (k: Knobs): Knobs => k },
-  { key: "n", gutter: 3.1, tune: (k: Knobs): Knobs => ({ ...k, cols: 2, out: 0, slope: 0 }) },
-] as const;
-
+const BANDS: { key: string; gutter: number; deal: Deal }[] = [
+  { key: "w", gutter: 1.25, deal: snake },
+  { key: "n", gutter: 3.1, deal: lanes },
+];
 
 /*
  * The panel, as data. Each lever names the knob it turns, the range it is
@@ -424,13 +542,13 @@ const LEVERS: { title: string; levers: Lever[] }[] = [
   {
     title: "Path",
     levers: [
-      { key: "cols", label: "Cards across", min: 2, max: 6, step: 1, say: fixed(0) },
+      { key: "across", label: "Cards in a row", min: 2, max: 7, step: 1, say: fixed(0) },
+      { key: "turn", label: "Cards in a turn", min: 1, max: 5, step: 1, say: fixed(0) },
       { key: "overlap", label: "Overlap", min: -4, max: 1, step: 0.125, say: px },
-      { key: "out", label: "Turn hangs off", min: 0, max: 30, step: 0.5, say: fixed(1, "%") },
-      { key: "tuck", label: "Tucks under", min: -4, max: 1, step: 0.125, say: px },
-      { key: "linger", label: "Lingers in turns", min: 0, max: 1, step: 0.05, say: fixed(2) },
-      { key: "slope", label: "Leans down", min: 0, max: 12, step: 0.5, say: fixed(1, "%") },
-      { key: "close", label: "Levels the last", min: 0, max: 8, step: 1, say: fixed(0) },
+      { key: "out", label: "Turn hangs off", min: 0, max: 15, step: 0.5, say: fixed(1, "%") },
+      { key: "bulge", label: "Turn bulges", min: 0, max: 12, step: 0.5, say: fixed(1, "%") },
+      { key: "apart", label: "Rows apart", min: 0, max: 2, step: 0.05, say: fixed(2, " cards") },
+      { key: "ride", label: "Turn sits", min: 0, max: 1, step: 0.05, say: (v) => (v < 0.34 ? "high" : v > 0.66 ? "low" : "middle") },
       { key: "tilt", label: "Tilt", min: 0, max: 4, step: 0.25, say: fixed(2, "°") },
     ],
   },
@@ -486,12 +604,12 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
   }, [tiles, order, filter]);
 
   /*
-   * One solve per band. The wide one drives the markup -- it decides the
-   * order cards are written in, which is the order they are dealt -- and the
-   * narrow one is looked up by id to fill in its custom properties.
+   * One solve per band. Both deal the cards in the same order, which is the
+   * order they are written in; the wide one drives the markup and the narrow
+   * one is looked up by id to fill in its custom properties.
    */
   const bands = useMemo(
-    () => BANDS.map((band) => layout(visible, band.tune(knobs), band.gutter)),
+    () => BANDS.map((band) => finish(visible, band.deal(visible, knobs, band.gutter), knobs)),
     [visible, knobs],
   );
   const placed = bands[0].placed;
@@ -596,7 +714,7 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
       }
       const dx = was.x - now.x;
       const dy = was.y - now.y;
-      /* A card that becomes a turn, or stops being one, changes size too. */
+      /* More or fewer columns changes every card's size as well as its place. */
       const sx = now.w ? was.w / now.w : 1;
       const sy = now.h ? was.h / now.h : 1;
       const still = Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5;
@@ -726,8 +844,9 @@ export default function SnakeGallery({ tiles }: { tiles: SnakeTile[] }) {
 
               <p className="snake__note">
                 Overlap and Opens to are gutters &mdash; <code>--space-xs</code>,
-                MPDS space-16, 11&ndash;16px. Pitch is card widths. Phones deal
-                two across and keep everything on the page.
+                MPDS space-16, 11&ndash;16px. The turn columns count towards
+                card size: more cards in a row means smaller cards. Phones
+                deal two lanes and keep everything on the page.
               </p>
 
               <button
