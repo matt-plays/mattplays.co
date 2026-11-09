@@ -13,8 +13,15 @@
  * stays readable without anyone remembering this file.
  */
 
-const DARK_INK = "var(--color-slate-900)";
-const LIGHT_INK = "var(--color-clay-100)";
+/*
+ * Each ink twice: as the token the stylesheet should use, and as the literal
+ * it resolves to. The literal is for the places that cannot wait for the
+ * cascade -- the hero's duotone filter is built from colour values, and
+ * `var(--color-slate-900)` is not one. Keep the pair in step with
+ * styles/tokens.css; it is the only copy of these two values outside it.
+ */
+const DARK_INK = { token: "var(--color-slate-900)", value: "#132026" } as const;
+const LIGHT_INK = { token: "var(--color-clay-100)", value: "#FAF8F6" } as const;
 
 /** sRGB channel -> linear, per WCAG 2.1. */
 function toLinear(channel: number): number {
@@ -71,14 +78,27 @@ function parseHsl(value: string): [number, number, number] | null {
 }
 
 /**
- * The ink to use on `surface`, as a CSS value. Returns the dark ink when the
- * colour cannot be parsed, since every brand colour in use is light — a
- * readable guess beats an unreadable one.
+ * Picks the ink for `surface`. Returns the dark ink when the colour cannot be
+ * parsed, since every brand colour in use is light — a readable guess beats
+ * an unreadable one.
  */
-export function inkOnBrandSurface(surface?: string | null): string {
+function pickInk(surface?: string | null) {
   if (!surface) return DARK_INK;
   const rgb = parseHex(surface) ?? parseRgb(surface) ?? parseHsl(surface);
   if (!rgb) return DARK_INK;
   // 0.179 is the luminance at which white and black text are equally legible.
   return relativeLuminance(rgb[0], rgb[1], rgb[2]) > 0.179 ? DARK_INK : LIGHT_INK;
+}
+
+/** The ink to use on `surface`, as a token for the cascade to resolve. */
+export function inkOnBrandSurface(surface?: string | null): string {
+  return pickInk(surface).token;
+}
+
+/**
+ * The same ink as a literal colour, for the callers that have to compute with
+ * it rather than hand it to CSS — see the hero's duotone.
+ */
+export function inkOnBrandSurfaceValue(surface?: string | null): string {
+  return pickInk(surface).value;
 }

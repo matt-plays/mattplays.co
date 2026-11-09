@@ -833,70 +833,120 @@ html[data-comp-bg] [data-comp-surface] {
 
 /*
 ================================================================================
-Case study hero (2812:9801)
+Case study hero (2836:12738)
 ================================================================================
-One screen of the project's brand colour with the primary thumbnail floating in
-the middle of it, which then opens out to fill the viewport as you scroll
-before the sections below start moving.
+One screen of the project's brand colour with three images in a row through
+the middle of it: the primary thumbnail at fourteen of the twenty-four
+columns, flanked by two at ten columns each. The row comes to more than the
+page is wide, so the flanking pair runs off both edges and the section clips
+it -- that crop is the composition.
+
+Scrolling opens the middle one out to fill the viewport while the other two
+hold their size and are pushed aside. None of that is arithmetic: the row is a
+centred flex row, so the two beside the middle move out by exactly half of
+what it gains, keeping the gap, because that is what a flex row does.
 
 The opening is a scroll-driven animation, so it costs no JavaScript and no
-scroll handler. Everything about it lives in the @supports block at the bottom:
-the rules above describe the still composition, which is what a browser without
+scroll handler. Everything about it lives in the @supports block below: the
+rules above it describe the still composition, which is what a browser without
 scroll-driven animations -- or a visitor who asked for less motion -- gets.
 ================================================================================
 */
 .cs-hero {
   /*
-   * The thumbnail is ten of the twenty-four columns. Solving 10 columns plus
-   * the 9 gutters between them, where a column is (W - 23g) / 24, gives
-   * (10W - 14g) / 24 -- which is 790 against the file's 1920 container and its
-   * 16 gutter, the width it actually draws. Stated as the formula rather than
-   * as a percentage so the grid stays legible, and so changing the gutter does
-   * the right thing.
+   * The row is 10 + 14 + 10 of the twenty-four columns, with a gap between
+   * each pair. Solving n columns, where a column is (W - 23g) / 24, gives
+   * (nW - (24 - n)g) / 24 -- 790 and 1114 against the file's 1920 container
+   * and its 16 gutter, which is what it draws. Stated as the formula rather
+   * than as percentages so the grid stays legible.
    */
   --cs-hero-gutter: 16px;
-  --cs-hero-media-basis: calc(
-    (10 * var(--container-width) - 14 * var(--cs-hero-gutter)) / 24
+  --cs-hero-gap: var(--space-l);
+  --cs-hero-main-basis: calc(
+    (14 * var(--container-width) - 10 * var(--cs-hero-gutter)) / 24
   );
 
   /*
    * One line of the overline / tag row, which is what sits between the top of
-   * the pin and the thumbnail. Only an approximation of the rendered row, and
-   * only used to keep the two apart -- see the cap below.
+   * the pin and the row of images. Only an approximation of the rendered row,
+   * and only used to keep the two apart -- see the cap below.
    */
   --cs-hero-row: 2.5rem;
 
   /*
-   * Ten columns is a width, and on a short screen a width is not the whole
-   * story: the thumbnail is centred on the pin, so the room it has is twice
-   * the distance from the centre of the screen to the row above it -- the top
-   * padding plus that row. Past about 790px of viewport height at desktop
-   * widths, ten columns is taller than that and the thumbnail would run under
-   * the overline. So it is the smaller of the two, and --space-s is the
-   * clearance that survives: a laptop at 1440x830 gets a slightly smaller
-   * thumbnail rather than a broken composition, and the opening is unchanged
-   * either way.
+   * And one line of the title, which is what sits between the row of images
+   * and the bottom of the pin. Same kind of approximation as above: the title
+   * is set at --text-12xl on a display leading of 1, so a line of it is that
+   * tall, and the summary beside it is shorter.
+   */
+  --cs-hero-lede: var(--text-12xl);
+
+  /*
+   * What the rows above and below cost. The row of images is centred on the
+   * pin, so whichever of the two is taller is what it has to clear on BOTH
+   * sides -- and they are not the same: the overline is one small line under
+   * a 208px top padding, while the title is a line of 12xl under a much
+   * smaller bottom one. Reserving only the top is what left the title 16px
+   * of air at 1920x1080, where the cap bites and the title is at its
+   * largest.
+   */
+  --cs-hero-reserve: max(
+    var(--space-2xl) + var(--cs-hero-row),
+    var(--space-l) + var(--cs-hero-lede)
+  );
+
+  /*
+   * Fourteen columns is a width, and on a short screen a width is not the
+   * whole story: the room the row has is twice the distance from the centre
+   * of the screen to whichever of those two reserves is larger. Past about
+   * 790px of viewport height at desktop widths, fourteen columns is taller
+   * than that and the images would run into a row. So the height is the
+   * smaller of the two, and --space-s is the clearance that survives: a
+   * laptop at 1440x830 gets a slightly smaller row rather than a broken
+   * composition, and the opening is unchanged either way.
    *
    * The max() is a floor for the pathological case -- a landscape phone, where
    * the reserve is taller than the whole screen and the subtraction goes
-   * negative, which would make the width invalid rather than small. It is
+   * negative, which would make the height invalid rather than small. It is
    * deliberately low: anything higher starts winning on screens that are
    * merely short rather than impossible, and then it is the floor, not the
-   * geometry, that puts the thumbnail under the row.
+   * geometry, that puts the images under a row.
    */
-  --cs-hero-media-width: min(
-    var(--cs-hero-media-basis),
+  --cs-hero-main-height: min(
+    var(--cs-hero-main-basis) * 9 / 16,
     max(
-      12svh * 16 / 9,
-      (100svh - 2 * (var(--space-2xl) + var(--cs-hero-row) + var(--space-s)))
-        * 16 / 9
+      12svh * 9 / 16,
+      (100svh - 2 * (var(--cs-hero-reserve) + var(--space-s)))
     )
   );
-  --cs-hero-media-height: calc(var(--cs-hero-media-width) * 9 / 16);
+  --cs-hero-main-width: calc(var(--cs-hero-main-height) * 16 / 9);
+
+  /*
+   * Ten columns against the middle's fourteen. Stated as the ratio rather
+   * than as its own column formula because the two have to shrink together
+   * when the cap above bites: 0.709 is what ten-over-fourteen comes to, and
+   * it barely moves with the gutter (0.7084 at a 1280 container, 0.7092 at
+   * the file's 1920).
+   */
+  --cs-hero-side-height: calc(var(--cs-hero-main-height) * 0.709);
+  --cs-hero-side-width: calc(var(--cs-hero-side-height) * 16 / 9);
 
   /* 468 of the file's 1920: the column the tags and the summary share. */
   --cs-hero-aside: 24.375%;
 
+  /*
+   * What crops the flanking pair. `clip` rather than `hidden` on purpose:
+   * hidden would make this a scroll container, and the pin inside it sticks
+   * to the viewport, not to this.
+   */
+  overflow: clip;
+}
+
+/* Carries the filter definition only; it draws nothing itself. */
+.cs-hero__filter {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .cs-hero__stage {
@@ -908,7 +958,7 @@ scroll-driven animations -- or a visitor who asked for less motion -- gets.
 .cs-hero__pin {
   position: sticky;
   top: 0;
-  /* Exactly one screen, not a minimum: the thumbnail grows to 100% of this
+  /* Exactly one screen, not a minimum: the middle image grows to 100% of this
      box, so if the pin could outgrow the viewport the finished image would
      too, and the bottom of it would never be on screen. */
   height: 100vh;
@@ -1011,29 +1061,49 @@ Bottom row
 
 /*
 ----------------
-The thumbnail
+The row
 ----------------
-Centred on the pin rather than placed in the rows above, so it can open to the
-full screen without moving any of the text around it.
+Laid over the pin rather than placed between the rows above, so the middle one
+can open to the full screen without moving any of the text around it.
+
+Centred, and allowed to overflow: at rest the three come to more than the pin
+is wide, so the flanking pair hangs off both edges and .cs-hero clips it. That
+same centring is what moves them aside later -- a centred row splits its
+overflow evenly, so every pixel the middle gains pushes each of them out by
+half of it, and the gap between them never changes.
 */
-.cs-hero__media {
+.cs-hero__row {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  inset: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cs-hero-gap);
+}
+
+.cs-hero__shot {
   margin: 0;
-  width: var(--cs-hero-media-width);
-  height: var(--cs-hero-media-height);
+  flex: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
-.cs-hero__media img {
+.cs-hero__shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.cs-hero__shot--side {
+  width: var(--cs-hero-side-width);
+  height: var(--cs-hero-side-height);
+}
+
+.cs-hero__shot--main {
+  width: var(--cs-hero-main-width);
+  height: var(--cs-hero-main-height);
 }
 
 /*
@@ -1041,7 +1111,8 @@ full screen without moving any of the text around it.
 Opening
 ----------------
 The stage gets a second screen of height, the pin sticks for exactly that
-distance, and the thumbnail is animated across it.
+distance, and the middle image is animated across it. The other two need no
+animation at all -- the flex row moves them.
 
 The `contain` range is the window where the stage covers the viewport entirely
 -- from its top edge meeting the top of the screen to its bottom edge meeting
@@ -1050,8 +1121,8 @@ holds, which makes it the right clock to animate against.
 */
 @keyframes cs-hero-open {
   from {
-    width: var(--cs-hero-media-width);
-    height: var(--cs-hero-media-height);
+    width: var(--cs-hero-main-width);
+    height: var(--cs-hero-main-height);
     border-radius: var(--radius-sm);
   }
   to {
@@ -1071,7 +1142,7 @@ holds, which makes it the right clock to animate against.
       height: 200svh;
     }
 
-    .cs-hero__media {
+    .cs-hero__shot--main {
       animation: cs-hero-open linear both;
       animation-timeline: --cs-hero;
       /*
@@ -1117,10 +1188,10 @@ Too short to choreograph
 ----------------
 A landscape phone is about 390px tall, of which the nav takes 135 and the
 title and summary take most of the rest: the two rows alone are more than the
-screen, so there is no size of thumbnail that fits between them and no screen
-left to hold one still. Rather than compress the composition until it breaks,
-the hero stops being one -- the pin is released, the thumbnail drops back into
-the flow between the rows it was centred over, and the section is an ordinary
+screen, so there is nothing to centre a row of images in and no screen left to
+hold one still. Rather than compress the composition until it breaks, the hero
+stops being one -- the pin is released, the middle image drops back into the
+flow between the rows it was centred over, and the section is an ordinary
 stack that the page scrolls past. Everything the hero says is still said.
 */
 @media screen and (max-height: 560px) {
@@ -1139,32 +1210,53 @@ stack that the page scrolls past. Everything the hero says is still said.
     display: block;
   }
 
-  .cs-hero__media {
+  .cs-hero__row {
     position: static;
-    translate: none;
+    display: block;
+    margin: var(--space-m) 0;
+  }
+
+  .cs-hero__shot--main {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    margin: var(--space-m) 0;
     animation: none;
+  }
+
+  /* Nothing to flank once the row is a stack. */
+  .cs-hero__shot--side {
+    display: none;
   }
 }
 
+/*
+----------------
+Phone
+----------------
+*/
 @media screen and (max-width: 767px) {
   /*
-   * Ten of twenty-four columns is a postage stamp on a phone -- about 130px
-   * against a 375 viewport. The proportion is a desktop idea, so below this
-   * the thumbnail is simply most of the screen and still opens the same way.
+   * Fourteen of twenty-four columns is a postage stamp on a phone -- about
+   * 190px against a 375 viewport. The proportion is a desktop idea, so below
+   * this the middle image is simply most of the screen and still opens the
+   * same way.
    *
-   * vw rather than a percentage, because the height below it is derived from
-   * this value: a percentage height resolves against the pin's HEIGHT, not
-   * its width, so `80%` quietly made the thumbnail 45% of a screen tall
-   * instead of sixteen-by-nine. A viewport unit resolves the same way in both
-   * axes, which is what the derivation assumes.
+   * vw rather than a percentage, because the height is derived from this
+   * value: a percentage height resolves against the pin's HEIGHT, not its
+   * width, so `80%` would quietly make it 45% of a screen tall instead of
+   * sixteen-by-nine. A viewport unit resolves the same way in both axes,
+   * which is what the derivation assumes.
    */
   .cs-hero {
-    --cs-hero-media-basis: 80vw;
+    --cs-hero-main-basis: 80vw;
   }
 
-
+  /*
+   * And the pair beside it goes. At this width the row is more than twice the
+   * screen, so both of them are entirely outside it -- they would cost two
+   * image downloads on a phone to render nothing at all.
+   */
+  .cs-hero__shot--side {
+    display: none;
+  }
 }

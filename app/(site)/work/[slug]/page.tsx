@@ -7,7 +7,7 @@ import ProjectList from "@/components/ProjectList";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
-import { inkOnBrandSurface } from "@/lib/brandSurface";
+import { inkOnBrandSurface, inkOnBrandSurfaceValue } from "@/lib/brandSurface";
 import { allProjectsQuery, projectBySlugQuery, projectSlugsQuery } from "@/sanity/lib/queries";
 
 export async function generateStaticParams() {
@@ -68,15 +68,27 @@ export default async function CaseStudyPage({
   // The hero surface does not flip with the mode, so neither can its ink.
   const brandInk = inkOnBrandSurface(color);
   /*
-   * The 2026 hero floats the project's primary thumbnail in the middle of the
-   * screen and opens it out to fill the viewport, so it is requested at a
-   * size that holds up full-screen rather than at the old 1920-wide cap.
-   * heroVisual is the fallback for projects that have no thumbnail set.
+   * The 2026 hero puts three images in a row. The middle one is the project's
+   * primary thumbnail -- the one that opens out to fill the viewport, so it
+   * is requested at a size that holds up full-screen rather than at the old
+   * 1920-wide cap. The other two flank it at ten columns each and are
+   * duotoned, so they never need more than a fraction of that.
+   *
+   * heroVisual is the fallback for a project with no thumbnail set, in which
+   * case it is the middle one and there is nothing to its left: the hero
+   * renders whatever of the three it is given.
    */
   const heroSource = project.primaryThumbnail ?? project.heroVisual;
   const heroImage = heroSource
     ? urlFor(heroSource).width(2400).auto("format").url()
     : undefined;
+  const flankingSources = [
+    project.primaryThumbnail ? project.heroVisual : undefined,
+    project.secondaryThumbnail,
+  ] as const;
+  const flankingImages = flankingSources.map((source) =>
+    source ? { src: urlFor(source).width(1400).auto("format").url() } : undefined,
+  ) as [{ src: string } | undefined, { src: string } | undefined];
 
   return (
     <main>
@@ -124,7 +136,10 @@ export default async function CaseStudyPage({
         roles={project.roles}
         color={color}
         ink={brandInk}
+        inkValue={inkOnBrandSurfaceValue(color)}
+        slug={slug}
         image={heroImage ? { src: heroImage } : undefined}
+        flankingImages={flankingImages}
       />
       <BlockRenderer blocks={project.body} />
       <ProjectList projects={projects} currentSlug={slug} />
