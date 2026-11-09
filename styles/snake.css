@@ -1,14 +1,12 @@
 /*
 ================================================================================
-Snake gallery -- PROTOTYPE (/home-test)
+Snake gallery
 ================================================================================
 Paired with components/SnakeGallery.tsx, which solves the geometry. Nothing
 here positions a tile: every x, y, width and height arrives as an inline
-multiple of 1cqw, one percent of the stage's width. This file only has to
-declare the stage as the container those units are measured against, and
-dress what lands in it.
-
-Delete this file with the page.
+calc() of two units -- a percentage of the stage's width, plus a number of
+gutters. This file only has to declare the stage as the container those
+percentages are measured against, and dress what lands in it.
 ================================================================================
 */
 .snake {
@@ -80,6 +78,7 @@ against the nearest ancestor container, or the small viewport, and the
 composition would be wrong rather than merely different.
 */
 .snake__stage {
+  height: var(--snake-h);
   container-type: inline-size;
   position: relative;
   width: 100%;
@@ -87,6 +86,11 @@ composition would be wrong rather than merely different.
 
 .snake__tile {
   position: absolute;
+  /* The widest band; the media queries below swap in the narrower solves. */
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
   display: block;
   border-radius: var(--radius-sm);
   /* Slate/100 behind the image, the Image Placeholder's own fill, so a tile
@@ -145,6 +149,18 @@ thing being looked at.
 }
 
 .snake__panel-toggle,
+/* Reminder of the two units the geometry is stated in. */
+.snake__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+.snake__note code {
+  font-family: ui-monospace, monospace;
+}
+
 .snake__reset {
   padding: 8px 14px;
   border: 0;
@@ -220,6 +236,37 @@ The statement
   max-width: 46ch;
   margin: 0;
   text-wrap: balance;
+}
+
+/*
+ * The bands. SnakeGallery solves the composition once per band and hands all
+ * three to every tile; this is where one of them gets chosen. 991 and 767 are
+ * the site's own breakpoints, inherited from the Webflow export.
+ */
+@media screen and (max-width: 991px) {
+  .snake__stage {
+    height: var(--snake-hm);
+  }
+
+  .snake__tile {
+    left: var(--xm);
+    top: var(--ym);
+    width: var(--wm);
+    height: var(--hm);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .snake__stage {
+    height: var(--snake-hn);
+  }
+
+  .snake__tile {
+    left: var(--xn);
+    top: var(--yn);
+    width: var(--wn);
+    height: var(--hn);
+  }
 }
 
 @media screen and (max-width: 767px) {

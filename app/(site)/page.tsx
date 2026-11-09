@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import BackgroundVideo from "@/components/BackgroundVideo";
 import HomeHero from "@/components/HomeHero";
 import HomeWorkCta from "@/components/HomeWorkCta";
+import SnakeGallery, { type SnakeTile } from "@/components/SnakeGallery";
 import { sanityFetch } from "@/sanity/lib/fetch";
+import { urlFor } from "@/sanity/lib/image";
 import { allProjectsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
@@ -12,347 +13,116 @@ export const metadata: Metadata = {
   description: "System-minded design and art direction for purpose-driven brands.",
 };
 
-interface ProjectStub {
+/**
+ * Home.
+ *
+ * The Webflow site introduced the work as seven hand-placed collage
+ * sections -- one per project, each its own grid, each its own set of
+ * absolutely positioned images. Adding a project meant building a section.
+ * This replaces all of it with one run of work that snakes down the page
+ * (components/SnakeGallery) fed from Sanity, so the composition is a
+ * function of the content rather than something drawn around it. The old
+ * collage is in git history if any of its pairings are worth keeping.
+ *
+ * Two things here are stand-ins, and both are marked where they are
+ * declared: the categories the chips filter on, which no field in Sanity
+ * carries yet, and the aspect ratios, which are dealt out in a repeating
+ * pattern rather than read from the assets. Everything else -- the images,
+ * the projects, the links -- is real.
+ */
+
+interface ProjectForTiles {
   _id: string;
+  title: string | null;
   slug: string | null;
+  color: string | null;
+  heroVisual?: unknown;
+  primaryThumbnail?: unknown;
+  secondaryThumbnail?: unknown;
 }
 
+/*
+ * STAND-IN. There is no category on the project schema, so this is a hand
+ * written map of what each project would be tagged as -- enough to make the
+ * chips real. When the idea settles this becomes a field in Studio and this
+ * map goes away. A project missing from here falls back to "brand".
+ */
+const CATEGORIES: Record<string, string[]> = {
+  "rock-dove": ["brand", "freelance"],
+  "help-scout-brand-evolution": ["brand", "web"],
+  "help-scout-microbrands": ["brand", "web"],
+  "delight-labs": ["brand", "freelance"],
+  "burton-seasonal-identities": ["brand", "print"],
+  "burton-campaigns": ["brand", "print"],
+  "burton-web-design": ["web"],
+  "epicurrence": ["brand", "personal"],
+  "icon-snowskates": ["brand", "print", "freelance"],
+  "in-the-works": ["web", "personal"],
+  "acadia-type-hike": ["print", "personal"],
+  "the-island-of-misfit-work": ["personal", "print"],
+};
+
+/*
+ * STAND-IN. The Image Placeholder component (2650:1691) locks an aspect ratio
+ * per variant, and a run of work is meant to mix them -- that mix is what
+ * gives the snake its silhouette above each baseline. Dealt out in a
+ * repeating pattern so the rhythm is designed rather than random, and so the
+ * page renders the same on the server as in the browser. Real assets would
+ * bring their own.
+ */
+const RATIOS = ["3 / 2", "3 / 4", "1 / 1", "4 / 3", "16 / 9", "2 / 3", "1 / 1", "3 / 2"];
+
+const TILE_COUNT = 24;
+
 export default async function Home() {
-  const projects = await sanityFetch<ProjectStub[]>({
+  const projects = await sanityFetch<ProjectForTiles[]>({
     query: allProjectsQuery,
     tags: ["project"],
   });
   const slugs = new Set(projects.map((project) => project.slug).filter(Boolean));
 
-  /** Collage tiles deep-link to their case study when it exists in Sanity. */
-  const workHref = (slug: string) => (slugs.has(slug) ? `/work/${slug}` : "/work");
+  /*
+   * Taken a slot at a time rather than a project at a time -- every project's
+   * first image, then every project's second -- so one project's three images
+   * are twelve tiles apart instead of sitting next to each other.
+   */
+  const slots = ["primaryThumbnail", "heroVisual", "secondaryThumbnail"] as const;
+  const tiles: SnakeTile[] = [];
+  for (const slot of slots) {
+    for (const project of projects) {
+      const source = project[slot];
+      if (!source || !project.slug || tiles.length >= TILE_COUNT) continue;
+      tiles.push({
+        id: `${project.slug}-${slot}`,
+        title: project.title ?? project.slug,
+        href: `/work/${project.slug}`,
+        src: urlFor(source).width(900).auto("format").url(),
+        color: project.color ?? undefined,
+        categories: CATEGORIES[project.slug] ?? ["brand"],
+        ratio: RATIOS[tiles.length % RATIOS.length],
+      });
+    }
+  }
 
   return (
     <main>
       <HomeHero />
-      <div className="itw">
+
+      {/*
+        The statement from the 2026 home design. It is what the work hangs
+        under, so it lives here rather than inside HomeHero.
+      */}
+      <section className="section-padding">
         <div className="container-width w-container">
-          <div className="w-layout-grid grid-globalgrid">
-            <Link
-              id="w-node-_01244f23-948f-cf4b-3175-4f700749232a-119d1161"
-              href={workHref("in-the-works")}
-              className="itw-homecollage hide-underline w-inline-block"
-            >
-              <div className="itw-mountaincontainer">
-                <img
-                  src="/images/itw-tuckermancollage.webp"
-                  srcSet="/images/itw-tuckermancollage-800.webp 800w, /images/itw-tuckermancollage.webp 1728w"
-                  sizes="(max-width: 767px) 100vw, 774px"
-                  loading="lazy"
-                  decoding="async"
-                  width={774}
-                  alt="Mountain collage graphic"
-                  className="itw-tuckermancollage"
-                />
-              </div>
-              <div
-                id="w-node-_4456062b-6d07-bef4-65a1-bf7eab718dd0-119d1161"
-                className="itw-videocontainer img-border-radius"
-              >
-                <BackgroundVideo
-                  className="itw-video img-border-radius image-lil-dropshadow"
-                  poster="/videos/itw-homepageanimation-60-poster-00001.jpg"
-                  mp4="/videos/itw-homepageanimation-60-transcode.mp4"
-                  webm="/videos/itw-homepageanimation-60-transcode.webm"
-                />
-              </div>
-            </Link>
-            <div
-              id="w-node-_25d3edf2-e7ee-375b-b860-b77fb041e198-119d1161"
-              className="image-wrapper img-border-radius"
-              // The `.homepage-linkitem` overlay is absolutely positioned; without
-              // a positioned ancestor it would stretch over the whole viewport
-              // (the exported CSS ships no positioning on `.image-wrapper`).
-              // Scope it to this tile so it only covers the Rock Dove image.
-              style={{ position: "relative" }}
-            >
-              <Link
-                href={workHref("rock-dove")}
-                className="homepage-linkitem hide-underline w-inline-block"
-              ></Link>
-              <img
-                src="/images/RockDove-CaseStudy-01.webp"
-                srcSet="/images/RockDove-CaseStudy-01-800.webp 800w, /images/RockDove-CaseStudy-01.webp 2560w"
-                sizes="(max-width: 767px) 100vw, 1280px"
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            </div>
-          </div>
-          <div className="spacer-xl"></div>
+          <p className="headline size-5xl home-statement">
+            A designer who ships. Bringing an owner/builder mindset to in-house
+            teams and projects
+          </p>
         </div>
-      </div>
-      <div className="_7hw-burton">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-2">
-            <Link
-              id="w-node-d9a8e598-a24a-d3a3-baff-373c8584c574-119d1161"
-              href={workHref("the-island-of-misfit-work")}
-              className="hide-underline w-inline-block"
-            >
-              <div className="div-block-32">
-                <img
-                  src="/images/7hw-jersey.webp"
-                  srcSet="/images/7hw-jersey-800.webp 800w, /images/7hw-jersey.webp 1886w"
-                  sizes="(max-width: 767px) 100vw, 848px"
-                  loading="lazy"
-                  decoding="async"
-                  width={848}
-                  alt="Seven Hills Wheelmen Cycling Jersey"
-                  className="image-7hw-jersey"
-                />
-              </div>
-            </Link>
-            <Link
-              id="w-node-_5df9aaa6-4c2d-a80c-d11b-a2fe6851749a-119d1161"
-              href={workHref("burton-seasonal-identities")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/burton-17ss-cover.webp"
-                srcSet="/images/burton-17ss-cover-800.webp 800w, /images/burton-17ss-cover.webp 1666w"
-                sizes="(max-width: 767px) 100vw, 833px"
-                loading="lazy"
-                decoding="async"
-                alt="Burton Snowboards Spring Summer Catalog cover"
-                className="img-border-radius image-lil-dropshadow"
-              />
-            </Link>
-            <Link
-              id="w-node-_050489ab-1b54-3c4c-6f90-05ea2a8ccbf8-119d1161"
-              href={workHref("the-island-of-misfit-work")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/7hw-logodiagram.png"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="image-21"
-              />
-            </Link>
-            <Link
-              id="w-node-e2afd531-d632-ed8b-5c16-c281d285d3f1-119d1161"
-              href={workHref("icon-snowskates")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/icon-wherevertagline.gif"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="icon-wherever-gif"
-              />
-            </Link>
-            <div
-              id="w-node-_983f9ee0-5e47-7291-e00b-ac9ca818a36e-119d1161"
-              className="w-layout-grid grid-3"
-            >
-              <Link
-                id="w-node-be48b22c-c53a-faf7-8b21-50f1938277ea-119d1161"
-                href={workHref("burton-campaigns")}
-                className="hide-underline w-inline-block"
-              >
-                <img
-                  src="/images/burton-passalong-badge-02.png"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="image-burton-passalong-2"
-                />
-              </Link>
-              <Link
-                id="w-node-af8a48f4-a142-7275-b001-a54500037983-119d1161"
-                href={workHref("burton-campaigns")}
-                className="hide-underline w-inline-block"
-              >
-                <img
-                  src="/images/burton-passalong-peace.webp"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="image-burton-passalong-peace"
-                />
-              </Link>
-              <Link
-                id="w-node-_0b4ef422-dd30-0351-3650-618192f5515c-119d1161"
-                href={workHref("burton-campaigns")}
-                className="hide-underline w-inline-block"
-              >
-                <img
-                  src="/images/burton-passalong-badge-01.png"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="image-burton-passalong-yellow"
-                />
-              </Link>
-            </div>
-          </div>
-          <div className="spacer-xl"></div>
-        </div>
-      </div>
-      <div className="itw-helpscout">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-globalgrid">
-            <Link
-              id="w-node-_611acee8-9e3d-fd5e-32c3-0d486742521d-119d1161"
-              href={workHref("delight-labs")}
-              className="hide-underline w-inline-block"
-            >
-              <div className="image-wrapper img-border-radius islobster">
-                <img
-                  src="/images/HelpScout-DelightLabs-Lobster.webp"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="image-22"
-                />
-              </div>
-            </Link>
-            <Link
-              id="w-node-_308a2bab-eb1f-f2ba-7922-c95d6fa6b085-119d1161"
-              href={workHref("help-scout-brand-evolution")}
-              className="hide-underline w-inline-block"
-            >
-              <div className="image-wrapper img-border-radius">
-                <img
-                  src="/images/HelpScout-PrimaryVisual.webp"
-                  loading="lazy"
-                  decoding="async"
-                  width={833}
-                  alt=""
-                  className="hs-evolution img-border-radius"
-                />
-              </div>
-            </Link>
-          </div>
-          <div className="spacer-xl"></div>
-        </div>
-      </div>
-      <div className="atg-epicurrence">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-atgepicurrence">
-            <Link
-              href={workHref("help-scout-microbrands")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/hs-atg-brandboard.webp"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="image-atg-brandboard img-border-radius left-bleed"
-              />
-            </Link>
-            <Link
-              id="w-node-_19da871b-99ba-b469-1b29-688585ca7cd1-119d1161"
-              href={workHref("epicurrence")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/epicurrence-breckenridge.webp"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="image-epicurrence-badge"
-              />
-            </Link>
-          </div>
-        </div>
-        <div className="spacer-xl"></div>
-      </div>
-      <div className="burton">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-globalgrid">
-            <Link
-              id="w-node-d7728689-d554-f863-20d1-6745ea83e1a5-119d1161"
-              href={workHref("burton-seasonal-identities")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/burton-dealerbooks.webp"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="image-burton-dealer img-border-radius"
-              />
-            </Link>
-            <Link
-              id="w-node-acc53ffe-f35c-f9e9-28be-46fa31a2fb72-119d1161"
-              href={workHref("burton-web-design")}
-              className="hide-underline w-inline-block"
-            >
-              <div className="div-block-34">
-                <BackgroundVideo
-                  className="background-video img-border-radius image-lil-dropshadow"
-                  poster="/videos/burton-18sshero-poster-00001.jpg"
-                  mp4="/videos/burton-18sshero-transcode.mp4"
-                  webm="/videos/burton-18sshero-transcode.webm"
-                />
-              </div>
-            </Link>
-          </div>
-        </div>
-        <div className="spacer-xl"></div>
-      </div>
-      <div className="itw-02">
-        <div className="container-width w-container">
-          <div className="image-wrapper-width img-border-radius">
-            <Link href={workHref("in-the-works")} className="hide-underline w-inline-block">
-              <img
-                src="/images/ITW-Intro-07.webp"
-                srcSet="/images/ITW-Intro-07-800.webp 800w, /images/ITW-Intro-07.webp 2560w"
-                sizes="(max-width: 767px) 100vw, 1280px"
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            </Link>
-          </div>
-          <div className="spacer-xl"></div>
-        </div>
-      </div>
-      <div className="_85-for-85-itw">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-8">
-            <Link
-              id="w-node-cf327b27-3659-3b4c-7580-b380fae68c0d-119d1161"
-              href={workHref("the-island-of-misfit-work")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/Personal-85for85-BearsEars-OursDribbbleGIF-Portfolio.gif"
-                loading="lazy"
-                decoding="async"
-                width={384}
-                alt=""
-                className="image-85for85-ours"
-              />
-            </Link>
-            <Link
-              id="w-node-_2aad99cc-9665-076e-958e-d3ff08f2e522-119d1161"
-              href={workHref("in-the-works")}
-              className="hide-underline w-inline-block"
-            >
-              <img
-                src="/images/itw-category-illo-growth.webp"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                className="image-itw-category-illo"
-              />
-            </Link>
-          </div>
-        </div>
-        <div className="spacer-xl"></div>
-      </div>
+      </section>
+
+      <SnakeGallery tiles={tiles} />
+
       <div className="section-padding">
         <div className="container-width w-container">
           <div className="w-layout-grid grid-asymm-three">
@@ -392,7 +162,7 @@ export default async function Home() {
               className="div-block-30"
             >
               <Link
-                href={workHref("acadia-type-hike")}
+                href={slugs.has("acadia-type-hike") ? "/work/acadia-type-hike" : "/work"}
                 className="hide-underline w-inline-block"
               >
                 <img
