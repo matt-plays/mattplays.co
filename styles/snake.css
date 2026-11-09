@@ -84,13 +84,40 @@ composition would be wrong rather than merely different.
   width: 100%;
 }
 
+/*
+ * A row of the deal. It covers the whole stage so that its cards keep the
+ * stage's coordinates, and takes no pointer events of its own -- otherwise
+ * the topmost row would swallow every row beneath it. :hover still reaches
+ * it from a card inside, which is the only reason it exists: it is what lets
+ * one card's hover open the row it belongs to.
+ *
+ * It must not get a z-index: with `auto` it makes no stacking context, so the
+ * cards' own z-indexes stay in one sequence across the whole gallery and the
+ * last card dealt stays on top the whole way through.
+ */
+.snake__row {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .snake__tile {
   position: absolute;
-  /* The widest band; the media queries below swap in the narrower solves. */
+  pointer-events: auto;
+  /* The wide band; the media query below swaps in the narrow solve. */
   left: var(--x);
   top: var(--y);
   width: var(--w);
   height: var(--h);
+  /*
+   * Askew by a degree or two at rest, and translated as well while its row is
+   * open. Both are one transform, so opening and closing runs on the
+   * compositor -- the cards never re-layout, they only move -- and the
+   * overshoot in the curve is what makes a row bounce apart rather than
+   * slide.
+   */
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
   display: block;
   border-radius: var(--radius-sm);
   /* Slate/100 behind the image, the Image Placeholder's own fill, so a tile
@@ -239,23 +266,35 @@ The statement
 }
 
 /*
- * The bands. SnakeGallery solves the composition once per band and hands all
- * three to every tile; this is where one of them gets chosen. 991 and 767 are
- * the site's own breakpoints, inherited from the Webflow export.
+ * Dealing a row back out. The overlap opens to a positive gutter: each card
+ * knows how far it has to travel as --dx/--dy, worked out about the middle of
+ * its row, so the row grows outwards from its centre and the page crops what
+ * leaves the wrapper, rather than anything reflowing.
+ *
+ * Pointer only. On a touch screen there is no hover to leave, so a row would
+ * open on the tap that follows a link and never close.
  */
-@media screen and (max-width: 991px) {
-  .snake__stage {
-    height: var(--snake-hm);
-  }
-
-  .snake__tile {
-    left: var(--xm);
-    top: var(--ym);
-    width: var(--wm);
-    height: var(--hm);
+@media (hover: hover) and (pointer: fine) {
+  .snake__row:hover .snake__tile {
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg));
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .snake__tile {
+    transition: none;
+  }
+}
+
+/*
+ * The narrow band: two across, no turns. SnakeGallery solves the composition
+ * once per band and hands both to every card; this is where the other one
+ * gets chosen. 767 is the site's own breakpoint, inherited from the Webflow
+ * export.
+ *
+ * Rows do not open down here. Which row a card belongs to is decided by the
+ * wide solve, and down here it belongs to a different one.
+ */
 @media screen and (max-width: 767px) {
   .snake__stage {
     height: var(--snake-hn);
@@ -266,6 +305,10 @@ The statement
     top: var(--yn);
     width: var(--wn);
     height: var(--hn);
+  }
+
+  .snake__row:hover .snake__tile {
+    transform: rotate(var(--rot, 0deg));
   }
 }
 
