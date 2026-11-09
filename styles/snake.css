@@ -1,0 +1,230 @@
+/*
+================================================================================
+Snake gallery -- PROTOTYPE (/home-test)
+================================================================================
+Paired with components/SnakeGallery.tsx, which solves the geometry. Nothing
+here positions a tile: every x, y, width and height arrives as an inline
+multiple of 1cqw, one percent of the stage's width. This file only has to
+declare the stage as the container those units are measured against, and
+dress what lands in it.
+
+Delete this file with the page.
+================================================================================
+*/
+.snake {
+  /* The bleed hangs off both edges; clip it rather than let it scroll the
+     page. `clip` not `hidden` -- nothing in here needs a scroll container. */
+  overflow: clip;
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+}
+
+/*
+----------------
+The bar
+----------------
+*/
+.snake__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  padding-bottom: var(--space-l);
+}
+
+.snake__chips,
+.snake__bar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.snake__count {
+  margin: 0;
+  opacity: 0.5;
+}
+
+.snake__chip {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-family: var(--font-mono, inherit);
+  font-size: var(--text-sm);
+  text-transform: capitalize;
+  color: var(--content-primary);
+  background-color: color-mix(in srgb, var(--content-primary) 8%, transparent);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.snake__chip:hover {
+  background-color: color-mix(in srgb, var(--content-primary) 14%, transparent);
+}
+
+.snake__chip[aria-pressed="true"] {
+  background-color: var(--content-primary);
+  color: var(--surface-page);
+}
+
+/*
+----------------
+The stage
+----------------
+This is the one rule the whole layout rests on: `container-type: inline-size`
+is what makes 1cqw mean "one percent of this box", which is the unit every
+number in SnakeGallery is expressed in. Without it they would all resolve
+against the nearest ancestor container, or the small viewport, and the
+composition would be wrong rather than merely different.
+*/
+.snake__stage {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+
+.snake__tile {
+  position: absolute;
+  display: block;
+  border-radius: var(--radius-sm);
+  /* Slate/100 behind the image, the Image Placeholder's own fill, so a tile
+     still reads as a tile while its image is loading. */
+  background-color: var(--color-clay-200);
+  overflow: hidden;
+}
+
+.snake__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * The caption is for the prototype's sake -- it says which project a tile
+ * belongs to while the filters are being judged. It is not in the design.
+ */
+.snake__caption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-slate-900) 72%, transparent);
+  color: var(--color-clay-100);
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+
+.snake__tile:hover .snake__caption,
+.snake__tile:focus-visible .snake__caption {
+  opacity: 1;
+}
+
+/*
+----------------
+Levers
+----------------
+Prototype chrome. Deliberately unlike the site: it is the instrument, not the
+thing being looked at.
+*/
+.snake__panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.snake__panel-toggle,
+.snake__reset {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  color: #fff;
+  background-color: #111;
+  cursor: pointer;
+}
+
+.snake__panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 240px;
+  padding: 16px;
+  border-radius: 12px;
+  color: #fff;
+  background-color: rgba(17, 17, 17, 0.94);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.snake__knob {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.snake__knob > span {
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.7;
+}
+
+.snake__knob b {
+  font-weight: 400;
+  opacity: 1;
+}
+
+.snake__knob input[type="range"] {
+  width: 100%;
+  accent-color: #fff;
+}
+
+.snake__segmented {
+  display: flex;
+  gap: 4px;
+}
+
+.snake__segmented button {
+  flex: 1;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.snake__segmented button[aria-pressed="true"] {
+  color: #111;
+  background-color: #fff;
+}
+
+/*
+----------------
+The statement
+----------------
+*/
+/* Two lines, as the file sets it: "...an owner/" turns the line. */
+.home-statement {
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 767px) {
+  .snake__panel {
+    right: 8px;
+    bottom: 8px;
+  }
+}
