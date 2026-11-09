@@ -198,34 +198,25 @@ in.
 ----------------
 The motion
 ----------------
-Stated apart from the rules above, and one class heavier, on purpose.
-
-theme.css animates the light/dark flip with
-`html[data-theme-ready] body * { transition: ... }`. That selector outranks
-any single class, and `transition` is a shorthand, so it does not add to a
-component's own transition -- it replaces it. Declared on `.snake__card`
-alone, the lines below never applied and every card snapped to its hover.
-Two classes outrank it.
-
-Order matters as well: the hover rules that follow change only the delay, at
-the same weight as these, so they have to come after.
+Stated apart from the rules above because order matters: the hover rules that
+follow change only the delay, so they have to come after these.
 
     card   transform on the spring the levers write to the stage,
            shadow alongside it
     tile   z-index, with no duration and one settle of delay -- see the
            note on the tile
 */
-.snake__stage .snake__tile {
+.snake__tile {
   transition: z-index 0s linear var(--snake-speed, 0s);
 }
 
-.snake__stage .snake__card {
+.snake__card {
   transition:
     transform var(--snake-speed, 500ms) var(--snake-ease, ease),
     box-shadow var(--snake-speed, 500ms) ease;
 }
 
-.snake__stage .snake__caption {
+.snake__caption {
   transition: opacity 160ms ease;
 }
 
@@ -297,9 +288,9 @@ card would open on the tap that follows its link and never close.
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snake__stage .snake__tile,
-  .snake__stage .snake__card,
-  .snake__stage .snake__caption {
+  .snake__tile,
+  .snake__card,
+  .snake__caption {
     transition: none;
   }
 }

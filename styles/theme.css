@@ -238,10 +238,17 @@ body {
 /*
 Only animate the theme flip, and only for users who want motion. Without the
 `[data-theme-ready]` gate this transition also runs on first paint.
+
+Inside :where() so it weighs nothing. `transition` is a shorthand: a rule that
+wins does not add to a component's own transition, it replaces it. Written as
+a plain selector this one outranked every single class on the site, and so
+switched off each component's motion -- the button's icon, the postcard's
+image, the list row's arrow. As a default it now applies only where nothing
+else has asked for a transition. A component that does ask, and still wants to
+fade with the theme, lists the three colour properties in its own.
 */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-theme-ready] body,
-  html[data-theme-ready] body * {
+  :where(html[data-theme-ready] body, html[data-theme-ready] body *) {
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 
