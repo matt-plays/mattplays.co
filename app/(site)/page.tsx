@@ -1,9 +1,12 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import Link from "next/link";
 import HomeHero from "@/components/HomeHero";
-import HomeWorkCta from "@/components/HomeWorkCta";
-import SnakeGallery, { type SnakeTile } from "@/components/SnakeGallery";
+import type { StackImage, StackRatio } from "@/components/home/HeroStack";
+import HomeIntro from "@/components/home/HomeIntro";
+import HomeProof from "@/components/home/HomeProof";
+import LogoRow from "@/components/home/LogoRow";
+import RingCta, { type RingImage } from "@/components/home/RingCta";
+import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
+import WorkCarousel, { type CarouselImage } from "@/components/home/WorkCarousel";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { allProjectsQuery } from "@/sanity/lib/queries";
@@ -14,170 +17,201 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home.
+ * Home, from the 2026 design (2650:1691).
  *
- * The Webflow site introduced the work as seven hand-placed collage
- * sections -- one per project, each its own grid, each its own set of
- * absolutely positioned images. Adding a project meant building a section.
- * This replaces all of it with one run of work that snakes down the page
- * (components/SnakeGallery) fed from Sanity, so the composition is a
- * function of the content rather than something drawn around it. The old
- * collage is in git history if any of its pairings are worth keeping.
+ * Top to bottom: the hero collage, the logo row, the statement, a carousel
+ * per body of work, a testimonial with four numbers, and the ring.
  *
- * Two things here are stand-ins, and both are marked where they are
- * declared: the categories the chips filter on, which no field in Sanity
- * carries yet, and the aspect ratios, which are dealt out in a repeating
- * pattern rather than read from the assets. Everything else -- the images,
- * the projects, the links -- is real.
+ * Every image on the page below the hero's resting three comes from the
+ * projects in Sanity. The file draws its carousels and its ring with empty
+ * placeholders in fixed shapes, so each project image is asked for cropped to
+ * the shape of the slot it lands in -- the composition is the file's, the
+ * pictures are real.
+ *
+ * What is NOT real yet is marked STAND-IN where it is declared: which
+ * projects belong to which carousel, and each carousel's year, tags and
+ * (for Select work and Watershed) description. None of that has a field in
+ * Sanity; it is written here so the page can be judged with words in it.
+ *
+ * The snake gallery this page used to carry is parked at /home-test.
  */
 
-interface ProjectForTiles {
+interface Project {
   _id: string;
   title: string | null;
   slug: string | null;
-  color: string | null;
+  description: string | null;
   heroVisual?: unknown;
   primaryThumbnail?: unknown;
   secondaryThumbnail?: unknown;
 }
 
-/*
- * STAND-IN. There is no category on the project schema, so this is a hand
- * written map of what each project would be tagged as -- enough to make the
- * chips real. When the idea settles this becomes a field in Studio and this
- * map goes away. A project missing from here falls back to "brand".
- */
-const CATEGORIES: Record<string, string[]> = {
-  "rock-dove": ["brand", "freelance"],
-  "help-scout-brand-evolution": ["brand", "web"],
-  "help-scout-microbrands": ["brand", "web"],
-  "delight-labs": ["brand", "freelance"],
-  "burton-seasonal-identities": ["brand", "print"],
-  "burton-campaigns": ["brand", "print"],
-  "burton-web-design": ["web"],
-  "epicurrence": ["brand", "personal"],
-  "icon-snowskates": ["brand", "print", "freelance"],
-  "in-the-works": ["web", "personal"],
-  "acadia-type-hike": ["print", "personal"],
-  "the-island-of-misfit-work": ["personal", "print"],
-};
+const SLOTS = ["primaryThumbnail", "heroVisual", "secondaryThumbnail"] as const;
+
+/** An image from Sanity, cropped to exactly this many pixels. */
+const crop = (source: unknown, width: number, height: number) =>
+  urlFor(source as never).width(width).height(height).fit("crop").auto("format").url();
+
+/* The stack turns over through these shapes, in this order. */
+const STACK_SHAPES: { ratio: StackRatio; size: [number, number]; ox?: number }[] = [
+  { ratio: "4/5", size: [1100, 1375] },
+  { ratio: "3/2", size: [1500, 1000], ox: 6 },
+  { ratio: "4/5", size: [1100, 1375] },
+  { ratio: "16/9", size: [1600, 900], ox: -8 },
+];
 
 /*
- * STAND-IN. The Image Placeholder component (2650:1691) locks an aspect ratio
- * per variant, and a run of work is meant to mix them -- that mix is what
- * gives the snake its silhouette above each baseline. Dealt out in a
- * repeating pattern so the rhythm is designed rather than random, and so the
- * page renders the same on the server as in the browser. Real assets would
- * bring their own.
+ * The shapes a carousel deals its images in. The first row is the file's
+ * (3:2, 3:4, 1:1, 4:3, 1:1); the others start the same run somewhere else so
+ * four carousels in a row do not share a silhouette.
  */
-const RATIOS = ["3 / 2", "3 / 4", "1 / 1", "4 / 3", "16 / 9", "2 / 3", "1 / 1", "3 / 2"];
+const CAROUSEL_SHAPES: [string, number][] = [
+  ["3 / 2", 2 / 3],
+  ["3 / 4", 4 / 3],
+  ["1 / 1", 1],
+  ["4 / 3", 3 / 4],
+  ["1 / 1", 1],
+];
 
-const TILE_COUNT = 24;
+/*
+ * STAND-IN. There is no field on a project for the body of work it belongs
+ * to, or for a year or disciplines, so the carousels are described here.
+ * `match` picks the projects by slug; an empty match is a carousel with
+ * nothing in Sanity yet, which draws the file's placeholders.
+ */
+const CAROUSELS: {
+  title: string;
+  year: string;
+  tags: string[];
+  href: string;
+  description?: string;
+  match: (slug: string) => boolean;
+  /** One image per project rather than all three. */
+  sample?: boolean;
+}[] = [
+  {
+    title: "Select work",
+    year: "2026",
+    tags: ["Web", "Brand", "Art direction", "UX"],
+    href: "/work",
+    description:
+      "A cross-section of brand, web and print work for in-house teams and freelance clients.",
+    match: () => true,
+    sample: true,
+  },
+  {
+    title: "Watershed",
+    year: "2026",
+    tags: ["Brand", "Web", "Art direction"],
+    href: "/work",
+    description: "Creative direction and brand design for the enterprise sustainability platform.",
+    match: () => false,
+  },
+  {
+    title: "Help Scout",
+    year: "2023",
+    tags: ["Brand", "Web", "Art direction"],
+    href: "/work/help-scout-brand-evolution",
+    match: (slug) => slug.startsWith("help-scout") || slug === "delight-labs",
+  },
+  {
+    title: "Burton Snowboards",
+    year: "2017",
+    tags: ["Brand", "Print", "Web"],
+    href: "/work/burton-seasonal-identities",
+    match: (slug) => slug.startsWith("burton"),
+  },
+];
+
+const PLACEHOLDERS = 5;
 
 export default async function Home() {
-  const projects = await sanityFetch<ProjectForTiles[]>({
-    query: allProjectsQuery,
-    tags: ["project"],
-  });
-  const slugs = new Set(projects.map((project) => project.slug).filter(Boolean));
+  const projects = (
+    await sanityFetch<Project[]>({ query: allProjectsQuery, tags: ["project"] })
+  ).filter((project): project is Project & { slug: string } => Boolean(project.slug));
 
-  /*
-   * Taken a slot at a time rather than a project at a time -- every project's
-   * first image, then every project's second -- so one project's three images
-   * are twelve tiles apart instead of sitting next to each other.
-   */
-  const slots = ["primaryThumbnail", "heroVisual", "secondaryThumbnail"] as const;
-  const tiles: SnakeTile[] = [];
-  for (const slot of slots) {
-    for (const project of projects) {
-      const source = project[slot];
-      if (!source || !project.slug || tiles.length >= TILE_COUNT) continue;
-      tiles.push({
-        id: `${project.slug}-${slot}`,
-        title: project.title ?? project.slug,
-        href: `/work/${project.slug}`,
-        src: urlFor(source).width(900).auto("format").url(),
-        color: project.color ?? undefined,
-        categories: CATEGORIES[project.slug] ?? ["brand"],
-        ratio: RATIOS[tiles.length % RATIOS.length],
-      });
-    }
-  }
+  /* Every image there is, a slot at a time, so a project's three are spread
+     through the list instead of sitting together. */
+  const seen = new Set<string>();
+  const everything = SLOTS.flatMap((slot) =>
+    projects
+      .filter((project) => project[slot])
+      .map((project) => ({ project, slot, source: project[slot] })),
+  ).filter((item) => {
+    /* A project often uses one asset in two of its slots; show it once. */
+    const ref = (item.source as { asset?: { _ref?: string } }).asset?._ref;
+    if (!ref) return true;
+    if (seen.has(ref)) return false;
+    seen.add(ref);
+    return true;
+  });
+
+  const stack: StackImage[] = projects
+    .filter((project) => project.primaryThumbnail)
+    .map((project, i) => {
+      const shape = STACK_SHAPES[i % STACK_SHAPES.length];
+      return {
+        id: `stack-${project.slug}`,
+        src: crop(project.primaryThumbnail, ...shape.size),
+        ratio: shape.ratio,
+        ox: shape.ox,
+      };
+    });
+
+  const carousels = CAROUSELS.map((carousel, c) => {
+    const members = projects.filter((project) => carousel.match(project.slug));
+    const sources = everything.filter(
+      (item) =>
+        members.includes(item.project) && (!carousel.sample || item.slot === "primaryThumbnail"),
+    );
+    const shape = (i: number) => CAROUSEL_SHAPES[(i + c * 2) % CAROUSEL_SHAPES.length];
+    const images: CarouselImage[] = sources.length
+      ? sources.map((item, i) => {
+          const [ratio, tall] = shape(i);
+          return {
+            id: `${item.project.slug}-${item.slot}`,
+            src: crop(item.source, 936, Math.round(936 * tall)),
+            ratio,
+            href: `/work/${item.project.slug}`,
+            title: item.project.title ?? "",
+          };
+        })
+      : Array.from({ length: PLACEHOLDERS }, (_, i) => ({ id: `empty-${i}`, ratio: shape(i)[0] }));
+    return {
+      ...carousel,
+      description: carousel.description ?? members[0]?.description ?? undefined,
+      images,
+    };
+  });
+
+  /* Starts from the far end of the list so the ring does not open on the same
+     pictures the first carousel does. */
+  const ring: RingImage[] = [...everything]
+    .reverse()
+    .slice(0, RING_COUNT)
+    .map((item, i) => {
+      const [width, height] = RING_SLOTS[i % RING_SLOTS.length].crop;
+      return { id: `ring-${item.project.slug}-${item.slot}`, src: crop(item.source, width, height) };
+    });
 
   return (
     <main>
-      <HomeHero />
-
-      {/*
-        The statement from the 2026 home design. It is what the work hangs
-        under, so it lives here rather than inside HomeHero.
-      */}
-      <section className="section-padding">
-        <div className="container-width w-container">
-          <p className="headline size-5xl home-statement">
-            A designer who ships. Bringing an owner/builder mindset to in-house
-            teams and projects
-          </p>
-        </div>
-      </section>
-
-      <SnakeGallery tiles={tiles} />
-
-      <div className="section-padding">
-        <div className="container-width w-container">
-          <div className="w-layout-grid grid-asymm-three">
-            <div
-              id="w-node-_8c70fbbe-689d-24a8-dc52-b3d4866d601b-119d1161"
-              className="div-block-27"
-            >
-              {/* Both width AND height are required here: the Webflow export
-                  shipped only `width`, so the browser couldn't derive an
-                  aspect ratio and the unloaded img collapsed to 0px tall —
-                  and a zero-height `loading="lazy"` image never intersects
-                  the viewport, so it never loaded at all (the pre-existing
-                  "sometimes broken, sometimes invisible" bug). The intrinsic
-                  ratio (2116x2400) reserves space and lets lazy-load fire. */}
-              <img
-                src="/images/newenglandbrew-6pack.webp"
-                srcSet="/images/newenglandbrew-6pack-800.webp 800w, /images/newenglandbrew-6pack.webp 2000w"
-                sizes="(max-width: 767px) 100vw, 1058px"
-                loading="lazy"
-                decoding="async"
-                width={1058}
-                height={1200}
-                alt=""
-                className="image-ne-brew"
-              />
-            </div>
-            <div
-              id="w-node-b3fd5479-31c4-6da3-4e86-6c5ae2db88e2-119d1161"
-              className="pre-footer-type-container"
-            >
-              <div className="pre-footer-type-div">
-                <HomeWorkCta />
-              </div>
-            </div>
-            <div
-              id="w-node-d1d12d55-c209-0275-9f39-508d9c36d503-119d1161"
-              className="div-block-30"
-            >
-              <Link
-                href={slugs.has("acadia-type-hike") ? "/work/acadia-type-hike" : "/work"}
-                className="hide-underline w-inline-block"
-              >
-                <img
-                  src="/images/typehike-acadia.webp"
-                  loading="lazy"
-                  decoding="async"
-                  width={993}
-                  alt="Acadia poster for Type Hike"
-                  className="image-typehike-acadia img-border-radius"
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HomeHero stack={stack} />
+      <LogoRow />
+      <HomeIntro />
+      {carousels.map((carousel) => (
+        <WorkCarousel
+          key={carousel.title}
+          title={carousel.title}
+          year={carousel.year}
+          tags={carousel.tags}
+          description={carousel.description}
+          href={carousel.href}
+          images={carousel.images}
+        />
+      ))}
+      <HomeProof />
+      <RingCta images={ring} />
     </main>
   );
 }

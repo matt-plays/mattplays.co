@@ -1,0 +1,1032 @@
+/*
+================================================================================
+Home  (Portfolio Core 2026, 2650:1691)
+================================================================================
+The home page, section by section in the order the file stacks them:
+
+  Hero            an art-directed collage; loose pieces that can be dragged
+  Logo row        who the work has been for
+  Intro           the statement, and a year of activity beside it
+  Carousels       one body of work each
+  Proof           a testimonial, and four numbers
+  Ring            the pre-footer call to action inside a turning ring of work
+
+The file draws all of this on a 2560 artboard with a 1920 container. Wherever
+a section is a composition rather than a flow -- the hero and the ring -- its
+measurements are written in container units, hundredths of that container, so
+the whole arrangement scales as one piece: 1cqw here is 19.2px in the file.
+Wherever a section flows, it uses the type ramp and the spacing steps like
+any other page.
+================================================================================
+*/
+
+/*
+================
+Column grid
+================
+The 24-column grid the file leaves showing behind the hero and the ring: a
+hairline down each side of every column, gutter between. Decorative, and the
+gutter is the same --space-xs the layout grid uses.
+*/
+.col-grid {
+  --cols: 24;
+  --col: calc((100cqw - (var(--cols) - 1) * var(--space-xs)) / var(--cols));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    var(--border-subtle) 0 1px,
+    transparent 1px calc(var(--col) - 1px),
+    var(--border-subtle) calc(var(--col) - 1px) var(--col),
+    transparent var(--col)
+  );
+  background-size: calc(var(--col) + var(--space-xs)) 100%;
+  background-repeat: repeat-x;
+}
+
+@media screen and (max-width: 767px) {
+  .col-grid {
+    --cols: 6;
+  }
+}
+
+/*
+================
+Hero  (2864:7345)
+================
+One stage, 1920 x 1440 in the file. Each piece carries its own box as four
+numbers (--x --y --w --h, set in components/HomeHero.tsx) and this turns them
+into lengths. --u is what one of those units is worth, and --ox / --oy are
+where the stage's window starts -- which is the whole of how phones get a
+different crop of the same arrangement, further down.
+*/
+.home-hero {
+  /* The mountain runs past the container's right edge, as the file draws it,
+     and a dragged piece can go further. Clipping sideways only keeps that
+     from becoming page scroll without cutting anything off above or below. */
+  overflow-x: clip;
+  padding-bottom: var(--space-xl);
+}
+
+.home-hero__frame {
+  position: relative;
+  container-type: inline-size;
+}
+
+.home-hero__stage {
+  --u: 1cqw;
+  --ox: 0;
+  --oy: 0;
+  position: relative;
+  height: 75cqw;
+  /* The stage is an empty box laid over the two pieces that sit behind the
+     headline; left to itself it would take their clicks. */
+  pointer-events: none;
+}
+
+.home-hero__piece {
+  pointer-events: auto;
+  position: absolute;
+  left: calc((var(--x) - var(--ox)) * var(--u));
+  top: calc((var(--y) - var(--oy)) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+/*
+ * A piece that can be picked up. The offset is in container units so a moved
+ * piece keeps its place when the window resizes. Sideways drags belong to the
+ * piece; up-and-down ones are left to the page, so a thumb that lands on the
+ * mountain can still scroll.
+ */
+.home-hero__piece--drag {
+  translate: calc(var(--dx, 0) * 1cqw) calc(var(--dy, 0) * 1cqw);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: scale 220ms ease;
+}
+
+.home-hero__piece--drag[data-dragging] {
+  cursor: grabbing;
+  scale: 1.02;
+}
+
+.home-hero__piece--drag[data-returning] {
+  transition:
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 220ms ease;
+}
+
+.home-hero__piece img {
+  display: block;
+  max-width: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * Layers. The file paints the pottery and the quote, then the headline, then
+ * everything else, and a dragged piece keeps its layer. The first two are
+ * left on the base layer, the headline goes one up, and the rest go one above
+ * that, where their order in the DOM is the file's order. Each of those is
+ * its own stacking context, which also keeps the stack's cards -- they are
+ * numbered among themselves -- from leaking out over their neighbours.
+ */
+.home-hero__headline {
+  z-index: 1;
+}
+
+.home-hero__mountain,
+.home-hero__dots,
+.home-hero__ovals,
+.home-hero__tagline,
+.hero-stack {
+  z-index: 2;
+}
+
+/*
+ * Pottery. The outline is the vector's, as a mask; the ground is the shader's
+ * own background colour, so the shape is there before the shader has drawn
+ * and stays if it cannot. The file sets the fill to 20%.
+ */
+.home-hero__pottery-fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-color: var(--neutral-clay-200);
+  -webkit-mask: url("/images/hero-pottery-shape.svg") center / 100% 100% no-repeat;
+  mask: url("/images/hero-pottery-shape.svg") center / 100% 100% no-repeat;
+}
+
+.home-hero__speckle {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Clay/400 on Clay/200: texture, not text. The dark pair is this codebase's.
+   Not clipped: the opening mark hangs outside the box, as the file sets it. */
+.home-hero__quote {
+  background-color: light-dark(var(--neutral-clay-200), var(--neutral-clay-1100));
+}
+
+.home-hero__quote p {
+  margin: 0;
+  font-size: calc(2.5 * var(--u));
+  text-indent: -0.45em;
+  color: light-dark(var(--neutral-clay-400), #4f4a45);
+}
+
+.home-hero__mountain img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--hero-art-opacity, 1);
+}
+
+.home-hero__dots {
+  display: flex;
+  justify-content: space-between;
+}
+
+.home-hero__dot {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* The file stores the ovals upright and lays them on their side. */
+.home-hero__ovals img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--h) * var(--u));
+  height: calc(var(--w) * var(--u));
+  translate: -50% -50%;
+  rotate: 90deg;
+  scale: 1 -1;
+  opacity: var(--hero-art-opacity, 1);
+}
+
+/* The art is pale paper. On the dark page it is turned down rather than
+   redrawn: the file has no dark hero to copy. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hero-art-opacity: 0.2;
+  }
+}
+:root[data-theme="dark"] {
+  --hero-art-opacity: 0.2;
+}
+
+.home-hero__headline {
+  position: absolute;
+  left: -0.208cqw;
+  top: 7.849cqw;
+  width: 83.385cqw;
+  margin: 0;
+  font-size: 6.667cqw;
+  line-height: 1;
+  letter-spacing: var(--headline-tracking-display);
+  text-wrap: balance;
+}
+
+.home-hero__tagline {
+  position: absolute;
+  left: 79.844cqw;
+  top: 57.797cqw;
+  margin: 0;
+  font-size: max(1rem, 2.1875cqw);
+  line-height: 1.125;
+  letter-spacing: var(--headline-tracking-large);
+  white-space: nowrap;
+}
+
+/*
+----------------
+Hero: the image stack
+----------------
+Every card is centred on the stack and sized by its shape: a 4:5 fills the
+stack, and the wider shapes run out past its sides, which is what gives the
+pile its silhouette. See components/home/HeroStack.tsx for the two ways it
+turns over.
+*/
+.hero-stack__card {
+  position: absolute;
+  left: calc(50% + var(--ox, 0) * 1%);
+  top: calc(50% + var(--oy, 0) * 1%);
+  width: var(--card-w, 100%);
+  translate: -50% -50%;
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+}
+
+.hero-stack__card[data-ratio="4/5"]  {--card-w: 100%;   aspect-ratio: 4 / 5;}
+.hero-stack__card[data-ratio="3/2"]  {--card-w: 142.3%; aspect-ratio: 3 / 2;}
+.hero-stack__card[data-ratio="16/9"] {--card-w: 142.5%; aspect-ratio: 16 / 9;}
+.hero-stack__card[data-ratio="1/1"]  {--card-w: 112%;   aspect-ratio: 1;}
+
+.hero-stack__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Flash: two hard blinks, then gone. steps() so it cuts rather than fades. */
+@keyframes stack-flash {
+  0%   {opacity: 1;}
+  25%  {opacity: 0;}
+  50%  {opacity: 1;}
+  75%  {opacity: 0;}
+  100% {opacity: 0;}
+}
+
+.hero-stack__card[data-flash] {
+  animation: stack-flash 360ms steps(1, end) forwards;
+}
+
+/* Flash: the card that was behind steps up to the front. */
+@keyframes stack-forward {
+  from {scale: 0.955;}
+}
+
+.hero-stack__card[data-enter="forward"] {
+  animation: stack-forward 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Either: a card joining at the back of the pile. */
+@keyframes stack-under {
+  from {opacity: 0;}
+}
+
+.hero-stack__card[data-enter="under"] {
+  animation: stack-under 400ms ease;
+}
+
+/* Deal: a card laid on top -- up from below, tilted and a little oversize. */
+@keyframes stack-deal {
+  from {
+    opacity: 0;
+    translate: -50% calc(-50% + 9cqw);
+    rotate: 5deg;
+    scale: 1.06;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+.hero-stack__card[data-enter="deal"] {
+  animation: stack-deal 760ms
+    linear(
+      0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
+      0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1
+    );
+}
+
+.hero-stack__card[data-leaving] {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stack__card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .home-hero__piece--drag {
+    transition: none;
+  }
+}
+
+/* The switch between the two, shown in development or with ?levers. */
+.hero-stack__panel {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 60;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-inverse);
+  color: var(--foreground-on-inverse);
+}
+
+.hero-stack__panel .mono {
+  margin-right: 6px;
+  color: inherit;
+}
+
+.hero-stack__option {
+  white-space: nowrap;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: var(--weight-medium) 12px / 1 var(--font-button);
+  cursor: pointer;
+}
+
+.hero-stack__option[aria-pressed="true"] {
+  background-color: var(--foreground-on-inverse);
+  color: var(--surface-inverse);
+}
+
+.hero-stack__option:focus-visible {
+  outline: 2px solid var(--foreground-on-inverse);
+  outline-offset: 2px;
+}
+
+/*
+----------------
+Hero: phones
+----------------
+The file draws no small hero. Scaled straight down, the stack would be 120px
+wide, so below 768 the headline and tagline leave the collage and set at the
+type ramp, and the collage itself is shown through a narrower window at twice
+the size: the same arrangement, cropped to the middle half, with the pieces
+running off both sides.
+*/
+@media screen and (max-width: 767px) {
+  /* In the flow, but still positioned, so they keep their layer above the
+     grid and the pieces behind them. */
+  .home-hero__headline,
+  .home-hero__tagline {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+
+  .home-hero__headline {
+    padding-top: var(--space-l);
+    font-size: var(--text-9xl);
+  }
+
+  .home-hero__tagline {
+    margin-top: var(--space-s);
+    font-size: var(--text-6xl);
+  }
+
+  .home-hero__stage {
+    --u: 2cqw;
+    --ox: 25;
+    --oy: 8;
+    height: calc(67 * var(--u));
+  }
+
+  /* The dots sit right of the window; bring them in over the mountain. */
+  .home-hero__dots {
+    --x: 51 !important;
+    --y: 17 !important;
+  }
+}
+
+/*
+================
+Logo row  (2864:7346)
+================
+*/
+.logo-row {
+  padding-bottom: var(--space-xl);
+}
+
+.logo-row__frame {
+  container-type: inline-size;
+}
+
+.logo-row__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-bottom: var(--space-xl);
+}
+
+/* Doubled up to outrank the Webflow layer's `.mono.size-xs`, which hides
+   every small mono line on phones. */
+.logo-row .logo-row__label {
+  display: block;
+  flex: none;
+  width: 170px;
+  margin: 0;
+}
+
+/* The list is only there for meaning; the marks space out with the label. */
+.logo-row__logos {
+  display: contents;
+}
+
+.logo-row__logo {
+  flex: none;
+  width: calc(var(--logo-w) * 1cqw);
+  padding: 0;
+  list-style: none;
+  background-color: var(--foreground-primary);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+@media screen and (max-width: 767px) {
+  .logo-row__inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-m) var(--space-l);
+  }
+  .logo-row .logo-row__label {
+    width: 100%;
+  }
+  .logo-row__logo {
+    width: calc(var(--logo-w) * 2.6cqw);
+  }
+}
+
+/*
+================
+Intro  (TextRow, 2813:10422)
+================
+*/
+.home-intro {
+  padding-bottom: var(--space-2xl);
+}
+
+.home-intro__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.home-intro__headline {
+  flex: 0 0 calc(50% - var(--space-xs) / 2);
+  margin: 0;
+  line-height: 1.125;
+  text-wrap: balance;
+}
+
+.home-intro__aside {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  container-type: inline-size;
+}
+
+/* 53 weeks of seven days. The gap and the corner are one measure in the file
+   (2.573 of 952), so they are one measure here. */
+.heat-map {
+  --heat-gap: 0.27cqw;
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: var(--heat-gap);
+}
+
+.heat-map__week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heat-gap);
+}
+
+.heat-map__day {
+  aspect-ratio: 1;
+  border-radius: var(--heat-gap);
+  background-color: var(--surface-subtle);
+}
+
+.heat-map__day[data-level="1"] {background-color: var(--color-cool-green-200);}
+.heat-map__day[data-level="2"] {background-color: var(--color-cool-green-400);}
+.heat-map__day[data-level="3"] {background-color: var(--color-cool-green-600);}
+.heat-map__day[data-level="4"] {background-color: var(--color-cool-green-800);}
+
+/* Doubled up for the same reason as the logo row's label. */
+.home-intro .home-intro__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.home-intro__status img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+@media screen and (max-width: 991px) {
+  .home-intro__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+  }
+  .home-intro__headline {
+    flex: none;
+  }
+  .home-intro .home-intro__status {
+    align-items: flex-start;
+  }
+}
+
+/*
+================
+Carousel  (2820:6264)
+================
+Four columns and a gutter, exactly the layout grid: the tags take the first
+two, the description the third, the controls the fourth, and an image is one
+column wide -- so four stand in the container and the fifth starts at its
+right edge and runs off the page.
+*/
+.work-carousel {
+  overflow-x: clip;
+  padding-bottom: var(--space-2xl);
+}
+
+.work-carousel__frame {
+  container-type: inline-size;
+}
+
+.work-carousel__title {
+  margin: 0 0 var(--space-m);
+  line-height: 1.125;
+}
+
+.work-carousel__details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+  align-items: start;
+  margin-bottom: var(--space-m);
+}
+
+.work-carousel__tags {
+  grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tag, Subtle. Pill is a category; Square is an attribute -- here, the year. */
+.work-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+  color: var(--foreground-muted);
+  white-space: nowrap;
+}
+
+.work-tag--square {
+  padding-inline: 10px;
+  border-radius: 0;
+}
+
+.work-carousel__body {
+  margin: 0;
+}
+
+.work-carousel__action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.work-carousel__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.work-carousel__track {
+  /* How far the container's edge is from the viewport's: the track runs out
+     to there, and is padded back by the same so the last image can still be
+     scrolled all the way into the container. */
+  --bleed: calc((100vw - 100cqw) / 2);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  margin: 0 calc(-1 * var(--bleed)) 0 0;
+  padding: 0 var(--bleed) 0 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.work-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.work-carousel__item {
+  flex: none;
+  width: calc((100cqw - 3 * var(--space-xs)) / 4);
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+  scroll-snap-align: start;
+}
+
+.work-carousel__item a,
+.work-carousel__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work-carousel__item a {
+  border: 0;
+}
+
+.work-carousel__item img {
+  max-width: none;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 991px) {
+  .work-carousel__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-carousel__item {
+    width: calc((100cqw - var(--space-xs)) / 2.25);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .work-carousel__details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+  .work-carousel__tags {
+    grid-column: auto;
+  }
+  .work-carousel__action {
+    justify-content: space-between;
+  }
+  .work-carousel__item {
+    width: 76cqw;
+  }
+}
+
+/*
+================
+Proof  (2896:7910)
+================
+*/
+.home-proof {
+  padding-bottom: var(--space-2xl);
+}
+
+.home-proof__band {
+  border-block: 1px solid var(--border-subtle);
+}
+
+/* The two bands share the rule between them. */
+.home-proof__band + .home-proof__band {
+  border-top: 0;
+}
+
+.home-proof__quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  padding: var(--space-2xl) var(--space-s);
+  border-inline: 1px solid var(--border-subtle);
+}
+
+/* The element carries the Webflow base's rule and inset; the type is on the
+   paragraph, where the size and its tracking are set together. */
+.home-proof__blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.home-proof__text {
+  margin: 0;
+  font-size: var(--text-10xl);
+  text-align: center;
+  text-indent: -0.45em;
+  color: var(--foreground-blockquote);
+}
+
+.home-proof__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-proof__avatar {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-xs);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-proof__role {
+  margin-top: 12px;
+  color: var(--foreground-muted);
+}
+
+.home-proof__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+}
+
+.home-proof__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--space-l) var(--space-s) var(--space-s);
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.home-proof__stat:last-child {
+  border-inline-end: 1px solid var(--border-subtle);
+}
+
+.home-proof__stat dt,
+.home-proof__stat dd {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.home-proof__stat dt {
+  line-height: 1.125;
+}
+
+.home-proof__stat dd {
+  line-height: 1.25;
+}
+
+@media screen and (max-width: 991px) {
+  .home-proof__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-proof__stat {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+  .home-proof__stat:nth-child(n + 3) {
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .home-proof__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-proof__stat:nth-child(n + 2) {
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+/*
+================
+Ring  (PreFooterCTA, 2889:7743)
+================
+A square stage, the container's width each way, with the call to action in
+the middle and the images on an ellipse around it -- wider than the container,
+so the ring's sides run off the page as the file draws them.
+
+Where an image is on that ellipse is one angle, --turn, and everything about
+the motion is in how that angle is built:
+
+  --entry      where on the ring images come in from (up and to the right)
+  --d          how far round from there this image's slot is, 0 to 1
+  --ring-spin  the slow turn of the whole ring, 0 to 360deg, forever
+  --ring-p     this image's own progress on to the ring, 0 to 1, once
+
+  --turn  = entry + (d x 360deg + spin) x p
+  --reach = 1 + 1.3 x (1 - p)^3
+
+At p = 0 every image is at the entry angle and 2.3 times as far out as the
+ring, which is past the edge of the page. As p runs to 1 it drops in on to
+the ring and travels round to its slot. Multiplying the spin by p as well is
+what keeps the doorway still while the ring it feeds is turning.
+
+Both numbers are registered properties so they can be animated: --ring-p by a
+transition on each image, --ring-spin by a keyframe on the ring that every
+image inherits. A browser without @property skips the entrance and the turn
+and shows the ring in place, which is the right thing for it to fall back to.
+*/
+@property --ring-spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --ring-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-spin: 360deg;
+  }
+}
+
+.ring-cta {
+  overflow-x: clip;
+  padding-bottom: var(--space-2xl);
+}
+
+.ring-cta__frame {
+  position: relative;
+  container-type: inline-size;
+}
+
+.ring-cta__stage {
+  --u: 1cqw;
+  --rx: 56.8cqw;
+  --ry: 39.3cqw;
+  position: relative;
+  /* Its own stacking context, so the layers inside it are counted from here. */
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100cqw;
+}
+
+.ring-cta__ring {
+  position: absolute;
+  inset: 0;
+  animation: ring-spin 240s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Only turning once it has arrived, and only while it can be seen. */
+.ring-cta[data-in][data-visible] .ring-cta__ring {
+  animation-play-state: running;
+}
+
+.ring-cta__tile {
+  --entry: -32deg;
+  --turn: calc(var(--entry) + (var(--d) * 360deg + var(--ring-spin)) * var(--ring-p));
+  --reach: calc(1 + 1.3 * (1 - var(--ring-p)) * (1 - var(--ring-p)) * (1 - var(--ring-p)));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * var(--u));
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+  translate:
+    calc(-50% + cos(var(--turn)) * var(--rx) * var(--reach))
+    calc(-50% + sin(var(--turn)) * var(--ry) * var(--reach));
+  scale: calc(0.6 + 0.4 * var(--ring-p));
+  opacity: min(1, var(--ring-p) * 10);
+  /* The furthest slot sets off first and takes longest, so they all land
+     within about a second of each other: 1100-3300ms from the start. */
+  transition: --ring-p calc(1100ms + var(--d) * 2200ms) cubic-bezier(0.3, 0.7, 0.2, 1)
+    calc((1 - var(--d)) * 900ms);
+}
+
+.ring-cta[data-in] .ring-cta__tile {
+  --ring-p: 1;
+}
+
+.ring-cta__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* The grid shows through the images, as the file's multiply layer does. */
+.ring-cta__grid {
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.ring-cta__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 4.167cqw;
+}
+
+.ring-cta__headline {
+  /* 710 wide at 96 in the file: the measure that breaks it after "good". */
+  max-width: 7.4em;
+  margin: 0;
+  font-size: clamp(2.5rem, 5cqw, 7.5rem);
+  line-height: 1;
+  letter-spacing: var(--headline-tracking-display);
+  text-wrap: balance;
+}
+
+.ring-cta__actions {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 0.68cqw;
+}
+
+/* An outlined button is see-through, and here there can be an image behind
+   it. It takes the page's colour so its label never sits on a picture. */
+.ring-cta__actions .button--outline {
+  background-color: var(--surface-page);
+}
+
+/* Phones: a tall ring instead of a wide one, running off both sides so the
+   words have the middle to themselves, and the words stacked. */
+@media screen and (max-width: 767px) {
+  .ring-cta__stage {
+    --u: 1.6cqw;
+    --rx: 62cqw;
+    --ry: 98cqw;
+    height: 250cqw;
+  }
+  .ring-cta__headline {
+    font-size: var(--text-8xl);
+  }
+  .ring-cta__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+  .ring-cta__actions {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-cta__ring {
+    animation: none;
+  }
+  .ring-cta__tile {
+    --ring-p: 1;
+    transition: none;
+  }
+}
+
+/* Dark: multiply would bury the grid and drawing it straight would rule
+   lines across the pictures, so it drops behind the ring instead. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ring-cta__grid {
+    z-index: -1;
+    mix-blend-mode: normal;
+  }
+}
+:root[data-theme="dark"] .ring-cta__grid {
+  z-index: -1;
+  mix-blend-mode: normal;
+}
