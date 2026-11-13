@@ -62,7 +62,7 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
       <div className="container-width w-container home-hero__frame" data-drag-frame>
         <div className="home-hero__grid col-grid" aria-hidden="true" />
 
-        <h1 className="headline home-hero__headline">Making brands look the part</h1>
+        <h1 className="headline home-hero__headline">Making brands that look the part</h1>
 
         <div className="home-hero__stage">
           {/*
