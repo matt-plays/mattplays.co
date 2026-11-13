@@ -54,6 +54,42 @@ wrong size; prefer a primitive over arithmetic on a step.
   --color-slate-800: #1E292E;
   --color-slate-900: #132026;
 /*
+ * The neutral ramps as the 2026 file holds them today (Neutral/Slate/100,
+ * Neutral/Clay/200, ...). These are what the semantic layer in theme.css is
+ * built from. The --color-clay-* and --color-slate-* steps above are the
+ * ramps the site launched with: a different, warmer set of values under
+ * similar names, still read by a few fixed surfaces and by the style guide.
+ * Do not mix the two.
+ *
+ * Only the Clay steps the file actually uses are here. Add a step when a
+ * variable in the file points at it, with the file's value.
+ */
+  --neutral-white: #FFFFFF;
+  --neutral-slate-100:  #F4F5F6;
+  --neutral-slate-200:  #E5E8E9;
+  --neutral-slate-300:  #D3D8DB;
+  --neutral-slate-400:  #BFC6CA;
+  --neutral-slate-500:  #A8B2B7;
+  --neutral-slate-600:  #939BA0;
+  --neutral-slate-700:  #7C8387;
+  --neutral-slate-800:  #646B6E;
+  --neutral-slate-900:  #4D5254;
+  --neutral-slate-1000: #35393B;
+  --neutral-slate-1100: #1F2223;
+  --neutral-slate-1200: #0B0C0D;
+  --neutral-clay-200:  #EAE7E4;
+  --neutral-clay-300:  #DBD6D1;
+  --neutral-clay-400:  #CBC3BB;
+  --neutral-clay-600:  #A09890;
+  --neutral-clay-1100: #23211E;
+/* Saturated/Cool Green, for the activity grid on the home page. */
+  --color-cool-green-100: #C9F0D4;
+  --color-cool-green-200: #ACE8BE;
+  --color-cool-green-400: #63D08C;
+  --color-cool-green-500: #36BE72;
+  --color-cool-green-600: #33A463;
+  --color-cool-green-800: #246E43;
+/*
  * Accent. The first colours in the 2026 file outside the clay/slate neutrals:
  * the hero's five dots, named here exactly as Figma names them
  * (Saturated/Red/500, Muted/Warm Green/600, ...) so the two stay legible to
@@ -75,7 +111,13 @@ Grid
 */
   --gridGutter:var(--space-m);
   --gridMargin:var(--space-m); 
-  --container-width: min(calc(100vw - var(--gridMargin) * 2), 1280px);  
+  /*
+   * site/container-width in the 2026 file: 1920. The wrapper fills the
+   * viewport less its margins and stops there, so it is 1920 on the 2560
+   * artboard the file is drawn at and simply narrower on anything smaller.
+   * It was 1280 (growing to 1600 on wide displays) before this.
+   */
+  --container-width: min(calc(100vw - var(--gridMargin) * 2), 1920px);
 }
 ::selection {background: #FFDDCF; color: #292f33;}
 body{
@@ -120,20 +162,3 @@ font-variant-numeric: lining-nums proportional-nums;
 .elevation-xl {box-shadow: 0px 8px 16px rgba(19, 32, 38, 0.02), 0px 16px 32px rgba(19, 32, 38, 0.04), 0px 24px 48px rgba(19, 32, 38, 0.06), 0px 32px 64px rgba(19, 32, 38, 0.08), 0px 40px 80px rgba(19, 32, 38, 0.1);}
 .elevation-xxl {box-shadow: 0px 8px 16px rgba(19, 32, 38, 0.02), 0px 16px 32px rgba(19, 32, 38, 0.04), 0px 24px 48px rgba(19, 32, 38, 0.06), 0px 32px 64px rgba(19, 32, 38, 0.08), 0px 40px 80px rgba(19, 32, 38, 0.1), 0px 48px 96px rgba(19, 32, 38, 0.12);}
 .elevation-inner {box-shadow: inset 1px 3px 6px rgba(13, 0, 38, 0.08);}
-/*
-================
-Wide viewports
-================
-The container keeps growing past 1600px. The spacing ramp used to grow with
-it here (a second fluid-spacer block that carried --space-2xl to 260), but
-spacing is MPDS's call now and its fluid metrics settle at a 1440px viewport.
-So the steps hold at their design-system values above that width, and if the
-ramp should keep opening up on a very wide display that belongs in MPDS as a
-wide step -- not as a local override that would put this file back in the
-business of declaring lengths.
-*/
-@media (min-width: 1600px) {
-:root {
---container-width: min(calc(1280px + (2400 - 1600) * (100vw - 1600px) / (2400 - 1600)), 1600px);
-}
-}

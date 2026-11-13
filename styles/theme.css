@@ -4,10 +4,12 @@ Theme — semantic colour, light and dark
 ================================================================================
 Three layers, in order:
 
-  1. Palette      raw clay/slate ramps, in tokens.css. Mode-independent;
-                  never reference these directly from a component.
-  2. Semantic     this file. What a colour is FOR (surface, content, border),
-                  not what it looks like. These flip per mode.
+  1. Palette      the neutral ramps, in tokens.css. Mode-independent; never
+                  reference these directly from a component.
+  2. Semantic     this file, and it is the 2026 file's own "Website /
+                  Semantic" collection. What a colour is FOR (surface,
+                  foreground, border, action), not what it looks like. These
+                  flip per mode.
   3. Bridge       the Webflow export has its own --clay--* / --slate--*
                   variables driving the existing site. Remapping those onto
                   the semantic layer carries the whole legacy stylesheet into
@@ -24,41 +26,85 @@ Mode resolution:
 :root {
 /*
 ================
-Surfaces
+The 2026 file's semantic variables
 ================
+"Website / Semantic" in Portfolio Core 2026, name for name and value for
+value, in both of its modes. A slash in Figma is a hyphen here and nothing
+else changes, so surface/page is --surface-page and action/primary/hovered is
+--action-primary-hovered. When a variable moves in the file, it moves here.
+
+The page is white. It was clay until this pass, which is the difference a
+visitor sees first; the rest of the neutrals moved from the warm clay ramp to
+the cool slate one at the same time.
+
+--foreground-secondary is the one name the file does not have. The site uses
+a step between primary and muted for running metadata, and the file has no
+variable for it, so it is declared here from the same slate ramp and marked
+as this codebase's own.
 */
-  --surface-page: var(--color-clay-200);
-  --surface-raised: var(--color-clay-100);
-  --surface-sunken: var(--color-clay-300);
-  --surface-inset: var(--color-clay-400);
-  --surface-inverse: var(--color-slate-900);
+  --surface-page: var(--neutral-white);
+  --surface-default: var(--neutral-white);
+  --surface-subtle: var(--neutral-slate-100);
+  --surface-recessed: var(--neutral-slate-200);
+  --surface-inverse: var(--neutral-slate-1200);
+  --surface-control: var(--surface-default);
+  --surface-track: var(--neutral-slate-400);
+
+  --foreground-primary: var(--neutral-slate-1200);
+  --foreground-secondary: var(--neutral-slate-1000);
+  --foreground-muted: #70777B;
+  --foreground-muted-large: #8E959A;
+  --foreground-on-inverse: var(--neutral-white);
+  --foreground-on-inverse-secondary: var(--neutral-slate-300);
+  --foreground-on-primary: var(--foreground-on-inverse);
+  --foreground-disabled: var(--neutral-slate-400);
+  --foreground-placeholder: var(--neutral-slate-600);
+  /* The one foreground that does not flip: Clay/600 in both modes. */
+  --foreground-blockquote: var(--neutral-clay-600);
+
+  --border-default: var(--neutral-slate-300);
+  --border-subtle: var(--neutral-clay-200);
+  --border-strong: var(--foreground-primary);
+  --border-disabled: var(--neutral-slate-200);
+
+  --action-primary-default: var(--surface-inverse);
+  --action-primary-hovered: var(--neutral-slate-1000);
+  --action-primary-pressed: var(--neutral-slate-900);
+  --action-secondary-default: var(--surface-recessed);
+  --action-secondary-hovered: var(--neutral-slate-300);
+  --action-secondary-pressed: var(--neutral-slate-400);
+  --action-outlined-hovered: var(--surface-subtle);
+  --action-outlined-pressed: var(--surface-recessed);
+  --action-disabled: var(--surface-subtle);
 
 /*
 ================
-Content
+The names the site was built on
 ================
+Everything written before this pass asks for --content-* and four surface
+steps. They stay, as aliases onto the variables above, so no rule has to
+change to follow the file. New work should use the file's names directly.
 */
-  --content-primary: var(--color-slate-900);
-  --content-secondary: var(--color-slate-600);
-  --content-muted: var(--color-slate-50);
-  --content-inverse: var(--color-clay-50);
+  --surface-raised: var(--surface-subtle);
+  --surface-sunken: var(--surface-subtle);
+  --surface-inset: var(--surface-recessed);
 
-/*
-================
-Borders
-================
-*/
-  --border-subtle: var(--color-clay-400);
-  --border-strong: var(--color-clay-600);
+  --content-primary: var(--foreground-primary);
+  --content-secondary: var(--foreground-secondary);
+  --content-muted: var(--foreground-muted);
+  --content-inverse: var(--foreground-on-inverse);
 
 /*
 ================
 Accent
 ================
+Not from the file. Its action/* yellows are not wired up anywhere yet, and
+these are used as text, where the file's yellow would not hold contrast on a
+white page. Left as they were until that is decided.
 */
   --accent: #9C5D2F;
   --accent-hover: #7D4A25;
-  --accent-content: var(--color-clay-50);
+  --accent-content: var(--neutral-white);
   --surface-accent: #B8D1D9;
   --highlight: #FFDDCF;
 
@@ -67,48 +113,30 @@ Accent
 Focus
 ================
 */
-  --focus-ring: var(--content-primary);
+  --focus-ring: var(--foreground-primary);
   --focus-ring-offset: var(--surface-page);
 
 /*
 ================
 Buttons
 ================
-A solid button is the inverse of the page it sits on, so it stays correct in
-both modes without a second set of values.
+The file's Button reads action/*: Primary is the inverse surface, Outlined is
+transparent with border/default that strengthens to border/strong on hover.
+The button rules keep their own variable names and are pointed at those here.
 */
-  --button-solid-bg: var(--content-primary);
-  --button-solid-bg-hover: var(--color-slate-700);
-  --button-solid-bg-active: var(--color-slate-600);
-  --button-solid-fg: var(--content-inverse);
+  --button-solid-bg: var(--action-primary-default);
+  --button-solid-bg-hover: var(--action-primary-hovered);
+  --button-solid-bg-active: var(--action-primary-pressed);
+  --button-solid-fg: var(--foreground-on-primary);
 
-  --button-outline-fg: var(--content-primary);
-  /*
-   * An outline button's border IS the control's boundary, so WCAG 1.4.11 asks
-   * for 3:1 against what it sits on. --border-strong is tuned for rules and
-   * dividers and does not get there: it measured 1.54:1 in light and 2.31:1
-   * in dark, so the token is deliberately no longer shared with them.
-   *
-   * clay-900 is the one step on either ramp that clears 3:1 against every
-   * surface in BOTH modes — 3.66 on the light page, 4.56 on the dark one,
-   * 3.17 at worst — which is why this one does not flip. It is not an
-   * oversight and it does not want a dark override: a mode-specific value
-   * would have to be lighter in dark and darker in light, and would land
-   * back on this same grey. The only surface it misses is --surface-inset in
-   * dark (2.95), which is the disabled background, and 1.4.11 exempts
-   * inactive controls.
-   *
-   * On a fixed surface the border comes from --ink-on-brand instead (see
-   * components.css), which is far clearer still: 9.69 on the darkest brand
-   * colour in the CMS today.
-   */
-  --button-outline-border: var(--color-clay-900);
-  --button-outline-border-hover: var(--content-primary);
-  --button-outline-bg-hover: var(--surface-sunken);
-  --button-outline-bg-active: var(--surface-inset);
+  --button-outline-fg: var(--foreground-primary);
+  --button-outline-border: var(--border-default);
+  --button-outline-border-hover: var(--border-strong);
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
 
-  --button-disabled-bg: var(--surface-inset);
-  --button-disabled-fg: var(--color-clay-800);
+  --button-disabled-bg: var(--action-disabled);
+  --button-disabled-fg: var(--foreground-disabled);
 
   color-scheme: light;
 }
@@ -117,67 +145,80 @@ both modes without a second set of values.
 ================================================================================
 Dark mode
 ================================================================================
+The file's Dark mode column. Only the variables whose value differs are
+restated; the rest are aliases and follow on their own.
+
 The two selectors below carry the same declarations: one for "system says dark
 and the user hasn't overridden", one for an explicit choice. Keep them in sync.
 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --surface-page: #0D1519;
-    --surface-raised: var(--color-slate-800);
-    --surface-sunken: #080E11;
-    --surface-inset: var(--color-slate-700);
-    --surface-inverse: var(--color-clay-100);
+    --surface-page: var(--neutral-slate-1200);
+    --surface-default: var(--neutral-slate-1200);
+    --surface-subtle: var(--neutral-slate-1100);
+    --surface-recessed: var(--neutral-slate-1000);
+    --surface-inverse: var(--neutral-white);
+    --surface-track: var(--neutral-slate-700);
 
-    --content-primary: var(--color-clay-100);
-    --content-secondary: var(--color-clay-600);
-    --content-muted: var(--color-clay-800);
-    --content-inverse: #0D1519;
+    --foreground-primary: var(--neutral-white);
+    --foreground-secondary: var(--neutral-slate-300);
+    --foreground-muted: #747B7F;
+    --foreground-muted-large: #595F63;
+    --foreground-on-inverse: var(--neutral-slate-1200);
+    --foreground-on-inverse-secondary: var(--neutral-slate-900);
+    --foreground-disabled: var(--neutral-slate-700);
+    --foreground-placeholder: var(--neutral-slate-400);
 
-    --border-subtle: var(--color-slate-700);
-    --border-strong: var(--color-slate-500);
+    --border-default: var(--neutral-slate-800);
+    --border-subtle: var(--neutral-clay-1100);
+    --border-disabled: var(--neutral-slate-1000);
+
+    --action-primary-hovered: var(--neutral-slate-200);
+    --action-primary-pressed: var(--neutral-slate-300);
+    --action-secondary-hovered: var(--neutral-slate-900);
+    --action-secondary-pressed: var(--neutral-slate-800);
 
     --accent: #D89B63;
     --accent-hover: #E8B183;
-    --accent-content: #0D1519;
-    --surface-accent: var(--color-slate-600);
+    --accent-content: var(--neutral-slate-1200);
+    --surface-accent: var(--neutral-slate-1000);
     --highlight: #7A3F28;
-
-    --button-solid-bg-hover: var(--color-clay-300);
-    --button-solid-bg-active: var(--color-clay-500);
-
-    --button-disabled-bg: var(--color-slate-700);
-    --button-disabled-fg: var(--color-slate-50);
 
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --surface-page: #0D1519;
-  --surface-raised: var(--color-slate-800);
-  --surface-sunken: #080E11;
-  --surface-inset: var(--color-slate-700);
-  --surface-inverse: var(--color-clay-100);
+  --surface-page: var(--neutral-slate-1200);
+  --surface-default: var(--neutral-slate-1200);
+  --surface-subtle: var(--neutral-slate-1100);
+  --surface-recessed: var(--neutral-slate-1000);
+  --surface-inverse: var(--neutral-white);
+  --surface-track: var(--neutral-slate-700);
 
-  --content-primary: var(--color-clay-100);
-  --content-secondary: var(--color-clay-600);
-  --content-muted: var(--color-clay-800);
-  --content-inverse: #0D1519;
+  --foreground-primary: var(--neutral-white);
+  --foreground-secondary: var(--neutral-slate-300);
+  --foreground-muted: #747B7F;
+  --foreground-muted-large: #595F63;
+  --foreground-on-inverse: var(--neutral-slate-1200);
+  --foreground-on-inverse-secondary: var(--neutral-slate-900);
+  --foreground-disabled: var(--neutral-slate-700);
+  --foreground-placeholder: var(--neutral-slate-400);
 
-  --border-subtle: var(--color-slate-700);
-  --border-strong: var(--color-slate-500);
+  --border-default: var(--neutral-slate-800);
+  --border-subtle: var(--neutral-clay-1100);
+  --border-disabled: var(--neutral-slate-1000);
+
+  --action-primary-hovered: var(--neutral-slate-200);
+  --action-primary-pressed: var(--neutral-slate-300);
+  --action-secondary-hovered: var(--neutral-slate-900);
+  --action-secondary-pressed: var(--neutral-slate-800);
 
   --accent: #D89B63;
   --accent-hover: #E8B183;
-  --accent-content: #0D1519;
-  --surface-accent: var(--color-slate-600);
+  --accent-content: var(--neutral-slate-1200);
+  --surface-accent: var(--neutral-slate-1000);
   --highlight: #7A3F28;
-
-  --button-solid-bg-hover: var(--color-clay-300);
-  --button-solid-bg-active: var(--color-clay-500);
-
-  --button-disabled-bg: var(--color-slate-700);
-  --button-disabled-fg: var(--color-slate-50);
 
   color-scheme: dark;
 }
@@ -198,8 +239,8 @@ they are brand constants, not theme colours.
   --clay--100: var(--surface-raised);
   --clay--300: var(--surface-sunken);
   --clay--400: var(--border-subtle);
-  --clay--500: var(--border-strong);
-  --clay--600: var(--border-strong);
+  --clay--500: var(--border-default);
+  --clay--600: var(--border-default);
   --clay--700: var(--content-muted);
   --clay--800: var(--content-muted);
   --clay--900: var(--content-secondary);
