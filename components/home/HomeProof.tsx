@@ -24,7 +24,7 @@ export default function HomeProof() {
       <div className="home-proof__band">
         <figure className="container-width home-proof__quote">
           <blockquote className="home-proof__blockquote">
-            <p className="quote home-proof__text">
+            <p className="site-quote-lg home-proof__text">
               “Having Matt on your team truly is a superpower.”
             </p>
           </blockquote>
@@ -38,8 +38,8 @@ export default function HomeProof() {
               decoding="async"
               alt=""
             />
-            <span className="headline size-4xl">Linda Eliasen</span>
-            <span className="mono size-2xs home-proof__role">Former VP of Design, Help Scout</span>
+            <span className="site-title-sm">Linda Eliasen</span>
+            <span className="site-micro home-proof__role">Former VP of Design, Help Scout</span>
           </figcaption>
         </figure>
       </div>
@@ -48,8 +48,8 @@ export default function HomeProof() {
         <dl className="container-width home-proof__stats">
           {STATS.map((stat) => (
             <div key={stat.value} className="home-proof__stat">
-              <dt className="headline size-8xl">{stat.value}</dt>
-              <dd className="text size-2xl">{stat.label}</dd>
+              <dt className="site-title-lg">{stat.value}</dt>
+              <dd className="site-subhead">{stat.label}</dd>
             </div>
           ))}
         </dl>

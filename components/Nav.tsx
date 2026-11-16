@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Button from "@/components/Button";
 import HoverTag from "@/components/HoverTag";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { NavLinkItem } from "@/sanity/lib/types";
@@ -27,6 +28,9 @@ const FALLBACK_LINKS: NavLinkItem[] = [
   { label: "Shop", href: "/shop" },
 ];
 
+/** The id of the home page's Select work section (components/home/WorkZigzag). */
+const SELECT_WORK = "select-work";
+
 function normalizePath(path: string) {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 }
@@ -43,6 +47,18 @@ export default function Nav({ navLinks }: NavProps) {
   }, [pathname]);
 
   const isHome = current === "/";
+
+  /* Scroll rather than jump, unless the visitor has asked for less motion.
+     The hash is still written, so the place can be linked to and Back works. */
+  const toSelectWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById(SELECT_WORK);
+    if (!target) return;
+    event.preventDefault();
+    setOpen(false);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    window.history.pushState(null, "", `#${SELECT_WORK}`);
+  };
 
   return (
     <div className="navigation hero-casestudy--nav">
@@ -106,10 +122,22 @@ export default function Nav({ navLinks }: NavProps) {
                   </Link>
                 );
               })}
-              {/* Last item in the menu, so it collapses into the mobile panel
-                  with the links rather than crowding the bar beside the
+              {/* Button Group (3003:10638): the mode switch and the way into
+                  the work. Last in the menu, so it collapses into the mobile
+                  panel with the links rather than crowding the bar beside the
                   hamburger. */}
-              <ThemeToggle className="nav-theme-toggle" />
+              <div className="nav-actions">
+                <ThemeToggle />
+                {/* On the home page the work is further down the same page,
+                    so this scrolls to it; anywhere else it goes to Work. */}
+                {isHome ? (
+                  <Button href={`#${SELECT_WORK}`} onClick={toSelectWork}>
+                    Dig deeper
+                  </Button>
+                ) : (
+                  <Button href="/work">Dig deeper</Button>
+                )}
+              </div>
             </nav>
             <button
               type="button"

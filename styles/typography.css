@@ -165,6 +165,43 @@ Figma modes per step:            Mobile / Tablet / Desktop
 
   /* Alias kept so existing `.size-base` / var(--text-base) markup keeps working. */
   --text-base: var(--text-md);
+
+/*
+================
+Working set
+================
+Nine named sizes, each an alias onto one step of the ramp above. The ramp
+stays whole -- every granular step is still there for a one-off -- but new
+work should reach for one of these first, by what the type is doing rather
+than how big it is.
+
+This is the same chain the 2026 file has, name for name:
+
+  font-size/font-size-10xl  ->  site/display  ->  Site/Display
+  --text-10xl               ->  --site-display ->  .site-display
+
+A size is the reference; a style (the .site-* classes further down) is the
+application. Re-point a size here and every style built on it follows, at
+every breakpoint, without touching a component.
+
+Adopted so far by the carousel header and FeatureRow; everything older still
+uses the granular .size-* steps.
+
+16 and 14 (--text-md, --text-sm) are deliberately not here. Buttons, default
+text and most tags still use them, and they keep doing so until each has been
+given a home in this set.
+
+                              step   px    what it is for
+*/
+  --site-display:  var(--text-10xl); /*  96  the one big line: hero, ring, large quote  */
+  --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
+  --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
+  --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
+  --site-body-lg:  var(--text-2xl);  /*  24  summaries and lead-ins                     */
+  --site-body-md:  var(--text-xl);   /*  21  running copy                               */
+  --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
+  --site-label:    var(--text-xs);   /*  12  tags, metadata, overlines, captions        */
+  --site-micro:    var(--text-2xs);  /*  10  the smallest credit lines                  */
 }
 
 html {font-size: var(--text-md);}
@@ -193,6 +230,17 @@ Size utilities
 .size-11xl {font-size: var(--text-11xl);}
 .size-12xl {font-size: var(--text-12xl);}
 
+/* The working set, by name: a size on its own, for use with a role class. */
+.size-display  {font-size: var(--site-display);}
+.size-title-lg {font-size: var(--site-title-lg);}
+.size-title-md {font-size: var(--site-title-md);}
+.size-title-sm {font-size: var(--site-title-sm);}
+.size-body-lg  {font-size: var(--site-body-lg);}
+.size-body-md  {font-size: var(--site-body-md);}
+.size-body-sm  {font-size: var(--site-body-sm);}
+.size-label    {font-size: var(--site-label);}
+.size-micro    {font-size: var(--site-micro);}
+
 /*
 ================
 Roles
@@ -209,8 +257,12 @@ Roles
 /* Headline tracking steps down as the type grows, matching the Figma styles. */
 .headline.size-4xl,
 .headline.size-5xl,
-.headline.size-6xl {letter-spacing: var(--headline-tracking-large);}
+.headline.size-6xl,
+.headline.size-title-sm {letter-spacing: var(--headline-tracking-large);}
 
+.headline.size-title-md,
+.headline.size-title-lg,
+.headline.size-display,
 .headline.size-7xl,
 .headline.size-8xl,
 .headline.size-9xl,
@@ -298,3 +350,102 @@ XL type  (≥1600px — carries the desktop ramp up by 1.25× at 2000px)
     --text-12xl: clamp(160px, calc(160px + (200 - 160)   * ((100vw - 1600px) / (2000 - 1600))), 200px);
   }
 }
+
+/*
+================
+Working set: styles
+================
+The application layer: one class per text style in the 2026 file's Site/
+group, each complete in itself -- face, size, leading and tracking -- so a
+single class sets a piece of type. The size always comes from a --site-*
+alias; everything else is the role the style belongs to, with the same
+values the roles above use.
+
+  .site-display      Site/Display        headline   display    100%    0%
+  .site-title-lg     Site/Title/Large    headline   title-lg   112.5%  0%
+  .site-title-md     Site/Title/Medium   headline   title-md   112.5%  0%
+  .site-title-sm     Site/Title/Small    headline   title-sm   112.5%  1%
+  .site-subhead      Site/Subhead        headline   body-md    125%    2%
+  .site-body-lg      Site/Body/Large     text       body-lg    162.5%  2%
+  .site-body-md      Site/Body/Medium    text       body-md    162.5%  2%
+  .site-body-sm      Site/Body/Small     text       body-sm    162.5%  2%
+  .site-label        Site/Label/Mono     mono       label      162.5%  0%
+  .site-label-caps   Site/Label/Caps     overline   label      112.5%  12%
+  .site-micro        Site/Micro          mono       micro      162.5%  0%
+  .site-quote-lg     Site/Quote/Large    quote      (9xl, 72)  112.5%  -3%
+  .site-quote-sm     Site/Quote/Small    quote      title-md   112.5%  -3%
+
+The quote has two because two are in use: the testimonial that stands alone,
+and the smaller one set inside a page.
+
+Wrapping is part of the style, as it is in the file (each Figma text style
+carries the same setting): headlines, the subhead and quotes balance their
+lines; everything else wraps pretty, which only tidies the last line.
+*/
+.site-display,
+.site-title-lg,
+.site-title-md,
+.site-title-sm,
+.site-subhead {
+  font-family: var(--font-headline);
+  font-weight: var(--weight-regular);
+  line-height: var(--headline-leading);
+  letter-spacing: var(--headline-tracking-display);
+  color: var(--content-primary);
+  text-wrap: balance;
+}
+.site-display  {font-size: var(--site-display); line-height: 1;}
+.site-title-lg {font-size: var(--site-title-lg);}
+.site-title-md {font-size: var(--site-title-md);}
+.site-title-sm {font-size: var(--site-title-sm); letter-spacing: var(--headline-tracking-large);}
+.site-subhead  {font-size: var(--site-body-md); line-height: 1.25; letter-spacing: var(--headline-tracking);}
+
+.site-body-lg,
+.site-body-md,
+.site-body-sm {
+  font-family: var(--font-text);
+  font-weight: var(--weight-regular);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+  text-wrap: pretty;
+}
+.site-body-lg {font-size: var(--site-body-lg);}
+.site-body-md {font-size: var(--site-body-md);}
+.site-body-sm {font-size: var(--site-body-sm);}
+
+.site-label,
+.site-micro {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  line-height: var(--mono-leading);
+  letter-spacing: var(--mono-tracking);
+  color: var(--content-primary);
+  text-wrap: pretty;
+}
+.site-label {font-size: var(--site-label);}
+.site-micro {font-size: var(--site-micro);}
+
+.site-label-caps {
+  font-family: var(--font-overline);
+  font-weight: var(--weight-bold);
+  font-size: var(--site-label);
+  line-height: var(--overline-leading);
+  letter-spacing: var(--overline-tracking);
+  text-transform: uppercase;
+  color: var(--content-primary);
+  text-wrap: pretty;
+}
+
+.site-quote-lg,
+.site-quote-sm {
+  font-family: var(--font-quote);
+  font-weight: var(--weight-regular);
+  line-height: var(--quote-leading);
+  letter-spacing: var(--quote-tracking);
+  hanging-punctuation: var(--quote-hanging);
+  text-wrap: balance;
+}
+/* The file sets the large quote straight on the 72 step, a size the working
+   set has no name for: between display (96) and title-lg (48). */
+.site-quote-lg {font-size: var(--text-9xl);}
+.site-quote-sm {font-size: var(--site-title-md);}

@@ -56,6 +56,54 @@ const TYPE_ROLES = [
   },
 ] as const;
 
+/*
+ * The working set: nine sizes, and the thirteen styles built on them. This is
+ * the same list, in the same order, as the "Type · Working set" frame in
+ * the Figma file. `size` is the alias the style takes its size from; `step`
+ * is the ramp step that alias points at today.
+ */
+const WORKING_SIZES = [
+  { name: "display", step: "10xl", px: "96 / 70 / 44" },
+  { name: "title-lg", step: "7xl", px: "48 / 40 / 32" },
+  { name: "title-md", step: "6xl", px: "42 / 35 / 28" },
+  { name: "title-sm", step: "4xl", px: "32 / 27 / 22" },
+  { name: "body-lg", step: "2xl", px: "24 / 21 / 18" },
+  { name: "body-md", step: "xl", px: "21 / 18 / 16" },
+  { name: "body-sm", step: "lg", px: "18 / 16 / 14" },
+  { name: "label", step: "xs", px: "12 / 11 / 10" },
+  { name: "micro", step: "2xs", px: "10 / 9 / 8" },
+] as const;
+
+const BODY_SAMPLE =
+  "Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe.";
+
+/** Headlines, the subhead and quotes balance their lines; the rest wrap pretty. */
+const BALANCED = new Set<string>([
+  "site-display",
+  "site-title-lg",
+  "site-title-md",
+  "site-title-sm",
+  "site-subhead",
+  "site-quote-lg",
+  "site-quote-sm",
+]);
+
+const WORKING_STYLES = [
+  { className: "site-display", figma: "Site/Display", size: "display", use: "The one big line on a page.", sample: "Making brands that look the part" },
+  { className: "site-title-lg", figma: "Site/Title/Large", size: "title-lg", use: "Section statements, stat figures.", sample: "Bringing an owner/builder mindset to in-house teams" },
+  { className: "site-title-md", figma: "Site/Title/Medium", size: "title-md", use: "Section and page titles.", sample: "Select work" },
+  { className: "site-title-sm", figma: "Site/Title/Small", size: "title-sm", use: "Names, card titles, small headings.", sample: "Linda Eliasen" },
+  { className: "site-subhead", figma: "Site/Subhead", size: "body-md", use: "Short lead-ins beside a title.", sample: "Brand identity for a new studio in Brooklyn, NY built around inclusivity and approachable strength training" },
+  { className: "site-body-lg", figma: "Site/Body/Large", size: "body-lg", use: "Opening paragraphs.", sample: BODY_SAMPLE },
+  { className: "site-body-md", figma: "Site/Body/Medium", size: "body-md", use: "Running copy.", sample: BODY_SAMPLE },
+  { className: "site-body-sm", figma: "Site/Body/Small", size: "body-sm", use: "Supporting copy, descriptions.", sample: BODY_SAMPLE },
+  { className: "site-label", figma: "Site/Label/Mono", size: "label", use: "Tags, metadata, captions, nav.", sample: "2025 · Web · Brand · Art direction" },
+  { className: "site-label-caps", figma: "Site/Label/Caps", size: "label", use: "Overlines and section labels.", sample: "Case study" },
+  { className: "site-micro", figma: "Site/Micro", size: "micro", use: "The smallest credit lines.", sample: "Former VP of Design, Help Scout" },
+  { className: "site-quote-lg", figma: "Site/Quote/Large", size: "9xl", use: "The testimonial that stands alone.", sample: "“Having Matt on your team truly is a superpower.”" },
+  { className: "site-quote-sm", figma: "Site/Quote/Small", size: "title-md", use: "A quote inside a page or a collage.", sample: "“We often record our meetings to share out for attendees who are unable to attend.”" },
+] as const;
+
 const BUTTON_SIZES = ["sm", "md", "lg", "xl", "2xl"] as const;
 
 /* The semantic tokens from theme.css, grouped as they are defined. */
@@ -88,6 +136,82 @@ export default function StyleGuidePage() {
             collection, so resize the window to see each step move.
           </p>
           <div className="spacer-l"></div>
+
+          {/* ---------------- Working set ---------------- */}
+          <section style={{ marginBottom: "var(--space-xl)" }}>
+            <div className="site-label-caps">Working set</div>
+            <div className="spacer-xs"></div>
+            <p className="site-body-sm" style={{ maxWidth: "60ch", color: "var(--content-muted)" }}>
+              Nine sizes carry the type. Each is an alias onto one step of the ramp, and each style
+              below takes its size from one of them, so there is a size to reach for when you need
+              the number and a style when you need the thing it is for. Re-point an alias in{" "}
+              <code>typography.css</code> and every style on it follows.
+            </p>
+            <div className="spacer-m"></div>
+
+            <div className="site-label" style={{ color: "var(--content-muted)" }}>
+              Sizes &middot; alias &rarr; step &middot; desktop / tablet / mobile
+            </div>
+            <div className="spacer-xs"></div>
+            {WORKING_SIZES.map((size) => (
+              <div
+                key={size.name}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "12rem 8rem 10rem 1fr",
+                  gap: "var(--space-xs)",
+                  alignItems: "baseline",
+                  padding: "var(--space-xs) 0",
+                  borderTop: "1px solid var(--border-subtle)",
+                }}
+              >
+                <div className="site-label">--site-{size.name}</div>
+                <div className="site-label" style={{ color: "var(--content-muted)" }}>--text-{size.step}</div>
+                <div className="site-label">{size.px}</div>
+                <div className="headline" style={{ fontSize: `var(--site-${size.name})`, lineHeight: 1 }}>
+                  Aa
+                </div>
+              </div>
+            ))}
+            <div className="spacer-l"></div>
+
+            <div className="site-label" style={{ color: "var(--content-muted)" }}>
+              Styles &middot; class &middot; Figma style &middot; built on &middot; wrap
+            </div>
+            <div className="spacer-xs"></div>
+            {WORKING_STYLES.map((style) => (
+              <div
+                key={style.className}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 3fr)",
+                  gap: "var(--space-s)",
+                  alignItems: "start",
+                  padding: "var(--space-s) 0",
+                  borderTop: "1px solid var(--border-subtle)",
+                }}
+              >
+                <div>
+                  <div className="site-label">.{style.className}</div>
+                  <div className="site-label" style={{ color: "var(--content-muted)" }}>{style.figma}</div>
+                  <div className="site-label" style={{ color: "var(--content-muted)" }}>
+                    {/* The large quote sits on a ramp step, not a named size. */}
+                    {style.size === "9xl" ? "--text-9xl" : `--site-${style.size}`}
+                  </div>
+                  <div className="site-label" style={{ color: "var(--content-muted)" }}>
+                    wrap: {BALANCED.has(style.className) ? "balance" : "pretty"}
+                  </div>
+                  <div className="site-label" style={{ color: "var(--content-muted)" }}>{style.use}</div>
+                </div>
+                <div className={style.className} style={{ margin: 0 }}>{style.sample}</div>
+              </div>
+            ))}
+            <div className="spacer-m"></div>
+            <p className="site-label" style={{ color: "var(--content-muted)", maxWidth: "70ch" }}>
+              Outside the set: 16 (buttons, default text, mono) and 14 (most tags and metadata).
+              Nothing has been moved off them yet. The full ramp follows, for one-offs.
+            </p>
+          </section>
 
           {TYPE_ROLES.map((role) => (
             <section key={role.name} style={{ marginBottom: "var(--space-xl)" }}>
@@ -281,16 +405,44 @@ export default function StyleGuidePage() {
       </TextRow>
 
       <FeatureRow
-        heading="The latest"
-        images={[
-          { src: "/images/HelpScout-PrimaryVisual.webp" },
-          { src: "/images/ITW-Intro-07.webp" },
-          { src: "/images/hs-atg-brandboard.webp" },
-          { src: "/images/HelpScout-DelightLabs-Lobster.webp" },
+        layout="large-right"
+        items={[
+          {
+            leadIn: "Celebrating home",
+            statement: "with a new ecomm business selling physical goods",
+            image: { src: "/images/ITW-Intro-07.webp" },
+          },
+          {
+            leadIn: "Humanizing AI customer support",
+            statement: "on Help Scout’s marketing site (and beyond)",
+            image: { src: "/images/HelpScout-PrimaryVisual.webp" },
+          },
         ]}
-        tags={["Branding", "Design"]}
-        body="A staggered row of four tiles sharing a baseline, with the details band repeating the same four columns underneath."
-        action={{ label: "View", href: "/work" }}
+      />
+      <FeatureRow
+        layout="large-left"
+        items={[
+          {
+            leadIn: "Building delight",
+            statement: "into every corner of a support product",
+            image: { src: "/images/HelpScout-DelightLabs-Lobster.webp" },
+          },
+          {
+            leadIn: "A brand board",
+            statement: "that the whole team can build from",
+            image: { src: "/images/hs-atg-brandboard.webp" },
+          },
+        ]}
+      />
+      <FeatureRow
+        layout="full"
+        items={[
+          {
+            leadIn: "One piece",
+            statement: "across the whole container, three to one",
+            image: { src: "/images/HelpScout-PrimaryVisual.webp" },
+          },
+        ]}
       />
 
       <div className="style-guide">

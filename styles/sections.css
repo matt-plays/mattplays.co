@@ -2,7 +2,7 @@
 ================================================================================
 Sections — the repeating rows the 2026 pages are assembled from
 ================================================================================
-Two components so far: FeatureRow (2650:1745) and TextRow (2812:10099). Both
+Two components so far: FeatureRow (3021:6997) and TextRow (2812:10099). Both
 are page-width rows that stack with a fixed rhythm below the hero.
 
 Measurements are the Figma variables, which already match the ramp in
@@ -27,93 +27,97 @@ modes working and leaves the palette swap as a change in theme.css alone.
 
 /*
 ================
-Feature row
+Feature row  (3021:6997)
 ================
+One or two pieces of work, each a two-tone line over an image, set on the
+24-column grid. The layout says which columns each takes and what shape its
+image is; a two-up centres the smaller piece against the larger.
+
+  large-right   9 columns (3:2), then the last 12 (4:5)
+  large-left    the first 11 (4:5), then the last 10 (3:2)
+  full          all 24 (3:1)
 */
-.feature-row__heading {
-  margin: 0 0 var(--space-m);
-}
-
-/*
- * The stagger. Every tile shares the row's baseline and differs in height, so
- * they are bottom-anchored and carry their own ratio. Figma draws 312 / 624 /
- * 468 / 468 at 468 wide; as ratios the skyline holds at any container width.
- */
-.feature-row__images {
+.feature-row__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-xs);
-  align-items: end;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--space-xs);
+  align-items: center;
 }
 
-.feature-row__tile {
-  aspect-ratio: var(--tile-ratio, 1);
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  border: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feature-item__headline {
+  margin: 0;
+  color: var(--foreground-muted-large);
+  transition: color 200ms ease;
+}
+
+.feature-item__lead-in {
+  color: var(--foreground-primary);
+}
+
+.feature-item__image {
+  aspect-ratio: var(--feature-ratio, 3 / 2);
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-sunken);
+  background-color: var(--surface-subtle);
 }
 
-.feature-row__tile:nth-child(1) { --tile-ratio: 3 / 2; }
-.feature-row__tile:nth-child(2) { --tile-ratio: 3 / 4; }
-.feature-row__tile:nth-child(3) { --tile-ratio: 1; }
-.feature-row__tile:nth-child(4) { --tile-ratio: 1; }
-
-.feature-row__tile img {
+.feature-item__image img {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
 }
 
-/* The details band repeats the images' 4 columns, so each piece lines up with
-   the tile above it. */
-.feature-row__details {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-xs);
-  align-items: start;
-  margin-top: var(--space-m);
+/* The statement comes up to full strength when the piece is pointed at. */
+a.feature-item:hover .feature-item__headline,
+a.feature-item:focus-visible .feature-item__headline {
+  color: var(--foreground-primary);
 }
 
-.feature-row__tags {
-  grid-column: 1 / span 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.feature-row--large-right .feature-item:nth-child(1) {
+  grid-column: 1 / span 9;
+}
+.feature-row--large-right .feature-item:nth-child(2) {
+  grid-column: 13 / span 12;
+  --feature-ratio: 4 / 5;
 }
 
-.feature-row__body {
-  grid-column: 3;
-  margin: 0;
-  color: var(--content-primary);
+.feature-row--large-left .feature-item:nth-child(1) {
+  grid-column: 1 / span 11;
+  --feature-ratio: 4 / 5;
+}
+.feature-row--large-left .feature-item:nth-child(2) {
+  grid-column: 15 / span 10;
 }
 
-.feature-row__action {
-  grid-column: 4;
-  display: flex;
-  justify-content: flex-end;
+.feature-row--full .feature-item {
+  grid-column: 1 / -1;
+  --feature-ratio: 3 / 1;
 }
 
-@media screen and (max-width: 991px) {
-  /* Two columns keeps the stagger legible; four at tablet width shrinks the
-     tiles past the point where the height difference reads. */
-  .feature-row__images {
-    grid-template-columns: repeat(2, 1fr);
+@media screen and (max-width: 767px) {
+  /* One piece per line, in reading order, at the width of the page. A 3:1 on
+     a phone is a sliver, so the full-width image takes the standard shape. */
+  .feature-row__grid {
+    row-gap: var(--space-xl);
   }
-  .feature-row__details {
-    grid-template-columns: 1fr;
+  .feature-row .feature-item:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .feature-row--full .feature-item {
+    --feature-ratio: 3 / 2;
+  }
+  .feature-item {
     gap: var(--space-s);
-  }
-  .feature-row__tags,
-  .feature-row__body,
-  .feature-row__action {
-    grid-column: 1;
-  }
-  .feature-row__action {
-    justify-content: flex-start;
   }
 }
 
@@ -656,218 +660,99 @@ html[data-comp-bg] [data-comp-surface] {
 
 /*
 ================================================================================
-Case study hero (2836:12738)
+Case study hero (2923:7073)
 ================================================================================
-One screen of the project's brand colour with three images in a row through
-the middle of it: the primary thumbnail at fourteen of the twenty-four
-columns, flanked by two at ten columns each. The row comes to more than the
-page is wide, so the flanking pair runs off both edges and the section clips
-it -- that crop is the composition.
+A band of the project's brand colour, read top to bottom: the title and
+summary, then three images standing on one baseline -- the primary thumbnail
+at sixteen of the twenty-four columns, flanked by two at ten columns each, the
+left 16:9 and the right 4:3. The row comes to more than the page is wide, so
+the flanking pair runs off both edges and the section clips it -- that crop is
+the composition.
 
-Scrolling opens the middle one out to fill the viewport while the other two
+The band is as tall as its contents. Its spacing is the file's, step for
+step: 128 between the nav and the title and between the title and the images,
+80 between the images, 208 under them.
+
+Scrolling opens the middle image out to fill the viewport while the other two
 hold their size and are pushed aside. None of that is arithmetic: the row is a
 centred flex row, so the two beside the middle move out by exactly half of
-what it gains, keeping the gap, because that is what a flex row does.
-
-The opening is a scroll-driven animation, so it costs no JavaScript and no
-scroll handler. Everything about it lives in the @supports block below: the
+what it gains, keeping the gap, because that is what a flex row does -- and
+because the row is bottom-aligned, they stay standing on the middle image's
+bottom edge as it drops. The
+opening is a scroll-driven animation, so it costs no JavaScript and no scroll
+handler. Everything about it lives in the @supports block further down: the
 rules above it describe the still composition, which is what a browser without
 scroll-driven animations -- or a visitor who asked for less motion -- gets.
+
+Under the band the page's own surface shows for another 208 before the first
+block: the file's section-padding-open, here as a margin so the colour ends
+where the band does.
 ================================================================================
 */
 .cs-hero {
   /*
-   * The row is 10 + 14 + 10 of the twenty-four columns, with a gap between
-   * each pair. Solving n columns, where a column is (W - 23g) / 24, gives
-   * (nW - (24 - n)g) / 24 -- 790 and 1114 against the file's 1920 container
-   * and its 16 gutter, which is what it draws. Stated as the formula rather
-   * than as percentages so the grid stays legible.
+   * n of the twenty-four columns, where a column is (W - 23g) / 24, comes to
+   * (nW - (24 - n)g) / 24: 1061 and 657 against the file's 1600 container and
+   * its 16 gutter, which is what it draws. Stated as the formula rather than
+   * as percentages so the grid stays legible.
    */
   --cs-hero-gutter: 16px;
-  --cs-hero-gap: var(--space-l);
-  --cs-hero-main-basis: calc(
-    (14 * var(--container-width) - 10 * var(--cs-hero-gutter)) / 24
-  );
+  --cs-hero-main-basis: calc((16 * var(--container-width) - 8 * var(--cs-hero-gutter)) / 24);
 
   /*
-   * One line of the overline / tag row, which is what sits between the top of
-   * the pin and the row of images. Only an approximation of the rendered row,
-   * and only used to keep the two apart -- see the cap below.
+   * Sixteen columns is a width, and on a short, wide screen sixteen-by-nine
+   * of it can be taller than the screen. The height is capped at most of a
+   * screen and the width follows from it, so the image can always be seen
+   * whole before it opens.
    */
-  --cs-hero-row: 2.5rem;
-
-  /*
-   * And one line of the title, which is what sits between the row of images
-   * and the bottom of the pin. Same kind of approximation as above: the title
-   * is set at --text-12xl on a display leading of 1, so a line of it is that
-   * tall, and the summary beside it is shorter.
-   */
-  --cs-hero-lede: var(--text-12xl);
-
-  /*
-   * What the rows above and below cost. The row of images is centred on the
-   * pin, so whichever of the two is taller is what it has to clear on BOTH
-   * sides -- and they are not the same: the overline is one small line under
-   * a 208px top padding, while the title is a line of 12xl under a much
-   * smaller bottom one. Reserving only the top is what left the title 16px
-   * of air at 1920x1080, where the cap bites and the title is at its
-   * largest.
-   */
-  --cs-hero-reserve: max(
-    var(--space-2xl) + var(--cs-hero-row),
-    var(--space-l) + var(--cs-hero-lede)
-  );
-
-  /*
-   * Fourteen columns is a width, and on a short screen a width is not the
-   * whole story: the room the row has is twice the distance from the centre
-   * of the screen to whichever of those two reserves is larger. Past about
-   * 790px of viewport height at desktop widths, fourteen columns is taller
-   * than that and the images would run into a row. So the height is the
-   * smaller of the two, and --space-s is the clearance that survives: a
-   * laptop at 1440x830 gets a slightly smaller row rather than a broken
-   * composition, and the opening is unchanged either way.
-   *
-   * The max() is a floor for the pathological case -- a landscape phone, where
-   * the reserve is taller than the whole screen and the subtraction goes
-   * negative, which would make the height invalid rather than small. It is
-   * deliberately low: anything higher starts winning on screens that are
-   * merely short rather than impossible, and then it is the floor, not the
-   * geometry, that puts the images under a row.
-   */
-  --cs-hero-main-height: min(
-    var(--cs-hero-main-basis) * 9 / 16,
-    max(
-      12svh * 9 / 16,
-      (100svh - 2 * (var(--cs-hero-reserve) + var(--space-s)))
-    )
-  );
+  --cs-hero-main-height: min(var(--cs-hero-main-basis) * 9 / 16, 80svh);
   --cs-hero-main-width: calc(var(--cs-hero-main-height) * 16 / 9);
 
   /*
-   * Ten columns against the middle's fourteen. Stated as the ratio rather
-   * than as its own column formula because the two have to shrink together
-   * when the cap above bites: 0.709 is what ten-over-fourteen comes to, and
-   * it barely moves with the gutter (0.7084 at a 1280 container, 0.7092 at
-   * the file's 1920).
+   * Ten columns against the middle's sixteen. Stated as the ratio rather than
+   * as its own column formula because the two have to shrink together when
+   * the cap above bites: 657 over 1061. Both of the pair are this wide; the
+   * left is 16:9 of it and the right 4:3.
    */
-  --cs-hero-side-height: calc(var(--cs-hero-main-height) * 0.709);
-  --cs-hero-side-width: calc(var(--cs-hero-side-height) * 16 / 9);
+  --cs-hero-side-width: calc(var(--cs-hero-main-width) * 0.62);
 
-  /* 468 of the file's 1920: the column the tags and the summary share. */
-  --cs-hero-aside: 24.375%;
+  /* Six columns, 388 of the file's 1600: the summary's column. */
+  --cs-hero-aside: 24.25%;
+
+  /*
+   * The nav is lifted out of the flow on this route (see the route-scoped
+   * style on the case study page), so the band starts at the top of the
+   * screen and the nav floats over it. This padding is what puts the title
+   * the file's 128 (--space-xl) below it.
+   *
+   * The nav's height is not a token -- it is fluid, 116 on a phone, 158 on a
+   * laptop, 176 at the widest -- so it cannot be added to --space-xl
+   * directly. These two steps come to 192 / 288 / 288 at those widths, which
+   * leaves 76 / 130 / 112 under the nav against --space-xl's 85 / 128 / 128:
+   * close at every width, and still steps from the ramp rather than a
+   * constant that would drift out of step with it.
+   */
+  padding-top: calc(var(--space-2xl) + var(--space-l));
+  padding-bottom: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
 
   /*
    * What crops the flanking pair. `clip` rather than `hidden` on purpose:
-   * hidden would make this a scroll container, and the pin inside it sticks
+   * hidden would make this a scroll container, and the row inside it sticks
    * to the viewport, not to this.
    */
   overflow: clip;
 }
 
-/* Carries the filter definition only; it draws nothing itself. */
-.cs-hero__filter {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.cs-hero__stage {
-  /* One screen when it cannot animate. The @supports block makes room for the
-     scrub. */
-  height: 100svh;
-}
-
-.cs-hero__pin {
-  position: sticky;
-  top: 0;
-  /* Exactly one screen, not a minimum: the middle image grows to 100% of this
-     box, so if the pin could outgrow the viewport the finished image would
-     too, and the bottom of it would never be on screen. */
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  /*
-   * The nav is lifted out of the flow on this route (see the route-scoped
-   * style on the case study page), so the section starts at the top of the
-   * screen and the nav floats over it. This padding is what keeps the top row
-   * clear of it.
-   *
-   * --space-2xl rather than a measured nav height: the nav is fluid, from
-   * about 158px wide-screen down to 116 on a phone, and this step is larger
-   * than it at every width (208 down to 139) while still being a value from
-   * the ramp rather than a constant that would quietly drift out of step.
-   */
-  padding-top: var(--space-2xl);
-  padding-bottom: var(--space-l);
-}
-
-.cs-hero__frame {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-l);
-}
-
 /*
 ----------------
-Top row
-----------------
-*/
-.cs-hero__meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-m);
-}
-
-.cs-hero__tagrow {
-  flex: 0 1 var(--cs-hero-aside);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.cs-hero__rule {
-  flex: 1;
-  height: 1px;
-  background-color: currentColor;
-  opacity: 0.2;
-}
-
-.cs-hero__tags {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Slate/200 at 8% in the file; stated against the surface's own ink so it
-   holds on a dark brand colour as well as a light one. */
-.cs-hero__tag {
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background-color: color-mix(
-    in srgb,
-    var(--ink-on-brand, var(--content-primary)) 8%,
-    transparent
-  );
-  white-space: nowrap;
-}
-
-/*
-----------------
-Bottom row
+Title row
 ----------------
 */
 .cs-hero__lede {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-xs);
+  gap: var(--space-l);
 }
 
 .cs-hero__title {
@@ -877,37 +762,38 @@ Bottom row
   text-wrap: balance;
 }
 
+/* Subheadline/2xl: the text face at 2xl, on a 125% leading. */
 .cs-hero__summary {
   flex: 0 0 var(--cs-hero-aside);
   margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 /*
 ----------------
 The row
 ----------------
-Laid over the pin rather than placed between the rows above, so the middle one
-can open to the full screen without moving any of the text around it.
-
-Centred, and allowed to overflow: at rest the three come to more than the pin
-is wide, so the flanking pair hangs off both edges and .cs-hero clips it. That
-same centring is what moves them aside later -- a centred row splits its
-overflow evenly, so every pixel the middle gains pushes each of them out by
-half of it, and the gap between them never changes.
+Centred, and allowed to overflow: the three come to more than the band is
+wide, and a centred row splits its overflow evenly, so the flanking pair hangs
+off both edges by the same amount and .cs-hero clips it.
 */
+.cs-hero__stage {
+  margin-top: var(--space-xl);
+}
+
 .cs-hero__row {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   display: flex;
-  align-items: center;
+  /* All three stand on the row's bottom edge. */
+  align-items: flex-end;
   justify-content: center;
-  gap: var(--cs-hero-gap);
+  gap: var(--space-l);
+  height: var(--cs-hero-main-height);
 }
 
 .cs-hero__shot {
-  margin: 0;
   flex: none;
+  margin: 0;
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
@@ -919,63 +805,96 @@ half of it, and the gap between them never changes.
   object-fit: cover;
 }
 
-.cs-hero__shot--side {
-  width: var(--cs-hero-side-width);
-  height: var(--cs-hero-side-height);
-}
-
 .cs-hero__shot--main {
   width: var(--cs-hero-main-width);
   height: var(--cs-hero-main-height);
+}
+
+.cs-hero__shot--side {
+  width: var(--cs-hero-side-width);
+  aspect-ratio: 16 / 9;
+}
+
+.cs-hero__shot--tall {
+  aspect-ratio: 4 / 3;
 }
 
 /*
 ----------------
 Opening
 ----------------
-The stage gets a second screen of height, the pin sticks for exactly that
-distance, and the middle image is animated across it. The other two need no
-animation at all -- the flex row moves them.
+OPENING STORYBOARD (by scroll, not by time)
 
-The `contain` range is the window where the stage covers the viewport entirely
--- from its top edge meeting the top of the screen to its bottom edge meeting
-the bottom. For a two-screen stage that is exactly the distance the sticky pin
-holds, which makes it the right clock to animate against.
+  before    the hero scrolls like any page; the text leaves upward
+  stick     the row of images reaches --cs-hero-stick from the top of the
+            screen -- the height at which it is centred -- and stops
+  0-75%     the middle image grows from its resting size to the whole screen;
+            the row grows with it and rises to the top, so the image stays
+            centred; the pair beside it are pushed off the sides, still
+            standing on its bottom edge
+  75-100%   it rests, full screen
+  after     the page moves on, into the margin below
+
+The row sticks inside the stage, and the stage is as tall as it takes to hold
+it for one screen of scrolling: that distance comes to --cs-hero-stick plus
+the stage's height less a screen, hence 200svh less the stick. All of that
+height is the band's colour, under the image until the image covers it, so it
+stands in for the band's bottom padding, which is dropped here -- once the
+image has filled the screen there should be nothing of the band left below.
+
+The clock is the stage's own view timeline. Its `contain` range runs from the
+stage's top reaching the top of the screen to its bottom reaching the bottom;
+the inset moves the first of those down to the stick point, so the animation
+starts on the frame the row stops.
+
+On a very tall screen the centred position would be lower than where the row
+already sits, and a sticky row would start out pushed down and half open. So
+the stick point is never more than --space-2xl, which the row is always below
+at rest (the band's top padding alone is more); there the image stops a little above centre and opens downward more
+than up.
 */
-@keyframes cs-hero-open {
-  from {
-    width: var(--cs-hero-main-width);
-    height: var(--cs-hero-main-height);
-    border-radius: var(--radius-sm);
+@keyframes cs-hero-row-open {
+  to {
+    top: 0;
+    height: 100svh;
   }
+}
+
+@keyframes cs-hero-open {
   to {
     width: 100%;
-    height: 100%;
+    height: 100svh;
     border-radius: 0;
   }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .cs-hero {
+      --cs-hero-stick: min((100svh - var(--cs-hero-main-height)) / 2, var(--space-2xl));
+      padding-bottom: 0;
+    }
+
     .cs-hero__stage {
+      height: calc(200svh - var(--cs-hero-stick));
       view-timeline-name: --cs-hero;
       view-timeline-axis: block;
-      /* one screen pinned + one screen of scrub */
-      height: 200vh;
-      height: 200svh;
+      view-timeline-inset: var(--cs-hero-stick) 0px;
+    }
+
+    .cs-hero__row {
+      position: sticky;
+      top: var(--cs-hero-stick);
+      animation: cs-hero-row-open linear both;
+      animation-timeline: --cs-hero;
+      /* Finished at three quarters of the hold, so the image is seen filling
+         the screen and rests there before the page moves on. */
+      animation-range: contain 0% contain 75%;
     }
 
     .cs-hero__shot--main {
       animation: cs-hero-open linear both;
       animation-timeline: --cs-hero;
-      /*
-       * Finished at three quarters of the pin rather than all of it. Running
-       * it to 100% means the image lands full-bleed on the very frame the
-       * hero starts to leave, so it is never actually seen filling the
-       * screen. Ending early leaves the last quarter of the pin holding it
-       * there -- the image fills the viewport, rests, and only then does the
-       * page move on.
-       */
       animation-range: contain 0% contain 75%;
     }
   }
@@ -987,68 +906,14 @@ Stacked
 ----------------
 */
 @media screen and (max-width: 991px) {
-  .cs-hero__meta,
   .cs-hero__lede {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-s);
   }
 
-  .cs-hero__tagrow,
   .cs-hero__summary {
     flex: 0 0 auto;
-  }
-
-  /* The top row is two lines once it stacks, so the cap has more to reserve. */
-  .cs-hero {
-    --cs-hero-row: 5.5rem;
-  }
-}
-
-/*
-----------------
-Too short to choreograph
-----------------
-A landscape phone is about 390px tall, of which the nav takes 135 and the
-title and summary take most of the rest: the two rows alone are more than the
-screen, so there is nothing to centre a row of images in and no screen left to
-hold one still. Rather than compress the composition until it breaks, the hero
-stops being one -- the pin is released, the middle image drops back into the
-flow between the rows it was centred over, and the section is an ordinary
-stack that the page scrolls past. Everything the hero says is still said.
-*/
-@media screen and (max-height: 560px) {
-  .cs-hero__stage {
-    height: auto;
-    view-timeline-name: none;
-  }
-
-  .cs-hero__pin {
-    position: static;
-    height: auto;
-    padding-bottom: var(--space-xl);
-  }
-
-  .cs-hero__frame {
-    display: block;
-  }
-
-  .cs-hero__row {
-    position: static;
-    display: block;
-    margin: var(--space-m) 0;
-  }
-
-  .cs-hero__shot--main {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    animation: none;
-  }
-
-  /* Nothing to flank once the row is a stack. */
-  .cs-hero__shot--side {
-    display: none;
   }
 }
 
@@ -1056,29 +921,15 @@ stack that the page scrolls past. Everything the hero says is still said.
 ----------------
 Phone
 ----------------
+Sixteen of twenty-four columns is small on a phone, and the pair beside it
+would be entirely off the screen -- two image downloads to render nothing. So
+the middle image takes the container's full width and the pair goes.
 */
 @media screen and (max-width: 767px) {
-  /*
-   * Fourteen of twenty-four columns is a postage stamp on a phone -- about
-   * 190px against a 375 viewport. The proportion is a desktop idea, so below
-   * this the middle image is simply most of the screen and still opens the
-   * same way.
-   *
-   * vw rather than a percentage, because the height is derived from this
-   * value: a percentage height resolves against the pin's HEIGHT, not its
-   * width, so `80%` would quietly make it 45% of a screen tall instead of
-   * sixteen-by-nine. A viewport unit resolves the same way in both axes,
-   * which is what the derivation assumes.
-   */
   .cs-hero {
-    --cs-hero-main-basis: 80vw;
+    --cs-hero-main-basis: var(--container-width);
   }
 
-  /*
-   * And the pair beside it goes. At this width the row is more than twice the
-   * screen, so both of them are entirely outside it -- they would cost two
-   * image downloads on a phone to render nothing at all.
-   */
   .cs-hero__shot--side {
     display: none;
   }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Button from "@/components/Button";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 export interface FooterProps {
@@ -47,7 +48,7 @@ const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscriptions";
 
 function TextLink({ link }: { link: NavLinkItem }) {
   const href = link.href ?? "#";
-  const className = `text-link size-xs${link.comingSoon ? " disabled" : ""}`;
+  const className = `site-label footer__link${link.comingSoon ? " disabled" : ""}`;
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={className}>
@@ -63,6 +64,21 @@ function TextLink({ link }: { link: NavLinkItem }) {
     >
       {link.label}
     </a>
+  );
+}
+
+function LinkList({ title, links }: { title: string; links: NavLinkItem[] }) {
+  return (
+    <div className="footer__list">
+      <h2 className="site-label-caps footer__list-title">{title}</h2>
+      <ul>
+        {links.map((link) => (
+          <li key={link.label}>
+            <TextLink link={link} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -86,51 +102,49 @@ export default function Footer({ footerLinks, socials }: FooterProps) {
     (s) => !connectLabels.has((s.label ?? "").toLowerCase()),
   );
 
+  /*
+   * Footer/Default (2509:9493). Top to bottom on the container: the mark; the
+   * site's sections set large beside the newsletter; a hairline; three lists
+   * of small links beside the sign-off.
+   *
+   * The root keeps the `footer` class: styles/theme.css hangs the footer's
+   * own ink and button tints on it.
+   */
   return (
-    <div className="section-padding footer">
-      <div className="container-width w-container">
-        <div className="spacer-l"></div>
-        <div className="div-block-17">
-          <Link href="/" className="footer-logo-link w-inline-block">
-            {/* Webflow parity: animated gif logo, plain img */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/Portfolio-Logo.gif" loading="lazy" decoding="async" alt="Matt Plays home" />
-          </Link>
-        </div>
-        <div className="spacer-l"></div>
-        {/* The w-node-* ids below are load-bearing: the ported Webflow CSS
-            assigns grid-area placement by these ids. */}
-        <div className="grid-globalgrid">
-          <div
-            id="w-node-_56276552-c4f7-4a54-b549-c58d87e310f9-9fe1e305"
-            className="footer-navlinks-container"
-          >
+    <footer className="footer">
+      <div className="container-width w-container footer__container">
+        <Link href="/" className="footer__mark">
+          {/* The mark, turning. A plain img: it is an animated gif. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/Portfolio-Logo.gif" loading="lazy" decoding="async" alt="Matt Plays home" />
+        </Link>
+
+        <div className="footer__lead">
+          <nav className="footer__nav" aria-label="Footer">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href ?? "#"}
-                className={`headline size-3xl footer-navlinks${link.comingSoon ? " disabled" : ""}`}
+                className={`site-title-md footer__nav-link${link.comingSoon ? " disabled" : ""}`}
               >
                 {link.label}
               </Link>
             ))}
-          </div>
-          <div
-            id="w-node-_2d1134b2-e342-3e1d-be34-df3b8e35b2c5-8e35b2c5"
-            className="form-block-2 w-form"
-          >
-            <div className="text-block-2 size-xs">
+          </nav>
+
+          <div className="footer__newsletter">
+            <label className="site-label" htmlFor="email_address">
               Stay up to date with my new monthly newsletter, &ldquo;One Cool Thing&rdquo;
-            </div>
+            </label>
             <form
               id="email-form"
               name="email-form"
               action={NEWSLETTER_ACTION}
               method="post"
-              className="form-2"
+              className="footer__form"
             >
               <input
-                className="text-field-2 w-input"
+                className="footer__input"
                 maxLength={256}
                 name="email_address"
                 placeholder="Drop your email address here"
@@ -138,93 +152,44 @@ export default function Footer({ footerLinks, socials }: FooterProps) {
                 id="email_address"
                 required
               />
-              <input
-                type="submit"
-                className="submit-button-2 w-button"
-                value="Subscribe"
-              />
+              <Button type="submit">Subscribe</Button>
             </form>
           </div>
         </div>
-        <div className="spacer-l"></div>
-        <div className="horizontalrule"></div>
-        <div className="spacer-l"></div>
-        <div className="w-layout-grid grid-globalgrid footer">
-          <h6
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e308-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Connect
-          </h6>
-          <h6
-            id="w-node-b7fa874c-f687-02bc-7dad-472d5f0601da-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Explore
-          </h6>
-          <h6
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30a-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Follow
-          </h6>
-          <div
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30f-9fe1e305"
-            className="footer-text-links"
-          >
-            {CONNECT_LINKS.map((link) => (
-              <TextLink key={link.label} link={link} />
-            ))}
+
+        <hr className="footer__rule" />
+
+        <div className="footer__base">
+          <div className="footer__lists">
+            <LinkList title="Connect" links={CONNECT_LINKS} />
+            <LinkList title="Explore" links={EXPLORE_LINKS} />
+            <LinkList
+              title="Follow"
+              links={followLinks.map((social) => ({ label: social.label, href: social.url }))}
+            />
           </div>
-          <div
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e316-9fe1e305"
-            className="footer-text-links"
-          >
-            {followLinks.map((social) => (
-              <TextLink
-                key={social.label}
-                link={{ label: social.label, href: social.url }}
-              />
-            ))}
-          </div>
-          <div
-            id="w-node-_1345a412-1234-b026-6214-27c6c1702874-9fe1e305"
-            className="footer-text-links"
-          >
-            {EXPLORE_LINKS.map((link) => (
-              <TextLink key={link.label} link={link} />
-            ))}
-          </div>
-          <div
-            id="w-node-_620daf10-c57e-3ccf-efae-1325fc245420-9fe1e305"
-            className="footer--tagline--container"
-          >
+
+          <div className="footer__signoff">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-arrow.svg"
               loading="lazy"
               decoding="async"
               alt=""
-              className="footer--tagline--arrow"
+              className="footer__arrow"
             />
-            <h6
-              id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30c-9fe1e305"
-              className="footer-heading size-xs footer--tagline--text overline"
-            >
-              made remotely in new england, usa
-            </h6>
+            <p className="site-label-caps footer__tagline">made remotely in new england, usa</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-logo-new-eng.webp"
               loading="lazy"
               decoding="async"
               alt=""
-              className="footer--tagline--new-eng"
+              className="footer__new-england"
             />
           </div>
         </div>
-        <div className="spacer-l"></div>
       </div>
-    </div>
+    </footer>
   );
 }

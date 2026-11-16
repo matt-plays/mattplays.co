@@ -7,7 +7,7 @@ import ProjectList from "@/components/ProjectList";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
-import { inkOnBrandSurface, inkOnBrandSurfaceValue } from "@/lib/brandSurface";
+import { inkOnBrandSurface } from "@/lib/brandSurface";
 import { allProjectsQuery, projectBySlugQuery, projectSlugsQuery } from "@/sanity/lib/queries";
 
 export async function generateStaticParams() {
@@ -69,10 +69,10 @@ export default async function CaseStudyPage({
   const brandInk = inkOnBrandSurface(color);
   /*
    * The 2026 hero puts three images in a row. The middle one is the project's
-   * primary thumbnail -- the one that opens out to fill the viewport, so it
-   * is requested at a size that holds up full-screen rather than at the old
-   * 1920-wide cap. The other two flank it at ten columns each and are
-   * duotoned, so they never need more than a fraction of that.
+   * primary thumbnail, at sixteen of the twenty-four columns; the other two
+   * flank it at ten columns each, the left cropped 16:9 and the right 4:3
+   * by the hero's own CSS. Both sizes are about twice what the widest
+   * wrapper needs, for dense screens.
    *
    * heroVisual is the fallback for a project with no thumbnail set, in which
    * case it is the middle one and there is nothing to its left: the hero
@@ -102,9 +102,8 @@ export default async function CaseStudyPage({
         colour, with no background of its own.
 
         Two things make that work, and both are route-scoped because the nav
-        is global chrome. It is taken out of the flow, so the hero starts at
-        the top of the screen instead of below the nav and its image can open
-        to a genuinely full viewport. And `top` is deliberately left alone:
+        is global chrome. It is taken out of the flow, so the hero's colour
+        starts at the top of the screen instead of below the nav. And `top` is deliberately left alone:
         an absolutely positioned box with `top: auto` stays at its static
         position, which is wherever the nav would have been anyway -- below
         the promo bar if that is ever switched back on. Pinning it to `top: 0`
@@ -133,11 +132,8 @@ export default async function CaseStudyPage({
       <CaseStudyHero
         title={project.title ?? "Work"}
         summary={project.description}
-        roles={project.roles}
         color={color}
         ink={brandInk}
-        inkValue={inkOnBrandSurfaceValue(color)}
-        slug={slug}
         image={heroImage ? { src: heroImage } : undefined}
         flankingImages={flankingImages}
       />

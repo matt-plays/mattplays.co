@@ -2,6 +2,7 @@ import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import PromoBar from "@/components/PromoBar";
+import RevealFooter from "@/components/RevealFooter";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { siteSettingsQuery } from "@/sanity/lib/queries";
 import type { SiteSettings } from "@/sanity/lib/types";
@@ -30,10 +31,16 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
   return (
     <>
       <PageTransition />
-      <PromoBar settings={settings?.promoBar} />
-      <Nav navLinks={settings?.navLinks} />
-      {children}
-      <Footer footerLinks={settings?.footerLinks} socials={settings?.socials} />
+      {/* Everything above the footer is one opaque sheet, so it can scroll
+          away over the footer and reveal it (see RevealFooter). */}
+      <div className="site-body">
+        <PromoBar settings={settings?.promoBar} />
+        <Nav navLinks={settings?.navLinks} />
+        {children}
+      </div>
+      <RevealFooter>
+        <Footer footerLinks={settings?.footerLinks} socials={settings?.socials} />
+      </RevealFooter>
     </>
   );
 }

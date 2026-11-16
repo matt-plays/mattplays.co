@@ -1,8 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import IconButton from "@/components/IconButton";
 
 type Theme = "light" | "dark";
+
+/**
+ * The sun the file gives the nav's Icon Button (2761:16247), from the Central
+ * icon set MPDS re-exports. Drawn here in currentColor: MPDS's icon entry
+ * needs the central-icons package, which this project does not have.
+ */
+function SunIcon() {
+  return (
+    <svg
+      className="icon-button__icon"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M13.0936 6.90641C14.8021 8.61495 14.8021 11.3851 13.0936 13.0936C11.3851 14.8021 8.61495 14.8021 6.90641 13.0936C5.19786 11.3851 5.19786 8.61495 6.90641 6.90641C8.61495 5.19786 11.3851 5.19786 13.0936 6.90641Z" />
+      <path d="M10 2.70833V2.5M10 17.5V17.2917M17.2917 10L17.5 10M2.5 10H2.70833M4.84401 4.84401L4.6967 4.6967M15.3033 15.3033L15.156 15.156M15.156 4.84402L15.3033 4.6967M4.69671 15.3033L4.84402 15.156" />
+    </svg>
+  );
+}
 
 /** Matches the key read by the no-flash script in app/layout.tsx. */
 const STORAGE_KEY = "mp-theme";
@@ -20,7 +44,7 @@ function resolved(): Theme {
 }
 
 /**
- * Light/dark switch for previewing both modes.
+ * Light/dark switch: the Icon Button in the nav's button group.
  *
  * Renders nothing until mounted: the server has no way to know which mode the
  * browser will resolve to, so rendering a label before then guarantees a
@@ -58,26 +82,23 @@ export default function ThemeToggle({ className }: { className?: string }) {
   }
 
   if (theme === null) {
-    // Placeholder keeps the layout from shifting once the real label arrives.
+    // Placeholder keeps the layout from shifting once the real control arrives.
     return (
-      <span
-        className={["button", "button--outline", "button--sm", className].filter(Boolean).join(" ")}
-        aria-hidden="true"
-        style={{ visibility: "hidden" }}
-      >
-        Dark mode
-      </span>
+      <IconButton decorative variant="outline" className={className}>
+        <SunIcon />
+      </IconButton>
     );
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className={["button", "button--outline", "button--sm", className].filter(Boolean).join(" ")}
+    <IconButton
+      variant="outline"
+      className={className}
+      label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={theme === "dark"}
+      onClick={toggle}
     >
-      {theme === "dark" ? "Light mode" : "Dark mode"}
-    </button>
+      <SunIcon />
+    </IconButton>
   );
 }

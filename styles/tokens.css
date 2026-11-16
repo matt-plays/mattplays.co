@@ -26,6 +26,10 @@ wrong size; prefer a primitive over arithmetic on a step.
   --space-l:   var(--mpds-space-lg);
   --space-xl:  var(--mpds-space-xl);
   --space-2xl: var(--mpds-space-2xl);
+  --space-3xl: var(--mpds-space-3xl);
+/* The gap between buttons that sit together as a group. The file's
+   site/button-group-space, which is space/space-8. */
+  --button-group-space: var(--mpds-space-8);
 /* radius — from the 2026 Figma variables (radius-md 8, radius-pill). The pill
    is a shape, not a measurement: any value past half the height rounds the
    ends, so 999px holds at every size instead of Figma's literal 80. */
@@ -112,12 +116,17 @@ Grid
   --gridGutter:var(--space-m);
   --gridMargin:var(--space-m); 
   /*
-   * site/container-width in the 2026 file: 1920. The wrapper fills the
-   * viewport less its margins and stops there, so it is 1920 on the 2560
-   * artboard the file is drawn at and simply narrower on anything smaller.
-   * It was 1280 (growing to 1600 on wide displays) before this.
+   * The wrapper fills the viewport less its margins and stops at this cap.
+   * It is the one place the cap is set: every .container-width reads it, and
+   * the home page's compositions are in container units, so they scale to
+   * whatever this is.
+   *
+   * 1600 is the 2026 file's site/container-width, drawn on a 2400 viewport
+   * (site/viewport-width). The file was at 1920 on 2560 until November 2026,
+   * and the site launched at 1280 (growing to 1600 on wide displays).
    */
-  --container-width: min(calc(100vw - var(--gridMargin) * 2), 1920px);
+  --container-max: 1600px;
+  --container-width: min(calc(100vw - var(--gridMargin) * 2), var(--container-max));
 }
 ::selection {background: #FFDDCF; color: #292f33;}
 body{

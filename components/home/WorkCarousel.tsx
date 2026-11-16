@@ -3,13 +3,12 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import Button from "@/components/Button";
-import IconButton from "@/components/IconButton";
+import CarouselHeader from "@/components/home/CarouselHeader";
 
 /**
- * Carousel (2820:6264) -- one body of work: a title, what it was, and a run
- * of images that stand on a shared baseline and carry on past the right edge
- * of the page.
+ * Carousel (2820:6264), the Default layout -- one body of work: a title,
+ * what it was, and a run of images that stand on a shared baseline and carry
+ * on past the right edge of the page. The Zig Zag layout is WorkZigzag.
  *
  * The track is a native scroller with snap points, so it swipes, takes a
  * trackpad and a keyboard on its own; the two arrows just scroll it by one
@@ -33,26 +32,6 @@ export interface WorkCarouselProps {
   description?: string;
   href: string;
   images: CarouselImage[];
-}
-
-/** From the MPDS icon set (arrow-left / arrow-right), drawn in currentColor. */
-function Arrow({ back = false }: { back?: boolean }) {
-  return (
-    <svg
-      className="icon-button__icon"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-      style={back ? { transform: "scaleX(-1)" } : undefined}
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M13.207 6.232a.75.75 0 0 1 1.06-.025l5.5 5.25a.75.75 0 0 1 0 1.086l-5.5 5.25a.75.75 0 0 1-1.035-1.086l4.146-3.957H4.75a.75.75 0 0 1 0-1.5h12.628l-4.146-3.957a.75.75 0 0 1-.025-1.06"
-      />
-    </svg>
-  );
 }
 
 export default function WorkCarousel({
@@ -100,40 +79,16 @@ export default function WorkCarousel({
   return (
     <section className="work-carousel">
       <div className="container-width w-container work-carousel__frame">
-        <h2 className="headline size-7xl work-carousel__title">{title}</h2>
-
-        <div className="work-carousel__details">
-          <ul className="work-carousel__tags">
-            {year ? <li className="mono size-sm work-tag work-tag--square">{year}</li> : null}
-            {tags.map((tag) => (
-              <li key={tag} className="mono size-sm work-tag">
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {description ? <p className="text size-lg work-carousel__body">{description}</p> : null}
-          <div className="work-carousel__action">
-            <div className="work-carousel__arrows">
-              <IconButton
-                variant="outline"
-                label={`Previous ${title} image`}
-                disabled={ends.start}
-                onClick={() => step(-1)}
-              >
-                <Arrow back />
-              </IconButton>
-              <IconButton
-                variant="outline"
-                label={`Next ${title} image`}
-                disabled={ends.end}
-                onClick={() => step(1)}
-              >
-                <Arrow />
-              </IconButton>
-            </div>
-            <Button href={href}>See more</Button>
-          </div>
-        </div>
+        <CarouselHeader
+          title={title}
+          year={year}
+          tags={tags}
+          description={description}
+          href={href}
+          onStep={step}
+          atStart={ends.start}
+          atEnd={ends.end}
+        />
 
         <ul ref={track} className="work-carousel__track">
           {images.map((image) => {

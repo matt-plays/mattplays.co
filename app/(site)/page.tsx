@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FeatureRow, { type FeatureRowLayout } from "@/components/FeatureRow";
 import HomeHero from "@/components/HomeHero";
 import type { StackImage, StackRatio } from "@/components/home/HeroStack";
 import HomeIntro from "@/components/home/HomeIntro";
@@ -6,7 +7,8 @@ import HomeProof from "@/components/home/HomeProof";
 import LogoRow from "@/components/home/LogoRow";
 import RingCta, { type RingImage } from "@/components/home/RingCta";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
-import WorkCarousel, { type CarouselImage } from "@/components/home/WorkCarousel";
+import type { CarouselImage } from "@/components/home/WorkCarousel";
+import WorkZigzag from "@/components/home/WorkZigzag";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { allProjectsQuery } from "@/sanity/lib/queries";
@@ -19,19 +21,22 @@ export const metadata: Metadata = {
 /**
  * Home, from the 2026 design (2650:1691).
  *
- * Top to bottom: the hero collage, the logo row, the statement, a carousel
- * per body of work, a testimonial with four numbers, and the ring.
+ * Top to bottom: the hero collage, the logo row, the statement, the zigzag
+ * of selected work, three feature rows, a testimonial with four numbers, and
+ * the ring.
  *
  * Every image on the page below the hero's resting three comes from the
- * projects in Sanity. The file draws its carousels and its ring with empty
- * placeholders in fixed shapes, so each project image is asked for cropped to
- * the shape of the slot it lands in -- the composition is the file's, the
- * pictures are real.
+ * projects in Sanity. The file draws its zigzag, its feature rows and its
+ * ring with empty placeholders in fixed shapes, so each project image is
+ * asked for cropped to the shape of the slot it lands in -- the composition
+ * is the file's, the pictures are real. The zigzag is the exception: its
+ * images move from slot to slot, so they are asked for whole and cropped on
+ * the page.
  *
- * What is NOT real yet is marked STAND-IN where it is declared: which
- * projects belong to which carousel, and each carousel's year, tags and
- * (for Select work and Watershed) description. None of that has a field in
- * Sanity; it is written here so the page can be judged with words in it.
+ * What is NOT real yet is marked STAND-IN where it is declared: the zigzag's
+ * year, tags and description, and the feature rows' lines and which project
+ * each one points at. None of that has a field in Sanity; it is written here
+ * so the page can be judged with words in it.
  *
  * The snake gallery this page used to carry is parked at /home-test.
  */
@@ -61,69 +66,87 @@ const STACK_SHAPES: { ratio: StackRatio; size: [number, number]; ox?: number }[]
 ];
 
 /*
- * The shapes a carousel deals its images in. The first row is the file's
- * (3:2, 3:4, 1:1, 4:3, 1:1); the others start the same run somewhere else so
- * four carousels in a row do not share a silhouette.
+ * The shapes the zigzag's images take on a phone, where it is one line of
+ * images to swipe: the file's first row (3:2, 3:4, 1:1, 4:3), round again.
  */
-const CAROUSEL_SHAPES: [string, number][] = [
-  ["3 / 2", 2 / 3],
-  ["3 / 4", 4 / 3],
-  ["1 / 1", 1],
-  ["4 / 3", 3 / 4],
-  ["1 / 1", 1],
-];
+const ZIGZAG_SHAPES = ["3 / 2", "3 / 4", "1 / 1", "4 / 3", "1 / 1"];
+
+/* STAND-IN. The zigzag's words; nothing in Sanity holds them. */
+const ZIGZAG = {
+  title: "Select work",
+  year: "2026",
+  tags: ["Web", "Brand", "Art direction", "UX"],
+  href: "/work",
+  description:
+    "A cross-section of brand, web and print work for in-house teams and freelance clients.",
+};
+
+/* Pixels across to ask for. A cut is 432 of the 1600 container at its widest,
+   a little over doubled for dense screens; the height follows the picture. */
+const ZIGZAG_WIDTH = 1000;
 
 /*
- * STAND-IN. There is no field on a project for the body of work it belongs
- * to, or for a year or disciplines, so the carousels are described here.
- * `match` picks the projects by slug; an empty match is a carousel with
- * nothing in Sanity yet, which draws the file's placeholders.
+ * STAND-IN. The lines are the file's (3021:6937, 3021:6960, 3021:6981).
+ * `slug` is the project a piece opens and borrows its picture from; without
+ * one the piece draws the file's placeholder and is not a link -- there is no
+ * Watershed project yet, and nothing in Sanity is the home-goods shop.
  */
-const CAROUSELS: {
-  title: string;
-  year: string;
-  tags: string[];
-  href: string;
-  description?: string;
-  match: (slug: string) => boolean;
-  /** One image per project rather than all three. */
-  sample?: boolean;
+const FEATURES: {
+  layout: FeatureRowLayout;
+  items: { leadIn: string; statement: string; slug?: string }[];
 }[] = [
   {
-    title: "Select work",
-    year: "2026",
-    tags: ["Web", "Brand", "Art direction", "UX"],
-    href: "/work",
-    description:
-      "A cross-section of brand, web and print work for in-house teams and freelance clients.",
-    match: () => true,
-    sample: true,
+    layout: "large-right",
+    items: [
+      {
+        leadIn: "Celebrating home",
+        statement: "with a new ecomm business selling physical goods",
+      },
+      {
+        leadIn: "Accelerating the climate economy",
+        statement: "by bringing Watershed to life online, at events, and out-of-home",
+      },
+    ],
   },
   {
-    title: "Watershed",
-    year: "2026",
-    tags: ["Brand", "Web", "Art direction"],
-    href: "/work",
-    description: "Creative direction and brand design for the enterprise sustainability platform.",
-    match: () => false,
+    layout: "large-left",
+    items: [
+      {
+        leadIn: "Humanizing AI customer support",
+        statement: "on Help Scout’s marketing site (and beyond)",
+        slug: "help-scout-brand-evolution",
+      },
+      {
+        leadIn: "Shipping snow skateboards",
+        statement: "worldwide for over a decade after co-founding Icon Snowskates",
+        slug: "icon-snowskates",
+      },
+    ],
   },
   {
-    title: "Help Scout",
-    year: "2023",
-    tags: ["Brand", "Web", "Art direction"],
-    href: "/work/help-scout-brand-evolution",
-    match: (slug) => slug.startsWith("help-scout") || slug === "delight-labs",
-  },
-  {
-    title: "Burton Snowboards",
-    year: "2017",
-    tags: ["Brand", "Print", "Web"],
-    href: "/work/burton-seasonal-identities",
-    match: (slug) => slug.startsWith("burton"),
+    layout: "full",
+    items: [
+      {
+        leadIn: "Creating expressive systems",
+        statement: "and seasonal identities for the legendary Burton Snowboards",
+        slug: "burton-seasonal-identities",
+      },
+    ],
   },
 ];
 
-const PLACEHOLDERS = 5;
+/* What to crop a feature's picture to, by layout and then by place in it. */
+const FEATURE_CROPS: Record<FeatureRowLayout, [number, number][]> = {
+  "large-right": [
+    [1200, 800],
+    [1280, 1600],
+  ],
+  "large-left": [
+    [1280, 1600],
+    [1200, 800],
+  ],
+  full: [[2400, 800]],
+};
 
 export default async function Home() {
   const projects = (
@@ -158,31 +181,31 @@ export default async function Home() {
       };
     });
 
-  const carousels = CAROUSELS.map((carousel, c) => {
-    const members = projects.filter((project) => carousel.match(project.slug));
-    const sources = everything.filter(
-      (item) =>
-        members.includes(item.project) && (!carousel.sample || item.slot === "primaryThumbnail"),
-    );
-    const shape = (i: number) => CAROUSEL_SHAPES[(i + c * 2) % CAROUSEL_SHAPES.length];
-    const images: CarouselImage[] = sources.length
-      ? sources.map((item, i) => {
-          const [ratio, tall] = shape(i);
-          return {
-            id: `${item.project.slug}-${item.slot}`,
-            src: crop(item.source, 936, Math.round(936 * tall)),
-            ratio,
-            href: `/work/${item.project.slug}`,
-            title: item.project.title ?? "",
-          };
-        })
-      : Array.from({ length: PLACEHOLDERS }, (_, i) => ({ id: `empty-${i}`, ratio: shape(i)[0] }));
-    return {
-      ...carousel,
-      description: carousel.description ?? members[0]?.description ?? undefined,
-      images,
-    };
-  });
+  const zigzag: CarouselImage[] = everything.map((item, i) => ({
+    id: `${item.project.slug}-${item.slot}`,
+    src: urlFor(item.source as never).width(ZIGZAG_WIDTH).auto("format").url(),
+    ratio: ZIGZAG_SHAPES[i % ZIGZAG_SHAPES.length],
+    href: `/work/${item.project.slug}`,
+    title: item.project.title ?? "",
+  }));
+
+  const features = FEATURES.map((row) => ({
+    layout: row.layout,
+    items: row.items.map((item, i) => {
+      const project = projects.find((candidate) => candidate.slug === item.slug);
+      /* The widest slot wants the widest picture a project has. */
+      const source =
+        (row.layout === "full" ? project?.heroVisual : undefined) ?? project?.primaryThumbnail;
+      return {
+        leadIn: item.leadIn,
+        statement: item.statement,
+        href: project ? `/work/${project.slug}` : undefined,
+        image: source
+          ? { src: crop(source, ...FEATURE_CROPS[row.layout][i]), alt: project?.title ?? "" }
+          : undefined,
+      };
+    }),
+  }));
 
   /* Starts from the far end of the list so the ring does not open on the same
      pictures the first carousel does. */
@@ -199,16 +222,9 @@ export default async function Home() {
       <HomeHero stack={stack} />
       <LogoRow />
       <HomeIntro />
-      {carousels.map((carousel) => (
-        <WorkCarousel
-          key={carousel.title}
-          title={carousel.title}
-          year={carousel.year}
-          tags={carousel.tags}
-          description={carousel.description}
-          href={carousel.href}
-          images={carousel.images}
-        />
+      <WorkZigzag id="select-work" {...ZIGZAG} images={zigzag} />
+      {features.map((row) => (
+        <FeatureRow key={row.layout} layout={row.layout} items={row.items} />
       ))}
       <HomeProof />
       <RingCta images={ring} />

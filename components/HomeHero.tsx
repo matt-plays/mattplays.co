@@ -13,8 +13,8 @@ import PotterySpeckle from "@/components/home/PotterySpeckle";
  * every piece is placed against the others.
  *
  * So the geometry is the file's, written once as numbers. The file draws a
- * 1920 container, and each box below is in hundredths of that (x 100 = the
- * right edge of the container). The stylesheet turns them into container
+ * 1600 container, and each box below is in hundredths of that (x 100 = the
+ * right edge of the container; 1 unit is 16px in the file). The stylesheet turns them into container
  * units, which is what lets the whole composition scale as one and lets
  * phones show a different window onto the same arrangement.
  *
@@ -23,7 +23,7 @@ import PotterySpeckle from "@/components/home/PotterySpeckle";
  * so each one stays on its own layer wherever it is put.
  */
 
-/** x, y, width, height of a piece, in hundredths of the 1920 container. */
+/** x, y, width, height of a piece, in hundredths of the 1600 container. */
 const box = (x: number, y: number, w: number, h: number) =>
   ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
 
@@ -69,7 +69,7 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             The shape is the vector's outline as a mask; the fill is the
             shader the file authors on it, at the file's 20%.
           */}
-          <HeroPiece className="home-hero__pottery" style={box(-6.979, 29.984, 44.764, 22.18)}>
+          <HeroPiece className="home-hero__pottery" style={box(-6.979, 31.318, 44.764, 22.18)}>
             <span className="home-hero__pottery-fill">
               <PotterySpeckle />
             </span>
@@ -80,14 +80,14 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             Clay/200 -- and the copy is the file's placeholder. Hidden from
             assistive tech with the rest of the collage until it is real.
           */}
-          <HeroPiece className="home-hero__quote" style={box(-0.208, 37.031, 52.604, 11.25)}>
+          <HeroPiece className="home-hero__quote" style={box(-0.208, 38.365, 63.125, 13.5)}>
             <p className="quote">
               “We often record our meetings to share out for attendees who are unable to attend
               and use Loom to share presentations and prep for meetings across time zones.”
             </p>
           </HeroPiece>
 
-          <HeroPiece className="home-hero__mountain" style={box(43.906, 8.318, 73.177, 48.021)}>
+          <HeroPiece className="home-hero__mountain" style={box(43.906, 9.651, 73.177, 48.021)}>
             <img
               src="/images/hero-mountain-collage.webp"
               srcSet="/images/hero-mountain-collage-1200.webp 1200w, /images/hero-mountain-collage.webp 2400w"
@@ -102,20 +102,20 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             />
           </HeroPiece>
 
-          <HeroPiece className="home-hero__dots" style={box(74.115, 22.016, 20, 2.083)}>
+          <HeroPiece className="home-hero__dots" style={box(74.115, 23.349, 24, 2.5)}>
             {DOTS.map((color) => (
               <span key={color} className="home-hero__dot" style={{ backgroundColor: color }} />
             ))}
           </HeroPiece>
 
-          <HeroPiece className="home-hero__ovals" style={box(0, 59.047, 28.542, 11.287)}>
+          <HeroPiece className="home-hero__ovals" style={box(0, 60.38, 28.542, 11.287)}>
             <img src="/images/hero-ovals.svg" loading="eager" draggable={false} alt="" />
           </HeroPiece>
 
           {/* Paints last, over everything, and is the one piece that stays put. */}
           <HeroStack
             className="home-hero__piece"
-            style={box(31.667, 27.172, 36.667, 45.833)}
+            style={box(31.667, 28.506, 36.667, 45.833)}
             images={[...RESTING, ...stack]}
           />
         </div>

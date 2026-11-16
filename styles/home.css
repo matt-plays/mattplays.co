@@ -7,14 +7,15 @@ The home page, section by section in the order the file stacks them:
   Hero            an art-directed collage; loose pieces that can be dragged
   Logo row        who the work has been for
   Intro           the statement, and a year of activity beside it
-  Carousels       one body of work each
+  Zigzag          selected work, dealt along two rows and the turns between
+  Feature rows    one or two pieces of work each (styles/sections.css)
   Proof           a testimonial, and four numbers
   Ring            the pre-footer call to action inside a turning ring of work
 
-The file draws all of this on a 2560 artboard with a 1920 container. Wherever
+The file draws all of this on a 2400 artboard with a 1600 container. Wherever
 a section is a composition rather than a flow -- the hero and the ring -- its
 measurements are written in container units, hundredths of that container, so
-the whole arrangement scales as one piece: 1cqw here is 19.2px in the file.
+the whole arrangement scales as one piece: 1cqw here is 16px in the file.
 Wherever a section flows, it uses the type ramp and the spacing steps like
 any other page.
 ================================================================================
@@ -55,7 +56,7 @@ gutter is the same --space-xs the layout grid uses.
 ================
 Hero  (2864:7345)
 ================
-One stage, 1920 x 1440 in the file. Each piece carries its own box as four
+One stage, 1600 x 1200 in the file. Each piece carries its own box as four
 numbers (--x --y --w --h, set in components/HomeHero.tsx) and this turns them
 into lengths. --u is what one of those units is worth, and --ox / --oy are
 where the stage's window starts -- which is the whole of how phones get a
@@ -174,7 +175,7 @@ different crop of the same arrangement, further down.
 
 .home-hero__quote p {
   margin: 0;
-  font-size: calc(2.5 * var(--u));
+  font-size: calc(3 * var(--u));
   text-indent: -0.45em;
   color: light-dark(var(--neutral-clay-400), #4f4a45);
 }
@@ -224,10 +225,11 @@ different crop of the same arrangement, further down.
 .home-hero__headline {
   position: absolute;
   left: -0.208cqw;
-  top: 7.849cqw;
+  top: 9.182cqw;
   width: 83.385cqw;
   margin: 0;
-  font-size: 6.667cqw;
+  /* Headline/10xl, 96 in a 1600 container. */
+  font-size: 6cqw;
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
   text-wrap: balance;
@@ -236,9 +238,10 @@ different crop of the same arrangement, further down.
 .home-hero__tagline {
   position: absolute;
   left: 79.844cqw;
-  top: 57.797cqw;
+  top: 59.131cqw;
   margin: 0;
-  font-size: max(1rem, 2.1875cqw);
+  /* Headline/6xl, 42 in a 1600 container. */
+  font-size: max(1rem, 2.625cqw);
   line-height: 1.125;
   letter-spacing: var(--headline-tracking-large);
   white-space: nowrap;
@@ -250,8 +253,7 @@ Hero: the image stack
 ----------------
 Every card is centred on the stack and sized by its shape: a 4:5 fills the
 stack, and the wider shapes run out past its sides, which is what gives the
-pile its silhouette. See components/home/HeroStack.tsx for the two ways it
-turns over.
+pile its silhouette. See components/home/HeroStack.tsx for how it turns over.
 */
 .hero-stack__card {
   position: absolute;
@@ -259,6 +261,7 @@ turns over.
   top: calc(50% + var(--oy, 0) * 1%);
   width: var(--card-w, 100%);
   translate: -50% -50%;
+  rotate: var(--rest, 0deg);
   overflow: hidden;
   background-color: var(--surface-subtle);
 }
@@ -276,43 +279,18 @@ turns over.
   object-fit: cover;
 }
 
-/* Flash: two hard blinks, then gone. steps() so it cuts rather than fades. */
-@keyframes stack-flash {
-  0%   {opacity: 1;}
-  25%  {opacity: 0;}
-  50%  {opacity: 1;}
-  75%  {opacity: 0;}
-  100% {opacity: 0;}
-}
-
-.hero-stack__card[data-flash] {
-  animation: stack-flash 360ms steps(1, end) forwards;
-}
-
-/* Flash: the card that was behind steps up to the front. */
-@keyframes stack-forward {
-  from {scale: 0.955;}
-}
-
-.hero-stack__card[data-enter="forward"] {
-  animation: stack-forward 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Either: a card joining at the back of the pile. */
-@keyframes stack-under {
-  from {opacity: 0;}
-}
-
-.hero-stack__card[data-enter="under"] {
-  animation: stack-under 400ms ease;
-}
-
-/* Deal: a card laid on top -- up from below, tilted and a little oversize. */
+/*
+ * A card laid on top. Where it starts, how it is tilted on the way and the
+ * angle it comes to rest at are different for every deal: the component
+ * rolls them and hands them over as --from-x / --from-y (cqw), --from-tilt
+ * and --rest. The keyframe only states the start; the end is the card's own
+ * resting style, so it settles to whatever angle it was given.
+ */
 @keyframes stack-deal {
   from {
     opacity: 0;
-    translate: -50% calc(-50% + 9cqw);
-    rotate: 5deg;
+    translate: calc(-50% + var(--from-x) * 1cqw) calc(-50% + var(--from-y) * 1cqw);
+    rotate: var(--from-tilt);
     scale: 1.06;
   }
   35% {
@@ -320,7 +298,7 @@ turns over.
   }
 }
 
-.hero-stack__card[data-enter="deal"] {
+.hero-stack__card[data-dealt] {
   animation: stack-deal 760ms
     linear(
       0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
@@ -333,6 +311,18 @@ turns over.
   transition: opacity 420ms ease;
 }
 
+/* The stack is a button: a click deals the next card. */
+.hero-stack {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-stack:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stack__card {
     animation: none !important;
@@ -341,48 +331,6 @@ turns over.
   .home-hero__piece--drag {
     transition: none;
   }
-}
-
-/* The switch between the two, shown in development or with ?levers. */
-.hero-stack__panel {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  z-index: 60;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 4px 4px 14px;
-  border-radius: var(--radius-pill);
-  background-color: var(--surface-inverse);
-  color: var(--foreground-on-inverse);
-}
-
-.hero-stack__panel .mono {
-  margin-right: 6px;
-  color: inherit;
-}
-
-.hero-stack__option {
-  white-space: nowrap;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: inherit;
-  font: var(--weight-medium) 12px / 1 var(--font-button);
-  cursor: pointer;
-}
-
-.hero-stack__option[aria-pressed="true"] {
-  background-color: var(--foreground-on-inverse);
-  color: var(--surface-inverse);
-}
-
-.hero-stack__option:focus-visible {
-  outline: 2px solid var(--foreground-on-inverse);
-  outline-offset: 2px;
 }
 
 /*
@@ -419,14 +367,14 @@ running off both sides.
   .home-hero__stage {
     --u: 2cqw;
     --ox: 25;
-    --oy: 8;
+    --oy: 9.3;
     height: calc(67 * var(--u));
   }
 
   /* The dots sit right of the window; bring them in over the mountain. */
   .home-hero__dots {
-    --x: 51 !important;
-    --y: 17 !important;
+    --x: 49 !important;
+    --y: 18.3 !important;
   }
 }
 
@@ -436,56 +384,125 @@ Logo row  (2864:7346)
 ================
 */
 .logo-row {
-  padding-bottom: var(--space-xl);
+  overflow-x: clip;
+  padding-bottom: var(--space-3xl);
 }
 
 .logo-row__frame {
   container-type: inline-size;
 }
 
+/*
+ * --logo-unit is one of the file's pixels on its 1600 container, so the marks
+ * scale with the page -- but only down to a little over half size, below
+ * which a logo stops being readable.
+ */
 .logo-row__inner {
+  --logo-unit: max(0.55px, 100cqw / 1600);
+  --logo-gap: calc(208 * var(--logo-unit));
+  --bleed: calc((100vw - 100cqw) / 2);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s);
-  padding-bottom: var(--space-xl);
+  gap: var(--space-xs);
 }
 
-/* Doubled up to outrank the Webflow layer's `.mono.size-xs`, which hides
+/* Doubled up to outrank the Webflow layer's small mono rule, which hides
    every small mono line on phones. */
 .logo-row .logo-row__label {
   display: block;
   flex: none;
-  width: 170px;
+  width: max(170px, 15.8cqw);
   margin: 0;
 }
 
-/* The list is only there for meaning; the marks space out with the label. */
-.logo-row__logos {
-  display: contents;
+/*
+ * The strip runs from the label out to the edge of the window, and fades at
+ * both ends: the marks come up out of nothing beside the label and go the
+ * same way off the page. The fade is a mask, so it works on any background.
+ */
+.logo-row__strip {
+  --fade: clamp(40px, 20cqw, 321px);
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100 * var(--logo-unit));
+  display: flex;
+  align-items: center;
+  margin-right: calc(-1 * var(--bleed));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+/* Measured: bring the marks up. */
+.logo-row__strip[data-ready] {
+  opacity: 1;
+}
+
+/* Two runs side by side; one run's width to the left and it is back where it
+   started. Slow on purpose -- it is there to be noticed, not watched. */
+.logo-row__track {
+  flex: none;
+  display: flex;
+  width: max-content;
+  animation: logo-drift 80s linear infinite;
+}
+
+.logo-row__strip:hover .logo-row__track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-drift {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* The gap follows every mark, the last one too, so both runs are the same
+   width and the seam between them cannot be seen. */
+.logo-row__run {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .logo-row__logo {
   flex: none;
-  width: calc(var(--logo-w) * 1cqw);
+  width: calc(var(--w) * var(--logo-unit));
+  height: calc(var(--h) * var(--logo-unit));
+  margin: 0 var(--logo-gap) 0 0;
   padding: 0;
-  list-style: none;
+  translate: 0 calc(var(--dy) * var(--logo-unit));
   background-color: var(--foreground-primary);
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .logo-row__track {
+    animation: none;
+  }
+  .logo-row__strip {
+    transition: none;
+  }
+}
+
 @media screen and (max-width: 767px) {
+  /* The label takes a line of its own and the strip runs edge to edge. */
   .logo-row__inner {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: var(--space-m) var(--space-l);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-s);
   }
   .logo-row .logo-row__label {
-    width: 100%;
+    width: auto;
   }
-  .logo-row__logo {
-    width: calc(var(--logo-w) * 2.6cqw);
+  .logo-row__strip {
+    margin-inline: calc(-1 * var(--bleed));
   }
 }
 
@@ -504,11 +521,15 @@ Intro  (TextRow, 2813:10422)
   gap: var(--space-xs);
 }
 
+/* Half the container: 12 of the 24 columns. The size, leading and balanced
+   wrap are Site/Title/Large's. */
 .home-intro__headline {
   flex: 0 0 calc(50% - var(--space-xs) / 2);
   margin: 0;
-  line-height: 1.125;
-  text-wrap: balance;
+}
+
+.home-intro__keep {
+  white-space: nowrap;
 }
 
 .home-intro__aside {
@@ -546,6 +567,102 @@ Intro  (TextRow, 2813:10422)
 .heat-map__day[data-level="3"] {background-color: var(--color-cool-green-600);}
 .heat-map__day[data-level="4"] {background-color: var(--color-cool-green-800);}
 
+/*
+ * The day being pointed at steps forward a little and takes a ring, so it is
+ * plain which one the tooltip is speaking for.
+ */
+.heat-map-wrap {
+  position: relative;
+}
+
+.heat-map {
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.heat-map:focus {
+  outline: none;
+}
+
+.heat-map__day {
+  transition: scale 160ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.heat-map__day[data-active] {
+  position: relative;
+  z-index: 1;
+  scale: 1.3;
+  outline: 1px solid var(--foreground-primary);
+  outline-offset: 0;
+}
+
+/*
+ * Tooltip, Nib=South (2891:6863). A dark chip in Site/Micro with a 12 x 6 nib
+ * under it; the nib's tip rests on the top edge of the day. Where it sits
+ * comes from components/home/HeatMap.tsx as three lengths: the chip's left
+ * edge, the day's top edge, and how far along the chip the nib is -- so the
+ * chip can be pushed in from the end of the graph and still point at its day.
+ */
+.heat-tip {
+  position: absolute;
+  left: var(--tip-x, 0);
+  top: var(--tip-y, 0);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(-100% + 4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    translate 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 120ms;
+}
+
+.heat-tip[data-visible] {
+  translate: 0 -100%;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease,
+    translate 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.heat-tip[data-visible][data-sliding] {
+  transition:
+    opacity 120ms ease,
+    translate 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    left 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.heat-tip__body {
+  padding: 4px 8px;
+  border-radius: 2px;
+  background-color: var(--action-primary-default);
+  color: var(--surface-page);
+  white-space: nowrap;
+}
+
+.heat-tip__nib {
+  width: 12px;
+  height: 6px;
+  margin-left: var(--tip-nib, 50%);
+  translate: -50% 0;
+  background-color: var(--action-primary-default);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heat-map__day,
+  .heat-tip,
+  .heat-tip[data-visible],
+  .heat-tip[data-visible][data-sliding] {
+    transition: none;
+  }
+}
+
 /* Doubled up for the same reason as the logo row's label. */
 .home-intro .home-intro__status {
   display: flex;
@@ -578,12 +695,16 @@ Intro  (TextRow, 2813:10422)
 ================
 Carousel  (2820:6264)
 ================
-Four columns and a gutter, exactly the layout grid: the tags take the first
-two, the description the third, the controls the fourth, and an image is one
-column wide -- so four stand in the container and the fifth starts at its
-right edge and runs off the page.
+--across is how many images stand side by side in the container; the next
+one starts at its right edge and runs off the page. The row above the images
+is set on the same columns, so it lines up with them: the controls take the
+last column, the description the one before it, and the tags whatever is left.
+
+The file draws four across. This is three, as a trial -- set --across back to
+4 and it is the file's layout again, with nothing else to change.
 */
 .work-carousel {
+  --across: 3;
   overflow-x: clip;
   padding-bottom: var(--space-2xl);
 }
@@ -599,14 +720,15 @@ right edge and runs off the page.
 
 .work-carousel__details {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
   gap: var(--space-xs);
   align-items: start;
   margin-bottom: var(--space-m);
 }
 
 .work-carousel__tags {
-  grid-column: span 2;
+  /* From the first column to the third line from the end: all but two. */
+  grid-column: 1 / -3;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -670,7 +792,7 @@ right edge and runs off the page.
 
 .work-carousel__item {
   flex: none;
-  width: calc((100cqw - 3 * var(--space-xs)) / 4);
+  width: calc((100cqw - (var(--across) - 1) * var(--space-xs)) / var(--across));
   padding: 0;
   overflow: hidden;
   background-color: var(--surface-subtle);
@@ -697,6 +819,9 @@ right edge and runs off the page.
   .work-carousel__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .work-carousel__tags {
+    grid-column: span 2;
+  }
   .work-carousel__item {
     width: calc((100cqw - var(--space-xs)) / 2.25);
   }
@@ -715,6 +840,177 @@ right edge and runs off the page.
   }
   .work-carousel__item {
     width: 76cqw;
+  }
+}
+
+/*
+================
+Carousel, Zig Zag  (3003:9459)
+================
+Two rows of four, and seven "cuts" that lead into the first row, turn the
+corner between the two and lead out of the second. Nothing here flows: every
+image is placed, by the numbers components/home/WorkZigzag.tsx gives it.
+
+Those numbers are the file's pixels on its 1600 container, measured from the
+top left of the first row to the centre of each image. --u is what one of
+them is worth, so the whole arrangement scales with the container. The cuts
+sit outside the container, in the page margin, and run off the edge of the
+window wherever the margin is narrower than the file's.
+
+An image changes slot when the arrows are used; because its box is written in
+custom properties, it travels to the new one rather than jumping.
+*/
+.work-carousel--zigzag {
+  --across: 4;
+  /* Where "Dig deeper" lands: the title, with some air above it. */
+  scroll-margin-top: var(--space-m);
+}
+
+.work-zigzag {
+  --u: calc(100cqw / 1600);
+  position: relative;
+  height: calc(1243 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-zigzag__item {
+  --travel: 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--place) * 14ms);
+  --settle: 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  position: absolute;
+  left: calc((var(--x) - var(--w) / 2) * var(--u));
+  top: calc((var(--y) - var(--h) / 2) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  z-index: var(--z);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  rotate: calc(var(--r) * 1deg);
+  background-color: var(--surface-subtle);
+  transition:
+    left var(--travel),
+    top var(--travel),
+    width var(--travel),
+    height var(--travel),
+    opacity 400ms ease var(--arrive-after, 0ms),
+    rotate var(--settle),
+    translate var(--move, var(--settle)) var(--arrive-after, 0ms);
+}
+
+/*
+ * Not arrived yet: unseen, and a short way back along the path from its
+ * place. Taking the attribute off is the arrival -- the transition above
+ * brings it in. While a sweep is under way the component sets --move (a plain
+ * ease to a stop, where the hover has a spring) and --arrive-after, which
+ * holds each image back a little longer than the one before it.
+ */
+.work-zigzag__item[data-waiting] {
+  opacity: 0;
+  translate: calc(var(--from-x) * var(--u)) calc(var(--from-y) * var(--u));
+  pointer-events: none;
+}
+
+/* The file draws its empty cuts a step or two darker than its empty tiles. */
+.work-zigzag__item[data-cluster] {
+  background-color: var(--surface-recessed);
+}
+
+/*
+ * A group of cuts, opened: each one square to the page and moved apart from
+ * the others. z-index is left alone on purpose -- what was underneath stays
+ * underneath, it just has room.
+ */
+.work-zigzag__item[data-open] {
+  rotate: 0deg;
+  translate: calc(var(--ox) * var(--u)) calc(var(--oy) * var(--u));
+}
+
+/* Waiting to come in, or gone: off the path and out of the way. */
+.work-zigzag__item[data-hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    left var(--travel),
+    top var(--travel),
+    width var(--travel),
+    height var(--travel),
+    opacity 300ms ease,
+    rotate var(--settle),
+    visibility 0s linear 300ms;
+}
+
+.work-zigzag__item a,
+.work-zigzag__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work-zigzag__item a {
+  border: 0;
+}
+
+.work-zigzag__item img {
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-zigzag__item,
+  .work-zigzag__item[data-hidden] {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  /* The header drops to two columns here; the stage keeps its four. */
+  .work-carousel--zigzag {
+    --across: 2;
+  }
+}
+
+/*
+ * Phones. A 1600-wide composition on a phone is postage stamps, so the stage
+ * becomes what the row layout already is: one line of images to swipe, in
+ * their own order, each at its own shape.
+ */
+@media screen and (max-width: 767px) {
+  .work-zigzag {
+    --bleed: calc((100vw - 100cqw) / 2);
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-xs);
+    height: auto;
+    margin-right: calc(-1 * var(--bleed));
+    padding-right: var(--bleed);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .work-zigzag::-webkit-scrollbar {
+    display: none;
+  }
+  .work-zigzag__item,
+  .work-zigzag__item[data-hidden],
+  .work-zigzag__item[data-waiting],
+  .work-zigzag__item[data-open] {
+    position: static;
+    flex: none;
+    width: 76cqw;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    rotate: none;
+    translate: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    background-color: var(--surface-subtle);
+    scroll-snap-align: start;
+    transition: none;
   }
 }
 
@@ -741,7 +1037,7 @@ Proof  (2896:7910)
   flex-direction: column;
   align-items: center;
   gap: var(--space-l);
-  padding: var(--space-2xl) var(--space-s);
+  padding: var(--space-2xl) var(--space-m);
   border-inline: 1px solid var(--border-subtle);
 }
 
@@ -753,9 +1049,9 @@ Proof  (2896:7910)
   border: 0;
 }
 
+/* Site/Quote/Large carries the face, size, leading and balanced wrap. */
 .home-proof__text {
   margin: 0;
-  font-size: var(--text-10xl);
   text-align: center;
   text-indent: -0.45em;
   color: var(--foreground-blockquote);
@@ -799,18 +1095,10 @@ Proof  (2896:7910)
   border-inline-end: 1px solid var(--border-subtle);
 }
 
+/* Site/Title/Large over Site/Subhead; both balance their own lines. */
 .home-proof__stat dt,
 .home-proof__stat dd {
   margin: 0;
-  text-wrap: balance;
-}
-
-.home-proof__stat dt {
-  line-height: 1.125;
-}
-
-.home-proof__stat dd {
-  line-height: 1.25;
 }
 
 @media screen and (max-width: 991px) {
@@ -893,8 +1181,8 @@ and shows the ring in place, which is the right thing for it to fall back to.
 
 .ring-cta__stage {
   --u: 1cqw;
-  --rx: 56.8cqw;
-  --ry: 39.3cqw;
+  --rx: 56.75cqw;
+  --ry: 37.5cqw;
   position: relative;
   /* Its own stacking context, so the layers inside it are counted from here. */
   isolation: isolate;
@@ -960,14 +1248,15 @@ and shows the ring in place, which is the right thing for it to fall back to.
   z-index: 2;
   display: flex;
   align-items: flex-end;
-  gap: 4.167cqw;
+  gap: 5cqw;
 }
 
 .ring-cta__headline {
-  /* 710 wide at 96 in the file: the measure that breaks it after "good". */
+  /* The measure that breaks it after "good". Headline/10xl, 96 in a 1600
+     container. */
   max-width: 7.4em;
   margin: 0;
-  font-size: clamp(2.5rem, 5cqw, 7.5rem);
+  font-size: clamp(2.5rem, 6cqw, 7.5rem);
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
   text-wrap: balance;
@@ -976,8 +1265,8 @@ and shows the ring in place, which is the right thing for it to fall back to.
 .ring-cta__actions {
   flex: none;
   display: flex;
-  gap: 8px;
-  padding-bottom: 0.68cqw;
+  gap: var(--button-group-space);
+  padding-bottom: 0.81cqw;
 }
 
 /* An outlined button is see-through, and here there can be an image behind
@@ -990,7 +1279,7 @@ and shows the ring in place, which is the right thing for it to fall back to.
    words have the middle to themselves, and the words stacked. */
 @media screen and (max-width: 767px) {
   .ring-cta__stage {
-    --u: 1.6cqw;
+    --u: 1.3cqw;
     --rx: 62cqw;
     --ry: 98cqw;
     height: 250cqw;
