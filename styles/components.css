@@ -277,6 +277,54 @@ so it is decoration only.
 
 /*
 ================
+Mark  (mark/mattplays.co, 2761:15128)
+================
+The logo as outlines: four prints of the stamp, one showing at a time. It is
+drawn in currentColor, and its colour is the nav's ink where the nav sits on
+a brand-coloured hero, the page's foreground everywhere else -- so it flips
+with the mode like the type around it.
+
+The four <use> frames are stacked. Each is shown for a quarter of the 520ms
+cycle (130ms, the GIF's own frame time) and starts a quarter later than the
+one before it; the negative delay just means the cycle is already running
+when the page loads, so exactly one frame is showing from the first paint.
+*/
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink-on-brand, var(--foreground-primary));
+  fill: currentColor;
+  overflow: visible;
+}
+
+.mark__frame {
+  visibility: hidden;
+  animation: mark-boil 520ms steps(1) infinite;
+  animation-delay: calc(var(--frame) * 130ms - 520ms);
+}
+
+@keyframes mark-boil {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark__frame {
+    animation: none;
+  }
+  .mark__frame:first-child {
+    visibility: visible;
+  }
+}
+
+/*
+================
 Nav actions  (Button Group, 3003:10638)
 ================
 The mode switch and "Dig deeper", side by side and --button-group-space
@@ -356,12 +404,6 @@ These rules come after the ported Webflow sheet and replace what it says about
   align-self: flex-start;
   display: block;
   width: 48px;
-}
-
-.footer__mark img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .footer__lead {

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Button from "@/components/Button";
 import HoverTag from "@/components/HoverTag";
+import Mark from "@/components/Mark";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { NavLinkItem } from "@/sanity/lib/types";
 
@@ -77,14 +78,7 @@ export default function Nav({ navLinks }: NavProps) {
               aria-current={isHome ? "page" : undefined}
               className={`brand w-nav-brand${isHome ? " w--current" : ""}`}
             >
-              {/* Webflow parity: animated gif logo, plain img */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Portfolio-Logo.gif"
-                width={270}
-                alt="Matt Plays home"
-                className="nav-logo"
-              />
+              <Mark className="nav-logo" label="Matt Plays home" />
             </Link>
             <nav
               role="navigation"

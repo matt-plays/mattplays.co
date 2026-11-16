@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Button from "@/components/Button";
+import Mark from "@/components/Mark";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 export interface FooterProps {
@@ -114,9 +115,7 @@ export default function Footer({ footerLinks, socials }: FooterProps) {
     <footer className="footer">
       <div className="container-width w-container footer__container">
         <Link href="/" className="footer__mark">
-          {/* The mark, turning. A plain img: it is an animated gif. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/Portfolio-Logo.gif" loading="lazy" decoding="async" alt="Matt Plays home" />
+          <Mark label="Matt Plays home" />
         </Link>
 
         <div className="footer__lead">

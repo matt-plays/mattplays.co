@@ -1,4 +1,5 @@
 import { urlFor } from "@/sanity/lib/image";
+import Mark from "@/components/Mark";
 import type { BlogPostDetail } from "@/sanity/lib/types";
 
 /**
@@ -76,8 +77,7 @@ export default function BlogPostHero({
         <p className="blogpost__byline">
           {/* The logo doubles as the avatar — it is the mark the rest of the
               site already uses for Matt, so no second asset is needed. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/Portfolio-Logo.gif" alt="" className="blogpost__avatar" />
+          <Mark className="blogpost__avatar" />
           <span className="text size-sm">Written by {author}</span>
           {dateLabel ? (
             <time dateTime={post.date ?? undefined} className="text size-sm blogpost__date">
