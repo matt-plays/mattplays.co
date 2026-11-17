@@ -112,7 +112,8 @@ export default async function CaseStudyPage({
         Setting --ink-on-brand here is what carries the nav's contents,
         including the theme toggle, onto the brand colour: the readers in
         components.css pick it up on their own. Only the two hover/press
-        tints have to be repeated, because theme.css can re-point them for
+        tints and the resting outline border (16% of the ink, like
+        border/default) have to be repeated, because theme.css can re-point them for
         the fixed surfaces it knows by class, and the nav is not one of them
         -- .hero-casestudy--nav is on the nav site-wide and only painted on
         this route.
@@ -125,7 +126,7 @@ export default async function CaseStudyPage({
         <style
           dangerouslySetInnerHTML={{
             __html:
-              `.navigation.hero-casestudy--nav {\n                 position: absolute;\n                 left: 0;\n                 right: 0;\n                 z-index: 5;\n                 background-color: transparent;\n                 --ink-on-brand: ${brandInk};\n                 --button-outline-bg-hover: color-mix(in srgb, ${brandInk} 10%, transparent);\n                 --button-outline-bg-active: color-mix(in srgb, ${brandInk} 16%, transparent);\n                 color: var(--ink-on-brand);\n               }\n               .navigation.hero-casestudy--nav .nav-link,\n               .navigation.hero-casestudy--nav .mono,\n               .navigation.hero-casestudy--nav .text {\n                 color: var(--ink-on-brand, var(--content-primary));\n               }`,
+              `.navigation.hero-casestudy--nav {\n                 position: absolute;\n                 left: 0;\n                 right: 0;\n                 z-index: 5;\n                 background-color: transparent;\n                 --ink-on-brand: ${brandInk};\n                 --button-outline-bg-hover: color-mix(in srgb, ${brandInk} 10%, transparent);\n                 --button-outline-bg-active: color-mix(in srgb, ${brandInk} 16%, transparent);\n                 --button-outline-border: color-mix(in srgb, ${brandInk} 16%, transparent);\n                 --nav-rule: color-mix(in srgb, ${brandInk} 16%, transparent);\n                 color: var(--ink-on-brand);\n               }\n               .navigation.hero-casestudy--nav .nav-link,\n               .navigation.hero-casestudy--nav .mono,\n               .navigation.hero-casestudy--nav .text {\n                 color: var(--ink-on-brand, var(--content-primary));\n               }`,
           }}
         />
       ) : null}

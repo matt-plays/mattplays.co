@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import Button from "@/components/Button";
+import LineReveal from "@/components/LineReveal";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
 
 /**
@@ -20,7 +21,7 @@ import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
  *   always   the whole ring turns, one lap every four minutes
  *
  * All of the motion is CSS (styles/home.css). Each image's place is an angle
- * on an ellipse, worked out with cos() and sin() from two numbers: how far
+ * on a leaning ellipse, worked out with cos() and sin() from two numbers: how far
  * round its slot is, and one progress value that a transition runs from 0 to
  * 1. This component only says when -- it marks the section once the headline
  * is in view, and tells it whether it is on screen so the ring is not turning
@@ -95,10 +96,10 @@ export default function RingCta({ images }: RingCtaProps) {
             })}
           </div>
 
-          <div className="ring-cta__grid col-grid" aria-hidden="true" />
-
           <div ref={trigger} className="ring-cta__content">
-            <h2 className="headline ring-cta__headline">Keep a good thing going</h2>
+            <h2 className="headline ring-cta__headline">
+              <LineReveal text="Keep a good thing going" />
+            </h2>
             <div className="ring-cta__actions">
               <Button href="/work">See more work</Button>
               <Button href="mailto:matt@mattplays.co" variant="outline" arrow>

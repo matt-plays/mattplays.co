@@ -106,6 +106,10 @@ interface Day {
 const OVERHANG = 24;
 const NIB_INSET = 10;
 
+/* How much the day being pointed at grows: `scale` on .heat-map__day[data-active]
+   in styles/home.css. The nib rests on the top of the day at that size. */
+const ACTIVE_SCALE = 1.3;
+
 export default function HeatMap() {
   const wrap = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -114,8 +118,9 @@ export default function HeatMap() {
   const tipId = useId();
   const [at, setAt] = useState<Day | null>(null);
 
-  /* Put the tooltip on the day: its nib on the middle of the day's top edge,
-     its body centred on that unless an end of the graph is in the way. */
+  /* Put the tooltip on the day: its nib on the middle of the day's top edge
+     (as the day stands once it has stepped forward), its body centred on that
+     unless an end of the graph is in the way. */
   useLayoutEffect(() => {
     const box = wrap.current;
     const bubble = tip.current;
@@ -129,6 +134,11 @@ export default function HeatMap() {
     const outer = box.getBoundingClientRect();
     const inner = cell.getBoundingClientRect();
     const middle = inner.left + inner.width / 2 - outer.left;
+    /* The day may be read anywhere in its step forward, so its top edge is
+       worked out rather than measured: it grows about its centre, which stays
+       put, and its week's column is as wide as it is when at rest. */
+    const size = cell.parentElement?.getBoundingClientRect().width ?? inner.width;
+    const top = inner.top + inner.height / 2 - (size * ACTIVE_SCALE) / 2 - outer.top;
     const width = bubble.offsetWidth;
     const left = Math.max(-OVERHANG, Math.min(middle - width / 2, outer.width + OVERHANG - width));
     const nib = Math.max(NIB_INSET, Math.min(middle - left, width - NIB_INSET));
@@ -136,7 +146,7 @@ export default function HeatMap() {
        business travelling in from wherever it last was. */
     bubble.toggleAttribute("data-sliding", shown.current);
     bubble.style.setProperty("--tip-x", `${left}px`);
-    bubble.style.setProperty("--tip-y", `${inner.top - outer.top}px`);
+    bubble.style.setProperty("--tip-y", `${top}px`);
     bubble.style.setProperty("--tip-nib", `${nib}px`);
     shown.current = true;
   }, [at]);

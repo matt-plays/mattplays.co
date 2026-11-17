@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Button from "@/components/Button";
 import HoverTag from "@/components/HoverTag";
 import Mark from "@/components/Mark";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -29,9 +28,6 @@ const FALLBACK_LINKS: NavLinkItem[] = [
   { label: "Shop", href: "/shop" },
 ];
 
-/** The id of the home page's Select work section (components/home/WorkZigzag). */
-const SELECT_WORK = "select-work";
-
 function normalizePath(path: string) {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 }
@@ -49,18 +45,6 @@ export default function Nav({ navLinks }: NavProps) {
 
   const isHome = current === "/";
 
-  /* Scroll rather than jump, unless the visitor has asked for less motion.
-     The hash is still written, so the place can be linked to and Back works. */
-  const toSelectWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById(SELECT_WORK);
-    if (!target) return;
-    event.preventDefault();
-    setOpen(false);
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-    window.history.pushState(null, "", `#${SELECT_WORK}`);
-  };
-
   return (
     <div className="navigation hero-casestudy--nav">
       <div
@@ -70,7 +54,6 @@ export default function Nav({ navLinks }: NavProps) {
         role="banner"
         className="navbar w-nav"
       >
-        <div className="spacer-m"></div>
         <div className="container-width w-container">
           <div className="nav-items">
             <Link
@@ -85,52 +68,46 @@ export default function Nav({ navLinks }: NavProps) {
               className="nav-menu w-nav-menu"
               {...(open ? { "data-nav-menu-open": "" } : {})}
             >
-              {links.map((link) => {
-                const href = link.href ?? "#";
-                const label = link.label ?? "";
-                const isCurrent = normalizePath(href) === current;
-                const openClass = open ? " w--nav-link-open" : "";
+              {/* Nav Links (2509:9070): centred between the mark and the mode
+                  switch on a wide screen, stacked in the panel on a narrow one. */}
+              <div className="nav-links">
+                {links.map((link) => {
+                  const href = link.href ?? "#";
+                  const label = link.label ?? "";
+                  const isCurrent = normalizePath(href) === current;
+                  const openClass = open ? " w--nav-link-open" : "";
 
-                if (link.comingSoon) {
+                  if (link.comingSoon) {
+                    return (
+                      <HoverTag key={label}>
+                        <a
+                          href="#"
+                          onClick={(e) => e.preventDefault()}
+                          className={`nav-link disabled size-sm site-label w-nav-link${openClass}`}
+                        >
+                          {label}
+                        </a>
+                      </HoverTag>
+                    );
+                  }
+
                   return (
-                    <HoverTag key={label}>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
-                        className={`nav-link disabled size-sm w-nav-link${openClass}`}
-                      >
-                        {label}
-                      </a>
-                    </HoverTag>
+                    <Link
+                      key={label}
+                      href={href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`nav-link size-sm site-label w-nav-link${isCurrent ? " w--current" : ""}${openClass}`}
+                    >
+                      {label}
+                    </Link>
                   );
-                }
-
-                return (
-                  <Link
-                    key={label}
-                    href={href}
-                    aria-current={isCurrent ? "page" : undefined}
-                    className={`nav-link size-sm w-nav-link${isCurrent ? " w--current" : ""}${openClass}`}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-              {/* Button Group (3003:10638): the mode switch and the way into
-                  the work. Last in the menu, so it collapses into the mobile
-                  panel with the links rather than crowding the bar beside the
-                  hamburger. */}
+                })}
+              </div>
+              {/* Button Group (3003:10638): the mode switch, alone. Last in the
+                  menu, so it collapses into the mobile panel with the links
+                  rather than crowding the bar beside the hamburger. */}
               <div className="nav-actions">
                 <ThemeToggle />
-                {/* On the home page the work is further down the same page,
-                    so this scrolls to it; anywhere else it goes to Work. */}
-                {isHome ? (
-                  <Button href={`#${SELECT_WORK}`} onClick={toSelectWork}>
-                    Dig deeper
-                  </Button>
-                ) : (
-                  <Button href="/work">Dig deeper</Button>
-                )}
               </div>
             </nav>
             <button
@@ -144,7 +121,6 @@ export default function Nav({ navLinks }: NavProps) {
               <div className="icon w-icon-nav-menu"></div>
             </button>
           </div>
-          <div className="spacer-m"></div>
         </div>
       </div>
     </div>

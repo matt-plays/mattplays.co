@@ -182,7 +182,7 @@ Blog post
   gap: 0.5em;
   margin: 0 auto var(--space-m);
   padding: 0.5em 1em;
-  border: 1px solid var(--border-subtle);
+  border: var(--stroke-default) solid var(--border-subtle);
   border-radius: 999px;
   color: var(--content-secondary);
 }
@@ -334,7 +334,7 @@ Blog post
 .blogpost__more {
   margin-top: var(--space-2xl);
   padding-top: var(--space-l);
-  border-top: 1px solid var(--border-subtle);
+  border-top: var(--stroke-default) solid var(--border-subtle);
 }
 
 .blogpost__more .blog-grid {

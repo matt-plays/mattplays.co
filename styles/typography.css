@@ -326,33 +326,6 @@ but the role is complete, so adopting it is a one-class change.
 
 /*
 ================
-XL type  (≥1600px — carries the desktop ramp up by 1.25× at 2000px)
-================
-*/
-@media (min-width: 1600px) {
-  :root {
-    --text-2xs:  clamp(10px,  calc(10px  + (12.5 - 10)   * ((100vw - 1600px) / (2000 - 1600))), 12.5px);
-    --text-xs:   clamp(12px,  calc(12px  + (15 - 12)     * ((100vw - 1600px) / (2000 - 1600))), 15px);
-    --text-sm:   clamp(14px,  calc(14px  + (17.5 - 14)   * ((100vw - 1600px) / (2000 - 1600))), 17.5px);
-    --text-md:   clamp(16px,  calc(16px  + (20 - 16)     * ((100vw - 1600px) / (2000 - 1600))), 20px);
-    --text-lg:   clamp(18px,  calc(18px  + (22.5 - 18)   * ((100vw - 1600px) / (2000 - 1600))), 22.5px);
-    --text-xl:   clamp(21px,  calc(21px  + (26.25 - 21)  * ((100vw - 1600px) / (2000 - 1600))), 26.25px);
-    --text-2xl:  clamp(24px,  calc(24px  + (30 - 24)     * ((100vw - 1600px) / (2000 - 1600))), 30px);
-    --text-3xl:  clamp(28px,  calc(28px  + (35 - 28)     * ((100vw - 1600px) / (2000 - 1600))), 35px);
-    --text-4xl:  clamp(32px,  calc(32px  + (40 - 32)     * ((100vw - 1600px) / (2000 - 1600))), 40px);
-    --text-5xl:  clamp(36px,  calc(36px  + (45 - 36)     * ((100vw - 1600px) / (2000 - 1600))), 45px);
-    --text-6xl:  clamp(42px,  calc(42px  + (52.5 - 42)   * ((100vw - 1600px) / (2000 - 1600))), 52.5px);
-    --text-7xl:  clamp(48px,  calc(48px  + (60 - 48)     * ((100vw - 1600px) / (2000 - 1600))), 60px);
-    --text-8xl:  clamp(64px,  calc(64px  + (80 - 64)     * ((100vw - 1600px) / (2000 - 1600))), 80px);
-    --text-9xl:  clamp(72px,  calc(72px  + (90 - 72)     * ((100vw - 1600px) / (2000 - 1600))), 90px);
-    --text-10xl: clamp(96px,  calc(96px  + (120 - 96)    * ((100vw - 1600px) / (2000 - 1600))), 120px);
-    --text-11xl: clamp(128px, calc(128px + (160 - 128)   * ((100vw - 1600px) / (2000 - 1600))), 160px);
-    --text-12xl: clamp(160px, calc(160px + (200 - 160)   * ((100vw - 1600px) / (2000 - 1600))), 200px);
-  }
-}
-
-/*
-================
 Working set: styles
 ================
 The application layer: one class per text style in the 2026 file's Site/

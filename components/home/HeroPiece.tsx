@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { PIECE_DROP, PIECE_GRAB } from "@/components/home/HeroGrid";
 
 /**
  * One piece of the home hero's collage that a visitor can pick up and move.
@@ -19,6 +20,11 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
  *
  * The offset is kept in container units (cqw), not pixels, so a piece that
  * has been moved keeps its place in the composition when the window resizes.
+ *
+ * It tells the hero when it is picked up and when it is put down, which is
+ * what shows the column grid while something is being moved
+ * (components/home/HeroGrid). While it is held it also wears its held state:
+ * its own outline, traced and tinted (styles/home.css).
  */
 
 const THROW = {
@@ -100,6 +106,7 @@ export default function HeroPiece({ className, style, children }: HeroPieceProps
       el.setPointerCapture(pointer);
       el.removeAttribute("data-returning");
       el.setAttribute("data-dragging", "");
+      bounds.dispatchEvent(new CustomEvent(PIECE_GRAB, { detail: { x: event.clientX } }));
       measure();
       lastX = event.clientX;
       lastY = event.clientY;
@@ -132,6 +139,7 @@ export default function HeroPiece({ className, style, children }: HeroPieceProps
       if (event.pointerId !== pointer) return;
       pointer = null;
       el.removeAttribute("data-dragging");
+      bounds.dispatchEvent(new CustomEvent(PIECE_DROP));
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const held = event.timeStamp - lastAt > THROW.staleAfter;
       if (!still && !held && Math.hypot(vx, vy) > THROW.stopBelow) raf = requestAnimationFrame(coast);
@@ -168,6 +176,8 @@ export default function HeroPiece({ className, style, children }: HeroPieceProps
       aria-hidden="true"
     >
       {children}
+      {/* The held state's tint: the piece's own shape, washed over. */}
+      <span className="home-hero__halo" />
     </div>
   );
 }

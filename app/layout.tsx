@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+/* Blossom's own defaults for a carousel (@blossom-carousel/react), in a
+   cascade layer of their own so anything in globals.css overrides them. */
+import "@blossom-carousel/react/style.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

@@ -34,7 +34,7 @@ worth tuning by eye.
   letter-spacing: var(--button-tracking);
 
   padding: var(--button-padding-y) var(--button-padding-x);
-  border: 1px solid transparent;
+  border: var(--stroke-default) solid transparent;
   border-radius: 999px;            /* pill: any radius past half the height */
 
   text-decoration: none;
@@ -91,11 +91,15 @@ Variants
  * reading it with the semantic token as the fallback is a conditional: on a
  * fixed surface the button takes that surface's locked ink, and anywhere else
  * the variable is unset and these resolve exactly as they did before.
+ *
+ * The resting border is the exception. It is a see-through 16%, not solid
+ * ink, and a strength cannot be expressed as a fallback, so the fixed
+ * surfaces re-point --button-outline-border at 16% of their own ink instead.
  */
 .button--outline {
   background-color: transparent;
   color: var(--ink-on-brand, var(--button-outline-fg));
-  border-color: var(--ink-on-brand, var(--button-outline-border));
+  border-color: var(--button-outline-border);
 }
 .button--outline:hover {
   background-color: var(--button-outline-bg-hover);
@@ -126,7 +130,9 @@ Disabled
 .button:disabled,
 .button[aria-disabled="true"] {
   background-color: var(--button-disabled-bg);
-  border-color: var(--button-disabled-bg);
+  /* Not the fill's colour: the fill is see-through, and the same colour
+     again on top of it would draw a darker ring. */
+  border-color: transparent;
   color: var(--button-disabled-fg);
   cursor: not-allowed;
   transform: none;
@@ -134,7 +140,7 @@ Disabled
 .button--outline:disabled,
 .button--outline[aria-disabled="true"] {
   background-color: transparent;
-  border-color: var(--border-subtle);
+  border-color: var(--border-disabled);
 }
 
 /*
@@ -165,7 +171,7 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
      is sized by its icon, not by a text step. */
   padding: 12px;
 
-  border: 1px solid transparent;
+  border: var(--stroke-default) solid transparent;
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: inherit;
@@ -214,15 +220,16 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
   border-color: var(--button-solid-bg-active);
 }
 
+/* Figma's Secondary: action/secondary/*, the see-through fills. */
 .icon-button--secondary {
-  background-color: var(--surface-sunken);
+  background-color: var(--action-secondary-default);
   color: var(--content-primary);
 }
 .icon-button--secondary:hover {
-  background-color: var(--surface-inset);
+  background-color: var(--action-secondary-hovered);
 }
 .icon-button--secondary:active {
-  background-color: var(--border-subtle);
+  background-color: var(--action-secondary-pressed);
 }
 
 /* Drawn only in ink and border, so — like .button--outline — it is the one
@@ -230,7 +237,7 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
 .icon-button--outline {
   background-color: transparent;
   color: var(--ink-on-brand, var(--button-outline-fg));
-  border-color: var(--ink-on-brand, var(--button-outline-border));
+  border-color: var(--button-outline-border);
 }
 .icon-button--outline:hover {
   background-color: var(--button-outline-bg-hover);
@@ -243,14 +250,14 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
 .icon-button:disabled,
 .icon-button[aria-disabled="true"] {
   background-color: var(--button-disabled-bg);
-  border-color: var(--button-disabled-bg);
+  border-color: transparent;
   color: var(--button-disabled-fg);
   cursor: not-allowed;
 }
 .icon-button--outline:disabled,
 .icon-button--outline[aria-disabled="true"] {
   background-color: transparent;
-  border-color: var(--border-subtle);
+  border-color: var(--border-disabled);
 }
 
 /*
@@ -327,9 +334,10 @@ when the page loads, so exactly one frame is showing from the first paint.
 ================
 Nav actions  (Button Group, 3003:10638)
 ================
-The mode switch and "Dig deeper", side by side and --button-group-space
-apart. The group is the last item inside .nav-menu, so on desktop it picks up
-that row's 3rem column gap and vertical centring for free.
+The mode switch, on its own now that the file has taken the button out of
+the nav; still a group, --button-group-space apart, for whatever joins it.
+It is the last item inside .nav-menu, so on desktop it sits at the row's far
+end, centred on it.
 
 Below 992px Webflow collapses .nav-menu into an absolutely positioned panel
 (display:block, text-align:center) and gives .nav-link.size-sm its own 2rem
@@ -459,7 +467,7 @@ These rules come after the ported Webflow sheet and replace what it says about
   min-width: 0;
   margin: 0;
   padding: var(--mpds-space-12) var(--mpds-space-24);
-  border: 1px solid var(--border-default);
+  border: var(--stroke-default) solid var(--border-default);
   border-radius: var(--radius-pill);
   background-color: var(--surface-control);
   color: var(--foreground-primary);
@@ -480,13 +488,14 @@ These rules come after the ported Webflow sheet and replace what it says about
   outline-offset: 2px;
 }
 
-/* border/subdued at half strength, half a pixel: there to be felt, not seen. */
+/* border/subdued: border/default at half strength, at the UI's stroke weight.
+   There to be felt, not seen. */
 .footer__rule {
   width: 100%;
   height: 0;
   margin: 0;
   border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--border-default) 50%, transparent);
+  border-top: var(--stroke-default) solid color-mix(in srgb, var(--border-default) 50%, transparent);
 }
 
 .footer__base {
@@ -633,4 +642,501 @@ column's items in the footer's place.
   position: sticky;
   bottom: 0;
   z-index: 0;
+}
+
+/*
+================
+Site nav  (SiteNav, 2509:9066)
+================
+One row on the container: the mark at the left, the links in the middle, the
+mode switch at the right. 32 above it and a small step below, which with the
+48 mark makes it 112 tall, and a hairline under it the full width of the
+page. On the page the hairline is border/subtle; where the nav sits on a
+fixed colour -- a case study's hero -- --nav-rule is set to a share of that
+surface's own ink instead (styles/theme.css, and the case study page's own
+nav style).
+
+The markup and its collapse to a panel below 992px are Webflow's
+(.navbar / .nav-menu); this re-points what the file has changed. The links
+and the switch are both inside .nav-menu so that they collapse together: on
+a wide screen the menu takes all the room right of the mark, the switch sits
+at its far end, and the links' own margins centre them in what is left --
+which is where the file's space-between puts them.
+
+--nav-height is for anything that has to clear the nav without being under
+it in the flow: the case study hero, which the nav floats over.
+*/
+:root {
+  --nav-mark: 48px;
+  --nav-height: calc(32px + var(--nav-mark) + var(--space-s) + var(--stroke-default));
+}
+
+.navigation {
+  border-bottom: var(--stroke-default) solid var(--nav-rule, var(--border-subtle));
+}
+
+.navbar {
+  padding-top: 32px;
+  padding-bottom: var(--space-s);
+}
+
+.nav-items {
+  align-items: center;
+  min-height: var(--nav-mark);
+}
+
+.navbar .brand,
+.navbar .brand.w--current {
+  display: block;
+  width: var(--nav-mark);
+  height: auto;
+}
+
+.navbar .nav-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 992px) {
+  .navbar .nav-menu {
+    flex: 1;
+    column-gap: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--mpds-space-48, 48px);
+    margin-inline: auto;
+  }
+}
+
+/*
+================
+Matrix text
+================
+A line of type that loads in through dot-matrix tiles (components/MatrixText).
+Each letter holds its place, shows four tiles one after another, and then is
+the letter. The tiles stand where a terminal loader would put block characters
+(░ ▒ ▓ █), but they are drawn here, as grids of dots in a few densities.
+
+Every tile is cut from one grid. Its height is the type's cap height, split
+into --matrix-rows rows; a cell is one row tall and as wide. A tile is the
+letter's own width rounded down to whole cells, so no dot is ever sliced, and
+that rounding is also what leaves the hair of space between one tile and the
+next. Everything is in the letter's ink, so it follows the mode and any fixed
+surface the line sits on.
+
+The set, lightest to heaviest:
+
+  sparse     one dot a cell
+  quincunx   two dots a cell, on the diagonal: a checker of dots
+  bars       one rule a cell
+  fine       a dot every half cell
+  half       sparse above, solid below
+  dense      a fat dot every half cell
+  solid      the whole tile
+
+Timing comes from the component as --matrix-delay, --matrix-stagger and
+--matrix-step. A letter's four tiles are the four quarters of one animation;
+steps(1) holds each for its quarter, with no blend between them.
+
+Two layers, one over the other. Underneath is the line itself, set as it
+will be when it is done, unseen: it is what takes up the room, so nothing
+around it can move. Over it are the letters one at a time, each with its
+tile. A letter in a box of its own loses the font's kerning with its
+neighbours, so the component nudges each one on to the place the same letter
+has in the line underneath. When the last letter has landed the line is
+shown and the letters are taken away, and because they were standing exactly
+on it, nothing is seen to change.
+*/
+.matrix-text {
+  --matrix-cap: 0.7em;
+  --matrix-rows: 8;
+  --matrix-delay: 0ms;
+  --matrix-stagger: 38ms;
+  --matrix-step: 55ms;
+  --matrix-letters: 1;
+  /* When the last letter lands. */
+  --matrix-end: calc(
+    var(--matrix-delay) + (var(--matrix-letters) - 1) * var(--matrix-stagger) + var(--matrix-step) * 4
+  );
+  position: relative;
+  display: block;
+}
+
+/* The font's real cap height, where the browser can report it. */
+@supports (height: 1cap) {
+  .matrix-text {
+    --matrix-cap: 1cap;
+  }
+}
+
+/* The line underneath: there for the layout and for anything that reads it,
+   and not seen until the letters are done. */
+.matrix-text[data-state] .matrix-text__text {
+  opacity: 0;
+}
+
+/* The letters over it, in a box the same size, so they wrap as it does. */
+.matrix-text__tiles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A letter on its own could be broken away from its word. */
+.matrix-text__word {
+  white-space: nowrap;
+}
+
+/*
+ * One cell holding two things: the letter, and its tile. Lining the two up
+ * on their baselines sits the tile's bottom edge on the line the letter
+ * stands on, whatever the font, so the tile covers exactly the capitals'
+ * height. The letter sets the cell's width.
+ */
+.matrix-text__letter {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.matrix-text__tile,
+.matrix-text__glyph {
+  grid-area: 1 / 1;
+}
+
+.matrix-text[data-state] .matrix-text__glyph {
+  opacity: 0;
+}
+
+.matrix-text__tile {
+  --cell: calc(var(--matrix-cap) / var(--matrix-rows));
+  --half: calc(var(--cell) / 2);
+
+  /* The dots. Each is a hard circle with a fraction of a pixel of softening
+     at its edge, which is what keeps a small one round. */
+  --dot: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.15 - 0.3px), transparent calc(var(--cell) * 0.15 + 0.3px));
+  --dot-nw: radial-gradient(circle at 25% 25%, currentColor calc(var(--cell) * 0.13 - 0.3px), transparent calc(var(--cell) * 0.13 + 0.3px));
+  --dot-se: radial-gradient(circle at 75% 75%, currentColor calc(var(--cell) * 0.13 - 0.3px), transparent calc(var(--cell) * 0.13 + 0.3px));
+  --dot-fine: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.12 - 0.3px), transparent calc(var(--cell) * 0.12 + 0.3px));
+  --dot-fat: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.2 - 0.3px), transparent calc(var(--cell) * 0.2 + 0.3px));
+  --ink: linear-gradient(currentColor, currentColor);
+
+  /* The tiles. */
+  --sparse: var(--dot) 0 0 / var(--cell) var(--cell);
+  --quincunx: var(--dot-nw) 0 0 / var(--cell) var(--cell), var(--dot-se) 0 0 / var(--cell) var(--cell);
+  --bars: linear-gradient(transparent 36%, currentColor 36% 64%, transparent 64%) 0 0 / 100% var(--cell);
+  --fine: var(--dot-fine) 0 0 / var(--half) var(--half);
+  --half-solid: var(--ink) 0 100% / 100% 50% no-repeat, var(--dot) 0 0 / var(--cell) var(--cell);
+  --dense: var(--dot-fat) 0 0 / var(--half) var(--half);
+  --solid: var(--ink);
+
+  justify-self: center;
+  height: var(--matrix-cap);
+  width: 100%;
+  /* Whole cells only, and never fewer than one. */
+  width: max(var(--cell), round(down, 100%, var(--cell)));
+  opacity: 0;
+}
+
+.matrix-text[data-state="play"] .matrix-text__glyph {
+  animation: matrix-glyph calc(var(--matrix-step) * 4) steps(1, end) forwards;
+  animation-delay: calc(var(--matrix-delay) + var(--i) * var(--matrix-stagger));
+}
+
+/* Not filled backwards: until its turn a tile is not there at all. */
+.matrix-text[data-state="play"] .matrix-text__tile {
+  animation: matrix-tile-0 calc(var(--matrix-step) * 4) steps(1, end) forwards;
+  animation-delay: calc(var(--matrix-delay) + var(--i) * var(--matrix-stagger));
+}
+.matrix-text[data-state="play"] [data-order="1"] .matrix-text__tile {
+  animation-name: matrix-tile-1;
+}
+.matrix-text[data-state="play"] [data-order="2"] .matrix-text__tile {
+  animation-name: matrix-tile-2;
+}
+
+/* The handover: the line in, the letters out, on the same tick. */
+.matrix-text[data-state="play"] .matrix-text__text {
+  animation: matrix-glyph 1ms steps(1, end) forwards;
+  animation-delay: var(--matrix-end);
+}
+.matrix-text[data-state="play"] .matrix-text__tiles {
+  animation: matrix-clear 1ms steps(1, end) forwards;
+  animation-delay: var(--matrix-end);
+}
+
+@keyframes matrix-glyph {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes matrix-clear {
+  to { visibility: hidden; }
+}
+
+/* Three orders through the set, each getting heavier, so the letters along a
+   line are not all showing the same tile at once. */
+@keyframes matrix-tile-0 {
+  0%   { background: var(--sparse);   opacity: 1; }
+  25%  { background: var(--quincunx); opacity: 1; }
+  50%  { background: var(--fine);     opacity: 1; }
+  75%  { background: var(--dense);    opacity: 1; }
+  100% { background: var(--dense);    opacity: 0; }
+}
+@keyframes matrix-tile-1 {
+  0%   { background: var(--quincunx); opacity: 1; }
+  25%  { background: var(--bars);     opacity: 1; }
+  50%  { background: var(--dense);    opacity: 1; }
+  75%  { background: var(--solid);    opacity: 1; }
+  100% { background: var(--solid);    opacity: 0; }
+}
+@keyframes matrix-tile-2 {
+  0%   { background: var(--sparse);     opacity: 1; }
+  25%  { background: var(--fine);       opacity: 1; }
+  50%  { background: var(--half-solid); opacity: 1; }
+  75%  { background: var(--dense);      opacity: 1; }
+  100% { background: var(--dense);      opacity: 0; }
+}
+
+/* Less motion: the line is there, and that is all. */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-text[data-state] .matrix-text__text {
+    opacity: 1;
+    animation: none;
+  }
+  .matrix-text[data-state] .matrix-text__tiles {
+    display: none;
+  }
+}
+
+/*
+================
+Line reveal
+================
+Type that comes up a line at a time, each line as an arc
+(components/LineReveal). A letter starts below its place, tipped back and
+unseen, and rises into it; along a line each letter starts a little after the
+one before, so the line's baseline is a curve while it arrives -- up at the
+left, still low at the right -- and levels out as the last letters land.
+
+These are the dials. They are on :root so one edit here changes every line
+on the site, and an element can set its own to differ. The values are Matt's,
+tuned on the page: a short rise and a quick sweep, so the curve is slight,
+with a long slow settle. They are the "Current" preset in
+components/MotionTuner.tsx, which is a panel for trying others on the
+page (add ?tune to the address).
+
+  --lr-rise       how far below its place a letter starts, in ems
+  --lr-tilt       how far it starts tipped, hinged at the foot of its left
+                  edge; positive drops its right side, which is the way the
+                  curve runs
+  --lr-sweep      how long after a line's first letter a letter at the far
+                  edge of the block would start: the length of the arc
+  --lr-duration   how long one letter takes to rise
+  --lr-fade       how long one letter takes to fade in
+  --lr-line-gap   how long after one line starts the next one does
+  --lr-mask       1 hides whatever of a letter is below its own line, so it
+                  comes up from behind the baseline; 0 leaves it free
+  --lr-ease       the curve of the rise
+
+As in Matrix text there are two layers: the type itself underneath, holding
+the room and unseen, and the letters over it, each stood exactly on its place
+in the type. The component gives every letter --line (which line it is on)
+and --x (how far across the block it starts, 0 to 1); its delay is those two
+multiplied out.
+*/
+:root {
+  --lr-rise: 0.25em;
+  --lr-tilt: 4deg;
+  --lr-sweep: 200ms;
+  --lr-duration: 1400ms;
+  --lr-fade: 640ms;
+  --lr-line-gap: 320ms;
+  --lr-mask: 0;
+  --lr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line-reveal {
+  --lr-delay: 0ms;
+  position: relative;
+  display: block;
+}
+
+.line-reveal[data-state] .line-reveal__text {
+  opacity: 0;
+}
+
+/* Sent hidden, and the script that plays it never came: show the type. */
+.line-reveal[data-state="wait"][data-autoplay] .line-reveal__text {
+  animation: line-reveal-fade 400ms ease-out 3s both;
+}
+
+.line-reveal__letters {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A letter on its own could be broken away from its word. */
+.line-reveal__word {
+  white-space: nowrap;
+}
+
+/* The letter's place. With the mask on, its lower edge is where the letter
+   comes up from behind; with it off, the edge is pushed well out of the way. */
+.line-reveal__letter {
+  display: inline-block;
+  clip-path: inset(-1em -1em calc((1 - var(--lr-mask)) * -2em) -1em);
+}
+
+.line-reveal__glyph {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+
+.line-reveal[data-state="play"] .line-reveal__glyph {
+  animation:
+    line-reveal-rise var(--lr-duration) var(--lr-ease) both,
+    line-reveal-fade var(--lr-fade) ease-out both;
+  animation-delay: calc(
+    var(--lr-delay) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) * var(--lr-sweep)
+  );
+}
+
+@keyframes line-reveal-rise {
+  from {
+    translate: 0 var(--lr-rise);
+    rotate: var(--lr-tilt);
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes line-reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Less motion: the type is there, and that is all. */
+@media (prefers-reduced-motion: reduce) {
+  .line-reveal[data-state] .line-reveal__text {
+    opacity: 1;
+    animation: none;
+  }
+  .line-reveal[data-state] .line-reveal__letters {
+    display: none;
+  }
+}
+
+/*
+================
+Motion tuner
+================
+The panel for trying motion values on the page (components/MotionTuner). Not
+part of the site's design: it is a tool, shown only when the address asks
+for it.
+*/
+.motion-tuner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  width: 300px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 12px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 8px;
+  background-color: var(--surface-page);
+  color: var(--foreground-primary);
+  box-shadow: 0 12px 40px var(--alpha-slate-400);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.motion-tuner__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.motion-tuner__presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.motion-tuner button {
+  padding: 5px 6px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.motion-tuner button:hover {
+  background-color: var(--surface-tint);
+}
+
+.motion-tuner button[aria-pressed="true"] {
+  border-color: transparent;
+  background-color: var(--action-primary-default);
+  color: var(--surface-page);
+}
+
+.motion-tuner__row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.motion-tuner__row input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--foreground-primary);
+}
+
+.motion-tuner__row output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.motion-tuner__row select {
+  grid-column: 2 / -1;
+  padding: 3px 4px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.motion-tuner .motion-tuner__note {
+  margin: 0 0 10px;
+  font: inherit;
+  color: var(--foreground-muted);
+}
+
+.motion-tuner__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 10px;
 }

@@ -23,32 +23,89 @@ any other page.
 
 /*
 ================
-Column grid
+Hero grid  (Grid, 2848:6427)
 ================
-The 24-column grid the file leaves showing behind the hero and the ring: a
-hairline down each side of every column, gutter between. Decorative, and the
-gutter is the same --space-xs the layout grid uses.
+The 24-column grid the hero was set out on: a hairline down each side of
+every column, gutter between, from the rule under the nav to the rule under
+the hero. It is not on show. It is there while a piece of the collage is
+being dragged, and at no other time (components/home/HeroGrid, which says
+when).
+
+Each line is its own element so each can have its own moment. A line knows
+how far across the grid it is (--at, 0 to 1), and the grid is told where the
+pointer picked the piece up (--grid-origin, the same way): a line's wait is
+its distance from there times how long the spread takes to cross the whole
+grid, so the lines nearest the piece are drawn first.
+
+The dials, on :root so the tuning panel (?tune) can turn them:
+
+  --grid-draw     how long one line takes to be drawn, top to bottom
+  --grid-spread   how long the spread would take to cross the whole grid
+  --grid-linger   how long the grid stays after the piece is put down
+  --grid-out      how long it takes to fade
+  --grid-ease     the curve of a line being drawn
 */
-.col-grid {
+:root {
+  --grid-draw: 350ms;
+  --grid-spread: 220ms;
+  --grid-linger: 500ms;
+  --grid-out: 500ms;
+  --grid-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-grid {
   --cols: 24;
   --col: calc((100cqw - (var(--cols) - 1) * var(--space-xs)) / var(--cols));
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(
-    to right,
-    var(--border-subtle) 0 1px,
-    transparent 1px calc(var(--col) - 1px),
-    var(--border-subtle) calc(var(--col) - 1px) var(--col),
-    transparent var(--col)
-  );
-  background-size: calc(var(--col) + var(--space-xs)) 100%;
-  background-repeat: repeat-x;
 }
 
+/* A hairline is a border, not a thin box: a border is never drawn thinner
+   than one pixel of the screen, where half a pixel of box can round away to
+   nothing. At rest the line has no length, so it is not there. */
+.hero-grid__line {
+  --at: calc((var(--c) + var(--side) * 0.76) / var(--cols));
+  --far: max(var(--at) - var(--grid-origin, 0.5), var(--grid-origin, 0.5) - var(--at));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--c) * (var(--col) + var(--space-xs)) + var(--side) * var(--col));
+  width: 0;
+  border-left: var(--stroke-default) solid var(--border-subtle);
+  /* A column's right-hand line is inside its edge, not past it. */
+  translate: calc(var(--side) * -100%) 0;
+  transform-origin: 50% 0;
+  scale: 1 0;
+}
+
+.hero-grid[data-grid="in"] .hero-grid__line {
+  scale: 1 1;
+  transition:
+    scale var(--grid-draw) var(--grid-ease) calc(var(--far) * var(--grid-spread)),
+    opacity 200ms linear;
+}
+
+/* Leaving, it keeps its length and fades, all of it together. */
+.hero-grid[data-grid="out"] .hero-grid__line {
+  scale: 1 1;
+  opacity: 0;
+  transition: opacity var(--grid-out) linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid .hero-grid__line {
+    transition: none;
+  }
+}
+
+/* Phones set out on six columns: the first six are kept and the rest go. */
 @media screen and (max-width: 767px) {
-  .col-grid {
+  .hero-grid {
     --cols: 6;
+  }
+  .hero-grid__line:nth-child(n + 13) {
+    display: none;
   }
 }
 
@@ -56,18 +113,24 @@ gutter is the same --space-xs the layout grid uses.
 ================
 Hero  (2864:7345)
 ================
-One stage, 1600 x 1200 in the file. Each piece carries its own box as four
+One row the full width of the page, 1181 tall on a 1600 container, ruled off
+underneath, with 80 of air below the rule. Each piece carries its own box as four
 numbers (--x --y --w --h, set in components/HomeHero.tsx) and this turns them
 into lengths. --u is what one of those units is worth, and --ox / --oy are
 where the stage's window starts -- which is the whole of how phones get a
 different crop of the same arrangement, further down.
 */
 .home-hero {
-  /* The mountain runs past the container's right edge, as the file draws it,
-     and a dragged piece can go further. Clipping sideways only keeps that
-     from becoming page scroll without cutting anything off above or below. */
-  overflow-x: clip;
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--space-l);
+}
+
+/* Row (2659:3883). The mountain runs past the container's right edge, as the
+   file draws it, and a dragged piece can go further; the row is where that
+   stops. The file clips it and rules it off underneath, the full width of
+   the page, and so does this. */
+.home-hero__row {
+  overflow: clip;
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
 }
 
 .home-hero__frame {
@@ -80,7 +143,9 @@ different crop of the same arrangement, further down.
   --ox: 0;
   --oy: 0;
   position: relative;
-  height: 75cqw;
+  /* 1181 of the 1600: 128 above the headline, the headline, 80, the image
+     stack, and 128 below it. */
+  height: 73.8125cqw;
   /* The stage is an empty box laid over the two pieces that sit behind the
      headline; left to itself it would take their clicks. */
   pointer-events: none;
@@ -115,16 +180,81 @@ different crop of the same arrangement, further down.
   scale: 1.02;
 }
 
-.home-hero__piece--drag[data-returning] {
-  transition:
-    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    scale 220ms ease;
+/*
+ * The opening. Nothing in the collage moves as the page opens: it is the
+ * type that arrives -- the headline, and then the tagline -- each as a
+ * LineReveal (styles/components.css). These are when each one starts.
+ */
+:root {
+  --hero-headline-delay: 200ms;
+  --hero-tagline-delay: 700ms;
 }
 
-.home-hero__piece img {
-  display: block;
-  max-width: none;
-  -webkit-user-drag: none;
+/*
+ * The held state (after the "hover" layer on the pottery shape, 3059:12949,
+ * without its outline): the piece washed over with Clay/300 at 24%, cut to
+ * the piece's own shape. It is on while a piece is being dragged, and at no
+ * other time -- pointing at a piece does nothing. It comes on quickly and
+ * fades off slowly.
+ *
+ * The wash is .home-hero__halo, cut to shape with a mask wherever the piece
+ * is not a rectangle.
+ */
+.home-hero__piece--drag {
+  --halo-wash: color-mix(
+    in srgb,
+    light-dark(var(--neutral-clay-300), #4f4a45) var(--halo-strength),
+    transparent
+  );
+}
+
+:root {
+  --halo-strength: 24%;
+  --halo-out: 700ms;
+}
+
+.home-hero__halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--halo-wash);
+  transition: opacity var(--halo-out) ease;
+}
+
+.home-hero__piece--drag[data-dragging] .home-hero__halo {
+  opacity: 1;
+  transition-duration: 160ms;
+}
+
+.home-hero__pottery .home-hero__halo {
+  -webkit-mask: url("/images/hero-pottery-shape.svg") center / 100% 100% no-repeat;
+  mask: url("/images/hero-pottery-shape.svg") center / 100% 100% no-repeat;
+}
+
+.home-hero__mountain .home-hero__halo {
+  -webkit-mask: url("/images/hero-mountain-collage-1200.webp") center / 100% 100% no-repeat;
+  mask: url("/images/hero-mountain-collage-1200.webp") center / 100% 100% no-repeat;
+}
+
+.home-hero__palette .home-hero__halo {
+  -webkit-mask: url("/images/hero-palette.svg") center / 100% 100% no-repeat;
+  mask: url("/images/hero-palette.svg") center / 100% 100% no-repeat;
+}
+
+/* The ovals are outlines, so the wash is the ovals filled in. It is laid on
+   its side the same way the drawing is (.home-hero__ovals img, below). */
+.home-hero__ovals .home-hero__halo {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--h) * var(--u));
+  height: calc(var(--w) * var(--u));
+  translate: -50% -50%;
+  rotate: 90deg;
+  scale: 1 -1;
+  -webkit-mask: url("/images/hero-ovals-fill.svg") center / 100% 100% no-repeat;
+  mask: url("/images/hero-ovals-fill.svg") center / 100% 100% no-repeat;
 }
 
 /*
@@ -140,7 +270,7 @@ different crop of the same arrangement, further down.
 }
 
 .home-hero__mountain,
-.home-hero__dots,
+.home-hero__palette,
 .home-hero__ovals,
 .home-hero__tagline,
 .hero-stack {
@@ -175,7 +305,8 @@ different crop of the same arrangement, further down.
 
 .home-hero__quote p {
   margin: 0;
-  font-size: calc(3 * var(--u));
+  /* Site/Quote/Small, 42 in a 1600 container. */
+  font-size: calc(2.625 * var(--u));
   text-indent: -0.45em;
   color: light-dark(var(--neutral-clay-400), #4f4a45);
 }
@@ -187,15 +318,10 @@ different crop of the same arrangement, further down.
   opacity: var(--hero-art-opacity, 1);
 }
 
-.home-hero__dots {
-  display: flex;
-  justify-content: space-between;
-}
-
-.home-hero__dot {
+.home-hero__palette img {
+  display: block;
+  width: 100%;
   height: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
 }
 
 /* The file stores the ovals upright and lays them on their side. */
@@ -224,11 +350,12 @@ different crop of the same arrangement, further down.
 
 .home-hero__headline {
   position: absolute;
-  left: -0.208cqw;
-  top: 9.182cqw;
-  width: 83.385cqw;
+  left: 0;
+  top: 8cqw;
+  /* 922 of the 1600: the measure that breaks it after "brands". */
+  width: 57.625cqw;
   margin: 0;
-  /* Headline/10xl, 96 in a 1600 container. */
+  /* Site/Display, 96 in a 1600 container. */
   font-size: 6cqw;
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
@@ -237,14 +364,37 @@ different crop of the same arrangement, further down.
 
 .home-hero__tagline {
   position: absolute;
-  left: 79.844cqw;
-  top: 59.131cqw;
+  left: 79.938cqw;
+  top: 58.544cqw;
   margin: 0;
-  /* Headline/6xl, 42 in a 1600 container. */
-  font-size: max(1rem, 2.625cqw);
-  line-height: 1.125;
-  letter-spacing: var(--headline-tracking-large);
-  white-space: nowrap;
+  /* Site/Subhead, 21 in a 1600 container, on the last five columns. It does
+     not go below the size it would be read at anywhere else on the page. */
+  font-size: max(1rem, 1.3125cqw);
+  line-height: 1.25;
+  letter-spacing: var(--headline-tracking);
+  /* Breaks where the text has a line break, and nowhere else. */
+  white-space: pre;
+}
+
+/*
+ * The tagline is a link down to Select work, and a quiet one: it is set as
+ * the type it already was, with no rule under it. Pointing at it, or
+ * reaching it with the keyboard, draws a hairline under the words.
+ */
+.home-hero__tagline-link {
+  display: block;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, 0.05em);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 200ms ease;
+}
+
+.home-hero__tagline-link:hover,
+.home-hero__tagline-link:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 /*
@@ -262,7 +412,11 @@ pile its silhouette. See components/home/HeroStack.tsx for how it turns over.
   width: var(--card-w, 100%);
   translate: -50% -50%;
   rotate: var(--rest, 0deg);
-  overflow: hidden;
+  /* A turned card is a little larger than a square one (HeroStack: LIE). */
+  scale: var(--card-scale, 1);
+  /* Rounded on the box and on the picture rather than clipped; see the ring's
+     images for why. */
+  border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
 }
 
@@ -276,6 +430,7 @@ pile its silhouette. See components/home/HeroStack.tsx for how it turns over.
   width: 100%;
   height: 100%;
   max-width: none;
+  border-radius: inherit;
   object-fit: cover;
 }
 
@@ -291,7 +446,7 @@ pile its silhouette. See components/home/HeroStack.tsx for how it turns over.
     opacity: 0;
     translate: calc(-50% + var(--from-x) * 1cqw) calc(-50% + var(--from-y) * 1cqw);
     rotate: var(--from-tilt);
-    scale: 1.06;
+    scale: calc(var(--card-scale, 1) * 1.06);
   }
   35% {
     opacity: 1;
@@ -361,7 +516,20 @@ running off both sides.
 
   .home-hero__tagline {
     margin-top: var(--space-s);
-    font-size: var(--text-6xl);
+    font-size: var(--site-body-md);
+  }
+
+  /* The pieces run off both sides here and nothing is cut off above or
+     below: sideways is the only way the row clips. */
+  .home-hero__row {
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  /* The tagline is the last thing in the row here; give it room above the
+     rule, which on a wide screen the stage's own height does. */
+  .home-hero__frame {
+    padding-bottom: var(--space-m);
   }
 
   .home-hero__stage {
@@ -371,8 +539,8 @@ running off both sides.
     height: calc(67 * var(--u));
   }
 
-  /* The dots sit right of the window; bring them in over the mountain. */
-  .home-hero__dots {
+  /* The palette sits right of the window; bring it in over the mountain. */
+  .home-hero__palette {
     --x: 49 !important;
     --y: 18.3 !important;
   }
@@ -382,9 +550,11 @@ running off both sides.
 ================
 Logo row  (2864:7346)
 ================
+A label on the first four columns and five marks across the other twenty,
+standing still: the first against the label's gutter, the last against the
+container's right edge, the space between them shared out equally.
 */
 .logo-row {
-  overflow-x: clip;
   padding-bottom: var(--space-3xl);
 }
 
@@ -394,20 +564,18 @@ Logo row  (2864:7346)
 
 /*
  * --logo-unit is one of the file's pixels on its 1600 container, so the marks
- * scale with the page -- but only down to a little over half size, below
- * which a logo stops being readable.
+ * scale with the page -- but only down to half size, below which a logo
+ * stops being readable.
  */
 .logo-row__inner {
-  --logo-unit: max(0.55px, 100cqw / 1600);
-  --logo-gap: calc(208 * var(--logo-unit));
-  --bleed: calc((100vw - 100cqw) / 2);
+  --logo-unit: max(0.5px, 100cqw / 1600);
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
 
-/* Doubled up to outrank the Webflow layer's small mono rule, which hides
-   every small mono line on phones. */
+/* Four columns of the 24. Doubled up to outrank the Webflow layer's small
+   mono rule, which hides every small mono line on phones. */
 .logo-row .logo-row__label {
   display: block;
   flex: none;
@@ -415,66 +583,42 @@ Logo row  (2864:7346)
   margin: 0;
 }
 
-/*
- * The strip runs from the label out to the edge of the window, and fades at
- * both ends: the marks come up out of nothing beside the label and go the
- * same way off the page. The fade is a mask, so it works on any background.
- */
-.logo-row__strip {
-  --fade: clamp(40px, 20cqw, 321px);
+/* Never closer together than a gutter; if a row cannot hold them like that,
+   they go on to a second one rather than touch. The marks are measured in
+   the browser before they are drawn (components/home/LogoRow.tsx), so the
+   row holds a height for them and brings them up when they are ready. */
+.logo-row__logos {
   flex: 1;
   min-width: 0;
-  min-height: calc(100 * var(--logo-unit));
+  min-height: calc(42.2 * var(--logo-unit));
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  margin-right: calc(-1 * var(--bleed));
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  gap: var(--space-s) var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   opacity: 0;
   transition: opacity 500ms ease;
 }
 
-/* Measured: bring the marks up. */
-.logo-row__strip[data-ready] {
+.logo-row__logos[data-ready] {
   opacity: 1;
 }
 
-/* Two runs side by side; one run's width to the left and it is back where it
-   started. Slow on purpose -- it is there to be noticed, not watched. */
-.logo-row__track {
-  flex: none;
-  display: flex;
-  width: max-content;
-  animation: logo-drift 80s linear infinite;
-}
-
-.logo-row__strip:hover .logo-row__track {
-  animation-play-state: paused;
-}
-
-@keyframes logo-drift {
-  to {
-    translate: -50% 0;
+@media (prefers-reduced-motion: reduce) {
+  .logo-row__logos {
+    transition: none;
   }
 }
 
-/* The gap follows every mark, the last one too, so both runs are the same
-   width and the seam between them cannot be seen. */
-.logo-row__run {
-  flex: none;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* --dy moves a mark so its visual centre, not its box's, is on the line. */
 .logo-row__logo {
   flex: none;
   width: calc(var(--w) * var(--logo-unit));
   height: calc(var(--h) * var(--logo-unit));
-  margin: 0 var(--logo-gap) 0 0;
+  margin: 0;
   padding: 0;
   translate: 0 calc(var(--dy) * var(--logo-unit));
   background-color: var(--foreground-primary);
@@ -482,17 +626,31 @@ Logo row  (2864:7346)
   mask: var(--logo) center / contain no-repeat;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .logo-row__track {
-    animation: none;
-  }
-  .logo-row__strip {
-    transition: none;
-  }
+/*
+ * Point at a mark and a tag by the pointer says what the work was: in-house
+ * or freelance, and for how long. One tag serves the row; the component
+ * moves it with the pointer (--tag-x / --tag-y, in pixels of the window) and
+ * says what it reads. It is the site's subtle tag, on an opaque ground so it
+ * can cross a mark and still be read.
+ */
+.logo-row__tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  translate: var(--tag-x, 0) var(--tag-y, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.logo-row__tag[data-on] {
+  opacity: 1;
 }
 
 @media screen and (max-width: 767px) {
-  /* The label takes a line of its own and the strip runs edge to edge. */
+  /* The label takes a line of its own, and the marks run from the left:
+     three on a line, then two. */
   .logo-row__inner {
     flex-direction: column;
     align-items: stretch;
@@ -501,8 +659,8 @@ Logo row  (2864:7346)
   .logo-row .logo-row__label {
     width: auto;
   }
-  .logo-row__strip {
-    margin-inline: calc(-1 * var(--bleed));
+  .logo-row__logos {
+    justify-content: flex-start;
   }
 }
 
@@ -511,8 +669,10 @@ Logo row  (2864:7346)
 Intro  (TextRow, 2813:10422)
 ================
 */
+/* space-3xl under it, as the file has it: more air than the rows further
+   down get, before the work starts. */
 .home-intro {
-  padding-bottom: var(--space-2xl);
+  padding-bottom: var(--space-3xl);
 }
 
 .home-intro__inner {
@@ -569,7 +729,9 @@ Intro  (TextRow, 2813:10422)
 
 /*
  * The day being pointed at steps forward a little and takes a ring, so it is
- * plain which one the tooltip is speaking for.
+ * plain which one the tooltip is speaking for. The ring is see-through and
+ * drawn inside the day's edge, over its fill, so it is always that fill one
+ * step darker -- grey on an empty day, a deeper green on a busy one.
  */
 .heat-map-wrap {
   position: relative;
@@ -592,13 +754,15 @@ Intro  (TextRow, 2813:10422)
   position: relative;
   z-index: 1;
   scale: 1.3;
-  outline: 1px solid var(--foreground-primary);
-  outline-offset: 0;
+  outline: 1px solid var(--border-tonal);
+  outline-offset: -1px;
 }
 
 /*
  * Tooltip, Nib=South (2891:6863). A dark chip in Site/Micro with a 12 x 6 nib
- * under it; the nib's tip rests on the top edge of the day. Where it sits
+ * under it; the nib's tip rests on the top edge of the day. The nib starts a
+ * pixel up inside the chip, so the two are one shape at any zoom and never
+ * two shapes with a hairline between them. Where it sits
  * comes from components/home/HeatMap.tsx as three lengths: the chip's left
  * edge, the day's top edge, and how far along the chip the nib is -- so the
  * chip can be pushed in from the end of the graph and still point at its day.
@@ -647,11 +811,12 @@ Intro  (TextRow, 2813:10422)
 
 .heat-tip__nib {
   width: 12px;
-  height: 6px;
+  height: 7px;
+  margin-top: -1px;
   margin-left: var(--tip-nib, 50%);
   translate: -50% 0;
   background-color: var(--action-primary-default);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 1px, 50% 100%, 0 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -795,6 +960,7 @@ The file draws four across. This is three, as a trial -- set --across back to
   width: calc((100cqw - (var(--across) - 1) * var(--space-xs)) / var(--across));
   padding: 0;
   overflow: hidden;
+  border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
   scroll-snap-align: start;
 }
@@ -857,26 +1023,84 @@ them is worth, so the whole arrangement scales with the container. The cuts
 sit outside the container, in the page margin, and run off the edge of the
 window wherever the margin is narrower than the file's.
 
-An image changes slot when the arrows are used; because its box is written in
-custom properties, it travels to the new one rather than jumping.
+What moves the images is a scroller (see the component). Three boxes:
+
+  __scroller   the window's width, and tall enough above and below the stage
+               that no cut is ever clipped by it. It is the scroll container,
+               and the element Blossom's drag is on. It lets the pointer
+               through everywhere except the stage and the images, so the
+               header it reaches up behind still works.
+  __track      as wide as the scroller plus a row's pitch for every stop
+               after the first: the length there is to scroll.
+  .work-zigzag the stage, stuck to the container's left edge, so scrolling
+               moves nothing by itself -- the component reads how far the
+               scroller has gone and places every image from that.
+
+An image's box is written in custom properties, a little further along the
+path on every frame of a scroll, so there is no transition on its place or
+size: the scroll is the motion.
 */
 .work-carousel--zigzag {
   --across: 4;
-  /* Where "Dig deeper" lands: the title, with some air above it. */
+  /* Where a link to this section lands: the title, with some air above it. */
   scroll-margin-top: var(--space-m);
 }
 
-.work-zigzag {
+.work-zigzag__scroller {
   --u: calc(100cqw / 1600);
+  --bleed: calc((100vw - 100cqw) / 2);
+  /* A row's pitch: one place along the path (STEP in the component). */
+  --pitch: calc(404 * var(--u));
+  /* Further than the highest and the lowest an image is ever drawn, on the
+     path or on its way on or off it. Padding out, margin back in. */
+  --above: calc(500 * var(--u));
+  --below: calc(520 * var(--u));
+  display: block;
+  inline-size: auto;
+  max-inline-size: none;
+  margin: calc(-1 * var(--above)) calc(-1 * var(--bleed)) calc(-1 * var(--below));
+  padding: var(--above) 0 var(--below);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.work-zigzag__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.work-zigzag__track {
   position: relative;
+  display: block;
+  width: calc(100% + (var(--stops) - 1) * var(--pitch));
+}
+
+.work-zigzag__stop {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--pitch));
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+
+.work-zigzag {
+  position: sticky;
+  left: var(--bleed);
+  width: 100cqw;
   height: calc(1243 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: auto;
 }
 
 .work-zigzag__item {
-  --travel: 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--place) * 14ms);
   --settle: 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
   position: absolute;
   left: calc((var(--x) - var(--w) / 2) * var(--u));
@@ -886,17 +1110,23 @@ custom properties, it travels to the new one rather than jumping.
   z-index: var(--z);
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  /* Rounded on the box and on the picture rather than clipped; see the ring's
+     images for why. */
+  border-radius: var(--radius-sm);
   rotate: calc(var(--r) * 1deg);
+  opacity: var(--o, 1);
   background-color: var(--surface-subtle);
+  pointer-events: auto;
   transition:
-    left var(--travel),
-    top var(--travel),
-    width var(--travel),
-    height var(--travel),
     opacity 400ms ease var(--arrive-after, 0ms),
     rotate var(--settle),
     translate var(--move, var(--settle)) var(--arrive-after, 0ms);
+}
+
+/* While the path is moving the numbers change on every frame, and anything
+   that eased towards them would only ever be behind. */
+.work-zigzag[data-moving] .work-zigzag__item {
+  transition: none;
 }
 
 /*
@@ -929,17 +1159,8 @@ custom properties, it travels to the new one rather than jumping.
 
 /* Waiting to come in, or gone: off the path and out of the way. */
 .work-zigzag__item[data-hidden] {
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    left var(--travel),
-    top var(--travel),
-    width var(--travel),
-    height var(--travel),
-    opacity 300ms ease,
-    rotate var(--settle),
-    visibility 0s linear 300ms;
 }
 
 .work-zigzag__item a,
@@ -947,6 +1168,7 @@ custom properties, it travels to the new one rather than jumping.
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: inherit;
 }
 
 .work-zigzag__item a {
@@ -959,8 +1181,7 @@ custom properties, it travels to the new one rather than jumping.
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-zigzag__item,
-  .work-zigzag__item[data-hidden] {
+  .work-zigzag__item {
     transition: none;
   }
 }
@@ -975,14 +1196,30 @@ custom properties, it travels to the new one rather than jumping.
 /*
  * Phones. A 1600-wide composition on a phone is postage stamps, so the stage
  * becomes what the row layout already is: one line of images to swipe, in
- * their own order, each at its own shape.
+ * their own order, each at its own shape. The scroller around it stands
+ * down -- no bleed, no stops, nothing to scroll -- and the stage is the
+ * thing that scrolls.
  */
 @media screen and (max-width: 767px) {
+  .work-zigzag__scroller {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    pointer-events: auto;
+  }
+  .work-zigzag__track {
+    width: auto;
+  }
+  .work-zigzag__stop {
+    display: none;
+  }
   .work-zigzag {
     --bleed: calc((100vw - 100cqw) / 2);
+    position: static;
     display: flex;
     align-items: flex-end;
     gap: var(--space-xs);
+    width: auto;
     height: auto;
     margin-right: calc(-1 * var(--bleed));
     padding-right: var(--bleed);
@@ -1024,7 +1261,7 @@ Proof  (2896:7910)
 }
 
 .home-proof__band {
-  border-block: 1px solid var(--border-subtle);
+  border-block: var(--stroke-default) solid var(--border-subtle);
 }
 
 /* The two bands share the rule between them. */
@@ -1038,7 +1275,7 @@ Proof  (2896:7910)
   align-items: center;
   gap: var(--space-l);
   padding: var(--space-2xl) var(--space-m);
-  border-inline: 1px solid var(--border-subtle);
+  border-inline: var(--stroke-default) solid var(--border-subtle);
 }
 
 /* The element carries the Webflow base's rule and inset; the type is on the
@@ -1064,6 +1301,49 @@ Proof  (2896:7910)
   text-align: center;
 }
 
+/*
+ * The attribution comes in after the words it belongs to, and quietly: the
+ * portrait, the name and the role each fade up a few pixels, one after
+ * another, as the quote's second line is landing.
+ *
+ * It takes its cue from the quote, with no script of its own. While the quote
+ * (a LineReveal) is waiting to play, these are held back; the moment it
+ * starts they are let go, and the delay below is what puts them after it --
+ * two of the quote's line gaps, then 90ms between each. If the quote is not
+ * going to play -- it was on screen when the page woke up, the visitor wants
+ * less motion, the script never ran -- nothing is ever held back.
+ */
+.home-proof__person > * {
+  --person-rise: 8px;
+  --person-after: calc(var(--lr-line-gap) * 2 + var(--person-order, 0) * 90ms);
+  /* The colour is the theme's flip, kept, and not held back with the rest. */
+  transition:
+    opacity 700ms ease-out var(--person-after),
+    translate 1000ms var(--lr-ease) var(--person-after),
+    color 200ms ease;
+}
+
+.home-proof__person > :nth-child(2) {
+  --person-order: 1;
+}
+
+.home-proof__person > :nth-child(3) {
+  --person-order: 2;
+}
+
+/* Held back, and put there at once: it is only the coming in that moves. */
+.home-proof__quote:has(.line-reveal[data-state="wait"]) .home-proof__person > * {
+  opacity: 0;
+  translate: 0 var(--person-rise);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-proof__person > * {
+    transition: none;
+  }
+}
+
 .home-proof__avatar {
   width: 80px;
   height: 80px;
@@ -1086,13 +1366,13 @@ Proof  (2896:7910)
 .home-proof__stat {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--mpds-space-16);
   padding: var(--space-l) var(--space-s) var(--space-s);
-  border-inline-start: 1px solid var(--border-subtle);
+  border-inline-start: var(--stroke-default) solid var(--border-subtle);
 }
 
 .home-proof__stat:last-child {
-  border-inline-end: 1px solid var(--border-subtle);
+  border-inline-end: var(--stroke-default) solid var(--border-subtle);
 }
 
 /* Site/Title/Large over Site/Subhead; both balance their own lines. */
@@ -1106,10 +1386,10 @@ Proof  (2896:7910)
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home-proof__stat {
-    border-inline-end: 1px solid var(--border-subtle);
+    border-inline-end: var(--stroke-default) solid var(--border-subtle);
   }
   .home-proof__stat:nth-child(n + 3) {
-    border-top: 1px solid var(--border-subtle);
+    border-top: var(--stroke-default) solid var(--border-subtle);
   }
 }
 
@@ -1118,7 +1398,7 @@ Proof  (2896:7910)
     grid-template-columns: minmax(0, 1fr);
   }
   .home-proof__stat:nth-child(n + 2) {
-    border-top: 1px solid var(--border-subtle);
+    border-top: var(--stroke-default) solid var(--border-subtle);
   }
 }
 
@@ -1126,9 +1406,17 @@ Proof  (2896:7910)
 ================
 Ring  (PreFooterCTA, 2889:7743)
 ================
-A square stage, the container's width each way, with the call to action in
-the middle and the images on an ellipse around it -- wider than the container,
-so the ring's sides run off the page as the file draws them.
+A stage the container's width and a quarter taller, with the call to action
+in the middle and the images on an ellipse around it -- wider than the
+container, so the ring's sides run off the page as the file draws them.
+
+The ellipse leans. It is the spline drawn over the file's ring (Ellipse 180,
+3053:11578) made a quarter larger again: 2405 across and 1694 tall on the
+1600 container, and skewed 15 degrees so its top sits to the right of its
+bottom, the way an italic O does. The stage is a quarter taller with it, so
+the ring keeps the room it had above and below. --rx and --ry are its two radii; --lean is how far sideways a point
+moves for each unit it is above or below the middle. The images stay square
+to the page -- it is their path that leans, not them.
 
 Where an image is on that ellipse is one angle, --turn, and everything about
 the motion is in how that angle is built:
@@ -1181,15 +1469,16 @@ and shows the ring in place, which is the right thing for it to fall back to.
 
 .ring-cta__stage {
   --u: 1cqw;
-  --rx: 56.75cqw;
-  --ry: 37.5cqw;
+  --rx: 75.156cqw;
+  --ry: 52.938cqw;
+  --lean: tan(15deg);
   position: relative;
   /* Its own stacking context, so the layers inside it are counted from here. */
   isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100cqw;
+  height: 125cqw;
 }
 
 .ring-cta__ring {
@@ -1212,10 +1501,17 @@ and shows the ring in place, which is the right thing for it to fall back to.
   left: 50%;
   top: 50%;
   width: calc(var(--w) * var(--u));
-  overflow: hidden;
+  /* Rounded on the box (for its ground) and on the picture, and not clipped:
+     a rounded clip on a box that is moved every frame is drawn through a mask
+     the browser has to rebuild as it goes, and that is where stray slivers
+     of picture were coming from. */
+  border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
   translate:
-    calc(-50% + cos(var(--turn)) * var(--rx) * var(--reach))
+    calc(
+      -50% + (cos(var(--turn)) * var(--rx) - sin(var(--turn)) * var(--ry) * var(--lean)) *
+        var(--reach)
+    )
     calc(-50% + sin(var(--turn)) * var(--ry) * var(--reach));
   scale: calc(0.6 + 0.4 * var(--ring-p));
   opacity: min(1, var(--ring-p) * 10);
@@ -1234,13 +1530,8 @@ and shows the ring in place, which is the right thing for it to fall back to.
   width: 100%;
   height: 100%;
   max-width: none;
+  border-radius: inherit;
   object-fit: cover;
-}
-
-/* The grid shows through the images, as the file's multiply layer does. */
-.ring-cta__grid {
-  z-index: 1;
-  mix-blend-mode: multiply;
 }
 
 .ring-cta__content {
@@ -1276,12 +1567,16 @@ and shows the ring in place, which is the right thing for it to fall back to.
 }
 
 /* Phones: a tall ring instead of a wide one, running off both sides so the
-   words have the middle to themselves, and the words stacked. */
+   words have the middle to themselves, and the words stacked. It stands
+   upright: leaned, a ring this tall would put its top and bottom off the
+   screen. --u is brought down by what the images have grown by, so they are
+   the size on a phone that they were. */
 @media screen and (max-width: 767px) {
   .ring-cta__stage {
-    --u: 1.3cqw;
+    --u: 1.15cqw;
     --rx: 62cqw;
     --ry: 98cqw;
+    --lean: 0;
     height: 250cqw;
   }
   .ring-cta__headline {
@@ -1307,15 +1602,3 @@ and shows the ring in place, which is the right thing for it to fall back to.
   }
 }
 
-/* Dark: multiply would bury the grid and drawing it straight would rule
-   lines across the pictures, so it drops behind the ring instead. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ring-cta__grid {
-    z-index: -1;
-    mix-blend-mode: normal;
-  }
-}
-:root[data-theme="dark"] .ring-cta__grid {
-  z-index: -1;
-  mix-blend-mode: normal;
-}

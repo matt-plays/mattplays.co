@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { BlossomCarousel, type BlossomCarouselHandle } from "@blossom-carousel/react";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import CarouselHeader from "@/components/home/CarouselHeader";
@@ -18,9 +19,25 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  * square, overlapping each other and running off the page.
  *
  * Every place on that path is a slot, written once below as the file's
- * numbers. An image is not tied to a slot -- the arrows move every image one
- * place along, and because each <li> keeps its image and only its numbers
- * change, the browser animates it to its new place, size and tilt.
+ * numbers. An image is not tied to a slot: it has a position along the path,
+ * and wherever that falls between two slots it is drawn part-way between
+ * them -- place, size and tilt.
+ *
+ * DRAGGING -- the path is driven by a scroller
+ *
+ * The stage sits in a native horizontal scroller that shows nothing moving:
+ * the stage is stuck to its left edge, and behind it is a run of snap stops,
+ * one for each place, a row's pitch (STEP) apart. How far the scroller has
+ * been scrolled is how far along the path the images are. So everything
+ * that can scroll it moves the work: the arrows, a trackpad, a finger -- and
+ * a mouse drag, which is Blossom (@blossom-carousel/react) on the scroller,
+ * with its momentum, and its snap to the nearest place when let go. A drag
+ * that starts on an image does not follow its link; a click still does.
+ *
+ * On row one an image moves exactly as far as the pointer does. The path has
+ * no end, and the scroller is made to seem to have none: it holds LAPS laps
+ * of stops, and whenever it comes to rest outside the middle lap it is put
+ * back a whole lap, which changes nothing that can be seen.
  *
  * Paint order belongs to the slot, never to the image or to what is hovered:
  * a cut that is covered stays covered. Hovering a cut straightens its whole
@@ -59,13 +76,23 @@ interface Slot {
   r: number;
   /** Paint order. The file's layer order, bottom to top. */
   z: number;
+  /** One of the two rows, where an image stands on the row's baseline. */
+  row?: boolean;
   /** The group of cuts this slot belongs to; rows have none. */
   cluster?: Cluster;
   /** Where the cut moves to, from its resting place, when its group opens. */
   open?: [number, number];
 }
 
-const tile = (x: number, y: number, h: number, z: number): Slot => ({ x, y, w: 388, h, r: 0, z });
+const tile = (x: number, y: number, h: number, z: number): Slot => ({
+  x,
+  y,
+  w: 388,
+  h,
+  r: 0,
+  z,
+  row: true,
+});
 
 const cut = (
   cluster: Cluster,
@@ -83,7 +110,9 @@ const STAGE = { w: 1600, h: 1243 };
 
 /* In path order. Rows are 3:2, 3:4, 1:1, 4:3 and then 1:1, 4:3, 3:4, 1:1 left
    to right; row two is listed right to left because that is the way the path
-   runs through it. */
+   runs through it. Those shapes are how the file draws its placeholders: an
+   image keeps its own shape wherever it is (see `seat`), and what a slot
+   gives it is a place, a width, and for a row the line to stand on. */
 const SLOTS: Slot[] = [
   cut("in", -417.59, 3.07, 432, 432, -2, 4, [-8, -48]),
   cut("in", -193.52, 288.67, 432, 288, -1, 3, [-40, 44]),
@@ -109,6 +138,18 @@ const SLOTS: Slot[] = [
 /* The image that opens the carousel stands first in row one, not in the
    lead-in: that many slots come before it. */
 const LEAD = 2;
+
+/* One place along the path, as a length of scroll: a row's pitch in the
+   file's pixels (a 388 tile and its 16 gutter), so row one follows the
+   pointer exactly. styles/home.css sets the stops this far apart. */
+const STEP = 404;
+
+/* Laps of the path the scroller holds, and the one it rests in. */
+const LAPS = 3;
+const HOME_LAP = 1;
+
+/* Closer to a place than this and the scroller is on it. */
+const ON_A_PLACE = 0.004;
 
 const ARRIVAL = {
   /* How many places each sweep fills up to, and the line down the stage (in
@@ -179,7 +220,27 @@ const REACH = (["in", "turn", "out"] as const).reduce(
   {} as Record<Cluster, { left: number; top: number; right: number; bottom: number }>,
 );
 
+/** A CSS aspect-ratio ("3 / 2") as a number: width over height. */
+function shapeOf(ratio: string) {
+  const [w, h] = ratio.split("/").map(Number);
+  return w > 0 && h > 0 ? w / h : w > 0 ? w : 1;
+}
+
+/**
+ * Where an image of a given shape sits in a slot. A slot gives a place and a
+ * width; the height is the image's own, from its shape, so an image is the
+ * same shape wherever on the path it is. In a row it stands on the row's
+ * baseline -- the foot of the slot as the file draws it -- and anywhere else
+ * it is centred on the slot.
+ */
+function seat(slot: Slot, shape: number) {
+  const h = slot.w / shape;
+  return { x: slot.x, y: slot.row ? slot.y + slot.h / 2 - h / 2 : slot.y, w: slot.w };
+}
+
 const mod = (n: number, m: number) => ((n % m) + m) % m;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const tidy = (n: number) => Math.round(n * 100) / 100;
 
 export interface WorkZigzagProps {
   title: string;
@@ -201,8 +262,14 @@ export default function WorkZigzag({
   href,
   images,
 }: WorkZigzagProps) {
+  const scroller = useRef<BlossomCarouselHandle>(null);
   const stage = useRef<HTMLUListElement>(null);
-  const [offset, setOffset] = useState(0);
+  /* How far along the path the images are, in places; whole when at rest. */
+  const [along, setAlong] = useState(0);
+  /* Being scrolled or dragged, or still gliding to a stop. */
+  const [moving, setMoving] = useState(false);
+  /* Where the arrows are sending it, so quick presses add up. */
+  const goal = useRef<number | null>(null);
   const [open, setOpen] = useState<Cluster | null>(null);
   /* How many places along the path have filled. Null until the script has
      taken over: the page is sent, and first painted, with all of them full. */
@@ -221,19 +288,138 @@ export default function WorkZigzag({
           })),
         ];
   const count = items.length;
+  const stops = count * LAPS;
+
+  /* A place on the path, or one of the two places off it. Off the path, the
+     first half of the queue is still waiting to come in and the second half
+     has already left. */
+  const slotAt = (place: number) =>
+    place < SLOTS.length
+      ? SLOTS[place]
+      : place < SLOTS.length + (count - SLOTS.length) / 2
+        ? WAITING
+        : GONE;
 
   /* On a phone the stage is a plain scroller (see the stylesheet), and the
-     arrows scroll it; everywhere else they deal the images along the path. */
+     arrows scroll it; everywhere else they send the path on by one place. */
   const step = (direction: 1 | -1) => {
     const el = stage.current;
-    if (el && getComputedStyle(el).overflowX !== "visible") {
+    if (!el) return;
+    if (getComputedStyle(el).overflowX !== "visible") {
       const first = el.firstElementChild as HTMLElement | null;
       const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
       el.scrollBy({ left: direction * ((first?.offsetWidth ?? 0) + gap), behavior: "smooth" });
       return;
     }
-    setOffset((current) => current + direction);
+    const track = scroller.current?.element;
+    const pitch = (el.getBoundingClientRect().width / STAGE.w) * STEP;
+    if (!track || !pitch) return;
+    const from = goal.current ?? Math.round(track.scrollLeft / pitch);
+    goal.current = Math.max(0, Math.min(from + direction, stops - 1));
+    track.scrollTo({
+      left: goal.current * pitch,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   };
+
+  /* Read the scroller: how far it has gone is how far along the path the
+     images are. Layout effect, so it is at its resting place before the
+     first paint. */
+  useLayoutEffect(() => {
+    const track = scroller.current?.element;
+    const el = stage.current;
+    if (!track || !el) return;
+
+    const onPath = () => getComputedStyle(el).overflowX === "visible";
+    const pitch = () => (el.getBoundingClientRect().width / STAGE.w) * STEP;
+
+    /* The whole place it last came to rest on. */
+    let place = HOME_LAP * count;
+    let held = false;
+    let rest = 0;
+    /* Set while the scroller is being put somewhere by this code, so the
+       scroll that follows is not taken for the visitor moving it. */
+    let placing = false;
+
+    const put = (to: number) => {
+      const left = to * pitch();
+      if (Math.abs(track.scrollLeft - left) < 0.5) return;
+      placing = true;
+      track.scrollTo({ left, behavior: "instant" });
+    };
+
+    /* Come to rest: note the place, and if it is outside the middle lap,
+       go back a whole lap -- the same picture, with room either side again. */
+    const settle = () => {
+      window.clearTimeout(rest);
+      if (held || !onPath()) return;
+      const size = pitch();
+      if (!size) return;
+      const at = track.scrollLeft / size;
+      /* Between two places: something is still bringing it to one. */
+      if (Math.abs(at - Math.round(at)) > ON_A_PLACE * 4) {
+        rest = window.setTimeout(settle, 160);
+        return;
+      }
+      place = Math.round(at);
+      const lap = Math.floor(place / count);
+      if (lap !== HOME_LAP) {
+        place += (HOME_LAP - lap) * count;
+        put(place);
+      }
+      goal.current = null;
+      setAlong(place);
+      setMoving(false);
+    };
+
+    const onScroll = () => {
+      if (!onPath()) return;
+      const size = pitch();
+      if (!size) return;
+      setAlong(track.scrollLeft / size);
+      if (placing) {
+        placing = false;
+        return;
+      }
+      setMoving(true);
+      /* For browsers with no scrollend: no scroll for a moment is the end. */
+      window.clearTimeout(rest);
+      rest = window.setTimeout(settle, 160);
+    };
+
+    const onDown = () => {
+      held = true;
+    };
+    const onUp = () => {
+      if (!held) return;
+      held = false;
+      window.clearTimeout(rest);
+      rest = window.setTimeout(settle, 160);
+    };
+
+    /* The stops are a fraction of the stage apart, so when the stage changes
+       size the place it was on is somewhere else: go to it. */
+    const resize = new ResizeObserver(() => {
+      if (onPath()) put(place);
+    });
+
+    if (onPath()) put(place);
+    track.addEventListener("scroll", onScroll, { passive: true });
+    track.addEventListener("scrollend", settle);
+    track.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    resize.observe(el);
+    return () => {
+      window.clearTimeout(rest);
+      track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("scrollend", settle);
+      track.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      resize.disconnect();
+    };
+  }, [count]);
 
   /* Close once the pointer is out of the open group's reach. Listening on the
      window, because that reach runs outside the stage's own box. */
@@ -307,6 +493,11 @@ export default function WorkZigzag({
     };
   }, []);
 
+  /* On a place, or as good as: draw it exactly there. */
+  const near = Math.abs(along - Math.round(along)) < ON_A_PLACE;
+  const where = near ? Math.round(along) : along;
+  const still = near && !moving;
+
   const clusterOf = (target: EventTarget | null) =>
     ((target as Element | null)?.closest<HTMLElement>("[data-cluster]")?.dataset.cluster as
       | Cluster
@@ -324,68 +515,100 @@ export default function WorkZigzag({
           onStep={step}
         />
 
-        <ul
-          ref={stage}
-          className="work-zigzag"
-          onPointerOver={(event) => {
-            if (event.pointerType !== "mouse") return;
-            const cluster = clusterOf(event.target);
-            if (cluster) setOpen(cluster);
-          }}
-          onFocus={(event) => setOpen(clusterOf(event.target))}
-          onBlur={() => setOpen(null)}
-        >
-          {items.map((image, index) => {
-            const place = mod(index - offset + LEAD, count);
-            const onPath = place < SLOTS.length;
-            /* Off the path, the first half of the queue is still waiting to
-               come in and the second half has already left. */
-            const slot = onPath
-              ? SLOTS[place]
-              : place < SLOTS.length + (count - SLOTS.length) / 2
-                ? WAITING
-                : GONE;
-            const media = image.src ? (
-              <img src={image.src} loading="lazy" decoding="async" draggable={false} alt={image.title ?? ""} />
-            ) : null;
-            return (
-              <li
-                key={image.id}
-                className="work-zigzag__item"
-                data-cluster={slot.cluster}
-                data-open={slot.cluster && slot.cluster === open ? "" : undefined}
-                data-hidden={onPath ? undefined : ""}
-                data-waiting={onPath && filled !== null && place >= filled ? "" : undefined}
-                style={
-                  {
-                    "--x": slot.x,
-                    "--y": slot.y,
-                    "--w": slot.w,
-                    "--h": slot.h,
-                    "--r": slot.r,
-                    "--z": slot.z,
-                    "--ox": slot.open?.[0] ?? 0,
-                    "--oy": slot.open?.[1] ?? 0,
-                    "--place": Math.min(place, SLOTS.length),
-                    "--from-x": onPath ? FROM[place][0] : 0,
-                    "--from-y": onPath ? FROM[place][1] : 0,
-                    /* Only while its sweep is under way: afterwards the
-                       same properties go back to the hover's timing. */
-                    ...(sweepFrom !== null && place >= sweepFrom && place < (filled ?? 0)
-                      ? {
-                          "--arrive-after": `${(place - sweepFrom) * ARRIVAL.stagger}ms`,
-                          "--move": `${ARRIVAL.travel}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-                        }
-                      : null),
-                    "--ratio": image.ratio,
-                  } as CSSProperties
-                }
-              >
-                {image.href && media ? <Link href={image.href}>{media}</Link> : media}
-              </li>
-            );
-          })}
-        </ul>
+        <BlossomCarousel ref={scroller} className="work-zigzag__scroller">
+          <div className="work-zigzag__track" style={{ "--stops": stops } as CSSProperties}>
+            <ul
+              ref={stage}
+              className="work-zigzag"
+              data-moving={still ? undefined : ""}
+              onPointerOver={(event) => {
+                if (event.pointerType !== "mouse") return;
+                const cluster = clusterOf(event.target);
+                if (cluster) setOpen(cluster);
+              }}
+              onFocus={(event) => setOpen(clusterOf(event.target))}
+              onBlur={() => setOpen(null)}
+            >
+              {items.map((image, index) => {
+                /* Where this image is along the path, and the two places it
+                   is between. */
+                const at = mod(index - where + LEAD, count);
+                const before = Math.floor(at) % count;
+                const after = (before + 1) % count;
+                const t = at - Math.floor(at);
+                /* Its own shape, the whole way: only its place and its width
+                   are the slots' to give. */
+                const shape = shapeOf(image.ratio);
+                const a = seat(slotAt(before), shape);
+                const b = seat(slotAt(after), shape);
+                const width = mix(a.w, b.w, t);
+                /* Paint order, its group and its arrival belong to whichever
+                   place it is nearer. */
+                const place = t < 0.5 ? before : after;
+                const slot = slotAt(place);
+                const onPath = place < SLOTS.length;
+                /* Coming on to the path or going off it, it fades as it goes. */
+                const shown = mix(before < SLOTS.length ? 1 : 0, after < SLOTS.length ? 1 : 0, t);
+                const media = image.src ? (
+                  <img src={image.src} loading="lazy" decoding="async" draggable={false} alt={image.title ?? ""} />
+                ) : null;
+                return (
+                  <li
+                    key={image.id}
+                    className="work-zigzag__item"
+                    data-cluster={slot.cluster}
+                    data-open={still && slot.cluster && slot.cluster === open ? "" : undefined}
+                    data-hidden={shown > 0 ? undefined : ""}
+                    data-waiting={onPath && filled !== null && place >= filled ? "" : undefined}
+                    style={
+                      {
+                        "--x": tidy(mix(a.x, b.x, t)),
+                        "--y": tidy(mix(a.y, b.y, t)),
+                        "--w": tidy(width),
+                        "--h": tidy(width / shape),
+                        "--r": tidy(mix(slotAt(before).r, slotAt(after).r, t)),
+                        "--z": slot.z,
+                        "--o": tidy(shown),
+                        "--ox": slot.open?.[0] ?? 0,
+                        "--oy": slot.open?.[1] ?? 0,
+                        "--from-x": onPath ? FROM[place][0] : 0,
+                        "--from-y": onPath ? FROM[place][1] : 0,
+                        /* Only while its sweep is under way: afterwards the
+                           same properties go back to the hover's timing. */
+                        ...(sweepFrom !== null && place >= sweepFrom && place < (filled ?? 0)
+                          ? {
+                              "--arrive-after": `${(place - sweepFrom) * ARRIVAL.stagger}ms`,
+                              "--move": `${ARRIVAL.travel}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                            }
+                          : null),
+                        "--ratio": image.ratio,
+                      } as CSSProperties
+                    }
+                  >
+                    {image.href && media ? (
+                      <Link href={image.href} draggable={false}>
+                        {media}
+                      </Link>
+                    ) : (
+                      media
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* One stop for each place, lap after lap: what the scroller
+                snaps to. Nothing to see or to read. */}
+            {Array.from({ length: stops }, (_, i) => (
+              <span
+                key={i}
+                className="work-zigzag__stop"
+                style={{ "--i": i } as CSSProperties}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+        </BlossomCarousel>
       </div>
     </section>
   );

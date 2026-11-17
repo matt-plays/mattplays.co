@@ -35,7 +35,7 @@ image is; a two-up centres the smaller piece against the larger.
 
   large-right   9 columns (3:2), then the last 12 (4:5)
   large-left    the first 11 (4:5), then the last 10 (3:2)
-  full          all 24 (3:1)
+  full          the last 21, from the fourth column (16:9)
 */
 .feature-row__grid {
   display: grid;
@@ -56,16 +56,18 @@ image is; a two-up centres the smaller piece against the larger.
 .feature-item__headline {
   margin: 0;
   color: var(--foreground-muted-large);
-  transition: color 200ms ease;
 }
 
 .feature-item__lead-in {
   color: var(--foreground-primary);
 }
 
+/* radius/sm on the two-up pictures; the full-width one keeps square corners,
+   as the file has them. */
 .feature-item__image {
   aspect-ratio: var(--feature-ratio, 3 / 2);
   overflow: hidden;
+  border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
 }
 
@@ -77,10 +79,151 @@ image is; a two-up centres the smaller piece against the larger.
   object-fit: cover;
 }
 
-/* The statement comes up to full strength when the piece is pointed at. */
-a.feature-item:hover .feature-item__headline,
-a.feature-item:focus-visible .feature-item__headline {
-  color: var(--foreground-primary);
+/*
+ * Pointing at a piece shows more of it: the same thing the Work page's grid
+ * does ("Project Grid Hover"), value for value. A second picture of the
+ * project lies over the first, unseen; on hover it fades in over half a
+ * second and, over three, eases a twentieth closer. Leaving is instant, as
+ * it is there. A piece with only one picture eases that one closer instead.
+ * The line above keeps its two tones.
+ */
+.feature-item__more {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+a.feature-item:hover .feature-item__more,
+a.feature-item:focus-visible .feature-item__more {
+  opacity: 1;
+  scale: 1.05;
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    scale 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+a.feature-item:hover .feature-item__image img:only-of-type,
+a.feature-item:focus-visible .feature-item__image img:only-of-type {
+  scale: 1.05;
+  transition: scale 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.feature-item:hover .feature-item__image img,
+  a.feature-item:focus-visible .feature-item__image img {
+    scale: 1;
+    transition: none;
+  }
+}
+
+/*
+----------------
+Feature wipe
+----------------
+How a feature's picture arrives (components/WipeGroup has the storyboard).
+Until its row is scrolled to, the frame under the words is empty. Then a
+block of the project's colour (--wipe-color, set on the item) comes down from
+the top of the frame until it fills it; the picture is put in behind it; and
+the block's top edge follows the same way down, its foot fixed to the bottom
+of the frame, leaving the picture.
+
+The block is one element drawn through a clip: all of it is always there,
+and the clip is first opened downwards and then closed downwards. Each item
+waits its turn (--wipe-order, 0 then 1) times the stagger.
+
+  --wipe-in        how long the block takes to fill the frame
+  --wipe-hold      how long it stands, full, before it starts to leave
+  --wipe-out       how long it takes to leave
+  --wipe-stagger   from one picture's turn to the next
+  --wipe-ease      the curve of both moves
+*/
+:root {
+  --wipe-in: 550ms;
+  --wipe-hold: 80ms;
+  --wipe-out: 900ms;
+  --wipe-stagger: 350ms;
+  --wipe-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.feature-item {
+  --wipe-wait: calc(var(--wipe-order, 0) * var(--wipe-stagger));
+}
+
+.feature-item__image {
+  position: relative;
+}
+
+.feature-item__wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--wipe-color, var(--surface-recessed));
+  /* Closed, from the bottom up: none of it shows. */
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Waiting: nothing under the words. */
+[data-wipe="wait"] .feature-item__image {
+  background-color: transparent;
+}
+
+/* The first picture only: the second is the hover's, and stays unseen. */
+[data-wipe="wait"] .feature-item__image img:not(.feature-item__more) {
+  opacity: 0;
+}
+
+/* The frame's ground and the picture are put in at the moment the block has
+   covered the frame, in one step, where nobody can see it happen. */
+[data-wipe="play"] .feature-item__image {
+  animation: feature-ground 1ms steps(1, end) both;
+  animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
+}
+
+[data-wipe="play"] .feature-item__image img:not(.feature-item__more) {
+  animation: feature-show 1ms steps(1, end) both;
+  animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
+}
+
+/* Two moves, one after the other on the same clip: the first holds where it
+   ends until the second takes over. */
+[data-wipe="play"] .feature-item__wipe {
+  animation:
+    feature-wipe-in var(--wipe-in) var(--wipe-ease) both,
+    feature-wipe-out var(--wipe-out) var(--wipe-ease) forwards;
+  animation-delay:
+    var(--wipe-wait),
+    calc(var(--wipe-wait) + var(--wipe-in) + var(--wipe-hold));
+}
+
+@keyframes feature-wipe-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes feature-wipe-out {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0 0); }
+}
+
+@keyframes feature-ground {
+  from { background-color: transparent; }
+}
+
+@keyframes feature-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wipe] .feature-item__image,
+  [data-wipe] .feature-item__image img:not(.feature-item__more),
+  [data-wipe] .feature-item__wipe {
+    animation: none;
+    opacity: 1;
+  }
+  [data-wipe] .feature-item__image {
+    background-color: var(--surface-subtle);
+  }
 }
 
 .feature-row--large-right .feature-item:nth-child(1) {
@@ -100,21 +243,21 @@ a.feature-item:focus-visible .feature-item__headline {
 }
 
 .feature-row--full .feature-item {
-  grid-column: 1 / -1;
-  --feature-ratio: 3 / 1;
+  grid-column: 4 / -1;
+  --feature-ratio: 16 / 9;
+}
+
+.feature-row--full .feature-item__image {
+  border-radius: 0;
 }
 
 @media screen and (max-width: 767px) {
-  /* One piece per line, in reading order, at the width of the page. A 3:1 on
-     a phone is a sliver, so the full-width image takes the standard shape. */
+  /* One piece per line, in reading order, at the width of the page. */
   .feature-row__grid {
     row-gap: var(--space-xl);
   }
   .feature-row .feature-item:nth-child(n) {
     grid-column: 1 / -1;
-  }
-  .feature-row--full .feature-item {
-    --feature-ratio: 3 / 2;
   }
   .feature-item {
     gap: var(--space-s);
@@ -131,7 +274,8 @@ Tag
   align-items: center;
   padding: 0.25em 0.875em;
   border-radius: var(--radius-pill);
-  background-color: var(--surface-sunken);
+  /* Figma's Tag, Subtle: surface/tint, see-through so it holds on any colour. */
+  background-color: var(--surface-tint);
   color: var(--content-secondary);
   white-space: nowrap;
 }
@@ -309,7 +453,7 @@ column holds.
 .list-row {
   display: grid;
   gap: var(--space-m);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
 }
 
 .list-row__lead,
@@ -663,22 +807,22 @@ html[data-comp-bg] [data-comp-surface] {
 Case study hero (2923:7073)
 ================================================================================
 A band of the project's brand colour, read top to bottom: the title and
-summary, then three images standing on one baseline -- the primary thumbnail
-at sixteen of the twenty-four columns, flanked by two at ten columns each, the
-left 16:9 and the right 4:3. The row comes to more than the page is wide, so
-the flanking pair runs off both edges and the section clips it -- that crop is
-the composition.
+summary, then three images on one centre line -- the primary thumbnail at
+eighteen of the twenty-four columns, flanked by two at ten columns each, the
+left 16:9 and the right 4:3, each centred top to bottom against the middle
+one. The row comes to more than the page is wide, so the flanking pair runs
+off both edges and the section clips it -- that crop is the composition.
 
 The band is as tall as its contents. Its spacing is the file's, step for
-step: 128 between the nav and the title and between the title and the images,
-80 between the images, 208 under them.
+step: 128 between the nav and the title, between the title and the images
+and between one image and the next, 208 under them.
 
 Scrolling opens the middle image out to fill the viewport while the other two
 hold their size and are pushed aside. None of that is arithmetic: the row is a
 centred flex row, so the two beside the middle move out by exactly half of
 what it gains, keeping the gap, because that is what a flex row does -- and
-because the row is bottom-aligned, they stay standing on the middle image's
-bottom edge as it drops. The
+because the row centres its images top to bottom, they stay on the middle
+image's centre line as it grows. The
 opening is a scroll-driven animation, so it costs no JavaScript and no scroll
 handler. Everything about it lives in the @supports block further down: the
 rules above it describe the still composition, which is what a browser without
@@ -692,15 +836,15 @@ where the band does.
 .cs-hero {
   /*
    * n of the twenty-four columns, where a column is (W - 23g) / 24, comes to
-   * (nW - (24 - n)g) / 24: 1061 and 657 against the file's 1600 container and
-   * its 16 gutter, which is what it draws. Stated as the formula rather than
-   * as percentages so the grid stays legible.
+   * (nW - (24 - n)g) / 24: 1196 for eighteen and 657 for ten against the
+   * file's 1600 container and its 16 gutter, which is what it draws. Stated
+   * as the formula rather than as percentages so the grid stays legible.
    */
   --cs-hero-gutter: 16px;
-  --cs-hero-main-basis: calc((16 * var(--container-width) - 8 * var(--cs-hero-gutter)) / 24);
+  --cs-hero-main-basis: calc((18 * var(--container-width) - 6 * var(--cs-hero-gutter)) / 24);
 
   /*
-   * Sixteen columns is a width, and on a short, wide screen sixteen-by-nine
+   * Eighteen columns is a width, and on a short, wide screen sixteen-by-nine
    * of it can be taller than the screen. The height is capped at most of a
    * screen and the width follows from it, so the image can always be seen
    * whole before it opens.
@@ -709,15 +853,17 @@ where the band does.
   --cs-hero-main-width: calc(var(--cs-hero-main-height) * 16 / 9);
 
   /*
-   * Ten columns against the middle's sixteen. Stated as the ratio rather than
-   * as its own column formula because the two have to shrink together when
-   * the cap above bites: 657 over 1061. Both of the pair are this wide; the
-   * left is 16:9 of it and the right 4:3.
+   * Ten columns against the middle's eighteen. Stated as the ratio rather
+   * than as its own column formula because the two have to shrink together
+   * when the cap above bites: 657 over 1196. Both of the pair are this wide;
+   * the left is 16:9 of it and the right 4:3.
    */
-  --cs-hero-side-width: calc(var(--cs-hero-main-width) * 0.62);
+  --cs-hero-side-width: calc(var(--cs-hero-main-width) * 0.55);
 
-  /* Six columns, 388 of the file's 1600: the summary's column. */
-  --cs-hero-aside: 24.25%;
+  /* Six whole columns and the five gutters between them, 388 of the file's
+     1600: the summary's measure. By the column formula above, so it is six
+     columns at every width and not a percentage that is only nearly that. */
+  --cs-hero-aside: calc((6 * var(--container-width) - 18 * var(--cs-hero-gutter)) / 24);
 
   /*
    * The nav is lifted out of the flow on this route (see the route-scoped
@@ -725,14 +871,9 @@ where the band does.
    * screen and the nav floats over it. This padding is what puts the title
    * the file's 128 (--space-xl) below it.
    *
-   * The nav's height is not a token -- it is fluid, 116 on a phone, 158 on a
-   * laptop, 176 at the widest -- so it cannot be added to --space-xl
-   * directly. These two steps come to 192 / 288 / 288 at those widths, which
-   * leaves 76 / 130 / 112 under the nav against --space-xl's 85 / 128 / 128:
-   * close at every width, and still steps from the ramp rather than a
-   * constant that would drift out of step with it.
+   * --nav-height is the nav's own (styles/components.css, Site nav).
    */
-  padding-top: calc(var(--space-2xl) + var(--space-l));
+  padding-top: calc(var(--nav-height) + var(--space-xl));
   padding-bottom: var(--space-2xl);
   margin-bottom: var(--space-2xl);
 
@@ -762,12 +903,13 @@ Title row
   text-wrap: balance;
 }
 
-/* Subheadline/2xl: the text face at 2xl, on a 125% leading. */
+/* Site/Subhead, on six columns. The style balances its lines, which draws a
+   short paragraph in from its right edge; here the lines are let run to the
+   full measure, so the copy is seen to have its six columns. */
 .cs-hero__summary {
   flex: 0 0 var(--cs-hero-aside);
   margin: 0;
-  line-height: 1.25;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /*
@@ -784,10 +926,11 @@ off both edges by the same amount and .cs-hero clips it.
 
 .cs-hero__row {
   display: flex;
-  /* All three stand on the row's bottom edge. */
-  align-items: flex-end;
+  /* All three share a centre line: the pair beside the middle image are
+     shorter than it, and sit half way up it. */
+  align-items: center;
   justify-content: center;
-  gap: var(--space-l);
+  gap: var(--space-xl);
   height: var(--cs-hero-main-height);
 }
 
@@ -831,7 +974,7 @@ OPENING STORYBOARD (by scroll, not by time)
   0-75%     the middle image grows from its resting size to the whole screen;
             the row grows with it and rises to the top, so the image stays
             centred; the pair beside it are pushed off the sides, still
-            standing on its bottom edge
+            on its centre line
   75-100%   it rests, full screen
   after     the page moves on, into the margin below
 

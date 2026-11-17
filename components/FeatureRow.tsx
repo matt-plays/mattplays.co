@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import WipeGroup from "@/components/WipeGroup";
 
 /**
  * FeatureRow (3021:6997) -- one or two pieces of work, each a two-tone line
@@ -20,6 +22,11 @@ import Link from "next/link";
  * The shape of each image comes from its place in the layout, not from the
  * item, so the same item can be dropped into any of the three.
  *
+ * The pictures arrive by a wipe in the colour of the project they open
+ * (components/WipeGroup): the larger of a pair first, then the smaller.
+ * Pointing at one shows a second picture of the project, easing closer --
+ * the Work page's hover, to the letter (styles/sections.css).
+ *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,
  * which is components/home/WorkCarousel and WorkZigzag.
@@ -33,8 +40,11 @@ export interface FeatureItem {
   /** What follows them, in the muted ink. */
   statement: string;
   href?: string;
-  /** Omitted, the image is drawn empty -- the file's Image Placeholder. */
-  image?: { src: string; alt?: string };
+  /** Omitted, the image is drawn empty -- the file's Image Placeholder.
+      `more` is a second picture of the same project, shown on hover. */
+  image?: { src: string; alt?: string; more?: string };
+  /** The project's colour, for the wipe its picture arrives by. */
+  color?: string;
 }
 
 export interface FeatureRowProps {
@@ -43,7 +53,8 @@ export interface FeatureRowProps {
   items: FeatureItem[];
 }
 
-function Item({ item }: { item: FeatureItem }) {
+function Item({ item, order }: { item: FeatureItem; order: number }) {
+  const wipe = { "--wipe-order": order, "--wipe-color": item.color } as CSSProperties;
   const content = (
     <>
       <h2 className="site-title-sm feature-item__headline">
@@ -53,15 +64,21 @@ function Item({ item }: { item: FeatureItem }) {
         {item.image ? (
           <img src={item.image.src} alt={item.image.alt ?? ""} loading="lazy" decoding="async" />
         ) : null}
+        {item.image?.more ? (
+          <img className="feature-item__more" src={item.image.more} alt="" loading="lazy" decoding="async" />
+        ) : null}
+        <span className="feature-item__wipe" aria-hidden="true" />
       </div>
     </>
   );
   return item.href ? (
-    <Link href={item.href} className="feature-item">
+    <Link href={item.href} className="feature-item" style={wipe}>
       {content}
     </Link>
   ) : (
-    <div className="feature-item">{content}</div>
+    <div className="feature-item" style={wipe}>
+      {content}
+    </div>
   );
 }
 
@@ -70,11 +87,13 @@ export default function FeatureRow({ layout, items }: FeatureRowProps) {
   return (
     <section className={`feature-row feature-row--${layout}`}>
       <div className="container-width w-container">
-        <div className="feature-row__grid">
-          {shown.map((item) => (
-            <Item key={item.leadIn} item={item} />
+        <WipeGroup className="feature-row__grid">
+          {shown.map((item, i) => (
+            /* The larger picture goes first: it is the second of the pair
+               when it is on the right. */
+            <Item key={item.leadIn} item={item} order={layout === "large-right" ? 1 - i : i} />
           ))}
-        </div>
+        </WipeGroup>
       </div>
     </section>
   );

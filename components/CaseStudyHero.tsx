@@ -5,9 +5,10 @@ import type { CSSProperties } from "react";
  * Case study hero, from the 2026 design (2923:7073).
  *
  * A band of the project's brand colour that reads top to bottom: the title
- * with the summary beside it, then three images standing on one baseline --
- * the primary thumbnail at sixteen of the twenty-four columns, flanked by two
- * at ten columns each, the left one 16:9 and the right one 4:3. The row is
+ * with the summary beside it on six columns, then three images on one centre
+ * line -- the primary thumbnail at eighteen of the twenty-four columns,
+ * flanked by two at ten columns each, the left one 16:9 and the right one
+ * 4:3, each centred top to bottom against the middle one. The row is
  * wider than the page, so the flanking pair runs off both edges and the
  * section clips them; that crop is the composition, not an accident.
  *
@@ -21,8 +22,8 @@ import type { CSSProperties } from "react";
  * images reaches the middle of the screen it stops there, and only the middle
  * image grows, until it fills the viewport. The two beside it are pushed out
  * to the left and right by exactly as much as it gains -- they never change
- * size, never lose the gap between them and it, and stay standing on its
- * bottom edge as that edge drops to the foot of the screen. Only once it fills the
+ * size, never lose the gap between them and it, and stay on its centre line
+ * as it grows. Only once it fills the
  * screen, and has rested there a moment, does the page move on; the pattern
  * afternow.co uses. It is a scroll-driven animation in sections.css, so it
  * costs no JavaScript and this stays a server component; without support for
@@ -81,7 +82,7 @@ export default function CaseStudyHero({
       <div className="container-width">
         <div className="cs-hero__lede">
           <h1 className="headline size-10xl leading-display cs-hero__title">{title}</h1>
-          {summary ? <p className="text size-2xl cs-hero__summary">{summary}</p> : null}
+          {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
         </div>
       </div>
 

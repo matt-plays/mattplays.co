@@ -1,5 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 
+import LineReveal from "@/components/LineReveal";
+import MatrixText from "@/components/MatrixText";
+
 /**
  * The testimonial and the row of numbers under it (2896:7910).
  *
@@ -25,7 +28,7 @@ export default function HomeProof() {
         <figure className="container-width home-proof__quote">
           <blockquote className="home-proof__blockquote">
             <p className="site-quote-lg home-proof__text">
-              “Having Matt on your team truly is a superpower.”
+              <LineReveal text="“Having Matt on your team truly is a superpower.”" />
             </p>
           </blockquote>
           <figcaption className="home-proof__person">
@@ -46,9 +49,15 @@ export default function HomeProof() {
 
       <div className="home-proof__band">
         <dl className="container-width home-proof__stats">
-          {STATS.map((stat) => (
+          {STATS.map((stat, i) => (
             <div key={stat.value} className="home-proof__stat">
-              <dt className="site-title-lg">{stat.value}</dt>
+              <dt className="site-title-lg">
+                {/* The numbers load in one after another along the row: each
+                    starts as the one before it is landing, so the eye is led
+                    across. Five rows of dots, not eight: at this size eight
+                    would be a blur. */}
+                <MatrixText text={stat.value} delay={i * 420} stagger={60} step={75} rows={5} />
+              </dt>
               <dd className="site-subhead">{stat.label}</dd>
             </div>
           ))}

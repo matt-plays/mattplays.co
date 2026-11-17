@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FeatureRow, { type FeatureRowLayout } from "@/components/FeatureRow";
 import HomeHero from "@/components/HomeHero";
+import MotionTuner from "@/components/MotionTuner";
 import type { StackImage, StackRatio } from "@/components/home/HeroStack";
 import HomeIntro from "@/components/home/HomeIntro";
 import HomeProof from "@/components/home/HomeProof";
@@ -46,6 +47,8 @@ interface Project {
   title: string | null;
   slug: string | null;
   description: string | null;
+  /** The project's brand colour: what its feature picture is wiped in by. */
+  color?: string | null;
   heroVisual?: unknown;
   primaryThumbnail?: unknown;
   secondaryThumbnail?: unknown;
@@ -54,6 +57,10 @@ interface Project {
 const SLOTS = ["primaryThumbnail", "heroVisual", "secondaryThumbnail"] as const;
 
 /** An image from Sanity, cropped to exactly this many pixels. */
+/** Only a plain colour value goes into an inline style. */
+const safeColor = (color?: string | null) =>
+  color && /^[#a-zA-Z0-9(),.%\s-]+$/.test(color) ? color.trim() : undefined;
+
 const crop = (source: unknown, width: number, height: number) =>
   urlFor(source as never).width(width).height(height).fit("crop").auto("format").url();
 
@@ -93,18 +100,22 @@ const ZIGZAG_WIDTH = 1000;
  */
 const FEATURES: {
   layout: FeatureRowLayout;
-  items: { leadIn: string; statement: string; slug?: string }[];
+  /* `color` is for a piece with no project to take one from: the colour its
+     picture is wiped in by. STAND-IN, both of them. */
+  items: { leadIn: string; statement: string; slug?: string; color?: string }[];
 }[] = [
   {
     layout: "large-right",
     items: [
       {
         leadIn: "Celebrating home",
-        statement: "with a new ecomm business selling physical goods",
+        statement: "with a new ecomm business launching in 2027",
+        color: "#FAAF6A",
       },
       {
         leadIn: "Accelerating the climate economy",
         statement: "by bringing Watershed to life online, at events, and out-of-home",
+        color: "#0D5560",
       },
     ],
   },
@@ -145,7 +156,7 @@ const FEATURE_CROPS: Record<FeatureRowLayout, [number, number][]> = {
     [1280, 1600],
     [1200, 800],
   ],
-  full: [[2400, 800]],
+  full: [[2400, 1350]],
 };
 
 export default async function Home() {
@@ -200,8 +211,17 @@ export default async function Home() {
         leadIn: item.leadIn,
         statement: item.statement,
         href: project ? `/work/${project.slug}` : undefined,
+        color: safeColor(project?.color) ?? item.color,
         image: source
-          ? { src: crop(source, ...FEATURE_CROPS[row.layout][i]), alt: project?.title ?? "" }
+          ? {
+              src: crop(source, ...FEATURE_CROPS[row.layout][i]),
+              alt: project?.title ?? "",
+              /* What the hover shows: the project's other thumbnail, cut to
+                 the same shape. */
+              more: project?.secondaryThumbnail
+                ? crop(project.secondaryThumbnail, ...FEATURE_CROPS[row.layout][i])
+                : undefined,
+            }
           : undefined,
       };
     }),
@@ -228,6 +248,8 @@ export default async function Home() {
       ))}
       <HomeProof />
       <RingCta images={ring} />
+      {/* A panel for trying motion values on the page; only with ?tune. */}
+      <MotionTuner />
     </main>
   );
 }

@@ -49,6 +49,8 @@ as this codebase's own.
   --surface-inverse: var(--neutral-slate-1200);
   --surface-control: var(--surface-default);
   --surface-track: var(--neutral-slate-400);
+  /* A see-through resting fill for small UI (subtle tags, message wells). */
+  --surface-tint: var(--alpha-slate-200);
 
   --foreground-primary: var(--neutral-slate-1200);
   --foreground-secondary: var(--neutral-slate-1000);
@@ -62,20 +64,27 @@ as this codebase's own.
   /* The one foreground that does not flip: Clay/600 in both modes. */
   --foreground-blockquote: var(--neutral-clay-600);
 
-  --border-default: var(--neutral-slate-300);
+  /* The light strokes and quiet fills of the UI are see-through (the Alpha
+     ramps in tokens.css), not opaque greys, so a control sits on any page
+     colour and not only on white. 400 is the resting strength; the steps
+     either side of it are the states. The solid Primary fills stay opaque. */
+  --border-default: var(--alpha-slate-400);
+  /* A step stronger, for a ring drawn on top of a fill: it darkens whatever
+     colour is under it rather than bringing a colour of its own. */
+  --border-tonal: var(--alpha-slate-500);
   --border-subtle: var(--neutral-clay-200);
   --border-strong: var(--foreground-primary);
-  --border-disabled: var(--neutral-slate-200);
+  --border-disabled: var(--alpha-slate-200);
 
   --action-primary-default: var(--surface-inverse);
   --action-primary-hovered: var(--neutral-slate-1000);
   --action-primary-pressed: var(--neutral-slate-900);
-  --action-secondary-default: var(--surface-recessed);
-  --action-secondary-hovered: var(--neutral-slate-300);
-  --action-secondary-pressed: var(--neutral-slate-400);
-  --action-outlined-hovered: var(--surface-subtle);
-  --action-outlined-pressed: var(--surface-recessed);
-  --action-disabled: var(--surface-subtle);
+  --action-secondary-default: var(--alpha-slate-400);
+  --action-secondary-hovered: var(--alpha-slate-500);
+  --action-secondary-pressed: var(--alpha-slate-600);
+  --action-outlined-hovered: var(--alpha-slate-200);
+  --action-outlined-pressed: var(--alpha-slate-400);
+  --action-disabled: var(--alpha-slate-200);
 
 /*
 ================
@@ -159,6 +168,7 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
     --surface-recessed: var(--neutral-slate-1000);
     --surface-inverse: var(--neutral-white);
     --surface-track: var(--neutral-slate-700);
+    --surface-tint: var(--alpha-clay-200);
 
     --foreground-primary: var(--neutral-white);
     --foreground-secondary: var(--neutral-slate-300);
@@ -169,14 +179,19 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
     --foreground-disabled: var(--neutral-slate-700);
     --foreground-placeholder: var(--neutral-slate-400);
 
-    --border-default: var(--neutral-slate-800);
+    --border-default: var(--alpha-clay-400);
+    --border-tonal: var(--alpha-clay-500);
     --border-subtle: var(--neutral-clay-1100);
-    --border-disabled: var(--neutral-slate-1000);
+    --border-disabled: var(--alpha-clay-200);
 
     --action-primary-hovered: var(--neutral-slate-200);
     --action-primary-pressed: var(--neutral-slate-300);
-    --action-secondary-hovered: var(--neutral-slate-900);
-    --action-secondary-pressed: var(--neutral-slate-800);
+    --action-secondary-default: var(--alpha-clay-400);
+    --action-secondary-hovered: var(--alpha-clay-500);
+    --action-secondary-pressed: var(--alpha-clay-600);
+    --action-outlined-hovered: var(--alpha-clay-200);
+    --action-outlined-pressed: var(--alpha-clay-400);
+    --action-disabled: var(--alpha-clay-200);
 
     --accent: #D89B63;
     --accent-hover: #E8B183;
@@ -195,6 +210,7 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
   --surface-recessed: var(--neutral-slate-1000);
   --surface-inverse: var(--neutral-white);
   --surface-track: var(--neutral-slate-700);
+  --surface-tint: var(--alpha-clay-200);
 
   --foreground-primary: var(--neutral-white);
   --foreground-secondary: var(--neutral-slate-300);
@@ -205,14 +221,19 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
   --foreground-disabled: var(--neutral-slate-700);
   --foreground-placeholder: var(--neutral-slate-400);
 
-  --border-default: var(--neutral-slate-800);
+  --border-default: var(--alpha-clay-400);
+  --border-tonal: var(--alpha-clay-500);
   --border-subtle: var(--neutral-clay-1100);
-  --border-disabled: var(--neutral-slate-1000);
+  --border-disabled: var(--alpha-clay-200);
 
   --action-primary-hovered: var(--neutral-slate-200);
   --action-primary-pressed: var(--neutral-slate-300);
-  --action-secondary-hovered: var(--neutral-slate-900);
-  --action-secondary-pressed: var(--neutral-slate-800);
+  --action-secondary-default: var(--alpha-clay-400);
+  --action-secondary-hovered: var(--alpha-clay-500);
+  --action-secondary-pressed: var(--alpha-clay-600);
+  --action-outlined-hovered: var(--alpha-clay-200);
+  --action-outlined-pressed: var(--alpha-clay-400);
+  --action-disabled: var(--alpha-clay-200);
 
   --accent: #D89B63;
   --accent-hover: #E8B183;
@@ -370,6 +391,11 @@ fade with the theme, lists the three colour properties in its own.
    */
   --button-outline-bg-hover: color-mix(in srgb, var(--ink-on-brand) 10%, transparent);
   --button-outline-bg-active: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
+  /* The resting border, likewise: border/default is 16% of the mode's ink,
+     so here it is 16% of this surface's. */
+  --button-outline-border: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
+  /* The rule under the nav, the same way. */
+  --nav-rule: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
 }
 
 /* The brand heroes override --ink-on-brand inline with their computed value. */
@@ -439,10 +465,11 @@ fade with the theme, lists the three colour properties in its own.
    * naming a replacement colour the readers would have to agree on.
    */
   --ink-on-brand: initial;
-  /* The two tints are plain re-points, not fallback readers, so they need
-     putting back by hand. */
-  --button-outline-bg-hover: var(--surface-sunken);
-  --button-outline-bg-active: var(--surface-inset);
+  /* The two tints and the resting border are plain re-points, not fallback
+     readers, so they need putting back by hand. */
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
+  --button-outline-border: var(--border-default);
   /* color inherits as a computed value, so re-pointing the variable alone
      would leave unclassed descendants holding the fixed ink they inherited
      from the surface above. */
@@ -463,8 +490,9 @@ fade with the theme, lists the three colour properties in its own.
 @media screen and (max-width: 991px) {
   .nav-menu {
     --ink-on-brand: initial;
-    --button-outline-bg-hover: var(--surface-sunken);
-    --button-outline-bg-active: var(--surface-inset);
+    --button-outline-bg-hover: var(--action-outlined-hovered);
+    --button-outline-bg-active: var(--action-outlined-pressed);
+    --button-outline-border: var(--border-default);
     color: var(--content-primary);
   }
 }
