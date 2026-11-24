@@ -54,9 +54,11 @@ export interface RingImage {
 export interface RingCtaProps {
   /** Dealt round the ring in order; the page crops each to its slot's shape. */
   images: RingImage[];
+  /** Where "Get in touch" goes: the contact page, unless this is it. */
+  contactHref?: string;
 }
 
-export default function RingCta({ images }: RingCtaProps) {
+export default function RingCta({ images, contactHref = "/contact" }: RingCtaProps) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -160,8 +162,8 @@ export default function RingCta({ images }: RingCtaProps) {
             </h2>
             <div className="ring-cta__actions">
               <Button href="/work">See more work</Button>
-              <Button href="mailto:matt@mattplays.co" variant="outline" arrow>
-                Book a call
+              <Button href={contactHref} variant="outline" arrow>
+                Get in touch
               </Button>
             </div>
           </div>

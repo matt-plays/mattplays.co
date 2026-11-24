@@ -61,6 +61,9 @@ as this codebase's own.
   --foreground-on-inverse-secondary: var(--neutral-slate-300);
   --foreground-on-primary: var(--foreground-on-inverse);
   --foreground-disabled: var(--neutral-slate-400);
+  /* foreground/error and border/error: Muted/Red/700 and /600 in the file. */
+  --foreground-error: #B26A59;
+  --border-error: #C98473;
   --foreground-placeholder: var(--neutral-slate-600);
   /* The one foreground that does not flip: Clay/600 in both modes. */
   --foreground-blockquote: var(--neutral-clay-600);
@@ -178,6 +181,8 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
     --foreground-on-inverse: var(--neutral-slate-1200);
     --foreground-on-inverse-secondary: var(--neutral-slate-900);
     --foreground-disabled: var(--neutral-slate-700);
+    --foreground-error: #F1CEC5;
+    --border-error: #EAB6A9;
     --foreground-placeholder: var(--neutral-slate-400);
 
     --border-default: var(--alpha-clay-400);
@@ -220,6 +225,8 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
   --foreground-on-inverse: var(--neutral-slate-1200);
   --foreground-on-inverse-secondary: var(--neutral-slate-900);
   --foreground-disabled: var(--neutral-slate-700);
+  --foreground-error: #F1CEC5;
+  --border-error: #EAB6A9;
   --foreground-placeholder: var(--neutral-slate-400);
 
   --border-default: var(--alpha-clay-400);
@@ -282,6 +289,8 @@ for the surface, and Dark's own values for everything else.
   --foreground-muted: #585E61;
   --foreground-muted-large: #74797D;
   --foreground-disabled: var(--neutral-slate-600);
+  --foreground-error: #B26A59;
+  --border-error: #C98473;
   --foreground-blockquote: var(--neutral-clay-700);
 
   --border-subtle: var(--neutral-clay-400);
@@ -317,6 +326,8 @@ for the surface, and Dark's own values for everything else.
     --foreground-muted: #747B7F;
     --foreground-muted-large: #595F63;
     --foreground-disabled: var(--neutral-slate-700);
+    --foreground-error: #F1CEC5;
+    --border-error: #EAB6A9;
     --foreground-blockquote: var(--neutral-clay-600);
 
     --border-subtle: var(--neutral-clay-1100);
@@ -334,6 +345,8 @@ for the surface, and Dark's own values for everything else.
   --foreground-muted: #747B7F;
   --foreground-muted-large: #595F63;
   --foreground-disabled: var(--neutral-slate-700);
+  --foreground-error: #F1CEC5;
+  --border-error: #EAB6A9;
   --foreground-blockquote: var(--neutral-clay-600);
 
   --border-subtle: var(--neutral-clay-1100);

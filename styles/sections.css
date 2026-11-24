@@ -1822,6 +1822,8 @@ everything else on the page. Asked for less motion, the page is simply there.
     /* A case study: the summary, and the row of images. */
     .cs-hero__summary,
     .cs-hero__stage,
+    /* Contact: the form. */
+    .contact__form,
     /* Changelog: the entries a screen can hold. */
     .changelog-entry:nth-child(-n + 3)
   ) {
@@ -1875,5 +1877,191 @@ everything else on the page. Asked for less motion, the page is simply there.
 
   .collectionitem.isgrid:nth-child(n + 6) {
     --enter-i: 5;
+  }
+}
+
+/*
+================
+Numbered rows
+================
+A list row with its place in the list, a name, and a paragraph (NumberedRow,
+components/ListSection): one column of the sixteen for the number, five for
+the name, the rest for the copy. They stand on one baseline. On a phone the
+copy goes under the name.
+*/
+.list-row--numbered {
+  align-items: baseline;
+  padding-block: var(--space-s);
+}
+
+.list-row__index {
+  flex: 0 0 calc((100% + var(--gutter)) * 1 / 16 - var(--gutter));
+  color: var(--foreground-muted);
+}
+
+.list-row__title {
+  flex: 0 0 calc((100% + var(--gutter)) * 5 / 16 - var(--gutter));
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.list-row__body {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground-secondary);
+}
+
+@media screen and (max-width: 767px) {
+  .list-row--numbered {
+    flex-wrap: wrap;
+  }
+
+  .list-row__index {
+    flex: 0 0 2.5rem;
+  }
+
+  .list-row__title {
+    flex: 1;
+  }
+
+  .list-row__body {
+    flex: 0 0 100%;
+    padding-left: calc(2.5rem + var(--gutter));
+  }
+}
+
+/*
+================
+Contact page
+================
+The page's name, then the form across the container: four line fields in two
+columns, a row of chips, the note, the newsletter and Send, each a step
+apart. Under it the lists and a few pieces of work, each closing with a
+section's space.
+*/
+.contact__form {
+  padding-bottom: var(--space-2xl);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  /* Clear of the bar when the ring's button comes back up to it. */
+  scroll-margin-top: var(--nav-height);
+}
+
+.contact-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) var(--gutter);
+}
+
+.contact-form__needs {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-form__legend {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--foreground-muted);
+}
+
+.contact-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A field for machines: off the page, and out of the way of the keyboard. */
+.contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-s);
+}
+
+.contact-form__note,
+.contact__direct {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.contact__direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: var(--space-m);
+}
+
+.contact__direct .copy-link {
+  color: var(--foreground-primary);
+}
+
+.contact-form__fallback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-sm);
+}
+
+.contact-form__fallback p {
+  max-width: calc(12 * var(--col) - var(--gutter));
+  margin: 0;
+}
+
+.contact-form__fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-s);
+}
+
+.contact-form--sent {
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+.contact-form__thanks,
+.contact-form__after {
+  max-width: calc(12 * var(--col) - var(--gutter));
+  margin: 0;
+}
+
+.contact__work {
+  padding-bottom: var(--space-2xl);
+}
+
+.contact__work-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gutter);
+  margin-bottom: var(--space-l);
+}
+
+.contact__work-title {
+  margin: 0;
+}
+
+@media screen and (max-width: 767px) {
+  .contact-form__fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1804,3 +1804,336 @@ for it.
   gap: 4px;
   margin-top: 10px;
 }
+
+/*
+================
+Line field  (Input, Style=Line)
+================
+A field that is only a line (components/LineField). The label stands in the
+field at the size of what will be typed; with the focus, or with something
+in it, the label draws back to two thirds and goes up above the line the
+value is on. One hairline under it, which goes to ink under the pointer and
+to three times the weight with the focus.
+
+Everything is in ems of the field's own type, so the whole field scales with
+it: 1.15 above the value for the label to go up into, 0.6 under it.
+
+The field has a placeholder of one space, which is what :placeholder-shown
+reads to know it is empty.
+*/
+.line-field {
+  --line-field-size: var(--site-body-md);
+  --line-field-above: 1.15em;
+  --line-field-below: 0.6em;
+  --line-field-lift: 1.1em;
+  --line-field-scale: 0.667;
+  --line-field-move: 250ms;
+  position: relative;
+  display: block;
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: var(--line-field-size);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  letter-spacing: var(--text-tracking);
+}
+
+.line-field__control {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--line-field-above) 0 var(--line-field-below);
+  border: 0;
+  border-bottom: var(--stroke-default) solid var(--border-default);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+  color: var(--foreground-primary);
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* The same field, as tall as what is written in it. Where a field cannot
+   size itself to its content, it is given five lines to start with. */
+textarea.line-field__control {
+  min-height: calc(var(--line-field-above) + var(--line-field-below) + 1.25em);
+  max-height: 22em;
+  overflow-y: auto;
+  resize: none;
+  field-sizing: content;
+}
+
+@supports not (field-sizing: content) {
+  textarea.line-field__control {
+    min-height: calc(var(--line-field-above) + var(--line-field-below) + 6.25em);
+  }
+}
+
+.line-field__label {
+  position: absolute;
+  left: 0;
+  top: var(--line-field-above);
+  margin: 0;
+  color: var(--foreground-muted);
+  font-weight: inherit;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: translate var(--line-field-move) var(--nav-ease),
+              scale var(--line-field-move) var(--nav-ease);
+}
+
+.line-field__control:focus + .line-field__label,
+.line-field__control:not(:placeholder-shown) + .line-field__label {
+  translate: 0 calc(-1 * var(--line-field-lift));
+  scale: var(--line-field-scale);
+}
+
+/* A browser filling the field in counts as something in it. Kept apart from
+   the rule above: one selector a browser does not know drops the whole list. */
+.line-field__control:-webkit-autofill + .line-field__label {
+  translate: 0 calc(-1 * var(--line-field-lift));
+  scale: var(--line-field-scale);
+}
+
+/* ...and it keeps the page's surface and ink while it does. */
+.line-field__control:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground-primary);
+  transition: background-color 600000s 0s, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.line-field__control:hover {
+  border-bottom-color: var(--border-strong);
+}
+
+.line-field__control:focus {
+  border-bottom-color: var(--border-strong);
+  box-shadow: 0 1px 0 0 var(--border-strong);
+}
+
+.line-field__control[aria-invalid="true"] {
+  border-bottom-color: var(--border-error);
+}
+
+.line-field__control[aria-invalid="true"]:focus {
+  box-shadow: 0 1px 0 0 var(--border-error);
+}
+
+.line-field__control:disabled {
+  border-bottom-color: var(--border-disabled);
+  color: var(--foreground-disabled);
+  cursor: not-allowed;
+}
+
+.line-field__control:disabled + .line-field__label {
+  color: var(--foreground-disabled);
+}
+
+.line-field__error {
+  margin: 0.5rem 0 0;
+  color: var(--foreground-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-field {
+    --line-field-move: 0ms;
+  }
+}
+
+/*
+================
+Checkbox  (2772:6335)  and  Chip  (2772:6265)
+================
+Both are a checkbox and its label (components/Checkbox). The checkbox is a
+20 square on the control surface with a hairline round it, which goes to ink
+under the pointer; chosen, it fills with ink and takes a tick. The chip is a
+pill in Button/sm that does the same without the square.
+*/
+.checkbox,
+.chip {
+  margin: 0;
+  font-weight: var(--weight-regular);
+  cursor: pointer;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+  color: var(--foreground-primary);
+}
+
+.checkbox__input {
+  flex: none;
+  /* Centred on the label's first line. */
+  width: 20px;
+  height: 20px;
+  margin: calc((1lh - 20px) / 2) 0 0;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-control);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* The icon set's checkmark-1, as a mask, so it takes the ink it is given. */
+.checkbox__input::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--foreground-on-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M4.75 12.7768L10 19.25L19.25 4.75'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M4.75 12.7768L10 19.25L19.25 4.75'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.checkbox:hover .checkbox__input {
+  border-color: var(--border-strong);
+}
+
+.checkbox__input:checked {
+  border-color: var(--action-primary-default);
+  background-color: var(--action-primary-default);
+}
+
+.checkbox__input:checked::after {
+  opacity: 1;
+}
+
+.checkbox__input:focus-visible,
+.chip__input:focus-visible + .chip__label {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.checkbox__input:disabled {
+  border-color: var(--border-disabled);
+  background-color: var(--action-disabled);
+  cursor: not-allowed;
+}
+
+.checkbox__input:disabled + .checkbox__label {
+  color: var(--foreground-disabled);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The checkbox itself is the whole chip, unseen. */
+.chip__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.chip__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-control);
+  color: var(--foreground-primary);
+  font-family: var(--font-button);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-sm);
+  line-height: var(--button-leading);
+  letter-spacing: var(--button-tracking);
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.chip:hover .chip__label {
+  border-color: var(--border-strong);
+}
+
+.chip__input:active + .chip__label {
+  background-color: var(--action-outlined-pressed);
+}
+
+.chip__input:checked + .chip__label {
+  border-color: var(--action-primary-default);
+  background-color: var(--action-primary-default);
+  color: var(--foreground-on-primary);
+}
+
+.chip__input:disabled + .chip__label {
+  border-color: var(--border-disabled);
+  background-color: var(--action-disabled);
+  color: var(--foreground-disabled);
+  cursor: not-allowed;
+}
+
+/*
+================
+Copy link
+================
+A link that copies what it would have opened (components/CopyLink): the
+footer's and the menu's Email. Under the pointer, or with the focus, a copy
+icon the height of the word comes out from behind it, left to right. The box
+it comes out of opens as it does, so the word does not move and nothing after
+it is pushed until it is wanted. Once copied it is a tick, and stays out
+while the word says so.
+*/
+.copy-link,
+.footer__link.copy-link {
+  display: inline-flex;
+  align-items: center;
+  --copy-out: 320ms;
+}
+
+.copy-link__icon {
+  display: inline-flex;
+  flex: none;
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width var(--copy-out) var(--nav-ease),
+              margin-left var(--copy-out) var(--nav-ease),
+              opacity 200ms ease;
+}
+
+.copy-link__icon svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  translate: -100% 0;
+  transition: translate var(--copy-out) var(--nav-ease);
+}
+
+.copy-link:is(:hover, :focus-visible, [data-copied]) .copy-link__icon {
+  width: 1em;
+  margin-left: 0.5em;
+  opacity: 1;
+}
+
+.copy-link:is(:hover, :focus-visible, [data-copied]) .copy-link__icon svg {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-link,
+  .footer__link.copy-link {
+    --copy-out: 0ms;
+  }
+}

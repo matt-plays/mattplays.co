@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Button from "@/components/Button";
+import CopyLink from "@/components/CopyLink";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -21,10 +22,21 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Shop", href: "/shop", comingSoon: true },
 ];
 
-export const CONNECT_LINKS: NavLinkItem[] = [
-  { label: "Contact", href: "mailto:matt@mattplays.co" },
+/** The address the site writes to and gives out. */
+export const EMAIL = "matt@mattplays.co";
+
+/** A link in one of the lists; `copy` makes it one that copies instead of
+    opening (components/CopyLink). */
+type ListLink = NavLinkItem & { copy?: string };
+
+/*
+ * Connect. Contact is the contact page. Email does not open a mail app: it
+ * copies the address, and shows a copy icon on the way.
+ */
+export const CONNECT_LINKS: ListLink[] = [
+  { label: "Contact", href: "/contact" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/mattplays" },
-  { label: "Email", href: "mailto:matt@mattplays.co" },
+  { label: "Email", href: `mailto:${EMAIL}`, copy: EMAIL },
 ];
 
 /* 2026 Explore column: Changelog / Styleguide / Colophon. Press is gone. */
@@ -52,9 +64,16 @@ export function followLinks(socials?: SocialLink[] | null): NavLinkItem[] {
     .map((social) => ({ label: social.label, href: social.url }));
 }
 
-function TextLink({ link }: { link: NavLinkItem }) {
+function TextLink({ link }: { link: ListLink }) {
   const href = link.href ?? "#";
   const className = `site-label footer__link${link.comingSoon ? " disabled" : ""}`;
+  if (link.copy) {
+    return (
+      <CopyLink value={link.copy} href={href} className={className}>
+        {link.label}
+      </CopyLink>
+    );
+  }
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={className}>
@@ -74,7 +93,7 @@ function TextLink({ link }: { link: NavLinkItem }) {
 }
 
 /** Footer List (3139:15563): a caps title over a column of small links. */
-export function LinkList({ title, links }: { title: string; links: NavLinkItem[] }) {
+export function LinkList({ title, links }: { title: string; links: ListLink[] }) {
   return (
     <div className="footer__list">
       <h2 className="site-label-caps footer__list-title">{title}</h2>
@@ -100,7 +119,7 @@ export function LinkLists({ socials }: { socials?: SocialLink[] | null }) {
   );
 }
 
-const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscriptions";
+export const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscriptions";
 
 /**
  * Email Catcher (2772:6404) under its line of copy. It posts to the same Kit

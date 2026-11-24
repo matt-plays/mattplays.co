@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Button from "@/components/Button";
+import Checkbox, { Chip } from "@/components/Checkbox";
+import CopyLink from "@/components/CopyLink";
 import FeatureRow from "@/components/FeatureRow";
 import IconButton from "@/components/IconButton";
+import LineField from "@/components/LineField";
 import TextRow from "@/components/TextRow";
 
 export const metadata: Metadata = {
@@ -383,6 +386,51 @@ export default function StyleGuidePage() {
               <div className="clay-900"></div>
             </div>
           </div>
+        </div>
+        <div className="spacer-xl"></div>
+      </div>
+
+      {/* ---------------- Form fields ----------------
+          The line field and what goes with it on the contact page. */}
+      <div className="container-width w-container">
+        <div className="overline size-sm">Form fields</div>
+        <div className="spacer-xs"></div>
+        <p className="text size-lg" style={{ maxWidth: "60ch" }}>
+          The line field is only a line. Its label stands in the field until
+          there is something to say, then draws back and goes up out of the
+          way. Click into one to see it move.
+        </p>
+        <div className="spacer-s"></div>
+        <div className="contact-form">
+          <div className="contact-form__fields">
+            <LineField label="Resting" name="sg-resting" />
+            <LineField label="Filled" name="sg-filled" defaultValue="Matt Plays" />
+            <LineField
+              label="Error"
+              name="sg-error"
+              defaultValue="matt@"
+              error="That doesn’t look like an email address."
+            />
+            <LineField label="Disabled" name="sg-disabled" disabled />
+          </div>
+          <LineField multiline label="Multiline: grows as you write" name="sg-multiline" />
+          <div className="contact-form__chips">
+            <Chip name="sg-chip" value="1">
+              Chip
+            </Chip>
+            <Chip name="sg-chip" value="2" defaultChecked>
+              Chosen
+            </Chip>
+            <Chip name="sg-chip" value="3" disabled>
+              Disabled
+            </Chip>
+          </div>
+          <Checkbox name="sg-checkbox">Checkbox</Checkbox>
+          <p className="site-label" style={{ margin: 0 }}>
+            <CopyLink value="matt@mattplays.co" href="mailto:matt@mattplays.co">
+              Copy link: point at it, then click
+            </CopyLink>
+          </p>
         </div>
         <div className="spacer-xl"></div>
       </div>

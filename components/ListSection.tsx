@@ -143,3 +143,27 @@ export function PressRow({ source, label, note, href, gone }: PressRowProps) {
     </a>
   );
 }
+
+/* --------------------------------------------------------------- Numbered */
+
+export interface NumberedRowProps {
+  /** Where it comes in its list, from 1. */
+  index: number;
+  title: string;
+  children: ReactNode;
+}
+
+/**
+ * A numbered line with a paragraph beside it: its place in the list in
+ * Site/Micro, a name in Site/Subhead, and a few sentences in Site/Body/Extra
+ * Small. The contact page's services and approach are lists of these.
+ */
+export function NumberedRow({ index, title, children }: NumberedRowProps) {
+  return (
+    <div className="list-row list-row--numbered">
+      <span className="site-micro list-row__index">{String(index).padStart(2, "0")}</span>
+      <h3 className="site-subhead list-row__title">{title}</h3>
+      <p className="site-body-xs list-row__body">{children}</p>
+    </div>
+  );
+}
