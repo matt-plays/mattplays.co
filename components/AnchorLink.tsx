@@ -14,10 +14,12 @@ export interface AnchorLinkProps {
   /** The id of the element to go to, without the #. */
   to: string;
   className?: string;
+  /** This is where the reader is now: said to assistive tech, and styleable. */
+  current?: boolean;
   children: ReactNode;
 }
 
-export default function AnchorLink({ to, className, children }: AnchorLinkProps) {
+export default function AnchorLink({ to, className, current, children }: AnchorLinkProps) {
   const go = (event: MouseEvent<HTMLAnchorElement>) => {
     /* A modified click is the visitor asking for something else: a new tab. */
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -30,7 +32,7 @@ export default function AnchorLink({ to, className, children }: AnchorLinkProps)
   };
 
   return (
-    <a href={`#${to}`} className={className} onClick={go}>
+    <a href={`#${to}`} className={className} aria-current={current ? "location" : undefined} onClick={go}>
       {children}
     </a>
   );

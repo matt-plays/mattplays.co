@@ -91,7 +91,9 @@ wrong size; prefer a primitive over arithmetic on a step.
   --neutral-clay-200:  #EAE7E4;
   --neutral-clay-300:  #DBD6D1;
   --neutral-clay-400:  #CBC3BB;
+  --neutral-clay-500:  #B7AEA5;
   --neutral-clay-600:  #A09890;
+  --neutral-clay-700:  #88817A;
   --neutral-clay-1100: #23211E;
 /*
  * Alpha. The file's Alpha/Slate and Alpha/Clay ramps: the darkest slate and
@@ -137,6 +139,18 @@ Grid
    */
   --container-max: 1600px;
   --container-width: min(calc(100vw - var(--gridMargin) * 2), var(--container-max));
+
+  /*
+   * The 24-column grid the 2026 file is drawn on: the container, in columns
+   * a fixed gutter apart (the file's space-16). --col is one column and the
+   * gutter after it, so n columns across is n of them less one gutter:
+   *
+   *   width: calc(8 * var(--col) - var(--gutter));
+   *
+   * which holds at any container width, not only at the file's 1600.
+   */
+  --gutter: 16px;
+  --col: calc((var(--container-width) + var(--gutter)) / 24);
 }
 ::selection {background: #FFDDCF; color: #292f33;}
 body{

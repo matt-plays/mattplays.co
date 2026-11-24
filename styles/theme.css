@@ -29,7 +29,8 @@ Mode resolution:
 The 2026 file's semantic variables
 ================
 "Website / Semantic" in Portfolio Core 2026, name for name and value for
-value, in both of its modes. A slash in Figma is a hyphen here and nothing
+value: Light here, Dark below it, and Clay (a mode for a surface rather than
+for the page) below that. A slash in Figma is a hyphen here and nothing
 else changes, so surface/page is --surface-page and action/primary/hovered is
 --action-primary-hovered. When a variable moves in the file, it moves here.
 
@@ -246,6 +247,100 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
 
 /*
 ================================================================================
+Clay mode
+================================================================================
+The file's third column: "Clay" in Website / Semantic, taken from the footer
+(Footer/Default, 2509:9493). The warm surface, Neutral/Clay/300, with the
+controls on it still white and the greys re-cut to hold on clay what they hold
+on white.
+
+Unlike Light and Dark this is a mode on a subtree, not on the page. Put
+data-mode="clay" on an element and everything inside reads the semantic
+variables as usual and gets the clay values; nothing inside needs to know.
+The footer wears it, and any other surface that wants the same look (the menu
+overlay, say) takes the attribute and paints itself with --surface-page.
+
+Only the variables whose Clay value differs from Light are restated. The
+second group is the catch with scoping a mode: an alias declared on :root was
+resolved there, against the page's values, and is inherited already resolved.
+So every alias that reads one of the variables above is declared again here,
+to resolve against this element's values.
+
+The file's Clay mode is one fixed look. The dark half below is this
+codebase's own, as the dark footer always was: the deep end of the clay ramp
+for the surface, and Dark's own values for everything else.
+*/
+[data-mode="clay"] {
+  --surface-page: var(--neutral-clay-300);
+  --surface-default: var(--neutral-clay-300);
+  --surface-subtle: var(--neutral-clay-400);
+  --surface-recessed: var(--neutral-clay-500);
+  /* Not an alias of surface/default here: a field stays white on clay. */
+  --surface-control: var(--neutral-white);
+  --surface-track: var(--neutral-clay-600);
+
+  --foreground-muted: #585E61;
+  --foreground-muted-large: #74797D;
+  --foreground-disabled: var(--neutral-slate-600);
+  --foreground-blockquote: var(--neutral-clay-700);
+
+  --border-subtle: var(--neutral-clay-400);
+
+  /* The aliases of the above, resolved again in this scope. */
+  --surface-raised: var(--surface-subtle);
+  --surface-sunken: var(--surface-subtle);
+  --surface-inset: var(--surface-recessed);
+  --content-muted: var(--foreground-muted);
+  --focus-ring-offset: var(--surface-page);
+  --button-disabled-fg: var(--foreground-disabled);
+  --clay--200-body: var(--surface-page);
+  --clay--50: var(--surface-raised);
+  --clay--100: var(--surface-raised);
+  --clay--300: var(--surface-sunken);
+  --clay--400: var(--border-subtle);
+  --clay--700: var(--content-muted);
+  --clay--800: var(--content-muted);
+  --slate--200: var(--content-muted);
+  --slate--50: var(--content-muted);
+}
+
+/* The same two selectors as Dark mode, carrying the same declarations. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-mode="clay"] {
+    --surface-page: var(--neutral-clay-1100);
+    --surface-default: var(--neutral-clay-1100);
+    --surface-subtle: var(--neutral-slate-1100);
+    --surface-recessed: var(--neutral-slate-1000);
+    --surface-control: var(--neutral-slate-1200);
+    --surface-track: var(--neutral-slate-700);
+
+    --foreground-muted: #747B7F;
+    --foreground-muted-large: #595F63;
+    --foreground-disabled: var(--neutral-slate-700);
+    --foreground-blockquote: var(--neutral-clay-600);
+
+    --border-subtle: var(--neutral-clay-1100);
+  }
+}
+
+:root[data-theme="dark"] [data-mode="clay"] {
+  --surface-page: var(--neutral-clay-1100);
+  --surface-default: var(--neutral-clay-1100);
+  --surface-subtle: var(--neutral-slate-1100);
+  --surface-recessed: var(--neutral-slate-1000);
+  --surface-control: var(--neutral-slate-1200);
+  --surface-track: var(--neutral-slate-700);
+
+  --foreground-muted: #747B7F;
+  --foreground-muted-large: #595F63;
+  --foreground-disabled: var(--neutral-slate-700);
+  --foreground-blockquote: var(--neutral-clay-600);
+
+  --border-subtle: var(--neutral-clay-1100);
+}
+
+/*
+================================================================================
 Webflow bridge
 ================================================================================
 The ported Webflow stylesheet addresses colour through its own variables. They
@@ -282,18 +377,8 @@ they are brand constants, not theme colours.
 Page
 ================================================================================
 */
-/*
- * The page's own background, with one conditional in front of it.
- *
- * On a case study, whichever site-comp section is being read lends the page
- * its colour: components/CompSurface sets --page-surface-active on <html> and
- * clears it again on the way out, so the colour belongs to the page rather
- * than to a box inside it. The variable is unset everywhere else, which makes
- * this exactly --surface-page on every other page -- the same conditional
- * shape as --ink-on-brand below.
- */
 body {
-  background-color: var(--page-surface-active, var(--surface-page));
+  background-color: var(--surface-page);
   color: var(--content-primary);
 }
 
@@ -314,22 +399,6 @@ fade with the theme, lists the three colour properties in its own.
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 
-  /*
-   * A comp section handing its colour to the page is a much bigger move than
-   * flipping the mode -- it sweeps the whole viewport -- so it gets its own
-   * duration. 200ms reads as a flicker at that size; this is slow enough to
-   * feel like one project giving way to the next.
-   *
-   * Only the body, not its descendants: the children are still flipping on
-   * the theme timing above, and they have no reason to follow this one.
-   *
-   * Both of these sit inside prefers-reduced-motion: no-preference, so a
-   * visitor who asked for less motion gets the colour change with no
-   * animation at all rather than a slower one.
-   */
-  html[data-comp-bg][data-theme-ready] body {
-    transition: background-color 600ms ease, border-color 200ms ease, color 200ms ease;
-  }
 }
 
 /*
@@ -394,8 +463,6 @@ fade with the theme, lists the three colour properties in its own.
   /* The resting border, likewise: border/default is 16% of the mode's ink,
      so here it is 16% of this surface's. */
   --button-outline-border: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
-  /* The rule under the nav, the same way. */
-  --nav-rule: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
 }
 
 /* The brand heroes override --ink-on-brand inline with their computed value. */
@@ -477,22 +544,8 @@ fade with the theme, lists the three colour properties in its own.
 }
 
 /*
- * The collapsed nav menu is a third piece of chrome with a surface of its own.
- *
- * Below 992px Webflow turns .nav-menu into an absolutely positioned panel and
- * paints it --clay--200-body, which flips with the mode. That makes it the
- * footer's case twice over: on the Icon page the panel inherits the fixed ink
- * from <body>, and on a case study it inherits the brand ink from the nav —
- * either way dark ink on a dark panel (1.11:1 measured). Above 992px the panel
- * has no background and the nav's own ink is the right one, so this escape is
- * scoped to the width where the surface actually exists.
+ * The nav has two surfaces of its own that make the same escape: the pill it
+ * becomes once the page has scrolled, and its menu. Both are painted in the
+ * page's surface whatever is behind them, so both take the page's ink back.
+ * They are with the rest of the nav, in styles/components.css (Site nav).
  */
-@media screen and (max-width: 991px) {
-  .nav-menu {
-    --ink-on-brand: initial;
-    --button-outline-bg-hover: var(--action-outlined-hovered);
-    --button-outline-bg-active: var(--action-outlined-pressed);
-    --button-outline-border: var(--border-default);
-    color: var(--content-primary);
-  }
-}

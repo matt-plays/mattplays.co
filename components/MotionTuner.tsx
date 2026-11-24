@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HERO_GRID_REPLAY } from "@/components/home/HeroGrid";
+import { RING_REPLAY } from "@/components/home/RingCta";
 import { LINE_REVEAL_REPLAY } from "@/components/LineReveal";
+import { NAV_REPLAY } from "@/components/Nav";
 import { WIPE_REPLAY } from "@/components/WipeGroup";
 
 /**
@@ -17,9 +19,14 @@ import { WIPE_REPLAY } from "@/components/WipeGroup";
  *           (components/home/HeroGrid). Replay shows it and puts it away.
  *   Wipe    the colour wipe the feature rows' pictures arrive by
  *           (components/WipeGroup)
+ *   Ring    how the pre-footer's ring of images comes in: where from, how
+ *           fast, in what order, and when it starts (components/home/RingCta)
  *   Hero    when the hero's two lines of type start as the page opens, and
  *           the held state a piece wears while it is dragged
  *           (components/HomeHero, styles/home.css)
+ *   Nav     the nav's menu coming down and its contents arriving, and the
+ *           bar drawing in to a pill (components/Nav). Replay opens the menu
+ *           and closes it again; the pill plays when the page is scrolled.
  *
  * Each has presets to start from, a slider for every dial, and Replay.
  * Whatever is set is written to the page as the custom properties the motion
@@ -103,7 +110,7 @@ const GROUPS: Group[] = [
       {
         name: "Current",
         note: "What the site plays. A slight curve and a long, slow settle.",
-        values: { rise: 0.25, tilt: 4, sweep: 200, duration: 1400, fade: 640, lineGap: 320, mask: "off", ease: "out expo" },
+        values: { rise: 0.25, tilt: 4, sweep: 200, duration: 1400, fade: 640, lineGap: 120, mask: "off", ease: "out expo" },
       },
       {
         name: "Arc",
@@ -217,6 +224,112 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    id: "ring",
+    tab: "Ring",
+    replay: [RING_REPLAY],
+    dials: [
+      { key: "entry", label: "Entry", unit: "deg", min: -180, max: 180, step: 1, css: "--ring-entry" },
+      { key: "reach", label: "Reach", unit: "", min: 0, max: 3, step: 0.1, css: "--ring-reach" },
+      { key: "fly", label: "Fly", unit: "ms", min: 100, max: 3000, step: 50, css: "--ring-fly" },
+      { key: "lap", label: "Lap", unit: "ms", min: 0, max: 5000, step: 50, css: "--ring-lap" },
+      { key: "lead", label: "Lead", unit: "ms", min: 0, max: 4000, step: 50, css: "--ring-lead" },
+      { key: "start", label: "Start line", unit: "", min: 0.3, max: 1, step: 0.05, css: "--ring-start" },
+      { key: "after", label: "After stats", unit: "ms", min: 0, max: 4000, step: 50, css: "--ring-after" },
+    ],
+    choices: [
+      {
+        key: "order",
+        label: "Order",
+        options: {
+          "nearest first": { "--ring-order": "0" },
+          "furthest first": { "--ring-order": "1" },
+        },
+      },
+      {
+        key: "ease",
+        label: "Ease",
+        options: {
+          settle: { "--ring-ease": "cubic-bezier(0.3, 0.7, 0.2, 1)" },
+          "out expo": { "--ring-ease": "cubic-bezier(0.16, 1, 0.3, 1)" },
+          "in out": { "--ring-ease": "cubic-bezier(0.65, 0, 0.35, 1)" },
+          linear: { "--ring-ease": "linear" },
+        },
+      },
+    ],
+    presets: [
+      {
+        name: "Current",
+        note: "What the site plays. In from the right as the last number lands, filling clockwise.",
+        values: { entry: -12, reach: 1.3, fly: 900, lap: 1500, lead: 700, start: 1, after: 1500, order: "nearest first", ease: "settle" },
+      },
+      {
+        name: "Pour",
+        note: "How it was: from up and to the right, the furthest first, all landing together.",
+        values: { entry: -32, reach: 1.3, fly: 1100, lap: 2200, lead: 900, start: 0.8, after: 0, order: "furthest first", ease: "settle" },
+      },
+      {
+        name: "Quick",
+        note: "The same way round, in half the time.",
+        values: { entry: -12, reach: 1, fly: 500, lap: 800, lead: 350, start: 1, after: 1200, order: "nearest first", ease: "out expo" },
+      },
+      {
+        name: "Unroll",
+        note: "One at a time, slowly: the ring is laid out round the frame.",
+        values: { entry: -12, reach: 0.6, fly: 900, lap: 1200, lead: 2600, start: 1, after: 1500, order: "nearest first", ease: "settle" },
+      },
+      {
+        name: "Overhead",
+        note: "In from the top, straight under the numbers.",
+        values: { entry: -90, reach: 1.3, fly: 900, lap: 1500, lead: 700, start: 1, after: 1500, order: "nearest first", ease: "settle" },
+      },
+    ],
+  },
+  {
+    id: "dots",
+    tab: "Dots",
+    replay: [LINE_REVEAL_REPLAY],
+    dials: [
+      { key: "lead", label: "Lead", unit: "ms", min: 0, max: 600, step: 10, css: "--lr-dot-lead" },
+      { key: "step", label: "Tile held", unit: "ms", min: 20, max: 200, step: 5, css: "--lr-dot-step" },
+      { key: "out", label: "Dissolve", unit: "ms", min: 0, max: 1200, step: 20, css: "--lr-dot-out" },
+      { key: "strength", label: "Strength", unit: "", min: 0, max: 1, step: 0.05, css: "--lr-dot-strength" },
+    ],
+    choices: [
+      {
+        key: "tone",
+        label: "Tone",
+        options: {
+          clay: { "--lr-dot-ink": "light-dark(var(--neutral-clay-400), var(--alpha-clay-500))" },
+          "deep clay": { "--lr-dot-ink": "light-dark(var(--neutral-clay-600), var(--alpha-clay-600))" },
+          "pale clay": { "--lr-dot-ink": "light-dark(var(--neutral-clay-300), var(--alpha-clay-400))" },
+          ink: { "--lr-dot-ink": "currentColor" },
+        },
+      },
+    ],
+    presets: [
+      {
+        name: "Current",
+        note: "What the site plays. Clay dots a beat ahead of each letter in the hero.",
+        values: { lead: 160, step: 60, out: 360, strength: 1, tone: "clay" },
+      },
+      {
+        name: "Whisper",
+        note: "Paler and quicker: more felt than seen.",
+        values: { lead: 100, step: 45, out: 240, strength: 0.7, tone: "pale clay" },
+      },
+      {
+        name: "Loader",
+        note: "Closer to the stats: the dots stand longer, in ink.",
+        values: { lead: 280, step: 80, out: 200, strength: 1, tone: "ink" },
+      },
+      {
+        name: "Off",
+        note: "No dots. The type as it was.",
+        values: { lead: 0, step: 60, out: 0, strength: 0, tone: "clay" },
+      },
+    ],
+  },
+  {
     id: "hero",
     tab: "Hero",
     replay: [LINE_REVEAL_REPLAY],
@@ -242,6 +355,58 @@ const GROUPS: Group[] = [
         name: "Afterthought",
         note: "The headline lands; then, after a pause, the tagline.",
         values: { headline: 200, tagline: 1800, strength: 24, haloOut: 700 },
+      },
+    ],
+  },
+  {
+    id: "nav",
+    tab: "Nav",
+    replay: [NAV_REPLAY],
+    dials: [
+      { key: "open", label: "Menu down", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-open" },
+      { key: "close", label: "Menu up", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-close" },
+      { key: "lead", label: "Contents at", unit: "ms", min: 0, max: 1200, step: 10, css: "--nav-lead" },
+      { key: "stagger", label: "Stagger", unit: "ms", min: 0, max: 300, step: 5, css: "--nav-stagger" },
+      { key: "rise", label: "Rise", unit: "em", min: 0, max: 2, step: 0.05, css: "--nav-rise" },
+      { key: "riseTime", label: "Rise time", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-rise-time" },
+      { key: "fade", label: "Fade", unit: "ms", min: 0, max: 1500, step: 10, css: "--nav-fade" },
+      { key: "icon", label: "Lines to cross", unit: "ms", min: 0, max: 1200, step: 10, css: "--nav-icon" },
+      { key: "shift", label: "Bar to pill", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-shift" },
+      { key: "drop", label: "Pill down", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-drop" },
+      { key: "lift", label: "Pill up", unit: "ms", min: 0, max: 2000, step: 10, css: "--nav-lift" },
+    ],
+    choices: [
+      {
+        key: "ease",
+        label: "Ease",
+        options: {
+          "out expo": { "--nav-ease": "cubic-bezier(0.16, 1, 0.3, 1)" },
+          "out quart": { "--nav-ease": "cubic-bezier(0.25, 1, 0.5, 1)" },
+          "in out": { "--nav-ease": "cubic-bezier(0.65, 0, 0.35, 1)" },
+          "out back": { "--nav-ease": "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+        },
+      },
+    ],
+    presets: [
+      {
+        name: "Current",
+        note: "What the site plays. The surface comes down fast and settles; the contents follow close behind.",
+        values: { open: 700, close: 450, lead: 160, stagger: 60, rise: 0.5, riseTime: 900, fade: 500, icon: 400, shift: 600, drop: 600, lift: 350, ease: "out expo" },
+      },
+      {
+        name: "Quick",
+        note: "Everything in half the time, nearly together.",
+        values: { open: 380, close: 260, lead: 60, stagger: 30, rise: 0.3, riseTime: 500, fade: 280, icon: 240, shift: 360, drop: 360, lift: 220, ease: "out quart" },
+      },
+      {
+        name: "Curtain",
+        note: "A slow, even drop, and the contents wait for it to land.",
+        values: { open: 1100, close: 700, lead: 620, stagger: 80, rise: 0.8, riseTime: 1100, fade: 600, icon: 600, shift: 800, drop: 800, lift: 500, ease: "in out" },
+      },
+      {
+        name: "Cascade",
+        note: "A long stagger: each piece of the menu clearly after the last.",
+        values: { open: 700, close: 450, lead: 200, stagger: 160, rise: 1, riseTime: 1000, fade: 500, icon: 400, shift: 600, drop: 600, lift: 350, ease: "out expo" },
       },
     ],
   },

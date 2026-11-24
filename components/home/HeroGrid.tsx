@@ -1,14 +1,20 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { ms } from "@/components/cssTime";
 
 /**
- * The 24-column grid behind the home hero (Grid, 2848:6427): a hairline down
- * each side of every column, from the rule under the nav to the rule under
- * the hero. It is the page's working drawing, and it is not on show. It is
- * something to come across: pick up a piece of the collage and it is there,
- * for as long as the piece is held.
+ * The 24-column grid the page is set out on (Grid, 2848:6427): a hairline
+ * down each side of every column. It is the page's working drawing, and it
+ * is not on show. It is something to come across: pick up a piece of the
+ * hero's collage and it is there, for as long as the piece is held.
+ *
+ * It is the page's grid, not the hero's, so it is not drawn inside the hero:
+ * it runs the whole height of the window, up through the nav and on down
+ * past the hero into whatever is under it. To do that it is put in the
+ * page's sheet (.site-body) rather than where this component sits -- behind
+ * everything on the sheet, in front of the sheet's own colour.
  *
  * STORYBOARD
  *
@@ -37,12 +43,20 @@ export const PIECE_DROP = "hero-piece:drop";
 const COLUMNS = 24;
 
 export default function HeroGrid() {
+  /* Where this component sits: in the hero, which is how it finds the pieces
+     to listen to and the sheet to draw on. */
+  const anchor = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const [sheet, setSheet] = useState<Element | null>(null);
+
+  useEffect(() => {
+    setSheet(anchor.current?.closest(".site-body") ?? document.body);
+  }, []);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const bounds = el.closest<HTMLElement>("[data-drag-bounds]");
+    const bounds = anchor.current?.closest<HTMLElement>("[data-drag-bounds]");
 
     let timers: number[] = [];
     const clear = () => {
@@ -93,18 +107,27 @@ export default function HeroGrid() {
       bounds?.removeEventListener(PIECE_GRAB, grab);
       bounds?.removeEventListener(PIECE_DROP, hide);
     };
-  }, []);
+  }, [sheet]);
 
   return (
-    <div ref={root} className="hero-grid" aria-hidden="true">
-      {Array.from({ length: COLUMNS * 2 }, (_, i) => (
-        <span
-          key={i}
-          className="hero-grid__line"
-          /* Which column, and which side of it: 0 its left edge, 1 its right. */
-          style={{ "--c": Math.floor(i / 2), "--side": i % 2 } as CSSProperties}
-        />
-      ))}
-    </div>
+    <>
+      <span ref={anchor} hidden />
+      {sheet
+        ? createPortal(
+            <div ref={root} className="hero-grid" aria-hidden="true">
+              {Array.from({ length: COLUMNS * 2 }, (_, i) => (
+                <span
+                  key={i}
+                  className="hero-grid__line"
+                  /* Which column, and which side of it: 0 its left edge, 1
+                     its right. */
+                  style={{ "--c": Math.floor(i / 2), "--side": i % 2 } as CSSProperties}
+                />
+              ))}
+            </div>,
+            sheet,
+          )
+        : null}
+    </>
   );
 }

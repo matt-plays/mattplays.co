@@ -1,73 +1,45 @@
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon } from "@/components/IconButton";
+import { ArrowUpRightIcon, BrokenLinkIcon } from "@/components/IconButton";
 
 /**
  * ListSection — the shell the 2026 About page is built from (2811:5723 and
- * its two siblings): an overline label in a fixed left column, content in a
- * wider right column, and the whole 208 of section padding below it.
+ * its two siblings): a label in Site/Title/Large on the first eight columns,
+ * content on the other sixteen, and the whole 208 of section padding below.
  *
- * Values, Experience and Press differ only in what fills the right column,
- * which is how the file draws them too — one `.ListSection-Item` component
- * with a type of Value, Experience or Press. The three item shapes are
- * exported from here for the same reason: they are not independent
- * components, they are this section's rows.
+ * Values, Experience and Press differ only in what fills the right column.
+ * Experience and Press are one `.ListSection-Item` in the file, and their two
+ * row shapes are exported from here for the same reason: they are not
+ * independent components, they are this section's rows. Values fills the
+ * column with an accordion (components/Accordion).
  */
 
 export interface ListSectionProps {
-  /** The overline label. */
+  /** The section's name. */
   label: ReactNode;
   id?: string;
   children: ReactNode;
-  /**
-   * Spans the whole container below the grid rather than sitting in the
-   * content column — the Experience section's logo row (2811:5799) is drawn
-   * that way, 128 below the list.
-   */
+  /** Spans the whole container below the grid rather than sitting in the
+      content column. */
   footer?: ReactNode;
+  /**
+   * Something of the section's own follows it on the page -- the logo row
+   * under Experience. The space it closes with is set on its own for that
+   * case (styles/sections.css), apart from every other list section's.
+   */
+  followed?: boolean;
 }
 
-export default function ListSection({ label, id, children, footer }: ListSectionProps) {
+export default function ListSection({ label, id, children, footer, followed }: ListSectionProps) {
   return (
-    <section className="list-section" id={id}>
+    <section className={`list-section${followed ? " list-section--followed" : ""}`} id={id}>
       <div className="container-width w-container">
         <div className="list-section__grid">
-          <h2 className="overline size-4xl list-section__label">{label}</h2>
+          <h2 className="site-title-lg list-section__label">{label}</h2>
           <div className="list-section__content">{children}</div>
         </div>
         {footer ? <div className="list-section__footer">{footer}</div> : null}
       </div>
     </section>
-  );
-}
-
-/* ---------------------------------------------------------------- Values */
-
-/**
- * Two 608-wide cards across the 1264 content column, which is exactly two
- * columns and a gap — so this is a 2-up grid rather than a wrapping flex row,
- * and the cards keep their columns instead of depending on their own width.
- */
-export function ValueGrid({ children }: { children: ReactNode }) {
-  return <div className="value-grid">{children}</div>;
-}
-
-export interface ValueProps {
-  number: string;
-  title: string;
-  children: ReactNode;
-}
-
-export function Value({ number, title, children }: ValueProps) {
-  return (
-    <div className="value">
-      {/* Decorative: the numbering is visual ordering, and the title below
-          carries the meaning, so it is not part of the heading. */}
-      <p className="headline size-8xl leading-display value__number" aria-hidden="true">
-        {number}
-      </p>
-      <h3 className="overline size-md value__title">{title}</h3>
-      <p className="text size-lg value__body">{children}</p>
-    </div>
   );
 }
 
@@ -80,15 +52,22 @@ export interface ExperienceRowProps {
   location: string;
 }
 
+/**
+ * One line: who it was for, with the job after it in Site/Micro, then when,
+ * then where. The years are an outlined tag and the place a quiet one (Tag,
+ * 2765:5876).
+ */
 export function ExperienceRow({ years, company, role, location }: ExperienceRowProps) {
   return (
-    <div className="list-row list-row--experience">
-      <p className="mono size-md list-row__lead">{years}</p>
-      <div className="list-row__body">
-        <h3 className="overline size-md">{company}</h3>
-        <p className="mono size-sm list-row__meta">{role}</p>
+    <div className="list-row">
+      <div className="list-row__main list-row__role">
+        <h3 className="site-subhead">{company}</h3>
+        <p className="site-micro list-row__meta">{role}</p>
       </div>
-      <p className="mono size-md list-row__trail">{location}</p>
+      <div className="list-row__mid">
+        <span className="site-micro tag list-row__tag list-row__tag--outline">{years}</span>
+      </div>
+      <span className="site-micro tag list-row__tag">{location}</span>
     </div>
   );
 }
@@ -96,28 +75,71 @@ export function ExperienceRow({ years, company, role, location }: ExperienceRowP
 /* ----------------------------------------------------------------- Press */
 
 export interface PressRowProps {
-  /** The outlet being written about. Repeats are drawn blank in the design,
-      so this is optional and the column simply stays empty. */
-  source?: string;
   label: string;
-  href: string;
+  /** A few words after the name, in Site/Micro: what was featured, or what
+      kind of piece it was. */
+  note?: string;
+  /** Whose work it was about: the tag. */
+  source?: string;
+  /** Where it is. A piece with nowhere to go is a row and not a link. */
+  href?: string;
+  /** It was somewhere once and the page is gone: the row ends in a broken
+      link, and the pointer over it says there is no way in. */
+  gone?: boolean;
 }
 
 /**
- * The file draws a row with an arrow at its end; here the whole row is the
- * link, which gives a target the size of the row and an accessible name that
- * reads "Help Scout, Inside Marketing Design at Help Scout".
+ * The file draws a row ending in a small arrow button; here the whole row is
+ * the link and the button is its decoration, which gives a target the size
+ * of the row and an accessible name that reads "Inside Marketing Design at
+ * Help Scout, Help Scout".
+ *
+ * A piece whose page no longer exists keeps its row, since it still
+ * happened: the button at the end is a broken link, named as one for
+ * anything that reads the page.
  */
-export function PressRow({ source, label, href }: PressRowProps) {
+export function PressRow({ source, label, note, href, gone }: PressRowProps) {
+  const content = (
+    <>
+      <span className="list-row__main list-row__role">
+        <span className="site-subhead">{label}</span>
+        {note ? <span className="site-micro list-row__meta">{note}</span> : null}
+      </span>
+      <span className="list-row__mid">
+        {source ? <span className="site-micro tag list-row__tag">{source}</span> : null}
+      </span>
+    </>
+  );
+
+  if (gone) {
+    return (
+      <div className="list-row list-row--press list-row--gone">
+        {content}
+        <span
+          className="icon-button icon-button--outline list-row__go"
+          role="img"
+          aria-label="Link no longer available"
+        >
+          <BrokenLinkIcon />
+        </span>
+      </div>
+    );
+  }
+
+  if (!href || href === "#") {
+    return <div className="list-row list-row--press">{content}</div>;
+  }
+
   return (
     <a
       className="list-row list-row--press"
       href={href}
       {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
     >
-      <span className="overline size-sm list-row__lead">{source}</span>
-      <span className="mono size-md list-row__body">{label}</span>
-      <ArrowUpRightIcon className="list-row__arrow" />
+      {content}
+      <span className="icon-button icon-button--outline list-row__go" aria-hidden="true">
+        <ArrowUpRightIcon />
+      </span>
     </a>
   );
 }

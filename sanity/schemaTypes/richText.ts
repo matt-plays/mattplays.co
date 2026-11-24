@@ -39,8 +39,26 @@ export const richText = defineType({
       fields: [
         { name: "alt", type: "string", title: "Alt text" },
         { name: "caption", type: "string", title: "Caption" },
+        {
+          name: "width",
+          type: "string",
+          title: "Width in a blog post",
+          description:
+            "How far the image runs past the text, on the 24-column grid. Wider when nothing is chosen.",
+          options: {
+            list: [
+              { title: "Text (12 columns)", value: "text" },
+              { title: "Wide (16 columns)", value: "wide" },
+              { title: "Wider (18 columns)", value: "wider" },
+              { title: "Widest (20 columns)", value: "widest" },
+            ],
+            layout: "radio",
+          },
+        },
       ],
     }),
     defineArrayMember({ type: "videoEmbed" }),
+    /* A quote with who said it. The Quote style above is the words alone. */
+    defineArrayMember({ type: "quote" }),
   ],
 });

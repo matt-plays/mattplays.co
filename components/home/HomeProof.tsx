@@ -6,9 +6,8 @@ import MatrixText from "@/components/MatrixText";
 /**
  * The testimonial and the row of numbers under it (2896:7910).
  *
- * Two bands ruled off from the page, sharing one set of hairlines: the bands
- * run the full width, and the container inside each is ruled down its sides,
- * so the lines read as one frame around both.
+ * Two bands, one under the other, with no rules: the quote and who said it,
+ * then the four numbers (SocialProof, Variant2: 2981:7043).
  *
  * The containers here are flex and grid, so they take .container-width alone:
  * Webflow's .w-container adds clearfix pseudo-elements, and in a flex or grid

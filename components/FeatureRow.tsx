@@ -24,8 +24,8 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * The pictures arrive by a wipe in the colour of the project they open
  * (components/WipeGroup): the larger of a pair first, then the smaller.
- * Pointing at one shows a second picture of the project, easing closer --
- * the Work page's hover, to the letter (styles/sections.css).
+ * Pointing at one fades in a second picture of the project
+ * (styles/sections.css).
  *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,

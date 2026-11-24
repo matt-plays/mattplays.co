@@ -11,6 +11,9 @@ import { fitLetters } from "@/components/fitLetters";
  * STORYBOARD
  *
  *   before    the type's place is held, and empty
+ *   (dots)    a line that asks for them: where each letter is about to stand,
+ *             a tile of dots flickers through three densities, a beat ahead
+ *             of the letter, and dissolves as it arrives
  *      0ms    line one: its first letter starts to rise from below its place
  *             and fade in
  *   +sweep    the letters after it follow, left to right, each starting a
@@ -54,6 +57,10 @@ export interface LineRevealProps {
   /** Before the first letter starts: milliseconds, or any CSS time -- a
       custom property, say, so the wait can be tuned with the rest. */
   delay?: number | string;
+  /** Announce each letter with a tile of dots, in a tone of the page (the
+      lead-in, in styles/components.css). The number is how many rows of dots
+      stand in the capitals' height: fewer for small type, so they stay dots. */
+  dots?: number;
   className?: string;
 }
 
@@ -74,7 +81,7 @@ function place(el: HTMLElement, text: string) {
   const boxes = el.querySelectorAll<HTMLElement>(".line-reveal__letter");
   if (!line || !boxes.length) return 1;
 
-  const wants = fitLetters(line, boxes, text, (box) => box.firstElementChild?.firstChild);
+  const wants = fitLetters(line, boxes, text, (box) => box.querySelector(".line-reveal__glyph")?.firstChild);
   const width = el.getBoundingClientRect().width || 1;
 
   let lines = 0;
@@ -93,7 +100,7 @@ function place(el: HTMLElement, text: string) {
   return Math.max(lines, 1);
 }
 
-export default function LineReveal({ text, autoplay = false, delay = 0, className }: LineRevealProps) {
+export default function LineReveal({ text, autoplay = false, delay = 0, dots, className }: LineRevealProps) {
   const root = useRef<HTMLSpanElement>(null);
   const [state, setState] = useState<State>(autoplay ? "wait" : "idle");
   /* Counts replays: a new number gives the letters a fresh start. */
@@ -220,7 +227,13 @@ export default function LineReveal({ text, autoplay = false, delay = 0, classNam
       className={cls}
       data-state={state}
       data-autoplay={autoplay ? "" : undefined}
-      style={{ "--lr-delay": typeof delay === "number" ? `${delay}ms` : delay } as CSSProperties}
+      data-dots={dots ? "" : undefined}
+      style={
+        {
+          "--lr-delay": typeof delay === "number" ? `${delay}ms` : delay,
+          ...(dots ? { "--matrix-rows": dots } : null),
+        } as CSSProperties
+      }
     >
       {/* The type, whole: what holds the space, and what is read. */}
       <span className="line-reveal__text">{text}</span>
@@ -232,6 +245,7 @@ export default function LineReveal({ text, autoplay = false, delay = 0, classNam
             <span key={w} className="line-reveal__word">
               {[...word].map((letter, l) => (
                 <span key={l} className="line-reveal__letter">
+                  {dots ? <span className="line-reveal__dots" /> : null}
                   <span className="line-reveal__glyph">{letter}</span>
                 </span>
               ))}

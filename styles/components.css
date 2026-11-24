@@ -225,12 +225,6 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
   background-color: var(--action-secondary-default);
   color: var(--content-primary);
 }
-.icon-button--secondary:hover {
-  background-color: var(--action-secondary-hovered);
-}
-.icon-button--secondary:active {
-  background-color: var(--action-secondary-pressed);
-}
 
 /* Drawn only in ink and border, so — like .button--outline — it is the one
    variant that has to survive a surface which does not flip with the mode. */
@@ -239,12 +233,25 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
   color: var(--ink-on-brand, var(--button-outline-fg));
   border-color: var(--button-outline-border);
 }
+
+/*
+ * Under the pointer every icon button is the Primary one: it inverts, to the
+ * solid fill (action/primary/hovered, then pressed) with the icon in the
+ * colour that sits on it. A filled disc carries its own contrast, so this
+ * holds on a fixed surface too and needs no --ink-on-brand conditional.
+ * Before the disabled rules, which must still win.
+ */
+.icon-button--secondary:hover,
 .icon-button--outline:hover {
-  background-color: var(--button-outline-bg-hover);
-  border-color: var(--ink-on-brand, var(--button-outline-border-hover));
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+  color: var(--button-solid-fg);
 }
+.icon-button--secondary:active,
 .icon-button--outline:active {
-  background-color: var(--button-outline-bg-active);
+  background-color: var(--button-solid-bg-active);
+  border-color: var(--button-solid-bg-active);
+  color: var(--button-solid-fg);
 }
 
 .icon-button:disabled,
@@ -334,15 +341,8 @@ when the page loads, so exactly one frame is showing from the first paint.
 ================
 Nav actions  (Button Group, 3003:10638)
 ================
-The mode switch, on its own now that the file has taken the button out of
-the nav; still a group, --button-group-space apart, for whatever joins it.
-It is the last item inside .nav-menu, so on desktop it sits at the row's far
-end, centred on it.
-
-Below 992px Webflow collapses .nav-menu into an absolutely positioned panel
-(display:block, text-align:center) and gives .nav-link.size-sm its own 2rem
-block padding. The group is inline-flex, so the panel's text-align centres
-it; all it needs is matching breathing room.
+The mode switch and the menu button, --button-group-space apart, at the far
+end of the bar at every width.
 */
 .nav-actions {
   display: inline-flex;
@@ -350,21 +350,15 @@ it; all it needs is matching breathing room.
   gap: var(--button-group-space);
 }
 
-@media screen and (max-width: 991px) {
-  .nav-actions {
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-}
-
 /*
 ================
 Footer  (Footer/Default, 2509:9493)
 ================
 The one warm surface on the site: Neutral/Clay/300, where everything above it
-is white and slate. The file has no dark footer, so the dark one here is this
-codebase's -- the deep end of the same clay ramp -- and the ink on it is the
-ordinary foreground, which flips by itself.
+is white and slate. It does not name that colour itself. The footer is in the
+file's Clay mode (data-mode="clay" on the element, styles/theme.css), so its
+surface is the ordinary --surface-page and everything on it reads the ordinary
+semantic variables, with clay's values. The dark footer is in that mode too.
 
 Top to bottom on the container, 48 between each: the mark; the sections set
 large beside the newsletter; a hairline; three lists of links beside the
@@ -375,23 +369,12 @@ These rules come after the ported Webflow sheet and replace what it says about
 .footer; the old footer-* classes it styled are no longer in the markup.
 */
 .footer {
-  --footer-surface: var(--neutral-clay-300);
   /* Eight of the 24 columns. */
   --footer-aside: calc((100% + var(--space-xs)) / 3 - var(--space-xs));
   margin-top: auto;
   padding: 0;
-  background-color: var(--footer-surface);
+  background-color: var(--surface-page);
   color: var(--foreground-primary);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .footer {
-    --footer-surface: var(--neutral-clay-1100);
-  }
-}
-
-:root[data-theme="dark"] .footer {
-  --footer-surface: var(--neutral-clay-1100);
 }
 
 .footer__container {
@@ -439,6 +422,36 @@ These rules come after the ported Webflow sheet and replace what it says about
 .footer__nav-link:hover,
 .footer__link:hover {
   color: var(--foreground-muted);
+}
+
+/*
+ * Not open yet. A name in the nav or the footer with nowhere to go: set
+ * muted, with an ordinary pointer, and a tag at the pointer that says
+ * "Coming soon" (components/HoverTag).
+ */
+.nav-link.nav-link--soon,
+.nav-link.nav-link--soon:hover,
+.footer__nav-link--soon,
+.footer__nav-link--soon:hover {
+  color: var(--foreground-muted);
+  cursor: default;
+}
+
+/* The tag that follows the pointer: a Tag, fixed to the window and moved by
+   the two properties HoverTag sets. */
+.cursor-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  translate: var(--tag-x, 0) var(--tag-y, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.cursor-tag[data-on] {
+  opacity: 1;
 }
 
 .footer__newsletter {
@@ -648,48 +661,232 @@ column's items in the footer's place.
 ================
 Site nav  (SiteNav, 2509:9066)
 ================
-One row on the container: the mark at the left, the links in the middle, the
-mode switch at the right. 32 above it and a small step below, which with the
-48 mark makes it 112 tall, and a hairline under it the full width of the
-page. On the page the hairline is border/subtle; where the nav sits on a
-fixed colour -- a case study's hero -- --nav-rule is set to a share of that
-surface's own ink instead (styles/theme.css, and the case study page's own
-nav style).
+One bar on the container: the mark at the left, the links in the middle, the
+mode switch and the menu button at the right. 32 above it and a small step
+below, which with the 48 mark makes it 112 tall. It has three states
+(components/Nav.tsx sets them as attributes on .navigation):
 
-The markup and its collapse to a panel below 992px are Webflow's
-(.navbar / .nav-menu); this re-points what the file has changed. The links
-and the switch are both inside .nav-menu so that they collapse together: on
-a wide screen the menu takes all the room right of the mark, the switch sits
-at its far end, and the links' own margins centre them in what is left --
-which is where the file's space-between puts them.
+  at the top     the bar across the container, on nothing: the page shows
+                 through it. It is a block at the top of the page, and goes
+                 with the page when it scrolls
+  data-scrolled  past the page's hero, while the page is scrolled back up:
+                 the bar as a pill, twelve of the 24 columns wide, on the
+                 page's surface, with a 44 mark, held to the top of the
+                 window. It is put above the window first and comes down
+                 into it (data-in); scrolled down again, or up into the
+                 hero, it goes up the way it came (data-leaving) and is the
+                 bar again
+  data-open      the menu. A clay surface comes down over the window from
+                 behind the bar, the links leave the bar, and the menu
+                 button's three lines close into a cross
 
---nav-height is for anything that has to clear the nav without being under
-it in the flow: the case study hero, which the nav floats over.
+The pill is never seen being drawn in from the bar or let out to it as the
+page scrolls: it arrives as a pill and leaves as one. The two meet in two
+places. One is the menu, which opens the pill out to the full bar and draws
+it back in on closing. The other is a new page: the nav is the same nav from
+one page to the next, so a pill that was showing is at the top of the new
+page when it arrives, and opens out there into that page's bar
+(data-expanding).
+While the menu is open the bar is at full width whether or not the page has
+scrolled, and it holds to the top of the window.
+
+.navigation keeps the same height in every state, so nothing under it moves
+when the bar changes shape. It takes no clicks itself -- only the bar and the
+menu do -- so what scrolls under the empty strip beside the pill can still be
+reached.
+
+--nav-height is for anything that has to clear the nav: the case study hero,
+which the nav floats over, and a heading jumped to by a link.
+
+The dials. Durations, the one curve they share, and how the menu's contents
+arrive; tune them at /?tune (components/MotionTuner, Nav).
 */
 :root {
   --nav-mark: 48px;
-  --nav-height: calc(32px + var(--nav-mark) + var(--space-s) + var(--stroke-default));
+  --nav-height: calc(32px + var(--nav-mark) + var(--space-s));
+
+  /* Twelve columns, but never too narrow for the links. */
+  --nav-pill: max(calc(12 * var(--col) - var(--gutter)), min(100%, 34rem));
+
+  --nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-shift: 600ms;      /* the pill to the bar and back, round the menu */
+  --nav-drop: 600ms;       /* the pill coming down, on the way back up     */
+  --nav-lift: 350ms;       /* and going back up, on the way down           */
+  --nav-open: 700ms;       /* the surface coming down                      */
+  --nav-close: 450ms;      /* and going back up                            */
+  --nav-icon: 400ms;       /* three lines to a cross                       */
+  --nav-lead: 160ms;       /* how long the contents wait for the surface   */
+  --nav-stagger: 60ms;     /* between one piece of the contents and the next */
+  --nav-rise: 0.5em;       /* how far each piece comes up                  */
+  --nav-rise-time: 900ms;
+  --nav-fade: 500ms;
+  --nav-fade-out: 150ms;   /* the contents leaving, ahead of the surface   */
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    /* No links in the bar to make room for. */
+    --nav-pill: min(100%, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nav-shift: 0ms;
+    --nav-drop: 0ms;
+    --nav-lift: 0ms;
+    --nav-open: 0ms;
+    --nav-close: 0ms;
+    --nav-icon: 0ms;
+    --nav-lead: 0ms;
+    --nav-stagger: 0ms;
+    --nav-rise: 0px;
+    --nav-rise-time: 0ms;
+    --nav-fade: 0ms;
+    --nav-fade-out: 0ms;
+  }
+}
+
+/* Where the bar starts from. On a page with no hero, Nav.tsx watches it to
+   know the bar has gone. */
+.nav-top {
+  display: block;
+  height: 0;
 }
 
 .navigation {
-  border-bottom: var(--stroke-default) solid var(--nav-rule, var(--border-subtle));
+  position: relative;
+  z-index: 100;
+  height: var(--nav-height);
+  pointer-events: none;
 }
 
+/* Only the pill and the open menu hold to the window. The switch is never
+   seen: the pill is made while the bar's place is off the top of the page,
+   and the box keeps its room in the page either way. */
+.navigation:is([data-scrolled], [data-open]) {
+  position: sticky;
+  top: 0;
+}
+
+/* The ported sheet pads the bar's sides by different amounts at different
+   widths; the container inside it is already the page's, so it needs none. */
 .navbar {
-  padding-top: 32px;
-  padding-bottom: var(--space-s);
+  position: relative;
+  z-index: 1;
+  padding: 32px 0 0;
+  background-color: transparent;
 }
 
+/*
+ * The pill's way in and out. It moves .navbar, not .navigation: the menu is
+ * fixed to the window from inside .navigation, and a transform there would
+ * fix it to the bar instead.
+ *
+ * Staged (data-scrolled alone) it is its own height above the window, with
+ * no transition, so that is simply where it is. data-in brings it down and
+ * data-leaving sends it back; each carries its own timing, so either can
+ * take over from the other part-way.
+ */
+.navigation[data-scrolled] .navbar {
+  translate: 0 -100%;
+}
+
+.navigation[data-scrolled][data-in] .navbar,
+.navigation[data-open] .navbar {
+  translate: 0 0;
+}
+
+.navigation[data-in] .navbar {
+  transition: translate var(--nav-drop) var(--nav-ease);
+}
+
+.navigation[data-leaving] .navbar {
+  transition: translate var(--nav-lift) cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+/* The bar. Its surface is a layer of its own so it can fade in without the
+   colour passing through grey on the way. */
 .nav-items {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   min-height: var(--nav-mark);
+  margin-inline: auto;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+}
+
+.nav-items::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--surface-page);
+  opacity: 0;
+}
+
+/*
+ * The bar and the pill change into each other round the menu -- opening it
+ * from the pill, and closing it back to one (data-in is the pill at rest in
+ * the window) -- and on arriving at a new page with the pill showing, where
+ * it opens out into the bar (data-expanding). Staged, leaving, or gone, the
+ * shape is just set, so the pill is whole before it comes down and the bar
+ * is whole once it has left.
+ */
+.navigation:is([data-open], [data-in], [data-expanding]) .nav-items {
+  transition: width var(--nav-shift) var(--nav-ease),
+              padding var(--nav-shift) var(--nav-ease);
+}
+
+.navigation:is([data-open], [data-in], [data-expanding]) .nav-items::before {
+  transition: opacity var(--nav-shift) var(--nav-ease);
+}
+
+.navigation:is([data-open], [data-in], [data-expanding]) .navbar .brand {
+  transition: width var(--nav-shift) var(--nav-ease);
+}
+
+.navigation[data-scrolled]:not([data-open]) .nav-items {
+  width: var(--nav-pill);
+  padding: var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-12, 12px);
+}
+
+.navigation[data-scrolled]:not([data-open]) .nav-items::before {
+  opacity: 1;
+}
+
+/*
+ * On a case study the bar is in the brand's ink, for the brand's colour
+ * behind it (app/(site)/work/[slug]/page.tsx). The pill and the menu are on
+ * the page's surface instead, so they take the page's ink back: the same
+ * escape the footer makes (styles/theme.css).
+ */
+.navigation:is([data-scrolled], [data-open]) .nav-items,
+.nav-panel {
+  --ink-on-brand: initial;
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
+  --button-outline-border: var(--border-default);
+  color: var(--content-primary);
 }
 
 .navbar .brand,
 .navbar .brand.w--current {
+  flex: none;
   display: block;
   width: var(--nav-mark);
   height: auto;
+}
+
+.navigation[data-scrolled]:not([data-open]) .brand {
+  width: 44px;
 }
 
 .navbar .nav-logo {
@@ -698,17 +895,323 @@ it in the flow: the case study hero, which the nav floats over.
   height: auto;
 }
 
-@media screen and (min-width: 992px) {
-  .navbar .nav-menu {
-    flex: 1;
-    column-gap: 0;
-  }
+/* The ink changes with the state on a case study; let it. */
+.navbar .mark,
+.navbar .nav-link {
+  transition: color 300ms ease;
+}
 
+/* Nav Links: only on a screen wide enough for them. Below that they are in
+   the menu. */
+.nav-links {
+  display: none;
+  transition: opacity 250ms ease, visibility 0s;
+}
+
+@media screen and (min-width: 992px) {
   .nav-links {
     display: flex;
     align-items: center;
-    gap: var(--mpds-space-48, 48px);
-    margin-inline: auto;
+    gap: min(var(--mpds-space-48, 48px), 3.5vw);
+  }
+}
+
+.navigation[data-open] .nav-links {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+
+/*
+ * The menu button's icon. Open, the top and bottom lines come to the middle,
+ * turn 45 degrees and grow to the length of the cross's strokes (the file's
+ * close icon runs corner to corner of a 12.08 square: 17.09 against the
+ * lines' 15.42), and the middle line draws in to nothing.
+ */
+.nav-toggle__line {
+  transform-box: view-box;
+  transition: translate var(--nav-icon) var(--nav-ease),
+              rotate var(--nav-icon) var(--nav-ease),
+              scale var(--nav-icon) var(--nav-ease),
+              opacity var(--nav-icon) var(--nav-ease);
+}
+
+.nav-toggle__line--top {
+  transform-origin: 10px 4.79167px;
+}
+
+.nav-toggle__line--middle {
+  transform-origin: 10px 10px;
+}
+
+.nav-toggle__line--bottom {
+  transform-origin: 10px 15.2083px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--top {
+  translate: 0 5.20833px;
+  rotate: 45deg;
+  scale: 1.1084 1;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--middle {
+  scale: 0 1;
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--bottom {
+  translate: 0 -5.20833px;
+  rotate: -45deg;
+  scale: 1.1084 1;
+}
+
+/*
+================
+Site nav: the menu  (SiteNav / Open, 3139:15222)
+================
+A clay surface over the whole window, behind the bar: the menu is in the
+file's Clay mode (data-mode="clay" on the panel, styles/theme.css), so the
+--surface-page it paints itself with is clay and what is on it reads clay's
+values. It comes down from the top edge and goes back up to it. At the
+bottom of the window, 80 from the edge, are the footer's three lists beside
+the newsletter, under a hairline. Everything above the hairline belongs to
+the sections, set large, and three pieces of work beside them: the two stand
+in the middle of that room, top to bottom, with the open section space (208)
+kept clear under the bar. The work and the newsletter are the same eight
+columns, so they share a left edge.
+
+The lists and the newsletter are the footer's own (components/SiteLinks) and
+keep the footer's classes; what is here is where they sit.
+
+Each piece marked data-rise comes up and fades in after the surface, one
+after another in the order --i gives it, and all of them leave at once.
+
+If the window is too short for it all, the menu scrolls.
+*/
+.nav-panel {
+  --nav-aside: calc(8 * var(--col) - var(--gutter));
+  /* The file's 80 between the menu's parts and under them, on its 1200-tall
+     window; a little less on a shorter one, so it all still fits. */
+  --nav-panel-step: clamp(var(--space-m), 8vh, var(--space-l));
+  /* And its 208 clear under the bar, on that window. This is the first
+     thing given up on a shorter one: it goes at twice the rate the window
+     shrinks, down to a small gap, so the menu still fits without scrolling. */
+  --nav-panel-clear: clamp(var(--space-s), calc(34vh - 200px), var(--space-2xl));
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--surface-page);
+  pointer-events: auto;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path var(--nav-close) var(--nav-ease),
+              visibility 0s linear var(--nav-close);
+}
+
+.navigation[data-open] .nav-panel {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path var(--nav-open) var(--nav-ease), visibility 0s;
+}
+
+.nav-panel a {
+  border: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-panel__container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  /* The bar: 32 above the mark, and the mark. */
+  padding-top: calc(32px + var(--nav-mark));
+  padding-bottom: var(--nav-panel-step);
+}
+
+/* All the room above the hairline, with the sections and the work standing
+   in the middle of it. */
+.nav-panel__lead {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--nav-panel-clear);
+  padding-bottom: var(--nav-panel-step);
+}
+
+.nav-panel__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(var(--space-s), 5vh, var(--space-m));
+}
+
+.nav-panel__link {
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-panel a.nav-panel__link:hover,
+.nav-panel a.nav-panel__link:focus-visible {
+  color: var(--foreground-muted);
+}
+
+/* Not open yet: see .nav-link--soon. */
+.nav-panel__link--soon {
+  color: var(--foreground-muted);
+  cursor: default;
+}
+
+/*
+ * Three pieces of work (3146:15710). Each row is a link: the project's name
+ * over its roles, and its picture at the right, 16 between the rows.
+ */
+.nav-panel__work {
+  flex: 0 0 var(--nav-aside);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-16);
+}
+
+/* The anchor is named so this outranks `.nav-panel a`, which takes every
+   border off the menu's links. */
+.nav-panel a.nav-panel__project {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.nav-panel__project-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-8);
+}
+
+.nav-panel__project-title {
+  transition: color 200ms ease;
+}
+
+.nav-panel__project-roles {
+  color: var(--foreground-muted);
+}
+
+.nav-panel a.nav-panel__project:hover .nav-panel__project-title,
+.nav-panel a.nav-panel__project:focus-visible .nav-panel__project-title {
+  color: var(--foreground-muted);
+}
+
+/* Primary Visual: 186 by 105 in the file's eight columns, and the same share
+   of the row where the columns are narrower. */
+.nav-panel__project-image {
+  flex: none;
+  width: clamp(96px, 35.5%, 186px);
+  aspect-ratio: 186 / 105;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+}
+
+.nav-panel__project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.nav-panel__base {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--nav-panel-step);
+}
+
+.nav-panel__newsletter {
+  flex: 0 0 var(--nav-aside);
+  min-width: 0;
+}
+
+/* The pieces arriving. Closed, each is put back down at once, after it has
+   faded, ready to come up again. */
+.nav-panel [data-rise] {
+  --nav-at: calc(var(--nav-lead) + var(--i, 0) * var(--nav-stagger));
+  opacity: 0;
+  translate: 0 var(--nav-rise);
+  transition: opacity var(--nav-fade-out) ease,
+              translate 0s linear var(--nav-fade-out),
+              color 200ms ease;
+}
+
+.navigation[data-open] .nav-panel [data-rise] {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity var(--nav-fade) ease var(--nav-at),
+              translate var(--nav-rise-time) var(--nav-ease) var(--nav-at),
+              color 200ms ease;
+}
+
+/* The hairline draws across from the left as the first pieces arrive. */
+.nav-panel__rule {
+  flex: none;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0s linear var(--nav-fade-out), opacity var(--nav-fade-out) ease;
+  opacity: 0;
+}
+
+.navigation[data-open] .nav-panel__rule {
+  scale: 1 1;
+  opacity: 1;
+  transition: scale var(--nav-open) var(--nav-ease) var(--nav-lead), opacity 0s linear var(--nav-lead);
+}
+
+@media screen and (max-width: 991px) {
+  /* One column: the sections, the work, the lists, the newsletter, read
+     down from the bar and standing at the bottom of the window. */
+  .nav-panel__container {
+    justify-content: flex-end;
+    padding-top: calc(var(--nav-height) + var(--space-s));
+    padding-bottom: var(--space-m);
+  }
+  .nav-panel__lead,
+  .nav-panel__base {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+  }
+  .nav-panel__lead {
+    flex: none;
+    justify-content: flex-start;
+    padding-block: var(--space-m);
+  }
+  .nav-panel__base {
+    padding-top: var(--space-m);
+  }
+  .nav-panel__nav {
+    gap: var(--space-s);
+  }
+  .nav-panel__work,
+  .nav-panel__newsletter {
+    flex: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  /* The sections are what a phone's menu is for; the work would push them
+     off the screen. */
+  .nav-panel__work {
+    display: none;
   }
 }
 
@@ -768,7 +1271,8 @@ on it, nothing is seen to change.
 
 /* The font's real cap height, where the browser can report it. */
 @supports (height: 1cap) {
-  .matrix-text {
+  .matrix-text,
+  .line-reveal {
     --matrix-cap: 1cap;
   }
 }
@@ -813,7 +1317,9 @@ on it, nothing is seen to change.
   opacity: 0;
 }
 
-.matrix-text__tile {
+/* Line reveal borrows the tiles for its lead-in (.line-reveal__dots). */
+.matrix-text__tile,
+.line-reveal__dots {
   --cell: calc(var(--matrix-cap) / var(--matrix-rows));
   --half: calc(var(--cell) / 2);
 
@@ -956,15 +1462,31 @@ multiplied out.
   --lr-sweep: 200ms;
   --lr-duration: 1400ms;
   --lr-fade: 640ms;
-  --lr-line-gap: 320ms;
+  --lr-line-gap: 120ms;
   --lr-mask: 0;
   --lr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The dots: see "The lead-in" below. */
+  --lr-dot-lead: 160ms;
+  --lr-dot-step: 60ms;
+  --lr-dot-out: 360ms;
+  --lr-dot-strength: 1;
+  --lr-dot-ink: light-dark(var(--neutral-clay-400), var(--alpha-clay-500));
 }
 
 .line-reveal {
   --lr-delay: 0ms;
+  /* How long the letters hold back for the dots; none, unless there are any. */
+  --lr-lead: 0ms;
+  /* The dots are cut from Matrix text's grid, to the same two measures. */
+  --matrix-cap: 0.7em;
+  --matrix-rows: 8;
   position: relative;
   display: block;
+}
+
+.line-reveal[data-dots] {
+  --lr-lead: var(--lr-dot-lead);
 }
 
 .line-reveal[data-state] .line-reveal__text {
@@ -1007,7 +1529,8 @@ multiplied out.
     line-reveal-rise var(--lr-duration) var(--lr-ease) both,
     line-reveal-fade var(--lr-fade) ease-out both;
   animation-delay: calc(
-    var(--lr-delay) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) * var(--lr-sweep)
+    var(--lr-delay) + var(--lr-lead) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) *
+      var(--lr-sweep)
   );
 }
 
@@ -1025,6 +1548,84 @@ multiplied out.
 @keyframes line-reveal-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/*
+ * The lead-in. A line can ask for dots (LineReveal's `dots`), and then every
+ * letter is announced by a tile from Matrix text: where the letter is about
+ * to stand, a block of dots the letter's width and the capitals' height
+ * flickers through three of the lighter densities and dissolves as the letter
+ * comes up through it. It is the stats' loader, said under the breath -- in a
+ * tone of the page rather than in ink, and gone in a quarter of a second.
+ *
+ *   --lr-dot-lead      how long the dots stand before their letter starts
+ *   --lr-dot-step      how long each of the three tiles is held
+ *   --lr-dot-out       how long the last tile takes to dissolve
+ *   --lr-dot-strength  how much of the tone shows; 0 is no dots at all
+ *   --lr-dot-ink       the tone
+ *
+ * The tile stays where it is while the letter moves: it is the letter's
+ * place, not the letter. The two share a cell and line up on the baseline,
+ * as they do in Matrix text.
+ */
+.line-reveal[data-dots] .line-reveal__letter {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.line-reveal__dots,
+.line-reveal[data-dots] .line-reveal__glyph {
+  grid-area: 1 / 1;
+}
+
+.line-reveal__dots {
+  color: var(--lr-dot-ink);
+}
+
+/* Three animations: which tile, the dots arriving, the dots dissolving. The
+   last is listed last so that once it starts it is the one that counts. */
+.line-reveal[data-state="play"] .line-reveal__dots {
+  --at: calc(var(--lr-delay) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) * var(--lr-sweep));
+  animation:
+    line-reveal-dots-0 calc(var(--lr-dot-step) * 3) steps(1, end) both,
+    line-reveal-dots-in 1ms steps(1, end) forwards,
+    line-reveal-dots-out var(--lr-dot-out) ease-out forwards;
+  animation-delay: var(--at), var(--at), calc(var(--at) + var(--lr-dot-step) * 3);
+}
+.line-reveal[data-state="play"] .line-reveal__letter:nth-child(3n + 2) .line-reveal__dots {
+  animation-name: line-reveal-dots-1, line-reveal-dots-in, line-reveal-dots-out;
+}
+.line-reveal[data-state="play"] .line-reveal__letter:nth-child(3n) .line-reveal__dots {
+  animation-name: line-reveal-dots-2, line-reveal-dots-in, line-reveal-dots-out;
+}
+
+/* Three orders through the lighter tiles, so neighbours are not in step. */
+@keyframes line-reveal-dots-0 {
+  0%      { background: var(--sparse); }
+  33.33%  { background: var(--quincunx); }
+  66.66%  { background: var(--fine); }
+  100%    { background: var(--fine); }
+}
+@keyframes line-reveal-dots-1 {
+  0%      { background: var(--quincunx); }
+  33.33%  { background: var(--sparse); }
+  66.66%  { background: var(--bars); }
+  100%    { background: var(--bars); }
+}
+@keyframes line-reveal-dots-2 {
+  0%      { background: var(--fine); }
+  33.33%  { background: var(--bars); }
+  66.66%  { background: var(--quincunx); }
+  100%    { background: var(--quincunx); }
+}
+
+@keyframes line-reveal-dots-in {
+  from { opacity: 0; }
+  to { opacity: var(--lr-dot-strength); }
+}
+@keyframes line-reveal-dots-out {
+  from { opacity: var(--lr-dot-strength); }
+  to { opacity: 0; }
 }
 
 /* Less motion: the type is there, and that is all. */
@@ -1061,13 +1662,14 @@ for it.
   color: var(--foreground-primary);
   box-shadow: 0 12px 40px var(--alpha-slate-400);
   font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-ligatures: none;
   font-size: 11px;
   line-height: 1.4;
 }
 
 .motion-tuner__tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
   margin-bottom: 10px;
 }

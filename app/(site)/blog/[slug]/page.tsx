@@ -2,29 +2,54 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogPostHero from "@/components/BlogPostHero";
 import PostCard from "@/components/PostCard";
-import RichText from "@/components/RichText";
-import { client } from "@/sanity/lib/client";
+import PostBody, { postHeadings } from "@/components/blog/PostBody";
+import PostRails from "@/components/blog/PostRails";
+import { formatPostDate } from "@/components/blog/postDate";
+import { isPublished, PREVIEW_UNPUBLISHED, PUBLISHED_SLUGS } from "@/lib/publishedPosts";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
-import { allBlogPostsQuery, blogPostBySlugQuery, blogPostSlugsQuery } from "@/sanity/lib/queries";
+import { blogPostBySlugQuery, publishedBlogPostsQuery } from "@/sanity/lib/queries";
 import type { BlogPostCard, BlogPostDetail } from "@/sanity/lib/types";
 
-export async function generateStaticParams() {
-  const slugs = await client.fetch<string[]>(blogPostSlugsQuery);
-  return slugs.map((slug) => ({ slug }));
+const SITE = "https://mattplays.co";
+
+/* Only the published posts are built. */
+export function generateStaticParams() {
+  return PUBLISHED_SLUGS.map((slug) => ({ slug }));
 }
 
-/* The design renders "July 29, 2025". UTC-pinned — see PostCard. */
-function formatDate(date?: string | null) {
-  if (!date) return null;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return null;
-  return parsed.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
+/**
+ * A post that is not published is not found -- except on a development
+ * server, where any post can be opened so it can be read before it is
+ * chosen (/blog/review links here).
+ */
+async function getPost(slug: string) {
+  if (!isPublished(slug) && !PREVIEW_UNPUBLISHED) return null;
+  const post = await sanityFetch<BlogPostDetail | null>({
+    query: blogPostBySlugQuery,
+    params: { slug },
+    tags: ["blogPost"],
   });
+  return post ?? (PREVIEW_UNPUBLISHED ? importFile(slug) : null);
+}
+
+/**
+ * On a development server, a post that is not in Sanity yet but has an import
+ * file waiting (scripts/migrate/data/<slug>.ndjson) is read from the file, so
+ * it can be looked at before it is imported. Its images have no assets until
+ * then, and are left out.
+ */
+async function importFile(slug: string): Promise<BlogPostDetail | null> {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return null;
+  try {
+    const { readFile } = await import("node:fs/promises");
+    const path = await import("node:path");
+    const file = path.join(process.cwd(), "scripts", "migrate", "data", `${slug}.ndjson`);
+    const doc = JSON.parse((await readFile(file, "utf8")).split("\n")[0]);
+    return { ...doc, slug: doc.slug?.current ?? slug };
+  } catch {
+    return null;
+  }
 }
 
 export async function generateMetadata({
@@ -33,20 +58,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await sanityFetch<BlogPostDetail | null>({
-    query: blogPostBySlugQuery,
-    params: { slug },
-    tags: ["blogPost"],
-  });
+  const post = await getPost(slug);
   if (!post) return {};
 
   const image = post.mainImage ?? post.thumbnail;
   return {
     title: post.title,
     description: post.summary ?? undefined,
-    // Much of this archive first appeared elsewhere. Pointing the canonical at
-    // the original is the difference between republishing and duplicating.
+    /* Some of this writing first appeared elsewhere. Pointing the canonical
+       at the original is the difference between republishing and duplicating. */
     alternates: post.canonicalUrl ? { canonical: post.canonicalUrl } : undefined,
+    /* A post being previewed before it is chosen is not for search engines. */
+    robots: isPublished(slug) ? undefined : { index: false, follow: false },
     openGraph: {
       type: "article",
       title: post.title,
@@ -60,64 +83,82 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * A blog post, from the 2026 design (2796:7933).
+ *
+ * The hero, then the body on the 24-column grid with a rail either side of
+ * it, then up to three more posts.
+ */
 export default async function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [post, all] = await Promise.all([
-    sanityFetch<BlogPostDetail | null>({
-      query: blogPostBySlugQuery,
-      params: { slug },
-      tags: ["blogPost"],
-    }),
-    sanityFetch<BlogPostCard[]>({ query: allBlogPostsQuery, tags: ["blogPost"] }),
+  const [post, published] = await Promise.all([
+    getPost(slug),
+    PUBLISHED_SLUGS.length
+      ? sanityFetch<BlogPostCard[]>({
+          query: publishedBlogPostsQuery,
+          params: { slugs: PUBLISHED_SLUGS },
+          tags: ["blogPost"],
+        })
+      : Promise.resolve([]),
   ]);
   if (!post) notFound();
 
-  const dateLabel = formatDate(post.date);
-  // Three neighbours from the archive, nearest first by position in the
-  // date-ordered list, so an old post suggests its contemporaries rather than
-  // always sending the reader to the newest three.
-  const index = all.findIndex((p) => p.slug === slug);
-  const more = all
-    .filter((p) => p.slug !== slug)
+  const { headings, ids } = postHeadings(post.body);
+
+  /* How long it takes to read, at 225 words a minute, counted from the
+     post's own text. */
+  const words = (post.body ?? [])
+    .flatMap((block) => ("children" in block && Array.isArray(block.children) ? block.children : []))
+    .map((child) => ("text" in child && typeof child.text === "string" ? child.text : ""))
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const readTime = words >= 100 ? `${Math.max(1, Math.round(words / 225))} min read` : null;
+
+  /* Up to three other published posts, the nearest in date first, so an old
+     post points at its contemporaries rather than always at the newest. */
+  const when = (date?: string | null) => (date ? Date.parse(date) : 0);
+  const more = published
+    .filter((other) => other.slug !== slug)
     .sort(
       (a, b) =>
-        Math.abs(all.indexOf(a) - index) - Math.abs(all.indexOf(b) - index),
+        Math.abs(when(a.date) - when(post.date)) - Math.abs(when(b.date) - when(post.date)),
     )
     .slice(0, 3);
 
   return (
-    <main className="blogpost">
-      <BlogPostHero post={post} dateLabel={dateLabel} />
+    <main className="post">
+      <BlogPostHero post={post} dateLabel={formatPostDate(post.date)} readTime={readTime} />
 
-      {post.body?.length ? (
-        <div className="blogpost__body">
-          <RichText value={post.body} variant="editorial" />
+      <div className="post__article">
+        <PostRails headings={headings} title={post.title} url={`${SITE}/blog/${slug}`} />
+        <div className="container-width w-container">
+          <div className="post__body">
+            {post.body?.length ? (
+              <PostBody value={post.body} ids={ids} />
+            ) : (
+              <p className="site-body-sm post__p">This post has no body yet.</p>
+            )}
+          </div>
         </div>
-      ) : (
-        <div className="blogpost__body">
-          <p className="text size-xl">This post has no body content yet.</p>
-        </div>
-      )}
+      </div>
 
       {more.length ? (
-        <section className="blogpost__more">
+        <section className="post__more">
           <div className="container-width w-container">
-            <h2 className="overline size-sm">More writing</h2>
-            <div className="spacer-m"></div>
-            <div className="blog-grid">
-              {more.map((p) => (
-                <PostCard key={p._id} post={p} size="md" />
+            <h2 className="site-label-caps post__more-title">More writing</h2>
+            <div className="post-grid__rows">
+              {more.map((other) => (
+                <PostCard key={other._id} post={other} size="grid" />
               ))}
             </div>
           </div>
         </section>
       ) : null}
-
-      <div className="spacer-2xl"></div>
     </main>
   );
 }

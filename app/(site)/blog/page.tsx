@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 import PostCard from "@/components/PostCard";
+import PreFooter from "@/components/PreFooter";
+import { PUBLISHED_SLUGS } from "@/lib/publishedPosts";
 import { sanityFetch } from "@/sanity/lib/fetch";
-import { allBlogPostsQuery } from "@/sanity/lib/queries";
+import { publishedBlogPostsQuery } from "@/sanity/lib/queries";
 import type { BlogPostCard } from "@/sanity/lib/types";
 
 export const metadata: Metadata = {
@@ -12,40 +15,32 @@ export const metadata: Metadata = {
 };
 
 /**
- * The blog index.
+ * The blog index, from the 2026 design (2796:8931).
  *
- * The design's grid is three columns: a large lead card spanning two of them
- * with two smaller cards stacked alongside, then three-up rows underneath.
- * Splitting the posts here rather than in CSS keeps the card sizes honest —
- * each card is told how big it is, so it can pick its own type step and image
- * width instead of guessing from a breakpoint.
+ * A page header, then ContentGrid / Editorial: the lead post on sixteen of
+ * the twenty-four columns with two more stacked on the other eight, and under
+ * that the rest, three to a row.
  *
- * Every post is rendered. This is an archive of 60 imported posts and the page
- * is static, so paging it would add a decision without yet solving a problem.
+ * Only published posts are here -- the slugs in content/published-posts.json
+ * (lib/publishedPosts.ts). The list is meant to be short, so the layout
+ * holds for any length of it: one post is the lead alone, two or three fill
+ * the stack beside it, and the rows start with the fourth. It closes with
+ * the ring.
  */
 export default async function BlogIndexPage() {
-  const posts = await sanityFetch<BlogPostCard[]>({
-    query: allBlogPostsQuery,
-    tags: ["blogPost"],
-  });
+  const posts = PUBLISHED_SLUGS.length
+    ? await sanityFetch<BlogPostCard[]>({
+        query: publishedBlogPostsQuery,
+        params: { slugs: PUBLISHED_SLUGS },
+        tags: ["blogPost"],
+      })
+    : [];
 
-  if (!posts?.length) {
-    return (
-      <main className="section-padding">
-        <div className="container-width w-container">
-          <h1 className="headline size-10xl">Blog</h1>
-          <div className="spacer-m"></div>
-          <p className="text size-xl">Nothing published yet.</p>
-        </div>
-      </main>
-    );
-  }
-
-  // An editor's pick wins; otherwise the newest post leads, which is what the
-  // design's large card is for. `posts` already arrives newest-first.
+  /* An editor's pick leads; otherwise the newest post does. `posts` arrives
+     newest first. */
   const leadIndex = Math.max(
     0,
-    posts.findIndex((p) => p.featured),
+    posts.findIndex((post) => post.featured),
   );
   const lead = posts[leadIndex];
   const remaining = posts.filter((_, i) => i !== leadIndex);
@@ -53,35 +48,37 @@ export default async function BlogIndexPage() {
   const rest = remaining.slice(2);
 
   return (
-    <main>
-      <div className="blog-masthead">
-        <div className="container-width w-container">
-          <h1 className="headline size-10xl">Blog</h1>
-        </div>
-      </div>
+    <main className="blog-index">
+      <PageHeader title="Blog" />
 
-      <div className="container-width w-container">
-        <div className="blog-lead-row">
-          <PostCard post={lead} size="lead" />
-          {side.length ? (
-            <div className="blog-lead-row__side">
-              {side.map((post) => (
-                <PostCard key={post._id} post={post} size="sm" />
+      <section className="post-grid">
+        <div className="container-width w-container post-grid__container">
+          {lead ? (
+            <div className="post-grid__lead">
+              <PostCard post={lead} size="lead" />
+              {side.length ? (
+                <div className="post-grid__stack">
+                  {side.map((post) => (
+                    <PostCard key={post._id} post={post} size="side" />
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <p className="site-body-md">Nothing published yet.</p>
+          )}
+
+          {rest.length ? (
+            <div className="post-grid__rows">
+              {rest.map((post) => (
+                <PostCard key={post._id} post={post} size="grid" />
               ))}
             </div>
           ) : null}
         </div>
+      </section>
 
-        {rest.length ? (
-          <div className="blog-grid">
-            {rest.map((post) => (
-              <PostCard key={post._id} post={post} size="md" />
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      <div className="spacer-2xl"></div>
+      <PreFooter />
     </main>
   );
 }

@@ -2,91 +2,369 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import HoverTag from "@/components/HoverTag";
+import IconButton from "@/components/IconButton";
 import Mark from "@/components/Mark";
+import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
 import ThemeToggle from "@/components/ThemeToggle";
-import type { NavLinkItem } from "@/sanity/lib/types";
-
-export interface NavProps {
-  navLinks?: NavLinkItem[] | null;
-}
+import type { SocialLink } from "@/sanity/lib/types";
 
 /*
- * Fallback links, used only when siteSettings has none. These now mirror the
- * 2026 design — Work / Info / Blog / Shop, with Changelog moved to the
- * footer's Explore column.
+ * SiteNav (3036:11304). One bar, in three states:
  *
- * NOTE: siteSettings DOES define navLinks today (Work / Info / Changelog), so
- * this list does not render on the live site. Adding Blog to the nav is a
- * content edit in the Studio, not a code change.
+ *   Default   (2509:9066)   at the top of the page: the mark, the links and
+ *                           the two buttons across the container. It is part
+ *                           of the page there, and scrolls away with it
+ *   Scrolled  (3139:15275)  past the page's hero, and only while the page
+ *                           is being scrolled back up: the same bar as a
+ *                           pill half the container wide, which comes down
+ *                           from the top of the window and holds there.
+ *                           Scroll down again and it goes back up; scroll up
+ *                           into the hero and it goes too, leaving the bar
+ *                           at the top of the page
+ *   Open      (3139:15222)  the menu: a clay surface comes down over the
+ *                           whole window, the links leave the bar, and the
+ *                           menu button becomes a close button. The menu is
+ *                           in the file's Clay mode, as the footer is
+ *                           (data-mode="clay", styles/theme.css)
+ *
+ * The states are attributes on the root, data-scrolled and data-open, and
+ * everything that moves between them is a CSS transition (styles/
+ * components.css, Site nav). The bar is never drawn in while the menu is
+ * open.
+ *
+ * The nav is the same nav from one page to the next. So a pill that is
+ * showing when a link is followed is still showing when the next page
+ * arrives, at the top of it, and opens out there into that page's bar.
+ *
+ * A hero is whatever a page marks data-hero: the home hero, a case study's,
+ * a post's, a page's header. A page with none has the bar's own place stand
+ * in for one, so the pill comes down once the bar has gone.
+ *
+ * The file's fourth state, Transparent, is this bar on a case study: the
+ * route gives it the brand's ink and floats it over the hero
+ * (app/(site)/work/[slug]/page.tsx).
+ *
+ * The links are NAV_LINKS, in components/SiteLinks. Changelog is not in the
+ * nav; it is in the Explore list, in the menu and the footer.
  */
-const FALLBACK_LINKS: NavLinkItem[] = [
-  { label: "Work", href: "/work" },
-  { label: "Info", href: "/info" },
-  { label: "Blog", href: "/blog" },
-  { label: "Shop", href: "/shop" },
-];
+
+/*
+ * The pill's four moments. It is "off" until it is wanted, which is past the
+ * hero with the page on its way back up. Then it is put above the window as
+ * a pill ("stage", for one style pass, so there is somewhere to come down
+ * from) and slides "in". Scroll down, or up into the hero, and it slides
+ * "out"; once it has gone it is "off" again.
+ *
+ * The fifth is for arriving on a page with the pill showing: there it opens
+ * out into the bar ("expand") where it stands, and is "off" once it has.
+ */
+type Pill = "off" | "stage" | "in" | "out" | "expand";
+
+/* How long past its own duration the pill is given to leave, in milliseconds. */
+const LIFT_SLACK = 80;
+
+/* How far the page has to move one way before that counts as its direction,
+   in pixels: enough that a trackpad settling does not flick the pill. */
+const TURN_AT = 8;
+
+/**
+ * A CSS time as a number of milliseconds. The stylesheet says 350ms and the
+ * browser may hand back .35s, so the unit is read rather than assumed.
+ */
+function milliseconds(time: string) {
+  const value = parseFloat(time);
+  if (!Number.isFinite(value)) return 0;
+  return /ms\s*$/.test(time) ? value : value * 1000;
+}
+
+/** Dispatch on window to open the menu and close it again (MotionTuner). */
+export const NAV_REPLAY = "site-nav:replay";
+
+/* How long a replay holds the menu open, in milliseconds. */
+const REPLAY_HOLD = 2400;
+
+/**
+ * One row of the menu's list of work (3146:15710): a project's name over its
+ * roles, beside its picture. SiteChrome makes these from Sanity.
+ */
+export interface MenuProject {
+  title: string;
+  href: string;
+  roles?: string | null;
+  /** The picture's address, already cut to the row's 16:9. */
+  image?: string | null;
+}
 
 function normalizePath(path: string) {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 }
 
-export default function Nav({ navLinks }: NavProps) {
+/** Where a piece of the menu comes in the order it arrives. */
+const nth = (i: number) => ({ "--i": i }) as CSSProperties;
+
+/**
+ * The menu button's icon: three lines that close into a cross. The lines are
+ * the file's menu icon and the cross its close icon (both from the Central
+ * set, 1.25 wide with square ends); they are one drawing here so one can
+ * turn into the other. Which it shows is the button's aria-expanded.
+ */
+function MenuIcon() {
+  return (
+    <svg
+      className="icon-button__icon nav-toggle__icon"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path className="nav-toggle__line nav-toggle__line--top" d="M2.29167 4.79167H17.7083" />
+      <path className="nav-toggle__line nav-toggle__line--middle" d="M2.29167 10H17.7083" />
+      <path className="nav-toggle__line nav-toggle__line--bottom" d="M2.29167 15.2083H17.7083" />
+    </svg>
+  );
+}
+
+export interface NavProps {
+  /** For the menu's Follow list; the footer is given the same. */
+  socials?: SocialLink[] | null;
+  /** The menu's list of work, in the order it is shown. */
+  projects?: MenuProject[] | null;
+}
+
+export default function Nav({ socials, projects }: NavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const links = navLinks?.length ? navLinks : FALLBACK_LINKS;
+  const [past, setPast] = useState(false);
+  const [up, setUp] = useState(false);
+  const [pill, setPill] = useState<Pill>("off");
+  const root = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLSpanElement>(null);
+  const replaying = useRef(false);
   const current = normalizePath(pathname);
+  const isHome = current === "/";
 
-  // Close the mobile menu whenever navigation completes.
+  /* A page under a section keeps its section lit: a post under /blog, a case
+     study under /work. */
+  const isCurrent = (href: string) =>
+    current === normalizePath(href) || current.startsWith(`${normalizePath(href)}/`);
+
+  // Close the menu whenever navigation completes.
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  const isHome = current === "/";
+  /*
+   * A new page, arrived at with the pill showing: the pill is at the top of
+   * the window and so, the page having been put at its top, is exactly where
+   * that page's bar is. It opens out into it. (A page restored part-way
+   * down, by Back, keeps to the ordinary rules instead.)
+   */
+  useEffect(() => {
+    setPill((now) => ((now === "in" || now === "stage") && window.scrollY < 2 ? "expand" : now));
+  }, [pathname]);
+
+  /*
+   * Past is "the page's hero has gone off the top of the window". The hero
+   * is watched rather than the scroll itself, so nothing runs while the page
+   * moves, and it is found again on every page.
+   *
+   * A page with no hero has the bar's own place watched instead: a marker
+   * sits at its top edge, and the window's top edge is moved up by the bar's
+   * height, so that is past once the whole bar has gone.
+   */
+  useEffect(() => {
+    const nav = root.current;
+    const marker = top.current;
+    if (!nav || !marker) return;
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
+    const watcher = new IntersectionObserver(
+      ([entry]) => setPast(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0),
+      { rootMargin: hero ? "0px" : `${nav.offsetHeight}px 0px 0px 0px` },
+    );
+    watcher.observe(hero ?? marker);
+    return () => watcher.disconnect();
+  }, [pathname]);
+
+  /*
+   * Which way the page is going. This one does listen to the scroll, since
+   * a direction is nothing else, but it only compares two numbers, and sets
+   * state when the page has turned round rather than on every move.
+   */
+  useEffect(() => {
+    let from = window.scrollY;
+    const onScroll = () => {
+      const moved = window.scrollY - from;
+      if (Math.abs(moved) < TURN_AT) return;
+      from = window.scrollY;
+      setUp(moved < 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The pill is wanted past the hero, on the way back up, and not otherwise.
+  // While it is opening out into the bar it is left to finish; this runs
+  // again when it has.
+  const wanted = past && up;
+  const expanding = pill === "expand";
+  useEffect(() => {
+    setPill((now) => {
+      if (now === "expand") return now;
+      if (wanted) return now === "off" ? "stage" : "in";
+      return now === "off" || now === "stage" ? "off" : "out";
+    });
+  }, [wanted, expanding]);
+
+  useEffect(() => {
+    const nav = root.current;
+    if (!nav) return;
+
+    /* Staged above the window: have the browser take that in as where the
+       pill is, so that coming in is a move from there. */
+    if (pill === "stage") {
+      void nav.getBoundingClientRect();
+      setPill("in");
+      return;
+    }
+
+    /* Going: it is still the pill until it has left, which takes as long as
+       the stylesheet says (--nav-lift) and a few frames over, since the move
+       starts a frame or two after this does and ends at its fastest. */
+    if (pill === "out") {
+      const lift = milliseconds(getComputedStyle(nav).getPropertyValue("--nav-lift")) + LIFT_SLACK;
+      const timer = setTimeout(() => setPill((now) => (now === "out" ? "off" : now)), lift);
+      return () => clearTimeout(timer);
+    }
+
+    /* Opening out: the bar's shape is on a transition for as long as the
+       stylesheet says (--nav-shift), and after that it is just the bar. */
+    if (pill === "expand") {
+      const shift = milliseconds(getComputedStyle(nav).getPropertyValue("--nav-shift")) + LIFT_SLACK;
+      const timer = setTimeout(() => setPill((now) => (now === "expand" ? "off" : now)), shift);
+      return () => clearTimeout(timer);
+    }
+  }, [pill]);
+
+  /*
+   * While the menu is open it is the page: the page behind it does not
+   * scroll and cannot be reached by the keyboard, and Escape closes it and
+   * hands the focus back to the button that opened it.
+   */
+  useEffect(() => {
+    if (!open) return;
+    const nav = root.current;
+    const html = document.documentElement;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      nav?.querySelector<HTMLElement>(".nav-toggle")?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+
+    /* A replay only shows the motion: the tuner that asked for it is part of
+       the page, and has to stay in reach. */
+    if (replaying.current) return () => document.removeEventListener("keydown", onKey);
+
+    /* The room the scrollbar took is kept, so nothing shifts sideways. */
+    const scrollbar = window.innerWidth - html.clientWidth;
+    const before = { overflow: html.style.overflow, paddingRight: html.style.paddingRight };
+    html.style.overflow = "hidden";
+    if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
+
+    /* Everything beside the nav, and everything beside the sheet it is on. */
+    const sheet = nav?.parentElement;
+    const rest = [
+      ...(sheet ? Array.from(sheet.children).filter((el) => el !== nav) : []),
+      ...(sheet?.parentElement ? Array.from(sheet.parentElement.children).filter((el) => el !== sheet) : []),
+    ].filter((el) => !el.hasAttribute("inert"));
+    rest.forEach((el) => el.setAttribute("inert", ""));
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      html.style.overflow = before.overflow;
+      html.style.paddingRight = before.paddingRight;
+      rest.forEach((el) => el.removeAttribute("inert"));
+    };
+  }, [open]);
+
+  // The tuner's Replay: the menu, down and back up.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const replay = () => {
+      clearTimeout(timer);
+      replaying.current = true;
+      setOpen(true);
+      timer = setTimeout(() => {
+        setOpen(false);
+        replaying.current = false;
+      }, REPLAY_HOLD);
+    };
+    window.addEventListener(NAV_REPLAY, replay);
+    return () => {
+      window.removeEventListener(NAV_REPLAY, replay);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  /* A link to the page already showing goes nowhere, so nothing else would
+     close the menu: the colophon from the About page, say. */
+  const closeIfHere = (event: MouseEvent) => {
+    const anchor = (event.target as Element).closest("a");
+    if (!anchor) return;
+    const to = new URL(anchor.href, window.location.href);
+    if (to.origin === window.location.origin && to.pathname === window.location.pathname) setOpen(false);
+  };
 
   return (
-    <div className="navigation hero-casestudy--nav">
+    <>
+      <span ref={top} className="nav-top" aria-hidden="true" />
       <div
-        data-collapse="medium"
-        data-animation="default"
-        data-duration="600"
-        role="banner"
-        className="navbar w-nav"
+        ref={root}
+        className="navigation hero-casestudy--nav"
+        data-scrolled={pill !== "off" && pill !== "expand" ? "" : undefined}
+        data-expanding={pill === "expand" ? "" : undefined}
+        data-in={pill === "in" ? "" : undefined}
+        data-leaving={pill === "out" ? "" : undefined}
+        data-open={open ? "" : undefined}
       >
-        <div className="container-width w-container">
-          <div className="nav-items">
-            <Link
-              href="/"
-              aria-current={isHome ? "page" : undefined}
-              className={`brand w-nav-brand${isHome ? " w--current" : ""}`}
-            >
-              <Mark className="nav-logo" label="Matt Plays home" />
-            </Link>
-            <nav
-              role="navigation"
-              className="nav-menu w-nav-menu"
-              {...(open ? { "data-nav-menu-open": "" } : {})}
-            >
-              {/* Nav Links (2509:9070): centred between the mark and the mode
-                  switch on a wide screen, stacked in the panel on a narrow one. */}
-              <div className="nav-links">
-                {links.map((link) => {
+        <div role="banner" className="navbar">
+          <div className="container-width w-container">
+            <div className="nav-items">
+              <Link
+                href="/"
+                aria-current={isHome ? "page" : undefined}
+                className={`brand w-nav-brand${isHome ? " w--current" : ""}`}
+                onClick={closeIfHere}
+              >
+                <Mark className="nav-logo" label="Matt Plays home" />
+              </Link>
+
+              {/* Nav Links (2509:9070): between the mark and the buttons on a
+                  wide screen. They leave the bar while the menu is open, and
+                  on a narrow screen they are only in the menu. */}
+              <nav className="nav-links" aria-label="Main" inert={open}>
+                {NAV_LINKS.map((link) => {
                   const href = link.href ?? "#";
                   const label = link.label ?? "";
-                  const isCurrent = normalizePath(href) === current;
-                  const openClass = open ? " w--nav-link-open" : "";
 
+                  /* Not open yet: the name, with nowhere to go, and a tag at
+                     the pointer saying so. */
                   if (link.comingSoon) {
                     return (
                       <HoverTag key={label}>
-                        <a
-                          href="#"
-                          onClick={(e) => e.preventDefault()}
-                          className={`nav-link disabled size-sm site-label w-nav-link${openClass}`}
+                        <span
+                          aria-disabled="true"
+                          aria-label={`${label}, coming soon`}
+                          className="nav-link nav-link--soon size-sm site-label w-nav-link"
                         >
                           {label}
-                        </a>
+                        </span>
                       </HoverTag>
                     );
                   }
@@ -95,34 +373,116 @@ export default function Nav({ navLinks }: NavProps) {
                     <Link
                       key={label}
                       href={href}
-                      aria-current={isCurrent ? "page" : undefined}
-                      className={`nav-link size-sm site-label w-nav-link${isCurrent ? " w--current" : ""}${openClass}`}
+                      aria-current={isCurrent(href) ? "page" : undefined}
+                      className={`nav-link size-sm site-label w-nav-link${isCurrent(href) ? " w--current" : ""}`}
                     >
                       {label}
                     </Link>
                   );
                 })}
-              </div>
-              {/* Button Group (3003:10638): the mode switch, alone. Last in the
-                  menu, so it collapses into the mobile panel with the links
-                  rather than crowding the bar beside the hamburger. */}
+              </nav>
+
+              {/* Button Group (3003:10638): the mode switch and the menu
+                  button. */}
               <div className="nav-actions">
                 <ThemeToggle />
+                <IconButton
+                  className="nav-toggle"
+                  label={open ? "Close menu" : "Open menu"}
+                  aria-expanded={open}
+                  aria-controls="site-menu"
+                  onClick={() => setOpen((value) => !value)}
+                >
+                  <MenuIcon />
+                </IconButton>
               </div>
-            </nav>
-            <button
-              type="button"
-              aria-label="Menu"
-              aria-expanded={open}
-              className={`menu-button w-nav-button${open ? " w--open" : ""}`}
-              style={{ background: "none", border: 0 }}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <div className="icon w-icon-nav-menu"></div>
-            </button>
+            </div>
+          </div>
+        </div>
+
+        {/* The menu (3139:15328). Bottom of the window up: the lists and the
+            newsletter, a hairline, then the sections set large beside three
+            pieces of work. */}
+        <div id="site-menu" className="nav-panel" data-mode="clay" inert={!open} onClick={closeIfHere}>
+          <div className="container-width w-container nav-panel__container">
+            <div className="nav-panel__lead">
+              <nav className="nav-panel__nav" aria-label="Menu">
+                {NAV_LINKS.map((link, i) => {
+                  const href = link.href ?? "#";
+                  const label = link.label ?? "";
+
+                  if (link.comingSoon) {
+                    return (
+                      <HoverTag key={label}>
+                        <span
+                          aria-disabled="true"
+                          aria-label={`${label}, coming soon`}
+                          className="site-title-lg nav-panel__link nav-panel__link--soon"
+                          style={nth(i)}
+                          data-rise=""
+                        >
+                          {label}
+                        </span>
+                      </HoverTag>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={label}
+                      href={href}
+                      aria-current={isCurrent(href) ? "page" : undefined}
+                      className="site-title-lg nav-panel__link"
+                      style={nth(i)}
+                      data-rise=""
+                    >
+                      {label}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {projects?.length ? (
+                <div className="nav-panel__work">
+                  {projects.map((project, i) => (
+                    <Link
+                      key={project.href}
+                      href={project.href}
+                      className="nav-panel__project"
+                      style={nth(2 + i)}
+                      data-rise=""
+                    >
+                      <span className="nav-panel__project-text">
+                        <span className="site-subhead nav-panel__project-title">{project.title}</span>
+                        {project.roles ? (
+                          <span className="site-label nav-panel__project-roles">{project.roles}</span>
+                        ) : null}
+                      </span>
+                      <span className="nav-panel__project-image">
+                        {project.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={project.image} loading="lazy" decoding="async" alt="" />
+                        ) : null}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            <hr className="footer__rule nav-panel__rule" />
+
+            <div className="nav-panel__base">
+              <div className="nav-panel__lists" style={nth(4)} data-rise="">
+                <LinkLists socials={socials} />
+              </div>
+              <div className="nav-panel__newsletter" style={nth(5)} data-rise="">
+                <Newsletter id="menu_email_address" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import IconButton from "@/components/IconButton";
+import PageHeader from "@/components/PageHeader";
+import PreFooter from "@/components/PreFooter";
 import type { ProjectCard } from "@/components/blocks/types";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -38,8 +40,8 @@ const HOVER_CSS = `
 }
 .projectgrid-item:hover .icon-button--outline {
   color: var(--button-solid-fg);
-  border-color: var(--button-solid-bg);
-  background-color: var(--button-solid-bg);
+  border-color: var(--button-solid-bg-hover);
+  background-color: var(--button-solid-bg-hover);
 }
 `;
 
@@ -52,14 +54,7 @@ export default async function WorkPage() {
   return (
     <main>
       <style dangerouslySetInnerHTML={{ __html: HOVER_CSS }} />
-      <div className="section-padding">
-        <div className="container-width w-container">
-          <div className="spacer-xl"></div>
-          {/* 2026: "Selected work" at Headline/10xl, line-height 1. */}
-          <h1 className="headline size-10xl leading-display">Selected work</h1>
-          <div className="spacer-2xl"></div>
-        </div>
-      </div>
+      <PageHeader title="Select work" />
       <div className="section-padding">
         <div className="container-width w-container">
           <div className="collectionlistwrapper is-grid w-dyn-list">
@@ -128,6 +123,7 @@ export default async function WorkPage() {
           </div>
         </div>
       </div>
+      <PreFooter />
     </main>
   );
 }

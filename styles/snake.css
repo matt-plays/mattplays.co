@@ -50,6 +50,7 @@ The bar
   border-radius: var(--radius-pill);
   font: inherit;
   font-family: var(--font-mono, inherit);
+  font-variant-ligatures: none;
   font-size: var(--text-sm);
   text-transform: capitalize;
   color: var(--content-primary);
@@ -336,6 +337,7 @@ thing being looked at.
   align-items: flex-end;
   gap: 8px;
   font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-ligatures: none;
   font-size: 12px;
 }
 

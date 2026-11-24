@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { sanityFetch } from "@/sanity/lib/fetch";
+import { PUBLISHED_SLUGS } from "@/lib/publishedPosts";
 import { projectSlugsQuery } from "@/sanity/lib/queries";
 
 const BASE_URL = "https://mattplays.co";
@@ -7,6 +8,7 @@ const BASE_URL = "https://mattplays.co";
 const staticRoutes = [
   "/",
   "/work",
+  "/blog",
   "/changelog",
   "/info",
   "/style-guide",
@@ -33,6 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...slugs.map((slug) => ({
       url: `${BASE_URL}/work/${slug}`,
+    })),
+    ...PUBLISHED_SLUGS.map((slug) => ({
+      url: `${BASE_URL}/blog/${slug}`,
     })),
   ];
 }

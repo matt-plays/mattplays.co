@@ -78,14 +78,23 @@ export interface BlogPostCard {
   date?: string | null;
   featured?: boolean | null;
   color?: string | null;
-  mainImage?: BlogImage | null;
-  thumbnail?: BlogImage | null;
+  /** The post's lead image, or failing that the first image in its body. */
+  cover?: BlogImage | null;
   /** `summary` when an editor wrote one, else the first paragraph's text. */
   excerpt?: string | null;
 }
 
+/** Shape returned by `reviewBlogPostsQuery`: a card, and how much is in it. */
+export interface BlogPostReview extends BlogPostCard {
+  characters?: number | null;
+  images?: number | null;
+  videos?: number | null;
+}
+
 /** Shape returned by `blogPostBySlugQuery` — the single-post view. */
-export interface BlogPostDetail extends Omit<BlogPostCard, "excerpt" | "featured"> {
+export interface BlogPostDetail extends Omit<BlogPostCard, "excerpt" | "featured" | "cover"> {
+  mainImage?: BlogImage | null;
+  thumbnail?: BlogImage | null;
   summary?: string | null;
   /** Set when the post first appeared elsewhere; drives the note and rel=canonical. */
   canonicalUrl?: string | null;

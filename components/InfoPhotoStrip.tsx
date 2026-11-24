@@ -22,18 +22,17 @@ import { useEffect, useRef } from "react";
  */
 
 /**
- * src, and the width it takes of the file's 1920 frame — not of the strip.
- * The strip is a full-width centred flex row whose children overflow it on
- * both sides, so percentages here (and the 3.75% gap in the CSS) resolve
- * against the container, and the six add up to the 221% the file draws.
+ * src, and how many of the grid's columns each is across (Carousel,
+ * 2509:9255): two of ten and four of eight, a gutter apart, which is wider
+ * than the page -- the row runs off both sides and pans.
  */
 const PHOTOS = [
-  { src: "/images/Info-PhotoRow-01.webp", width: "39.479%", ratio: "758 / 1011" },
-  { src: "/images/Info-PhotoRow-02.webp", width: "39.479%", ratio: "1 / 1" },
-  { src: "/images/Info-PhotoRow-03.webp", width: "30.885%", ratio: "593 / 791" },
-  { src: "/images/Info-PhotoRow-04.webp", width: "30.781%", ratio: "4 / 3" },
-  { src: "/images/Info-PhotoRow-05.webp", width: "30.885%", ratio: "1 / 1" },
-  { src: "/images/Info-Photo-02.webp", width: "30.781%", ratio: "4 / 3" },
+  { src: "/images/Info-PhotoRow-01.webp", cols: 10, ratio: "3 / 4" },
+  { src: "/images/Info-PhotoRow-02.webp", cols: 10, ratio: "1 / 1" },
+  { src: "/images/Info-PhotoRow-03.webp", cols: 8, ratio: "3 / 4" },
+  { src: "/images/Info-PhotoRow-04.webp", cols: 8, ratio: "4 / 3" },
+  { src: "/images/Info-PhotoRow-05.webp", cols: 8, ratio: "1 / 1" },
+  { src: "/images/Info-Photo-02.webp", cols: 8, ratio: "4 / 3" },
 ];
 
 export default function InfoPhotoStrip() {
@@ -73,7 +72,10 @@ export default function InfoPhotoStrip() {
             <div
               key={photo.src}
               className="image-section__item"
-              style={{ width: photo.width, aspectRatio: photo.ratio }}
+              style={{
+                width: `calc(${photo.cols} * var(--col) - var(--gutter))`,
+                aspectRatio: photo.ratio,
+              }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo.src} loading="lazy" decoding="async" alt="" />

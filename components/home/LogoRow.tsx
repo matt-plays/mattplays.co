@@ -101,7 +101,7 @@ export default function LogoRow() {
     <section className="logo-row">
       <div className="container-width w-container logo-row__frame">
         <div className="logo-row__inner">
-          <p className="site-label logo-row__label">For world-class tech &amp; lifestyle brands</p>
+          <p className="site-label logo-row__label">For world-class tech and lifestyle brands</p>
           <ul
             className="logo-row__logos"
             data-ready={isReady ? "" : undefined}

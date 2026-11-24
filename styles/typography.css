@@ -84,6 +84,9 @@ Families
 */
   --font-headline: "Universal Sans Display", system-ui, sans-serif;
   --font-text: "Universal Sans Display", system-ui, sans-serif;
+  /* Set without ligatures everywhere it is used: in a mono face they join
+     letters across what should be even cells (font-variant-ligatures: none
+     beside each font-family below, and in components.css and snake.css). */
   --font-mono: "FK Grotesk Mono", ui-monospace, monospace;
   --font-overline: "Spezia Extended", system-ui, sans-serif;
   --font-button: "Universal Sans Display", system-ui, sans-serif;
@@ -187,8 +190,9 @@ every breakpoint, without touching a component.
 Adopted so far by the carousel header and FeatureRow; everything older still
 uses the granular .size-* steps.
 
-16 and 14 (--text-md, --text-sm) are deliberately not here. Buttons, default
-text and most tags still use them, and they keep doing so until each has been
+16 (--text-md) is here as body-xs, the smallest running copy. Buttons and
+default text use the same step directly and keep doing so. 14 (--text-sm) is
+deliberately not here: what still uses it keeps doing so until it has been
 given a home in this set.
 
                               step   px    what it is for
@@ -200,6 +204,7 @@ given a home in this set.
   --site-body-lg:  var(--text-2xl);  /*  24  summaries and lead-ins                     */
   --site-body-md:  var(--text-xl);   /*  21  running copy                               */
   --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
+  --site-body-xs:  var(--text-md);   /*  16  the smallest copy: notes, fine detail      */
   --site-label:    var(--text-xs);   /*  12  tags, metadata, overlines, captions        */
   --site-micro:    var(--text-2xs);  /*  10  the smallest credit lines                  */
 }
@@ -238,6 +243,7 @@ Size utilities
 .size-body-lg  {font-size: var(--site-body-lg);}
 .size-body-md  {font-size: var(--site-body-md);}
 .size-body-sm  {font-size: var(--site-body-sm);}
+.size-body-xs  {font-size: var(--site-body-xs);}
 .size-label    {font-size: var(--site-label);}
 .size-micro    {font-size: var(--site-micro);}
 
@@ -287,6 +293,11 @@ Roles
 .headline.leading-display,
 .text.leading-display {line-height: 1;}
 
+/* Anything not given a style of its own is still set in the text face. */
+body {
+  font-family: var(--font-text);
+}
+
 .text {
   font-family: var(--font-text);
   font-weight: var(--weight-regular);
@@ -296,6 +307,7 @@ Roles
 
 .mono {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
   font-weight: var(--weight-regular);
   line-height: var(--mono-leading);
   letter-spacing: var(--mono-tracking);
@@ -342,6 +354,7 @@ values the roles above use.
   .site-body-lg      Site/Body/Large     text       body-lg    162.5%  2%
   .site-body-md      Site/Body/Medium    text       body-md    162.5%  2%
   .site-body-sm      Site/Body/Small     text       body-sm    162.5%  2%
+  .site-body-xs      Site/Body/Extra Small  text    body-xs    162.5%  2%
   .site-label        Site/Label/Mono     mono       label      162.5%  0%
   .site-label-caps   Site/Label/Caps     overline   label      112.5%  12%
   .site-micro        Site/Micro          mono       micro      162.5%  0%
@@ -375,7 +388,8 @@ lines; everything else wraps pretty, which only tidies the last line.
 
 .site-body-lg,
 .site-body-md,
-.site-body-sm {
+.site-body-sm,
+.site-body-xs {
   font-family: var(--font-text);
   font-weight: var(--weight-regular);
   line-height: var(--text-leading);
@@ -385,10 +399,12 @@ lines; everything else wraps pretty, which only tidies the last line.
 .site-body-lg {font-size: var(--site-body-lg);}
 .site-body-md {font-size: var(--site-body-md);}
 .site-body-sm {font-size: var(--site-body-sm);}
+.site-body-xs {font-size: var(--site-body-xs);}
 
 .site-label,
 .site-micro {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
   font-weight: var(--weight-regular);
   line-height: var(--mono-leading);
   letter-spacing: var(--mono-tracking);
@@ -422,3 +438,22 @@ lines; everything else wraps pretty, which only tidies the last line.
    set has no name for: between display (96) and title-lg (48). */
 .site-quote-lg {font-size: var(--text-9xl);}
 .site-quote-sm {font-size: var(--site-title-md);}
+
+/*
+ * Hung quotes. A quote set from the left opens with its quotation mark in
+ * the margin, so it is the words that stand on the edge and not the mark.
+ * hanging-punctuation (above) does that, in Safari alone. Everywhere else a
+ * quote that opens with a mark says so with data-hang, and its first line is
+ * drawn back by the mark's width: --quote-hang, measured from the quote face.
+ */
+:root {
+  /* The opening mark's advance in Tiempos Text (0.465em), less the quote
+     styles' tracking (0.03em). */
+  --quote-hang: 0.435em;
+}
+
+@supports not (hanging-punctuation: first) {
+  [data-hang] {
+    text-indent: calc(-1 * var(--quote-hang));
+  }
+}

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import LineReveal from "@/components/LineReveal";
 import type { CSSProperties } from "react";
 
 /**
@@ -18,20 +19,23 @@ import type { CSSProperties } from "react";
  * held to one screen would leave the images a strip. So it runs on past the
  * fold there and the page scrolls through it.
  *
- * Then it opens. Scroll, and the text leaves as on any page; when the row of
- * images reaches the middle of the screen it stops there, and only the middle
- * image grows, until it fills the viewport. The two beside it are pushed out
- * to the left and right by exactly as much as it gains -- they never change
- * size, never lose the gap between them and it, and stay on its centre line
- * as it grows. Only once it fills the
- * screen, and has rested there a moment, does the page move on; the pattern
- * afternow.co uses. It is a scroll-driven animation in sections.css, so it
+ * Then it opens, and it starts to as soon as the page moves. The middle
+ * image grows from the first scroll, on its way up the screen, and fills
+ * the viewport as its centre reaches the middle of it; the row is never
+ * held, and goes on up with the page. The title and
+ * summary do not go up with the page: they sink a little where they stand,
+ * draw back and fade, and the images, a layer above, come up over them. The two beside the middle one are pushed out to the left and right
+ * by exactly as much as it gains -- they never change size, never lose the
+ * gap between them and it, and stay on its centre line as it grows. Nothing
+ * rests or changes speed: full screen, the image goes on up with the page.
+ * It is a scroll-driven animation of transforms alone, in sections.css, so it
  * costs no JavaScript and this stays a server component; without support for
  * it, or for a visitor who asked for less motion, the hero is the still
  * composition above.
  *
- * The flanking pair is not duotoned in this variant; the file draws all three
- * in full colour.
+ * On a project's colour the flanking pair is drained of colour, pushed in
+ * contrast and screened onto it (styles/sections.css), so the middle image is
+ * the only one in full colour. The file draws all three in full colour.
  *
  * Below the band the page's own surface shows for a full section's padding
  * before the first block (styles/sections.css).
@@ -72,25 +76,30 @@ export default function CaseStudyHero({
   return (
     <section
       className="cs-hero"
+      data-hero=""
       data-brand-surface={color ? "" : undefined}
       style={
         color
-          ? ({ backgroundColor: color, "--ink-on-brand": ink } as CSSProperties)
+          ? ({
+              backgroundColor: color,
+              "--cs-hero-surface": color,
+              "--ink-on-brand": ink,
+            } as CSSProperties)
           : undefined
       }
     >
       <div className="container-width">
         <div className="cs-hero__lede">
-          <h1 className="headline size-10xl leading-display cs-hero__title">{title}</h1>
+          <h1 className="headline size-10xl leading-display cs-hero__title">
+            <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
+          </h1>
           {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
         </div>
       </div>
 
       {/*
-        The stage is what the opening is measured against. With the animation
-        it is taller than the row, and the row sticks inside it for exactly
-        the distance the middle image takes to open; without it, it is just
-        the row's own height.
+        The stage is the row's own height and a layer above the text, which
+        the row comes up over as it opens.
       */}
       {image ? (
         <div className="cs-hero__stage">

@@ -4,7 +4,8 @@ export const blogPost = defineType({
   name: "blogPost",
   title: "Blog post",
   type: "document",
-  description: "Archive imported from Webflow (originally Squarespace). Not yet rendered publicly.",
+  description:
+    "Archive imported from Webflow (originally Squarespace). A post is public only when its slug is in content/published-posts.json in the site's code.",
   fields: [
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     defineField({
@@ -19,7 +20,7 @@ export const blogPost = defineType({
       name: "featured",
       type: "boolean",
       initialValue: false,
-      description: "Shows as the large lead card on /blog. Newest post is used when none is set.",
+      description: "Shows as the large lead card on /blog. The newest published post is used when none is set.",
     }),
     defineField({
       name: "color",

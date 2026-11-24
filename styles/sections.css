@@ -80,38 +80,27 @@ image is; a two-up centres the smaller piece against the larger.
 }
 
 /*
- * Pointing at a piece shows more of it: the same thing the Work page's grid
- * does ("Project Grid Hover"), value for value. A second picture of the
- * project lies over the first, unseen; on hover it fades in over half a
- * second and, over three, eases a twentieth closer. Leaving is instant, as
- * it is there. A piece with only one picture eases that one closer instead.
- * The line above keeps its two tones.
+ * Pointing at a piece shows more of it. A second picture of the project lies
+ * over the first, unseen; on hover it fades in over half a second, on the
+ * Work page's curve ("Project Grid Hover"), and it fades out the same way
+ * when the pointer leaves. Nothing moves -- that page's slow zoom is left
+ * out here. A piece with only one picture has nothing to change to, and
+ * stays as it is. The line above keeps its two tones.
  */
 .feature-item__more {
   position: absolute;
   inset: 0;
   opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 a.feature-item:hover .feature-item__more,
 a.feature-item:focus-visible .feature-item__more {
   opacity: 1;
-  scale: 1.05;
-  transition:
-    opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    scale 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-a.feature-item:hover .feature-item__image img:only-of-type,
-a.feature-item:focus-visible .feature-item__image img:only-of-type {
-  scale: 1.05;
-  transition: scale 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.feature-item:hover .feature-item__image img,
-  a.feature-item:focus-visible .feature-item__image img {
-    scale: 1;
+  .feature-item__more {
     transition: none;
   }
 }
@@ -311,75 +300,224 @@ Text row
 
 /*
 ================
-About page  (2661:5357)
+Page header  (2783:5655)
 ================
-The page alternates content sections with photography, and three of its five
-content sections are the same shell: an overline label in a fixed left column
-and rows in a wider right column. That shell is .list-section, and Values,
-Experience and Press are only its rows — the same relationship the file has,
-where one .ListSection-Item carries a type of Value, Experience or Press.
+The top of a page: its name in Site/Display with the open section space (208)
+above it and the default section space (128) below (components/PageHeader).
+The case study and blog post heroes open with the same row and the same
+space above it, so every page's first line of type is at one height.
 
-Measurements are the file's, converted to ratios: it draws a 1920 container
-and this one is 1280, so the proportions port and the pixels do not. Where a
-ratio is written as `608fr 1264fr` the gap is subtracted first, exactly as the
-file's auto-layout does, so the fractions are the file's own numbers.
+With a subhead, the row is the name and a few lines in Site/Subhead on the
+last six columns, both standing on the same line.
 */
+.page-header {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+}
+
+.page-header__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-l);
+}
+
+.page-header__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* The style balances its lines, which draws a short paragraph in from its
+   right edge; here they run to the full measure, so the copy is seen to have
+   its six columns. */
+.page-header__subhead {
+  flex: 0 0 calc(6 * var(--col) - var(--gutter));
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media screen and (max-width: 991px) {
+  .page-header__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-s);
+  }
+  .page-header__subhead {
+    flex: initial;
+    max-width: 30em;
+  }
+}
 
 /*
-----------------
-Bio
-----------------
+================
+Statement  (TextRow / Section Header (Lead-in), 2812:10077)
+================
+A sentence in Site/Title/Large that opens a section: its first words in ink
+and the rest of it muted, the way the home page's feature rows are written.
+*/
+.statement {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.statement__rest {
+  color: var(--foreground-muted-large);
+}
+
+/*
+================
+About hero  (Hero/About, 3109:7564)
+================
+Under the page header: the bio. A statement over two columns of copy on
+seventeen of the twenty-four columns, and a 2:3 portrait on the last five,
+the two standing on the same line.
 */
 .about-bio {
-  padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
 }
 
-.about-bio__eyebrow {
-  margin: 0 0 var(--space-m);
-}
-
-/* 1264 of 1920 — the headline stops short of the portrait's column. */
-.about-bio__headline {
-  width: 65.83%;
-  margin: 0 0 var(--space-m);
-}
-
-/* Bottom-aligned: the file sets the body and the portrait on one baseline
-   rather than one top edge, so the portrait grows upward from the body. */
-.about-bio__row {
+.about-bio__grid {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-m);
+  gap: var(--gutter);
+}
+
+.about-bio__copy {
+  flex: 0 1 calc(17 * var(--col) - var(--gutter));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
 }
 
 .about-bio__body {
-  flex: 0 1 65.83%;
+  column-count: 2;
+  column-gap: var(--space-s);
+}
+
+.about-bio__portrait {
+  flex: 0 0 calc(5 * var(--col) - var(--gutter));
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.about-bio__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 991px) {
+  .about-bio__grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+  }
+
+  .about-bio__copy {
+    flex: initial;
+    gap: var(--space-m);
+  }
+
+  /* Landscape once it spans the page: a 2:3 box that wide would be taller
+     than the screen. */
+  .about-bio__portrait {
+    flex: initial;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .about-bio__body {
+    column-count: 1;
+  }
+}
+
+/*
+================
+Headline row  (TextRow / Headline Row (2 Col), 2811:6187)
+================
+A headline on the first eight columns and copy on the other sixteen, running
+in two columns of eight (components/HeadlineRow). The same eight a list
+section gives its label.
+*/
+.headline-row {
+  padding-bottom: var(--space-2xl);
+}
+
+.headline-row__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-m);
+  grid-template-columns: calc(8 * var(--col) - var(--gutter)) minmax(0, 1fr);
+  column-gap: var(--gutter);
 }
 
-.about-bio__column {
-  color: var(--content-muted);
+.headline-row__head {
+  margin: 0;
 }
 
-.about-bio__column p {
+.headline-row__body {
+  column-count: 2;
+  column-gap: var(--gutter);
+}
+
+/* The Webflow layer gives every p and list a size and colour of its own;
+   here they are the copy they are in. */
+.headline-row__body :is(p, ul, ol, li),
+.about-bio__body :is(p, ul, ol, li),
+.changelog-entry__body :is(p, ul, ol, li) {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.headline-row__body p,
+.about-bio__body p {
   margin: 0 0 1em;
+  /* A paragraph stays in one column where it can. */
+  break-inside: avoid;
 }
-.about-bio__column p:last-child {
+.headline-row__body p:last-child,
+.about-bio__body p:last-child {
   margin-bottom: 0;
 }
 
-/* 444 of 1920, at the file's 2:3. The photograph is square, so it is cropped
-   to that shape rather than letterboxed into it. */
-.about-bio__portrait {
-  flex: 0 0 23.125%;
-  aspect-ratio: 444 / 666;
-  overflow: hidden;
-  border-radius: var(--radius-md);
+.headline-row__body a,
+.about-bio__body a,
+.changelog-entry__body a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
+
+.headline-row__body a:hover,
+.about-bio__body a:hover,
+.changelog-entry__body a:hover {
+  text-decoration-color: var(--foreground-muted);
+}
+
+/*
+================
+About page  (2661:5357)
+================
+The page alternates content sections with photography, and three of its
+content sections are the same shell: a label in Site/Title/Large on the first
+eight columns and items on the other sixteen. That shell is .list-section,
+and Values, Experience and Press are only its items -- the same relationship
+the file has, where one .ListSection-Item is a Value, an Experience or a
+Press.
+
+The three are one family: rows on hairlines, the first level with the top of
+the label. The Values are an accordion, their names in Site/Title/Small;
+Experience and Press are one-line rows, named in Site/Subhead, with what is
+said about each (the job, the dates, a place, what it was about) in mono --
+the job beside the name, the rest as tags.
+*/
 
 /*
 ----------------
@@ -392,11 +530,14 @@ List section
 
 .list-section__grid {
   display: grid;
-  grid-template-columns: 608fr 1264fr;
-  gap: var(--space-m);
+  grid-template-columns: calc(8 * var(--col) - var(--gutter)) minmax(0, 1fr);
+  column-gap: var(--gutter);
 }
 
+/* Held to six of its eight columns, so a name of more than a word or two
+   -- "Press and mentions" -- is set on two lines, as the file has it. */
 .list-section__label {
+  max-width: calc(6 * var(--col) - var(--gutter));
   margin: 0;
 }
 
@@ -413,156 +554,360 @@ List section
 
 /*
 ----------------
-Values
+Accordion  (.Accordion-Item, 3157:7865)
 ----------------
-Two 608 cards across the 1264 content column is exactly two columns and a
-gap, so this is a 2-up grid rather than a wrapping row — the cards keep their
-columns instead of depending on their own measured width.
+The Values (components/Accordion has the storyboard). Shut, a row is a
+marker, a title in Site/Subhead and a small outlined toggle, 16 above and
+below, between two hairlines.
+
+Open, nothing about the header changes: the body is added under it, in
+Site/Body/Extra Small on a measure of 640, with 16 between it and the
+hairline -- what the header has above and below it. The title is the same
+size shut or open. Anywhere in an open row shuts it, the body as much as the
+header, so the whole of it is under a pointer.
+
+The title stands at --accordion-indent, shut or open, and that is also where
+the body starts. The marker is a triangle in the row's own colour, in the
+room to the title's left, pointing at the title; open, it turns to point down
+at the body. It turns about its own centre -- the centroid, a third of the
+way in from its flat side, not the middle of its box -- so it spins in place
+and does not swing.
+
+The body opens by its row growing from nothing (a grid row from 0fr to 1fr),
+so its height is never measured or written down.
 */
-.value-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-m);
-  row-gap: var(--space-l);
+.accordion {
+  --accordion-time: 450ms;
+  --accordion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Where the title and the body start: a 51 box for the marker and 16. */
+  --accordion-indent: 67px;
 }
 
-.value {
+.accordion__item {
+  border-block: var(--stroke-default) solid var(--border-subtle);
+}
+
+/* The Webflow layer holds every h3 to half its container. */
+.accordion__heading {
+  margin: 0;
+  max-width: none;
+}
+
+.accordion__trigger {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.value__number,
-.value__title,
-.value__body {
+.accordion__trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The marker's box is what puts the title where it is: all of the indent
+   but the 16 between them. */
+.accordion__marker {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: calc(var(--accordion-indent) - 16px);
+  height: 20px;
+  margin-right: 16px;
+  color: var(--accordion-marker, var(--foreground-muted));
+}
+
+/* The triangle's flat side is its left edge, so its centroid is a third of
+   the way across and half way down: that is what it turns about. */
+.accordion__marker svg {
+  flex: none;
+  display: block;
+  width: 11px;
+  height: 13px;
+  transform-origin: 33.333% 50%;
+  transition: rotate var(--accordion-time) var(--accordion-ease);
+}
+
+.accordion__item[data-open] .accordion__marker svg {
+  rotate: 90deg;
+}
+
+.accordion__title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
 }
 
-.value__body {
-  color: var(--content-muted);
+/* Icon Button, Small: 8 round a 16 icon. */
+.accordion__toggle,
+.list-row__go {
+  margin-left: var(--gutter);
+  padding: 8px;
+}
+
+.accordion__toggle .icon-button__icon,
+.list-row__go .icon-button__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* The toggle is decoration on a row that is the button, so the row's hover
+   is its hover: inverted, like every icon button's (styles/components.css). */
+.accordion__trigger:hover .accordion__toggle {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+  color: var(--button-solid-fg);
+}
+
+/* The plus loses its upright. */
+.accordion__upright {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: scale var(--accordion-time) var(--accordion-ease);
+}
+
+.accordion__item[data-open] .accordion__upright {
+  scale: 1 0;
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--accordion-time) var(--accordion-ease);
+}
+
+.accordion__item[data-open] .accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Open, the body shuts the row too (components/Accordion). */
+.accordion__item[data-open] .accordion__panel {
+  cursor: pointer;
+}
+
+/* The toggle answers to the whole open row, as it does to the header. */
+.accordion__item[data-open]:hover .accordion__toggle {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+  color: var(--button-solid-fg);
+}
+
+.accordion__body {
+  margin: 0;
+  max-width: 640px;
+  padding: 0 var(--accordion-indent) 16px;
+  /* Not balanced: it fills its measure and breaks where it runs out, as
+     running copy does. (Site/Body/Extra Small wraps `pretty`.) */
+  opacity: 0;
+  transition: opacity calc(var(--accordion-time) / 2) ease;
+}
+
+.accordion__item[data-open] .accordion__body {
+  opacity: 1;
+  transition: opacity var(--accordion-time) ease calc(var(--accordion-time) / 4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion {
+    --accordion-time: 0ms;
+  }
 }
 
 /*
 ----------------
 Rows
 ----------------
-The lead column is 296 of the 1264 content column. Experience and Press share
-the shape and differ in their alignment, their padding and what the trailing
-column holds.
+Experience and Press (.ListSection-Item, 2811:5898). One line each, 64 tall,
+between two hairlines: what the row is called on the first ten of the column's
+sixteen columns, with a few words about it after the name in Site/Micro; a
+tag starting the eleventh; and something at the far end -- where it was, or
+the way out to it.
 */
 .list-row {
-  display: grid;
-  gap: var(--space-m);
-  border-bottom: var(--stroke-default) solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+  min-height: 64px;
+  padding-block: 12px;
+  border-block: var(--stroke-default) solid var(--border-subtle);
 }
 
-.list-row__lead,
-.list-row__trail,
-.list-row__meta,
-.list-row__body h3 {
+/* Ten of the column's sixteen, counting the gutters between them. */
+.list-row__main {
+  flex: 0 0 calc((100% + var(--gutter)) * 10 / 16 - var(--gutter));
+  min-width: 0;
   margin: 0;
 }
 
-.list-row__body {
+.list-row__mid {
+  flex: 1;
   min-width: 0;
-}
-
-.list-row--experience {
-  grid-template-columns: 23.42% minmax(0, 1fr) auto;
-  align-items: start;
-  /* space-24 in the file; this ramp has 16 and 32, so it is stated against
-     the step below rather than rounded onto one of them. */
-  padding-block: calc(var(--space-xs) * 1.5);
-}
-
-.list-row--experience .list-row__body {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
 }
 
-/* .mono and .overline both set their own ink, so muting is stated here. This
-   file is imported after typography.css, so equal specificity is enough. */
-.list-row--experience .list-row__lead,
-.list-row--experience .list-row__trail,
+/* The name and the few words after it on one line, standing on the same
+   baseline; the words go under on a column too narrow for both. */
+.list-row__role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--gutter);
+}
+
+.list-row__role h3,
 .list-row__meta {
-  color: var(--content-muted);
+  margin: 0;
 }
 
-.list-row__trail {
-  white-space: nowrap;
+/* The Webflow layer holds every h3 to half its container. */
+.list-row__role h3 {
+  max-width: none;
+}
+
+.list-row__meta {
+  color: var(--foreground-muted);
+}
+
+/* Tag, in Site/Micro: Subtle by default, and Action (outlined) for the
+   years. 4 and 10 round the label, as the file has it. */
+.list-row__tag {
+  flex: none;
+  padding: 4px 10px;
+  color: var(--foreground-muted);
+}
+
+.list-row__tag--outline {
+  border: var(--stroke-default) solid var(--border-default);
+  background-color: transparent;
+  color: var(--foreground-primary);
 }
 
 /*
- * The file draws a row ending in an arrow; here the row itself is the link,
- * which makes the target the size of the row. The border shorthand outranks
- * the Webflow export's global `a { border-bottom }`.
+ * The file draws a press row ending in an arrow button; here the row itself
+ * is the link, which makes the target the size of the row, and the button is
+ * its decoration. The rule under it is restated here because the Webflow
+ * layer's `a { border-bottom }` would otherwise take its place.
  */
 .list-row--press {
-  grid-template-columns: 23.42% minmax(0, 1fr) 24px;
-  align-items: center;
-  padding-block: var(--space-xs);
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
   text-decoration: none;
-  color: var(--content-primary);
+  color: var(--foreground-primary);
 }
 
-.list-row__arrow {
-  display: block;
-  width: 24px;
-  height: 24px;
-  color: var(--content-muted);
-  transition: transform 150ms ease, color 150ms ease;
+/* The row's hover is the button's: it inverts. The arrow stays where it is. */
+a.list-row--press:hover .list-row__go {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+  color: var(--button-solid-fg);
 }
 
-.list-row--press:hover .list-row__arrow {
-  color: var(--content-primary);
-  transform: translate(0.125em, -0.125em);
+/* A piece whose page is gone: the pointer says there is no way in, and the
+   broken link at the end is drawn quietly. */
+.list-row--gone {
+  cursor: not-allowed;
+}
+
+.list-row--gone .list-row__go {
+  color: var(--foreground-muted);
+}
+
+
+/*
+----------------
+A rule above and below every row
+----------------
+Every row in the three lists has its own hairline above it and its own below,
+so a row is whole wherever it is: first, last, or on its own. Two rows that
+meet would draw two hairlines where there should be one, so each row after
+the first is moved up by the hairline's width and the pair share it.
+
+That matters under the pointer (below): the row being read keeps both its
+rules at full strength while its neighbours step back, because it is lifted
+over them and its hairlines are the ones on top.
+*/
+.accordion__item + .accordion__item,
+.list-row + .list-row {
+  margin-top: calc(-1 * var(--stroke-default));
+}
+
+/*
+----------------
+One row at a time
+----------------
+Point at a row in any of the three lists -- a value, a job, a piece of press
+-- and the rest of its list steps back to 48%, so the one under the pointer
+is the one being read, between its two rules. The same when a row is reached
+by the keyboard. Only where there is a pointer that can hover: on a touch
+screen a tap would leave the list dimmed.
+*/
+.accordion__item,
+.list-row {
+  position: relative;
+  transition: opacity 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.accordion__item:hover,
+.accordion__item:focus-within,
+.list-row:hover,
+.list-row:focus-visible {
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .accordion:has(.accordion__item:hover) .accordion__item:not(:hover),
+  .list-section__content:has(.list-row:hover) .list-row:not(:hover) {
+    opacity: 0.48;
+  }
+}
+
+.accordion:has(.accordion__trigger:focus-visible) .accordion__item:not(:focus-within),
+.list-section__content:has(.list-row:focus-visible) .list-row:not(:focus-visible) {
+  opacity: 0.48;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list-row__arrow {
+  .accordion__item,
+  .list-row {
     transition: none;
-  }
-  .list-row--press:hover .list-row__arrow {
-    transform: none;
   }
 }
 
 /*
 ----------------
-Brand logos
+Logos under Experience
 ----------------
-Drawn as a mask filled with currentColor rather than as an <img>: an <img> of
-an SVG cannot inherit ink, so these would stay near-black in dark mode. The
-mask keeps one file per mark and lets both modes work.
+The home page's row of marks (components/home/LogoRow), a full section's
+space (208) under the list and the same again before what follows -- the row
+stands on its own between the two, as the file has it. The row takes the
+section's closing space instead of the home page's.
 */
-.brand-logos {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-m);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.list-section--followed {
+  padding-bottom: var(--space-2xl);
 }
 
-.brand-logos li {
-  flex: 0 1 252px;
-  min-width: 0;
-}
-
-.brand-logo {
-  display: block;
-  width: 100%;
-  background-color: var(--content-primary);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
+.about-logos .logo-row {
+  padding-bottom: var(--space-2xl);
 }
 
 /*
 ----------------
 Image section
 ----------------
+Photography between the content sections (components/ImageSection). Images
+are on the grid and a gutter apart, with the small radius every image on the
+site has -- except one that runs edge to edge, which has none.
 */
 .image-section {
   padding-bottom: var(--space-xl);
@@ -571,7 +916,7 @@ Image section
 .image-section__frame,
 .image-section__item {
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .image-section__frame img,
@@ -582,39 +927,64 @@ Image section
   object-fit: cover;
 }
 
-/* Edge to edge, so it carries no container and no radius. */
 .image-section--bleed .image-section__frame {
   border-radius: 0;
 }
 
-/* Hand-placed, so the geometry is percentages of one stage — the same
-   reasoning as the home hero. The boxes arrive as custom properties so the
-   stacked breakpoint below can drop them without !important. */
+/* 2-up Asymm (2509:9248): a 4:3 on fourteen columns, centred against a
+   column of two on the other ten -- a 4:3 the full ten, and a square on
+   seven under it. */
 .image-section--collage .image-section__stage {
-  position: relative;
-  aspect-ratio: 1920 / 1025.25;
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
 }
 
-.image-section--collage .image-section__item {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
-  height: var(--h);
+/* The lead is the stage's own child. Said any more loosely, this is also the
+   first picture in the stack, whose main axis is its height -- which made
+   that one as tall as the lead is wide. */
+.image-section--collage .image-section__stage > .image-section__item {
+  flex: 0 0 calc(14 * var(--col) - var(--gutter));
+  aspect-ratio: 4 / 3;
+}
+
+.image-section__stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+/* A flex item will not be made shorter than what is in it, and the picture
+   in each of these is taller than its shape; without this the shape is
+   ignored and the picture is drawn at its own. */
+.image-section__stack .image-section__item {
+  min-height: 0;
+}
+
+.image-section__stack .image-section__item:first-child {
+  aspect-ratio: 4 / 3;
+}
+
+.image-section__stack .image-section__item:last-child {
+  width: calc(7 * var(--col) - var(--gutter));
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
 }
 
 /*
- * The strip is 4244 wide inside the file's 1920 frame. Here it is a
- * full-width centred flex row whose children overflow it equally on both
- * sides — which is what lets InfoPhotoStrip measure that overflow and pan it.
- * Widths and the 72 gap are therefore percentages of the container, and they
- * add up to the 221% the file draws.
+ * Carousel (2509:9255): six images in a row that runs off both sides of the
+ * page, a gutter apart, all standing on one line: they are different
+ * heights, and it is their feet that are level. It is a centred row whose
+ * children overflow it equally, which is what lets InfoPhotoStrip measure
+ * that overflow and pan it. Widths are in columns (set on each item).
  */
 .image-section--strip .image-section__strip {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 3.75%;
+  gap: var(--gutter);
   width: 100%;
 }
 
@@ -624,124 +994,156 @@ Image section
 
 /*
 ----------------
-Colophon
-----------------
-A display headline in a narrower column than the list sections' label, so it
-is its own shape rather than a fourth list.
-*/
-.about-colophon {
-  padding-bottom: var(--space-2xl);
-}
-
-.about-colophon__grid {
-  display: grid;
-  grid-template-columns: 468fr 1436fr;
-  gap: var(--space-xs);
-}
-
-.about-colophon__headline {
-  margin: 0;
-}
-
-.about-colophon__body {
-  column-count: 2;
-  column-gap: var(--space-m);
-}
-
-.about-colophon__body p {
-  margin: 0 0 1em;
-}
-.about-colophon__body p:last-child {
-  margin-bottom: 0;
-}
-
-/*
-----------------
 Stacked
 ----------------
 */
 @media screen and (max-width: 991px) {
   .list-section__grid,
-  .about-colophon__grid {
+  .headline-row__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-s);
+    row-gap: var(--space-s);
   }
 
-  .about-bio__headline {
-    width: 100%;
+  /* Stacked, the name has the page's width and breaks where it must. */
+  .list-section__label {
+    max-width: none;
   }
 
-  .about-bio__row {
+}
+
+@media screen and (max-width: 767px) {
+  .headline-row__body {
+    column-count: 1;
+  }
+
+  /* A row is two lines: what it is called across the top, and the tags (and
+     the way out) under it. */
+  .list-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .list-row__main {
+    flex-basis: 100%;
+  }
+
+  .list-row__mid:empty {
+    display: none;
+  }
+
+  /* Less room for the marker: there is not the width to give away. */
+  .accordion {
+    --accordion-indent: 44px;
+  }
+
+  .accordion__body {
+    padding-right: 0;
+  }
+
+  .image-section--collage .image-section__stage {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .about-bio__body {
+  .image-section--collage .image-section__stage > .image-section__item {
     flex: initial;
   }
 
-  /* Landscape once it spans the column: a 2:3 box the width of the page
-     would be taller than the viewport. */
-  .about-bio__portrait {
-    flex: initial;
-    aspect-ratio: 3 / 2;
-  }
-
-  .brand-logos {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: var(--space-m) var(--space-l);
-  }
-
-  .brand-logos li {
-    flex: 0 1 30%;
+  .image-section__stack .image-section__item:last-child {
+    width: 100%;
   }
 }
 
-@media screen and (max-width: 767px) {
-  .value-grid,
-  .about-bio__body {
+/*
+================
+Changelog  (3082:7226)
+================
+One entry after another (ChangelogEntry): its title and date on the first
+eight columns; on the other sixteen its image, and under that its copy on
+twelve, the blog's measure. A hairline under each, and under the last the
+open section space instead.
+*/
+.changelog-entry__inner {
+  padding-block: var(--space-l);
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
+}
+
+.changelog-entry:last-child .changelog-entry__inner {
+  padding-bottom: var(--space-2xl);
+  border-bottom: 0;
+}
+
+.changelog-entry {
+  /* An entry jumped to from the feed lands clear of the nav. */
+  scroll-margin-top: var(--nav-height);
+}
+
+.changelog-entry__grid {
+  display: grid;
+  grid-template-columns: calc(8 * var(--col) - var(--gutter)) minmax(0, 1fr);
+  column-gap: var(--gutter);
+}
+
+.changelog-entry__label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.changelog-entry__title {
+  margin: 0;
+}
+
+.changelog-entry__date {
+  color: var(--foreground-muted);
+}
+
+.changelog-entry__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+}
+
+.changelog-entry__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.changelog-entry__body {
+  max-width: calc(12 * var(--col) - var(--gutter));
+}
+
+.changelog-entry__body > * {
+  margin: 0;
+}
+
+.changelog-entry__body > * + * {
+  margin-top: 1em;
+}
+
+.changelog-entry__body ul,
+.changelog-entry__body ol {
+  padding-left: 1.25em;
+}
+
+.changelog-entry__body li + li {
+  margin-top: 0.25em;
+}
+
+.changelog-entry__body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+@media screen and (max-width: 991px) {
+  .changelog-entry__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-colophon__body {
-    column-count: 1;
-  }
-
-  .list-row--experience {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-xs);
-  }
-
-  .list-row--experience .list-row__trail {
-    white-space: normal;
-  }
-
-  .list-row--press {
-    grid-template-columns: minmax(0, 1fr) 24px;
-    gap: var(--space-xs);
-  }
-
-  /* Most rows carry no source; the ones that do head their group across the
-     full width. An empty cell is removed so it costs no row. */
-  .list-row--press .list-row__lead {
-    grid-column: 1 / -1;
-  }
-  .list-row--press .list-row__lead:empty {
-    display: none;
-  }
-
-  .image-section--collage .image-section__stage {
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-  }
-
-  .image-section--collage .image-section__item {
-    position: static;
-    width: 100%;
-    height: auto;
+    row-gap: var(--space-s);
   }
 }
 
@@ -749,16 +1151,15 @@ Stacked
 ================================================================================
 Site comp sections
 ================================================================================
-The per-project colour fields a case study is built from. The Webflow export
-paints each one as the section's own background-color; these rules restate the
-same colours as a custom property instead, which is what lets the page take
-them over (components/CompSurface, and the body rule in theme.css).
+The per-project colour fields a case study is built from. Each section paints
+itself in its project's colour, and the page's own surface shows between
+them. The Webflow export sets each one as the section's background-color;
+these rules restate the same colours as a custom property, so the colour is
+declared once and Sanity's per-section override can replace it.
 
-Two reasons the colour moves into a property rather than staying a plain
-background. It gives the observer something to read, so the colours are
-declared once here instead of being duplicated in JavaScript. And it keeps the
-no-JavaScript rendering intact: `background-color` below still paints the
-section, so the page looks the way it always did until the observer takes over.
+(For a while the page took the colour over as each section was read, and the
+sections stopped painting themselves. That is gone: the colour belongs to the
+section again.)
 
 The values are the export's own, unchanged. They are brand colours, not theme
 colours, so they do not flip with the mode -- the same treatment the case study
@@ -780,8 +1181,8 @@ heroes get.
 
 /*
  * Painted from the property, so Sanity's per-section override -- which the
- * component now sets as --comp-surface rather than as an inline background --
- * reaches both this and the page.
+ * component sets as --comp-surface rather than as an inline background --
+ * reaches it.
  *
  * This file is imported after the Webflow layer and the selectors are the same
  * single class, so these win on source order. `.sitecompsection-delightlabs`
@@ -793,13 +1194,138 @@ heroes get.
 }
 
 /*
- * Handed over. Once the observer is driving the page background, the sections
- * stop painting their own: otherwise the colour would be boxed in at each
- * section's edges and the 8rem gaps between them would still show page colour
- * through, which is the seam this is meant to remove.
- */
-html[data-comp-bg] [data-comp-surface] {
-  background-color: transparent;
+----------------
+Slots  (SiteCompSection, 2509:9276)
+----------------
+What a comp section is made of (components/blocks/SiteCompSection has the
+layouts). The band is the project's colour with a section's space (128)
+above and below its screens, and the same again under it before the page
+goes on. The screens are a column on sixteen columns, a section's space
+apart.
+
+A slot is the shape a screen is cut to: the column's width, an 8 radius, and
+nothing outside it. Its picture fills its width and is as tall as it is.
+
+data-fade is the file's Comp Fade (.SiteCompFade): the slot fades to nothing
+over its last 208 -- at the bottom, or at the top -- so a long page trails
+off into the colour and does not stop at an edge. The fade is the file's own
+curve, not a straight ramp, which is why it is written out stop by stop. It
+is a mask on the slot, so it fades whatever is in the slot, and the picture
+needs nothing drawn into it.
+
+A pair is the Tablet + Mobile layout: two slots sharing the column 696 to
+314, 48 apart. The pair is as tall as the tablet's picture; the phone's slot
+is that height too, and its picture is laid over it and cut from the top.
+*/
+.site-comp {
+  padding-block: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.site-comp__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  width: min(100%, calc(16 * var(--col) - var(--gutter)));
+  margin-inline: auto;
+}
+
+.site-comp__slot {
+  --site-comp-fade: 208px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md, 8px);
+}
+
+.site-comp__slot img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.site-comp__slot[data-fade] {
+  --site-comp-fade-to: to bottom;
+  -webkit-mask-image: linear-gradient(
+    var(--site-comp-fade-to),
+    rgb(0 0 0 / 1) calc(100% - var(--site-comp-fade) * 1),
+    rgb(0 0 0 / 0.99) calc(100% - var(--site-comp-fade) * 0.9333),
+    rgb(0 0 0 / 0.96) calc(100% - var(--site-comp-fade) * 0.8667),
+    rgb(0 0 0 / 0.92) calc(100% - var(--site-comp-fade) * 0.8),
+    rgb(0 0 0 / 0.85) calc(100% - var(--site-comp-fade) * 0.7333),
+    rgb(0 0 0 / 0.77) calc(100% - var(--site-comp-fade) * 0.6667),
+    rgb(0 0 0 / 0.67) calc(100% - var(--site-comp-fade) * 0.6),
+    rgb(0 0 0 / 0.56) calc(100% - var(--site-comp-fade) * 0.5333),
+    rgb(0 0 0 / 0.44) calc(100% - var(--site-comp-fade) * 0.4667),
+    rgb(0 0 0 / 0.33) calc(100% - var(--site-comp-fade) * 0.4),
+    rgb(0 0 0 / 0.23) calc(100% - var(--site-comp-fade) * 0.3333),
+    rgb(0 0 0 / 0.15) calc(100% - var(--site-comp-fade) * 0.2667),
+    rgb(0 0 0 / 0.08) calc(100% - var(--site-comp-fade) * 0.2),
+    rgb(0 0 0 / 0.04) calc(100% - var(--site-comp-fade) * 0.1333),
+    rgb(0 0 0 / 0.01) calc(100% - var(--site-comp-fade) * 0.06667),
+    rgb(0 0 0 / 0) calc(100% - var(--site-comp-fade) * 0)
+  );
+  mask-image: linear-gradient(
+    var(--site-comp-fade-to),
+    rgb(0 0 0 / 1) calc(100% - var(--site-comp-fade) * 1),
+    rgb(0 0 0 / 0.99) calc(100% - var(--site-comp-fade) * 0.9333),
+    rgb(0 0 0 / 0.96) calc(100% - var(--site-comp-fade) * 0.8667),
+    rgb(0 0 0 / 0.92) calc(100% - var(--site-comp-fade) * 0.8),
+    rgb(0 0 0 / 0.85) calc(100% - var(--site-comp-fade) * 0.7333),
+    rgb(0 0 0 / 0.77) calc(100% - var(--site-comp-fade) * 0.6667),
+    rgb(0 0 0 / 0.67) calc(100% - var(--site-comp-fade) * 0.6),
+    rgb(0 0 0 / 0.56) calc(100% - var(--site-comp-fade) * 0.5333),
+    rgb(0 0 0 / 0.44) calc(100% - var(--site-comp-fade) * 0.4667),
+    rgb(0 0 0 / 0.33) calc(100% - var(--site-comp-fade) * 0.4),
+    rgb(0 0 0 / 0.23) calc(100% - var(--site-comp-fade) * 0.3333),
+    rgb(0 0 0 / 0.15) calc(100% - var(--site-comp-fade) * 0.2667),
+    rgb(0 0 0 / 0.08) calc(100% - var(--site-comp-fade) * 0.2),
+    rgb(0 0 0 / 0.04) calc(100% - var(--site-comp-fade) * 0.1333),
+    rgb(0 0 0 / 0.01) calc(100% - var(--site-comp-fade) * 0.06667),
+    rgb(0 0 0 / 0) calc(100% - var(--site-comp-fade) * 0)
+  );
+}
+
+.site-comp__slot[data-fade="top"] {
+  --site-comp-fade-to: to top;
+}
+
+.site-comp__pair {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-m);
+  width: 100%;
+}
+
+.site-comp__pair .site-comp__slot {
+  flex: 696 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.site-comp__pair .site-comp__slot + .site-comp__slot {
+  flex-grow: 314;
+}
+
+/* The phone: laid over its slot, so it is the tablet that sets the height. */
+.site-comp__pair .site-comp__slot + .site-comp__slot img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media screen and (max-width: 767px) {
+  .site-comp__slot {
+    --site-comp-fade: 120px;
+  }
+
+  .site-comp__pair {
+    gap: var(--space-s);
+  }
 }
 
 /*
@@ -817,14 +1343,12 @@ The band is as tall as its contents. Its spacing is the file's, step for
 step: 128 between the nav and the title, between the title and the images
 and between one image and the next, 208 under them.
 
-Scrolling opens the middle image out to fill the viewport while the other two
-hold their size and are pushed aside. None of that is arithmetic: the row is a
-centred flex row, so the two beside the middle move out by exactly half of
-what it gains, keeping the gap, because that is what a flex row does -- and
-because the row centres its images top to bottom, they stay on the middle
-image's centre line as it grows. The
-opening is a scroll-driven animation, so it costs no JavaScript and no scroll
-handler. Everything about it lives in the @supports block further down: the
+Scrolling opens the middle image out to fill the viewport, from the page's
+first move, while the other two hold their size and are moved aside and the
+text falls behind and fades under it. The two beside the middle move out by
+exactly half of what it gains, keeping the gap, and stay on its centre line.
+The opening is a scroll-driven animation of transforms alone, so it costs no
+JavaScript, no scroll handler and no layout. Everything about it lives in the @supports block further down: the
 rules above it describe the still composition, which is what a browser without
 scroll-driven animations -- or a visitor who asked for less motion -- gets.
 
@@ -866,14 +1390,15 @@ where the band does.
   --cs-hero-aside: calc((6 * var(--container-width) - 18 * var(--cs-hero-gutter)) / 24);
 
   /*
-   * The nav is lifted out of the flow on this route (see the route-scoped
+   * The nav gives back the room it takes on this route (see the route-scoped
    * style on the case study page), so the band starts at the top of the
    * screen and the nav floats over it. This padding is what puts the title
-   * the file's 128 (--space-xl) below it.
+   * the open section space (208, --space-2xl) below it, as on every page
+   * that opens with a page header.
    *
    * --nav-height is the nav's own (styles/components.css, Site nav).
    */
-  padding-top: calc(var(--nav-height) + var(--space-xl));
+  padding-top: calc(var(--nav-height) + var(--space-2xl));
   padding-bottom: var(--space-2xl);
   margin-bottom: var(--space-2xl);
 
@@ -963,82 +1488,225 @@ off both edges by the same amount and .cs-hero clips it.
 }
 
 /*
+ * On a project's colour the pair beside the middle image are not pictures in
+ * their own right: each is drained of colour, pushed in contrast and screened
+ * onto the hero's colour, so its darks are the colour and only its lights
+ * show. The figure is given the colour to be screened onto, because the row
+ * above it is its own stacking context and a blend would not reach the hero
+ * behind it. A hero with no colour of its own is left alone -- screened onto
+ * a white page there would be nothing to see.
+ */
+[data-brand-surface] .cs-hero__shot--side {
+  background-color: var(--cs-hero-surface);
+}
+
+[data-brand-surface] .cs-hero__shot--side img {
+  filter: grayscale(1) contrast(var(--cs-hero-side-contrast, 1.5));
+  mix-blend-mode: screen;
+}
+
+/*
 ----------------
 Opening
 ----------------
 OPENING STORYBOARD (by scroll, not by time)
 
-  before    the hero scrolls like any page; the text leaves upward
-  stick     the row of images reaches --cs-hero-stick from the top of the
-            screen -- the height at which it is centred -- and stops
-  0-75%     the middle image grows from its resting size to the whole screen;
-            the row grows with it and rises to the top, so the image stays
-            centred; the pair beside it are pushed off the sides, still
-            on its centre line
-  75-100%   it rests, full screen
-  after     the page moves on, into the margin below
+  at rest   the still composition: the title and summary, and under them the
+            row of three images
+  0         the page starts to move, and so does everything here. The middle
+            image starts to grow at once, on its way up the screen
+  the text  the title and summary never go up. For as long as they can be
+            seen they are carried down as fast as the page goes up, and a
+            little faster, so on the screen they sink; they draw back a
+            touch and fade as they do. The row of images is a layer above
+            them and is going up at the page's full speed, so it comes up
+            over them while they can still be read. They are gone by the
+            time the page has moved about two and a half times the gap
+            between them and the images, which is when the images have
+            covered where they stood
+  open      the row is never held. It goes up with the page at the page's
+            own speed the whole way, and the middle image grows about its
+            centre as it goes, so that it is exactly the whole screen at the
+            moment that centre reaches the middle of the screen. The pair
+            beside it are moved out by as much as it gains on each side, and
+            stay on its centre line
+  after     the page moves on at the same speed: the image, full screen,
+            goes up and off, and the page's own surface follows it
 
-The row sticks inside the stage, and the stage is as tall as it takes to hold
-it for one screen of scrolling: that distance comes to --cs-hero-stick plus
-the stage's height less a screen, hence 200svh less the stick. All of that
-height is the band's colour, under the image until the image covers it, so it
-stands in for the band's bottom padding, which is dropped here -- once the
-image has filled the screen there should be nothing of the band left below.
+So there are two directions, which is the parallax: the text sinking and
+going back, the images coming up and forward, with the middle one growing as
+well. That it grows from the first move is what has it arrive over the text
+rather than after it.
 
-The clock is the stage's own view timeline. Its `contain` range runs from the
-stage's top reaching the top of the screen to its bottom reaching the bottom;
-the inset moves the first of those down to the stick point, so the animation
-starts on the frame the row stops.
+WHY IT IS BUILT THIS WAY
+An earlier version held the row at a point on the screen and opened the image
+by animating its width and height (and the row's top and height). That is
+layout: every frame of it re-flowed the row and re-sampled three large
+images, on the main thread, and the row went from the page's speed to none
+where it stuck and back again when it let go. Nothing here does either now:
 
-On a very tall screen the centred position would be lower than where the row
-already sits, and a sticky row would start out pushed down and half open. So
-the stick point is never more than --space-2xl, which the row is always below
-at rest (the band's top padding alone is more); there the image stops a little above centre and opens downward more
-than up.
+  only transforms   the image is laid out once, at the size it ends at, and
+                    scaled down to the size it starts at. Scaling down keeps
+                    it sharp, there is no layout or image work per frame, and
+                    the animation can run off the main thread
+  straight lines    every value is linear in the scroll, so what is on the
+                    screen moves exactly as the hand does
+  no pin, no rest   nothing changes speed. The row never sticks
+
+THE CLOCKS
+The text is on the band's own view timeline, read from the moment the band's
+top edge is at the top of the screen (`exit-crossing 0%`, the top of the
+page) and measured from there in lengths.
+
+The opening has to end when the image's centre is at the middle of the
+screen, and how far down the page that is depends on how many lines the title
+takes, which CSS cannot know. So the band carries a ruler (::before): an
+empty box from the band's top edge down to half a screen above the image's
+centre. Its top edge is at the top of the screen when the page has not moved
+and its bottom edge is there when the image is centred, so its exit from the
+screen, start to finish, is exactly the opening. `timeline-scope` on the band
+is what lets the images read it. On a screen so tall that the image starts
+above the middle already, the ruler is never less than three tenths of a
+screen, and the image opens over that.
+
+The open image is bigger than the row it sits in, above and below, by
+--cs-hero-grow. The band's bottom padding is that much, so the band ends
+where the open image does and there is none of its colour under a full
+screen of image.
+
+The image ends a little bigger than the screen (--cs-hero-overscan), so its
+rounded corners are off it by then and the radius need not be animated.
 */
-@keyframes cs-hero-row-open {
-  to {
-    top: 0;
-    height: 100svh;
-  }
-}
-
 @keyframes cs-hero-open {
   to {
-    width: 100%;
-    height: 100svh;
-    border-radius: 0;
+    scale: 1;
   }
 }
 
-@supports (animation-timeline: view()) {
+@keyframes cs-hero-aside {
+  to {
+    translate: calc(var(--cs-hero-push) * var(--cs-hero-side)) 0;
+  }
+}
+
+@keyframes cs-hero-lede-under {
+  to {
+    opacity: 0;
+    translate: 0 var(--cs-hero-lede-drift);
+    scale: var(--cs-hero-lede-scale);
+  }
+}
+
+@supports (animation-timeline: view()) and (timeline-scope: --x) {
   @media (prefers-reduced-motion: no-preference) {
     .cs-hero {
-      --cs-hero-stick: min((100svh - var(--cs-hero-main-height)) / 2, var(--space-2xl));
-      padding-bottom: 0;
+      /* What the image ends as: sixteen-by-nine, big enough to cover the
+         screen and a little more. */
+      --cs-hero-overscan: 32px;
+      --cs-hero-cover-width: calc(max(100vw, 100svh * 16 / 9) + var(--cs-hero-overscan));
+      --cs-hero-cover-height: calc(var(--cs-hero-cover-width) * 9 / 16);
+
+      /* What it starts as, as a share of that. Two lengths cannot be divided
+         for a number, but the tangent of the angle they make is one. */
+      --cs-hero-rest-scale: tan(atan2(var(--cs-hero-main-width), var(--cs-hero-cover-width)));
+
+      /* How far the open image reaches past the row above and below, and
+         past where it started on each side. */
+      --cs-hero-grow: calc((var(--cs-hero-cover-height) - var(--cs-hero-main-height)) / 2);
+      --cs-hero-push: calc((var(--cs-hero-cover-width) - var(--cs-hero-main-width)) / 2);
+
+      /* The text: how far the page scrolls before it has gone -- in gaps,
+         because the gap under it is how far the images have to come -- how
+         much of that it is carried back down by (0 would go up with the
+         page, 1 stands still on the screen, more than 1 sinks), and how far
+         it draws back. */
+      --cs-hero-lede-range: calc(var(--space-xl) * 2.6);
+      --cs-hero-lede-lag: 1.14;
+      --cs-hero-lede-scale: 0.93;
+      --cs-hero-lede-drift: calc(var(--cs-hero-lede-range) * var(--cs-hero-lede-lag));
+
+      position: relative;
+      padding-bottom: var(--cs-hero-grow);
+      view-timeline-name: --cs-hero;
+      view-timeline-axis: block;
+      timeline-scope: --cs-hero-travel;
+    }
+
+    /* On a phone, covering the height of the screen with a sixteen-by-nine
+       image would mean blowing it up nearly five times. There it opens to
+       the width of the screen instead, edge to edge, and no further. */
+    @media screen and (max-width: 767px) {
+      .cs-hero {
+        --cs-hero-cover-width: calc(100vw + var(--cs-hero-overscan));
+      }
+    }
+
+    /* The ruler (see THE CLOCKS). */
+    .cs-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      bottom: calc(var(--cs-hero-grow) + var(--cs-hero-main-height) / 2 + 50svh);
+      min-height: 30svh;
+      pointer-events: none;
+      view-timeline-name: --cs-hero-travel;
+      view-timeline-axis: block;
+    }
+
+    .cs-hero__lede {
+      /* Drawn back towards its own left edge, which stays on the container's. */
+      transform-origin: 0 50%;
+      animation: cs-hero-lede-under linear both;
+      animation-timeline: --cs-hero;
+      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-lede-range);
     }
 
     .cs-hero__stage {
-      height: calc(200svh - var(--cs-hero-stick));
-      view-timeline-name: --cs-hero;
-      view-timeline-axis: block;
-      view-timeline-inset: var(--cs-hero-stick) 0px;
+      /* Over the text, which it comes up across. */
+      position: relative;
+      z-index: 1;
     }
 
-    .cs-hero__row {
-      position: sticky;
-      top: var(--cs-hero-stick);
-      animation: cs-hero-row-open linear both;
-      animation-timeline: --cs-hero;
-      /* Finished at three quarters of the hold, so the image is seen filling
-         the screen and rests there before the page moves on. */
-      animation-range: contain 0% contain 75%;
-    }
-
+    /* The figure keeps its place in the row, at the size the image starts
+       at, and stops cropping; the image in it is the size it ends at, on the
+       figure's centre, scaled down to fit it. */
     .cs-hero__shot--main {
+      position: relative;
+      z-index: 1;
+      overflow: visible;
+      border-radius: 0;
+    }
+
+    .cs-hero__shot--main img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--cs-hero-cover-width);
+      height: var(--cs-hero-cover-height);
+      max-width: none;
+      /* Drawn small, so made big enough to be the same radius as the others. */
+      border-radius: calc(var(--radius-sm) / var(--cs-hero-rest-scale));
+      translate: -50% -50%;
+      scale: var(--cs-hero-rest-scale);
+      will-change: scale;
       animation: cs-hero-open linear both;
-      animation-timeline: --cs-hero;
-      animation-range: contain 0% contain 75%;
+      animation-timeline: --cs-hero-travel;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    /* Out of its way: left for the first of the pair, right for the other. */
+    .cs-hero__shot--side {
+      --cs-hero-side: -1;
+      will-change: translate;
+      animation: cs-hero-aside linear both;
+      animation-timeline: --cs-hero-travel;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    .cs-hero__shot--tall {
+      --cs-hero-side: 1;
     }
   }
 }

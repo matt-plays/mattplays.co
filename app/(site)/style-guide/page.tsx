@@ -70,6 +70,7 @@ const WORKING_SIZES = [
   { name: "body-lg", step: "2xl", px: "24 / 21 / 18" },
   { name: "body-md", step: "xl", px: "21 / 18 / 16" },
   { name: "body-sm", step: "lg", px: "18 / 16 / 14" },
+  { name: "body-xs", step: "md", px: "16 / 15 / 13" },
   { name: "label", step: "xs", px: "12 / 11 / 10" },
   { name: "micro", step: "2xs", px: "10 / 9 / 8" },
 ] as const;
@@ -97,6 +98,7 @@ const WORKING_STYLES = [
   { className: "site-body-lg", figma: "Site/Body/Large", size: "body-lg", use: "Opening paragraphs.", sample: BODY_SAMPLE },
   { className: "site-body-md", figma: "Site/Body/Medium", size: "body-md", use: "Running copy.", sample: BODY_SAMPLE },
   { className: "site-body-sm", figma: "Site/Body/Small", size: "body-sm", use: "Supporting copy, descriptions.", sample: BODY_SAMPLE },
+  { className: "site-body-xs", figma: "Site/Body/Extra Small", size: "body-xs", use: "The smallest copy: notes, fine detail.", sample: BODY_SAMPLE },
   { className: "site-label", figma: "Site/Label/Mono", size: "label", use: "Tags, metadata, captions, nav.", sample: "2025 · Web · Brand · Art direction" },
   { className: "site-label-caps", figma: "Site/Label/Caps", size: "label", use: "Overlines and section labels.", sample: "Case study" },
   { className: "site-micro", figma: "Site/Micro", size: "micro", use: "The smallest credit lines.", sample: "Former VP of Design, Help Scout" },

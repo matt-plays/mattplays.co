@@ -18,7 +18,9 @@ import LineReveal from "@/components/LineReveal";
  * (components/home/HeroGrid).
  *
  * As the page opens it is the type that arrives -- the headline, then the
- * tagline, each a LineReveal. The collage is simply there.
+ * tagline, each a LineReveal. The collage is simply there. The headline comes
+ * up as plain letters, the way every page's does; the tagline still has its
+ * lead-in of dots.
  *
  * So the geometry is the file's, written once as numbers. The file draws a
  * 1600 container, and each box below is in hundredths of that (x 100 = the
@@ -58,9 +60,9 @@ export interface HomeHeroProps {
 
 export default function HomeHero({ stack = [] }: HomeHeroProps) {
   return (
-    <section className="home-hero">
-      {/* Row (2659:3883): the full width of the page, ruled off underneath,
-          and the box nothing in the collage is drawn outside of. */}
+    <section className="home-hero" data-hero="">
+      {/* Row (2659:3883): the full width of the page, and the box nothing
+          in the collage is drawn outside of. */}
       <div className="home-hero__row" data-drag-bounds>
         <div className="container-width w-container home-hero__frame" data-drag-frame>
           <HeroGrid />
@@ -129,7 +131,12 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             {/* Two lines, and the break is the file's, not the browser's.
                 It is also the way down to the work it is talking about. */}
             <AnchorLink to="select-work" className="home-hero__tagline-link">
-              <LineReveal text={"System-minded\nwork by Matt Plays"} autoplay delay="var(--hero-tagline-delay)" />
+              <LineReveal
+                text={"System-minded\nwork by Matt Plays"}
+                autoplay
+                delay="var(--hero-tagline-delay)"
+                dots={3}
+              />
             </AnchorLink>
           </p>
         </div>

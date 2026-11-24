@@ -1,37 +1,42 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import Accordion from "@/components/Accordion";
+import HeadlineRow from "@/components/HeadlineRow";
+import LogoRow from "@/components/home/LogoRow";
 import ImageSection from "@/components/ImageSection";
 import InfoPhotoStrip from "@/components/InfoPhotoStrip";
-import ListSection, {
-  ExperienceRow,
-  PressRow,
-  Value,
-  ValueGrid,
-} from "@/components/ListSection";
+import PageHeader from "@/components/PageHeader";
+import PreFooter from "@/components/PreFooter";
+import ListSection, { ExperienceRow, PressRow } from "@/components/ListSection";
 
 /**
  * The About page, from the 2026 design (2661:5357).
  *
- * The file stacks content sections and photography alternately — bio, strip,
- * values, collage, experience, photo, press, photo, colophon, photo — and
- * three of those content sections are the same ListSection with different
- * rows in its content column.
+ * It opens as every page does, with its name; then the bio: a statement over
+ * two columns of copy, beside a portrait. After that the file stacks content and
+ * photography alternately -- strip, values, collage, experience, photo,
+ * press, photo, colophon, photo -- and three of those content sections are
+ * the same ListSection with different things in it: the values as an
+ * accordion, the experience and the press as one-line rows. It closes with
+ * the ring.
  *
- * The copy below is the site's, not the file's: the 2026 draft still has Help
- * Scout as the current role, lorem bodies under the values, and no Watershed
- * row in the experience list. Where the two disagree the real copy wins.
+ * The bio is the file's copy. The experience list is the site's, not the
+ * file's: the draft has no Watershed row and one placeholder date on every
+ * line. Where the two disagree the real copy wins.
+ *
+ * The page is "About" in the nav and lives at /info.
  */
 
 export const metadata: Metadata = {
-  title: "Info",
+  title: "About",
   openGraph: {
-    title: "Info",
+    title: "About",
     images: [
       "https://uploads-ssl.webflow.com/61168d8d7bfc7bb8d1da7df2/63bad0f8e91f66a343384a92_Personal-MetaImage.png",
     ],
   },
   twitter: {
-    title: "Info",
+    title: "About",
     images: [
       "https://uploads-ssl.webflow.com/61168d8d7bfc7bb8d1da7df2/63bad0f8e91f66a343384a92_Personal-MetaImage.png",
     ],
@@ -41,97 +46,103 @@ export const metadata: Metadata = {
 const experience = [
   { years: "2026 – Present", company: "Watershed", role: "Principal Brand Designer", location: "Remote" },
   { years: "2022 – 2025", company: "Help Scout", role: "Creative Director", location: "Remote" },
-  { years: "2022 – 2022", company: "Thrive Global", role: "Staff Designer → Creative Director", location: "Remote" },
+  { years: "2022", company: "Thrive Global", role: "Staff Designer → Creative Director", location: "Remote" },
   { years: "2019 – 2021", company: "Help Scout", role: "Senior Brand Designer → Lead Brand Designer", location: "Remote" },
   { years: "2015 – 2019", company: "Burton Snowboards", role: "Digital Designer → Lead Designer", location: "Burlington, VT" },
   { years: "2012 – 2015", company: "HubSpot", role: "Design & Video Associate", location: "Cambridge, MA" },
   { years: "2008 – 2020", company: "Icon Snowskates", role: "Co-founder & Creative Lead", location: "New England" },
-  { years: "2006 – Present", company: "Freelance & Self-directed Work", role: "Designer & Art Director", location: "New England" },
+  { years: "2006 – Present", company: "Freelance & self-directed work", role: "Designer & Art Director", location: "New England" },
 ];
 
-/**
- * The marks drawn under the experience list. The file shows five, but two of
- * its slots point at the same prAna artwork — so the fifth is still waiting
- * for a brand and only these four are real.
- *
- * Each is drawn as a mask filled with currentColor rather than an <img>: an
- * <img> of an SVG cannot inherit ink, so these would stay near-black in dark
- * mode. Masking keeps one file per mark and lets both modes work.
+/*
+ * Each value's marker is a project's colour, as the file has them: Help Scout
+ * Brand Evolution, Burton Web Design, Acadia Type Hike, Epicurrence, Icon
+ * Snowskates, Help Scout Microbrands.
  */
-const LOGOS = [
-  { name: "Burton Snowboards", file: "logo-burton.svg", ratio: "252 / 39.39" },
-  { name: "Help Scout", file: "logo-help-scout.svg", ratio: "252 / 48" },
-  { name: "prAna", file: "logo-prana.svg", ratio: "252 / 58.5" },
-  { name: "HubSpot", file: "logo-hubspot.svg", ratio: "252 / 69.25" },
-];
-
 const values = [
   {
-    number: "01",
+    color: "#D7BAF5",
     title: "Work wherever",
     body: "Good work happens anywhere. With the right remote environment, people can find focus, foster real connection, and do their best work.",
   },
   {
-    number: "02",
+    color: "#C4A25F",
     title: "Sweat the delivery",
     body: "Follow through on craft, from creative direction right down to production cuts. It matters most wherever work comes to life.",
   },
   {
-    number: "03",
+    color: "#FF957A",
     title: "Bring your whole self",
     body: "Tap into your own experiences & perspectives and be curious about what others bring to the table. Projects are better when woven.",
   },
   {
-    number: "04",
+    color: "#9CB1B4",
     title: "Create a safe space",
     body: "The best work comes from creatively safe work environments. Make it feel okay to be wrong before we’re right. For you and for others.",
   },
   {
-    number: "05",
+    color: "#E6D2A2",
     title: "Trust the process",
     body: "Process creates room for discovery. Even the most complex projects become possible by breaking things up into manageable chunks.",
   },
   {
-    number: "06",
+    color: "#BEB0BF",
     title: "Take the scenic route",
     body: "Tune out. Free yourself up to have epiphanies when you least expect. Take back what you learn and trust that there’s productivity in rest.",
   },
 ];
 
-const press = [
-  { source: "Help Scout", href: "https://insidemarketingdesign.co/at/help-scout", label: "Inside Marketing Design at Help Scout" },
-  { href: "https://www.typewolf.com/site-of-the-day/in-the-works", label: "Typewolf Site of the Day" },
-  { href: "https://onepagelove.com/against-the-grain", label: "One Page Love" },
-  { href: "https://youtu.be/MgM7Lad8TNw", label: "Figma Remote Design Critiques" },
-  { source: "Type Hike", href: "http://typehike.com/exhibitions/", label: "Poler Portland & Laguna Exhibits" },
-  { href: "https://www.fastcodesign.com/3064964/60-designers-create-posters-for-their-favorite-national-parks", label: "Fast Company Design" },
-  { href: "http://gearpatrol.com/2016/10/27/type-hike-national-parks-posters/", label: "Gear Patrol" },
-  { href: "https://huckberry.com/store/type-hike", label: "Huckberry" },
-  { href: "http://www.typeroom.eu/article/type-hike-typography-service-great-wide-usa-nature", label: "Typeroom" },
-  { href: "http://typehike.com/exhibitions/2017/4/26/rei", label: "REI" },
-  { source: "Icon Snowskates", href: "#", label: "Honorable Mention on The Berrics" },
-  { href: "http://www.webdesign-inspiration.com/web-design/iconsnowskates-com-20500", label: "Webdesign Inspiration" },
-  { href: "https://ecomm.design/site/icon-snowskates/", label: "eComm Design" },
+/*
+ * In the file's order, tagged as the file tags them. `note` is the few words
+ * the file sets after each name: what was featured, or what kind of piece it
+ * was. The first eight are the file's own; the rest are from the press list
+ * in the stats inventory, where the file still has a placeholder.
+ *
+ * A piece marked `gone` had a page that no longer exists, and is drawn with
+ * a broken link.
+ */
+const press: { label: string; note?: string; source?: string; href?: string; gone?: boolean }[] = [
+  { source: "Personal", href: "https://www.a1.gallery/website/sarah-matt", label: "A1 Gallery", note: "Sarah & Matt wedding site" },
+  { source: "Personal", href: "https://workspaces.xyz/p/503-matt-plays", label: "Workspaces Desk Setup", note: "Hopkinton, MA office" },
+  { source: "Personal", href: "https://thelist.thenounproject.com/thelist/matt-plays", label: "Noun Project’s The List", note: "Best Designers of 2024" },
+  { source: "Help Scout", href: "https://www.typewolf.com/site-of-the-day/help-scout-2023", label: "Typewolf Site of the Day", note: "helpscout.com" },
+  { source: "Personal", href: "https://www.killerportfolio.com/by/matt-plays", label: "Killer Portfolio", note: "mattplays.co" },
+  { source: "Help Scout", href: "https://insidemarketingdesign.co/at/help-scout", label: "Inside Marketing Design at Help Scout", note: "Podcast" },
+  { source: "Help Scout", href: "https://www.typewolf.com/site-of-the-day/in-the-works", label: "Typewolf Site of the Day", note: "In the Works blog" },
+  { source: "Help Scout", href: "https://onepagelove.com/against-the-grain", label: "One Page Love", note: "Against the Grain series" },
+  { source: "Help Scout", href: "https://youtu.be/MgM7Lad8TNw", label: "Figma Remote Design Critiques", note: "Talk" },
+  { source: "Type Hike", href: "http://typehike.com/exhibitions/", label: "Poler Portland & Laguna Exhibits", note: "Exhibit" },
+  { source: "Type Hike", href: "https://www.fastcodesign.com/3064964/60-designers-create-posters-for-their-favorite-national-parks", label: "Fast Company Design", note: "Feature" },
+  { source: "Type Hike", href: "http://gearpatrol.com/2016/10/27/type-hike-national-parks-posters/", label: "Gear Patrol", note: "Feature" },
+  { source: "Type Hike", href: "https://huckberry.com/store/type-hike", label: "Huckberry", note: "Feature" },
+  { source: "Type Hike", href: "http://www.typeroom.eu/article/type-hike-typography-service-great-wide-usa-nature", label: "Typeroom", note: "Feature" },
+  { source: "Type Hike", href: "http://typehike.com/exhibitions/2017/4/26/rei", label: "REI", note: "Feature" },
+  { source: "Icon Snowskates", gone: true, label: "Honorable Mention on The Berrics" },
+  { source: "Icon Snowskates", href: "http://www.webdesign-inspiration.com/web-design/iconsnowskates-com-20500", label: "Webdesign Inspiration", note: "Feature" },
+  { source: "Icon Snowskates", href: "https://ecomm.design/site/icon-snowskates/", label: "eComm Design", note: "Feature" },
+  { source: "Icon Snowskates", gone: true, label: "The Chive" },
 ];
 
 export default function InfoPage() {
   return (
-    <>
-      {/*
-        Bio. The file promotes what used to be the intro line to the page
-        headline at the top of the ramp, which is why there is no separate
-        "The little bits add up" section above it any more.
-      */}
+    <main>
+      {/* Hero/About (3109:7564): the page header, then the bio -- a statement
+          over two columns of copy on seventeen columns, standing on the same
+          line as the portrait on the last five. */}
+      <PageHeader title="About" />
+
       <section className="about-bio">
         <div className="container-width w-container">
-          <p className="overline size-4xl about-bio__eyebrow">Info</p>
-          <h1 className="headline size-10xl leading-display about-bio__headline">
-            New England-based designer with a thing for skateboarding, rock climbing, and
-            chicken parm&rsquo;
-          </h1>
-          <div className="about-bio__row">
-            <div className="about-bio__body">
-              <div className="text size-lg about-bio__column">
+          <div className="about-bio__grid">
+            <div className="about-bio__copy">
+              {/* Its first words in ink, the rest muted. */}
+              <p className="site-title-lg statement">
+                New England-based designer{" "}
+                <span className="statement__rest">
+                  with a thing for skateboarding, rock climbing, and chicken parm&rsquo;
+                </span>
+              </p>
+              <div className="site-body-sm about-bio__body">
                 <p>
                   I&rsquo;m Matt Plays, a creative director and designer, currently working at{" "}
                   <a href="https://watershed.com" target="_blank" rel="noreferrer">
@@ -144,8 +155,6 @@ export default function InfoPage() {
                   goal is to craft brands that look the part and live up to their missions. It
                   helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
                 </p>
-              </div>
-              <div className="text size-lg about-bio__column">
                 <p>
                   I&rsquo;ve been lucky to get in on{" "}
                   <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
@@ -155,22 +164,21 @@ export default function InfoPage() {
                 <p>
                   Most days you can find me outside, tinkering on a project, or being comfy at
                   home. Hopefully basking in the sun to good tunes. See you out there{" "}
-                  <sup>☼</sup>
-                  <span className="text-span">⛰</span>
+                  <span aria-hidden="true">☼</span>
                 </p>
               </div>
             </div>
-            {/* 2:3 in the file; the photograph is square, so it is cropped to
-                the shape rather than letterboxed into it. */}
+            {/* 2:3, as the file draws it, and the photograph is 2:3 too. */}
             <div className="about-bio__portrait">
               <img
-                src="/images/About-Bio.webp"
-                width={790}
-                height={790}
-                sizes="(max-width: 767px) 100vw, 24vw"
+                src="/images/About-Portrait.webp"
+                srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
+                width={1600}
+                height={2400}
+                sizes="(max-width: 991px) 100vw, 20vw"
                 loading="eager"
                 decoding="async"
-                alt=""
+                alt="Matt Plays"
               />
             </div>
           </div>
@@ -179,14 +187,10 @@ export default function InfoPage() {
 
       <InfoPhotoStrip />
 
+      {/* About-Values (2811:6197): the six as an accordion, with the second
+          open, as the file shows it. */}
       <ListSection label="Values">
-        <ValueGrid>
-          {values.map((value) => (
-            <Value key={value.number} number={value.number} title={value.title}>
-              {value.body}
-            </Value>
-          ))}
-        </ValueGrid>
+        <Accordion items={values} defaultOpen={1} />
       </ListSection>
 
       <ImageSection
@@ -198,39 +202,24 @@ export default function InfoPage() {
         ]}
       />
 
-      <ListSection
-        label="Experience"
-        id="experience"
-        footer={
-          <ul className="brand-logos">
-            {LOGOS.map((logo) => (
-              <li key={logo.file}>
-                <span
-                  className="brand-logo"
-                  role="img"
-                  aria-label={logo.name}
-                  style={{
-                    ["--logo" as string]: `url(/images/${logo.file})`,
-                    aspectRatio: logo.ratio,
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        }
-      >
+      {/* About-Experience (2811:6226): the list, then the home page's row of
+          marks under it, with the section's own space after that. */}
+      <ListSection label="Experience" id="experience" followed>
         {experience.map((item) => (
           <ExperienceRow key={`${item.years}-${item.company}`} {...item} />
         ))}
       </ListSection>
+      <div className="about-logos">
+        <LogoRow />
+      </div>
 
       <ImageSection
         images={[{ src: "/images/Personal-WoodStreet-Office-5505.webp", width: 2000, height: 1333 }]}
       />
 
-      <ListSection label="Press & Mentions" id="press-mentions">
+      <ListSection label="Press and mentions" id="press-mentions">
         {press.map((item) => (
-          <PressRow key={item.label} source={item.source} href={item.href} label={item.label} />
+          <PressRow key={`${item.label}-${item.note ?? ""}`} {...item} />
         ))}
       </ListSection>
 
@@ -241,67 +230,67 @@ export default function InfoPage() {
       />
 
       {/*
-        Colophon. A display headline rather than an overline, in a narrower
-        column than the ListSection label — so it is its own shape, not a
-        fourth list.
-
-        NOTE: the copy below is still the Webflow-era colophon. This build is
-        Next.js and Sanity, and the type is Universal Sans Display, FK Grotesk
-        Mono and Spezia Extended — rewriting it is a content call.
+        Colophon: the same headline row the bio is set in. What the site is
+        set in and what it is made with, as it is built now: the faces are
+        the ones in styles/typography.css, and the rest is the stack in
+        package.json and where it is hosted.
       */}
-      <section id="colophon" className="about-colophon">
-        <div className="container-width w-container">
-          <div className="about-colophon__grid">
-            <h2 className="headline size-8xl leading-display about-colophon__headline">
-              Colophon
-            </h2>
-            <div className="text size-2xl about-colophon__body">
-              <p>
-                This site uses{" "}
-                <a href="https://sharptype.co/typefaces/sharp-grotesk/" target="_blank" rel="noreferrer">
-                  Sharp Grotesk
-                </a>{" "}
-                (Semibold 23 for headlines and Book 20 for sub-headlines),{" "}
-                <a href="https://klim.co.nz/retail-fonts/soehne/" target="_blank" rel="noreferrer">
-                  Söhne Buch
-                </a>{" "}
-                for body copy, and{" "}
-                <a href="https://klim.co.nz/retail-fonts/soehne-mono/" target="_blank" rel="noreferrer">
-                  Söhne Mono
-                </a>{" "}
-                for details.
-              </p>
-              <p>
-                The underlying design system and page templates were created in{" "}
-                <a href="https://figma.com/" target="_blank" rel="noreferrer">
-                  Figma
-                </a>
-                . Pages and components were built using{" "}
-                <a href="https://webflow.grsm.io/s5ae778jzhz7" target="_blank" rel="noreferrer">
-                  Webflow
-                </a>{" "}
-                with primarily no-code tools, a small amount of custom CSS, and data from CMS
-                collections. It&rsquo;s hosted by Webflow, too.
-              </p>
-              <p>
-                The (soon-to-be launched) email list is managed through{" "}
-                <a href="https://convertkit.com/" target="_blank" rel="noreferrer">
-                  ConvertKit
-                </a>{" "}
-                and basic site metrics are provided by{" "}
-                <a href="https://analytics.google.com/" target="_blank" rel="noreferrer">
-                  Google Analytics
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeadlineRow head="Colophon" id="colophon">
+        <p>
+          This site is typeset in four typefaces.{" "}
+          <a href="https://universalsans.com/" target="_blank" rel="noreferrer">
+            Universal Sans Display
+          </a>{" "}
+          does most of the talking, from the headlines down to the body copy.{" "}
+          <a href="https://fonts.floriankarsten.com/fk-grotesk" target="_blank" rel="noreferrer">
+            FK Grotesk Mono
+          </a>{" "}
+          handles the small stuff: labels, dates, and metadata.{" "}
+          <a href="https://www.luzi-type.ch/spezia" target="_blank" rel="noreferrer">
+            Spezia Extended Bold
+          </a>{" "}
+          shows up as an all-caps label face, and{" "}
+          <a href="https://klim.co.nz/retail-fonts/tiempos-text/" target="_blank" rel="noreferrer">
+            Tiempos Text
+          </a>{" "}
+          steps in whenever someone is being quoted.
+        </p>
+        <p>
+          The design foundation is MPDS, my personal design system and token library. Layouts
+          and components were designed by hand in{" "}
+          <a href="https://figma.com/" target="_blank" rel="noreferrer">
+            Figma
+          </a>{" "}
+          and built in{" "}
+          <a href="https://nextjs.org/" target="_blank" rel="noreferrer">
+            Next.js 16
+          </a>{" "}
+          with React 19, and most of the motion is plain CSS. Case studies and blog posts live
+          in{" "}
+          <a href="https://www.sanity.io/" target="_blank" rel="noreferrer">
+            Sanity
+          </a>
+          , the logo row is balanced by Logo Soup, and the newsletter runs through{" "}
+          <a href="https://kit.com/" target="_blank" rel="noreferrer">
+            Kit
+          </a>
+          . The site is hosted on{" "}
+          <a href="https://vercel.com/" target="_blank" rel="noreferrer">
+            Vercel
+          </a>{" "}
+          and was developed with{" "}
+          <a href="https://claude.com/claude-code" target="_blank" rel="noreferrer">
+            Claude Code
+          </a>
+          .
+        </p>
+      </HeadlineRow>
 
       <ImageSection
         images={[{ src: "/images/Info-Photo-03.webp", width: 2000, height: 1125 }]}
       />
-    </>
+
+      <PreFooter />
+    </main>
   );
 }

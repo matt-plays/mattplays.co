@@ -20,6 +20,33 @@ export function ArrowUpRightIcon({ className = "icon-button__icon" }: { classNam
 }
 
 /**
+ * A chain link that has come apart, for a link that no longer goes anywhere.
+ * The icon set's broken-chain-link-3 (outline, 1.5, square), drawn on its own
+ * 24 grid in `currentColor`.
+ */
+export function BrokenLinkIcon({ className = "icon-button__icon" }: { className?: string } = {}) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M9.75024 5.52371L10.7167 4.55722C13.1264 2.14759 17.0331 2.14759 19.4428 4.55722C21.8524 6.96684 21.8524 10.8736 19.4428 13.2832L18.4741 14.2519" />
+      <path d="M14.2478 18.4782L13.2832 19.4428C10.8736 21.8524 6.96684 21.8524 4.55722 19.4428C2.1476 17.0331 2.14759 13.1264 4.55722 10.7168L5.52886 9.74512" />
+      <path d="M3.8 6.36211L1.75 5.84961" />
+      <path d="M6.36248 3.8L5.84998 1.75" />
+      <path d="M20.2 17.6377L22.25 18.1502" />
+      <path d="M17.6375 20.2002L18.15 22.2502" />
+    </svg>
+  );
+}
+
+/**
  * The Figma component's styles are Primary / Secondary / Outlined. They are
  * named to match components/Button.tsx instead, so the codebase keeps one
  * button vocabulary and both controls read from the same `--button-*` tokens.
