@@ -191,11 +191,17 @@ different crop of the same arrangement, further down.
 /*
  * The opening. Nothing in the collage moves as the page opens: it is the
  * type that arrives -- the headline, and then the tagline -- each as a
- * LineReveal (styles/components.css). These are when each one starts.
+ * LineReveal (styles/components.css). These are when each one starts. The
+ * collage follows the headline, as everything under a headline does
+ * (styles/sections.css, Page entrance).
+ *
+ * --arrive-lead is how much longer both wait on a first load, where the nav
+ * comes in ahead of them (styles/components.css, Site nav); it is nothing on
+ * every page after.
  */
 :root {
-  --hero-headline-delay: 200ms;
-  --hero-tagline-delay: 700ms;
+  --hero-headline-delay: calc(200ms + var(--arrive-lead, 0ms));
+  --hero-tagline-delay: calc(700ms + var(--arrive-lead, 0ms));
 }
 
 /*

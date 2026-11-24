@@ -29,8 +29,12 @@ const preloadFonts = [
  * data-theme-ready is set on the next frame: theme.css only transitions
  * colours once it is present, which keeps the transition from firing during
  * the initial render.
+ *
+ * It also holds the first load (data-load="wait"), which components/Nav.tsx
+ * lets go once the nav is ready to be seen; see components/arrival.ts. If
+ * the page never runs it lets itself go after two seconds.
  */
-const themeScript = `(function(){try{var t=localStorage.getItem('mp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}requestAnimationFrame(function(){document.documentElement.setAttribute('data-theme-ready','')})})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('mp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}var h=document.documentElement;h.setAttribute('data-load','wait');setTimeout(function(){if(h.getAttribute('data-load')==='wait'){h.setAttribute('data-load','go');window.dispatchEvent(new Event('site:arrived'))}},2000);requestAnimationFrame(function(){h.setAttribute('data-theme-ready','')})})()`;
 
 export default function RootLayout({
   children,

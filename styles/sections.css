@@ -1745,3 +1745,127 @@ the middle image takes the container's full width and the pair goes.
     display: none;
   }
 }
+
+/*
+================
+Page entrance
+================
+Every page opens in the same order: its headline first (LineReveal), and then
+everything under it, which fades in and comes up a little into its place. On
+a first load the nav is ahead of both (styles/components.css, Site nav).
+
+"Everything under it" is what can be seen without scrolling when a page
+opens, named here page by page. Where that is a set of like things -- the
+work grid, the posts -- they come one after another (--enter-i) rather than as
+a block.
+
+  --enter-after    how long after the headline's first letter the first of
+                   them starts
+  --enter-rise     how far below its place each one starts
+  --enter-time     how long the rise takes
+  --enter-fade     how long the fade takes
+  --enter-stagger  between one and the next
+
+It is a plain animation that starts when the page is put in, and lets go when
+it is done (the fill is backwards only), so nothing here is left holding a
+transform. On a first load it is held until the nav is let go, like
+everything else on the page. Asked for less motion, the page is simply there.
+*/
+:root {
+  --enter-after: 400ms;
+  --enter-rise: 1.5rem;
+  --enter-time: 1000ms;
+  --enter-fade: 600ms;
+  --enter-stagger: 80ms;
+  --enter-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes enter-rise {
+  from {
+    translate: 0 var(--enter-rise);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    /* Any page: the few lines beside its headline. */
+    .page-header__subhead,
+    /* Home: the collage, and the marks under it. */
+    .home-hero__stage,
+    .logo-row,
+    /* Work: each piece in the grid. */
+    .page-header + .section-padding .collectionitem.isgrid,
+    /* About: the bio, the portrait, the strip of photos. */
+    .about-bio__copy,
+    .about-bio__portrait,
+    .infostrip-section,
+    /* Blog: each post. */
+    .post-grid .post-card,
+    /* A post: the note over its headline, its picture and byline, its copy. */
+    .post-hero__note,
+    .post-hero__media,
+    .post__article,
+    /* A case study: the summary, and the row of images. */
+    .cs-hero__summary,
+    .cs-hero__stage,
+    /* Changelog: the entries a screen can hold. */
+    .changelog-entry:nth-child(-n + 3)
+  ) {
+    animation:
+      enter-rise var(--enter-time) var(--enter-ease) backwards,
+      enter-fade var(--enter-fade) ease-out backwards;
+    animation-delay: calc(
+      var(--hero-headline-delay) + var(--enter-after) + var(--enter-i, 0) * var(--enter-stagger)
+    );
+  }
+
+  /* The order they come in. */
+  :is(.about-bio__portrait, .post-hero__media, .cs-hero__stage, .post-grid__stack > :nth-child(1)) {
+    --enter-i: 1;
+  }
+
+  :is(.infostrip-section, .post__article, .logo-row, .post-grid__stack > :nth-child(2)) {
+    --enter-i: 2;
+  }
+
+  .post-grid__stack > :nth-child(n + 3),
+  .post-grid__rows > .post-card:nth-child(1) {
+    --enter-i: 3;
+  }
+
+  .post-grid__rows > .post-card:nth-child(2) {
+    --enter-i: 4;
+  }
+
+  .post-grid__rows > .post-card:nth-child(n + 3) {
+    --enter-i: 5;
+  }
+
+  .collectionitem.isgrid:nth-child(2),
+  .changelog-entry:nth-child(2) {
+    --enter-i: 1;
+  }
+
+  .collectionitem.isgrid:nth-child(3),
+  .changelog-entry:nth-child(3) {
+    --enter-i: 2;
+  }
+
+  .collectionitem.isgrid:nth-child(4) {
+    --enter-i: 3;
+  }
+
+  .collectionitem.isgrid:nth-child(5) {
+    --enter-i: 4;
+  }
+
+  .collectionitem.isgrid:nth-child(n + 6) {
+    --enter-i: 5;
+  }
+}

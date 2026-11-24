@@ -651,6 +651,13 @@ column's items in the footer's place.
   flex: none;
 }
 
+/* The page being left fades out under this (components/PageTransition). It
+   is on the sheet, over everything on the page and under the nav, which
+   stays where it is from one page to the next. */
+.site-body .page-transition {
+  z-index: 90;
+}
+
 .site-footer[data-reveal] {
   position: sticky;
   bottom: 0;
@@ -805,6 +812,59 @@ arrive; tune them at /?tune (components/MotionTuner, Nav).
   transition: translate var(--nav-lift) cubic-bezier(0.5, 0, 0.75, 0);
 }
 
+/*
+ * Arriving. The nav is the first thing seen on a first load, and it is held
+ * until it can be seen whole (components/arrival.ts): unseen while the page
+ * says data-load="wait", then down a little and in as it says "go". The
+ * headline waits --arrive-lead longer than it otherwise would, so the nav is
+ * on its way first. After that load it is never held again.
+ *
+ * data-arriving is the one other time it has to appear: a page arrived at
+ * from part-way down the last one, where the bar had scrolled away. It fades
+ * in with the page.
+ */
+:root {
+  --arrive-nav: 800ms;     /* the nav coming in, on a first load      */
+  --arrive-drop: 0.5rem;   /* from how far above its place            */
+  --arrive-fade: 400ms;    /* the bar fading in on a later page       */
+}
+
+html[data-load] {
+  --arrive-lead: 200ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-load="wait"] .navigation .navbar {
+    opacity: 0;
+  }
+
+  /* Nothing on the page starts before the nav does. */
+  html[data-load="wait"] .site-body * {
+    animation-play-state: paused;
+  }
+
+  html[data-load="go"] .navigation .navbar {
+    animation: nav-arrive var(--arrive-nav) var(--nav-ease) backwards;
+  }
+
+  .navigation[data-arriving] .navbar {
+    animation: nav-arrive-fade var(--arrive-fade) ease-out backwards;
+  }
+}
+
+@keyframes nav-arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--arrive-drop));
+  }
+}
+
+@keyframes nav-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The bar. Its surface is a layer of its own so it can fade in without the
    colour passing through grey on the way. */
 .nav-items {
@@ -866,8 +926,10 @@ arrive; tune them at /?tune (components/MotionTuner, Nav).
  * On a case study the bar is in the brand's ink, for the brand's colour
  * behind it (app/(site)/work/[slug]/page.tsx). The pill and the menu are on
  * the page's surface instead, so they take the page's ink back: the same
- * escape the footer makes (styles/theme.css).
+ * escape the footer makes (styles/theme.css). So does the bar while a page is
+ * being left: that page fades out to the page's surface under it.
  */
+html[data-leaving] .navigation .nav-items,
 .navigation:is([data-scrolled], [data-open]) .nav-items,
 .nav-panel {
   --ink-on-brand: initial;

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { arrive, hasArrived, settle } from "@/components/arrival";
 import HoverTag from "@/components/HoverTag";
 import IconButton from "@/components/IconButton";
-import Mark from "@/components/Mark";
+import Mark, { MARK_FILE } from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { SocialLink } from "@/sanity/lib/types";
@@ -42,6 +43,15 @@ import type { SocialLink } from "@/sanity/lib/types";
  * a post's, a page's header. A page with none has the bar's own place stand
  * in for one, so the pill comes down once the bar has gone.
  *
+ * It is also the first thing on the site to be seen. On a first load it is
+ * held until it can arrive whole -- its faces loaded, its mark fetched, its
+ * buttons drawn -- and then fades in, a beat ahead of the page's headline
+ * (components/arrival.ts). After that it is never held again: a page that is
+ * being left fades out under it (components/PageTransition), and the next
+ * one comes in under it. The one time it has to appear is on a page arrived
+ * at from part-way down another, where the bar had scrolled away: there it
+ * fades in with the page (data-arriving).
+ *
  * The file's fourth state, Transparent, is this bar on a case study: the
  * route gives it the brand's ink and floats it over the hero
  * (app/(site)/work/[slug]/page.tsx).
@@ -64,6 +74,12 @@ type Pill = "off" | "stage" | "in" | "out" | "expand";
 
 /* How long past its own duration the pill is given to leave, in milliseconds. */
 const LIFT_SLACK = 80;
+
+/* The longest a first load waits for the nav's faces and mark, and how long
+   the bar is given to fade in on a page arrived at without it, in
+   milliseconds. */
+const READY_CAP = 700;
+const ARRIVE_FADE = 500;
 
 /* How far the page has to move one way before that counts as its direction,
    in pixels: enough that a trackpad settling does not flick the pill. */
@@ -142,7 +158,15 @@ export default function Nav({ socials, projects }: NavProps) {
   const [past, setPast] = useState(false);
   const [up, setUp] = useState(false);
   const [pill, setPill] = useState<Pill>("off");
+  const [arriving, setArriving] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  /* Where the page was when it was last seen to scroll, and where it was
+     when the page before this one was left. */
+  const lastY = useRef(0);
+  const leftAt = useRef(0);
+  const landed = useRef(pathname);
+  const pillNow = useRef(pill);
+  pillNow.current = pill;
   const top = useRef<HTMLSpanElement>(null);
   const replaying = useRef(false);
   const current = normalizePath(pathname);
@@ -159,14 +183,64 @@ export default function Nav({ socials, projects }: NavProps) {
   }, [pathname]);
 
   /*
-   * A new page, arrived at with the pill showing: the pill is at the top of
-   * the window and so, the page having been put at its top, is exactly where
-   * that page's bar is. It opens out into it. (A page restored part-way
-   * down, by Back, keeps to the ordinary rules instead.)
+   * The first load: let it go once the nav can be seen whole. Its faces and
+   * its mark are waited for, but not for long -- a slow one arrives late
+   * rather than holding the page.
    */
   useEffect(() => {
-    setPill((now) => ((now === "in" || now === "stage") && window.scrollY < 2 ? "expand" : now));
+    if (hasArrived()) return;
+    let live = true;
+    const go = () => {
+      if (!live) return;
+      live = false;
+      requestAnimationFrame(arrive);
+    };
+    const cap = window.setTimeout(go, READY_CAP);
+    Promise.all([document.fonts?.ready, fetch(MARK_FILE).catch(() => null)]).then(go, go);
+    return () => {
+      live = false;
+      window.clearTimeout(cap);
+    };
+  }, []);
+
+  /* How far down the last page was when it was left. This runs as the new
+     page is put in, before the window has been told it moved. */
+  useLayoutEffect(() => {
+    leftAt.current = Math.max(window.scrollY, lastY.current);
   }, [pathname]);
+
+  /*
+   * A new page. If the pill was showing, it is at the top of the window and
+   * so, the page having been put at its top, is exactly where that page's
+   * bar is: it opens out into it. If nothing of the nav was showing -- the
+   * last page was left from part-way down -- the bar fades in with the page.
+   * And if the bar was there all along, it just stays. (A page restored
+   * part-way down, by Back, keeps to the ordinary rules instead.)
+   */
+  useEffect(() => {
+    if (landed.current === pathname) return;
+    landed.current = pathname;
+    settle();
+    /* What was known about the last page's hero and which way it was going
+       says nothing about this one. Left as it was, being put at the top of
+       a new page reads as scrolling up past a hero, and the pill drops in. */
+    setPast(false);
+    setUp(false);
+    if (window.scrollY >= 2) return;
+    const now = pillNow.current;
+    if (now === "in" || now === "stage") {
+      setPill("expand");
+      return;
+    }
+    if (now === "out") setPill("off");
+    if (leftAt.current > (root.current?.offsetHeight ?? 0)) setArriving(true);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!arriving) return;
+    const timer = setTimeout(() => setArriving(false), ARRIVE_FADE);
+    return () => clearTimeout(timer);
+  }, [arriving]);
 
   /*
    * Past is "the page's hero has gone off the top of the window". The hero
@@ -197,7 +271,9 @@ export default function Nav({ socials, projects }: NavProps) {
    */
   useEffect(() => {
     let from = window.scrollY;
+    lastY.current = from;
     const onScroll = () => {
+      lastY.current = window.scrollY;
       const moved = window.scrollY - from;
       if (Math.abs(moved) < TURN_AT) return;
       from = window.scrollY;
@@ -329,6 +405,7 @@ export default function Nav({ socials, projects }: NavProps) {
         className="navigation hero-casestudy--nav"
         data-scrolled={pill !== "off" && pill !== "expand" ? "" : undefined}
         data-expanding={pill === "expand" ? "" : undefined}
+        data-arriving={arriving ? "" : undefined}
         data-in={pill === "in" ? "" : undefined}
         data-leaving={pill === "out" ? "" : undefined}
         data-open={open ? "" : undefined}

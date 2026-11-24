@@ -67,13 +67,14 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
 
   return (
     <>
-      <PageTransition />
       {/* Everything above the footer is one opaque sheet, so it can scroll
           away over the footer and reveal it (see RevealFooter). */}
       <div className="site-body">
         <PromoBar settings={settings?.promoBar} />
         <Nav socials={settings?.socials} projects={menuProjects} />
         {children}
+        {/* Over the page and under the nav: see PageTransition. */}
+        <PageTransition />
       </div>
       <RevealFooter>
         <Footer socials={settings?.socials} />

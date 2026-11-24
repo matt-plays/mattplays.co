@@ -20,7 +20,9 @@ import type { CSSProperties } from "react";
  * asked for reduced motion gets the first print, still.
  */
 
-const FILE = "/images/mark-mattplays.svg";
+/** Where the outlines are. The nav waits for it on a first load. */
+export const MARK_FILE = "/images/mark-mattplays.svg";
+const FILE = MARK_FILE;
 
 /* The traced file's own box, and how many prints are in it. */
 const VIEW_BOX = "0 0 497 506";

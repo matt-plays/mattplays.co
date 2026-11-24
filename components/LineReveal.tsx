@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { whenArrived } from "@/components/arrival";
 import { ms } from "@/components/cssTime";
 import { fitLetters } from "@/components/fitLetters";
 
@@ -41,7 +42,8 @@ import { fitLetters } from "@/components/fitLetters";
  * (fitLetters), so nothing shifts when they give way to it at the end.
  *
  * A line marked `autoplay` is sent hidden and plays as soon as the page is
- * running (the hero). Any other is sent as plain text, is emptied once the
+ * running (the hero) -- on a first load, as soon as the nav has started to
+ * arrive (components/arrival.ts). Any other is sent as plain text, is emptied once the
  * page is running, and plays the first time it scrolls into view. A visitor
  * who has asked for less motion gets the type, still; and if the script never
  * runs, a hidden line shows itself after a few seconds.
@@ -149,6 +151,7 @@ export default function LineReveal({ text, autoplay = false, delay = 0, dots, cl
     resized.observe(el);
 
     let held = 0;
+    let unhook = () => {};
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) play();
@@ -161,16 +164,21 @@ export default function LineReveal({ text, autoplay = false, delay = 0, dots, cl
       document.fonts?.ready.then(() => live && fit());
     } else {
       go.current = false;
-      /* Its own font, if that is nearly here; otherwise the one there is. */
-      if (!document.fonts || document.fonts.status === "loaded") play();
-      else {
-        held = window.setTimeout(play, FONT_WAIT);
-        document.fonts.ready.then(play);
-      }
+      /* On a first load the nav comes first; after that there is no wait. */
+      unhook = whenArrived(() => {
+        if (!live) return;
+        /* Its own font, if that is nearly here; otherwise the one there is. */
+        if (!document.fonts || document.fonts.status === "loaded") play();
+        else {
+          held = window.setTimeout(play, FONT_WAIT);
+          document.fonts.ready.then(play);
+        }
+      });
     }
 
     return () => {
       live = false;
+      unhook();
       window.clearTimeout(held);
       resized.disconnect();
       seen.disconnect();
