@@ -485,20 +485,28 @@ section gives its label.
   margin-bottom: 0;
 }
 
+/*
+ * A link in running copy: the copy's own ink, over a hairline in the subtle
+ * border colour -- the rule the lists are drawn with, not a line of ink. The
+ * line takes the ink while the link is pointed at or has the focus. The
+ * blog's copy has the same (styles/editorial.css).
+ */
 .headline-row__body a,
 .about-bio__body a,
 .changelog-entry__body a {
   color: inherit;
   border-bottom: 0;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
   text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
 }
 
-.headline-row__body a:hover,
-.about-bio__body a:hover,
-.changelog-entry__body a:hover {
-  text-decoration-color: var(--foreground-muted);
+.headline-row__body a:is(:hover, :focus-visible),
+.about-bio__body a:is(:hover, :focus-visible),
+.changelog-entry__body a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 /*

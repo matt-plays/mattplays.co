@@ -196,12 +196,19 @@ straight after.
   color: var(--foreground-primary);
 }
 
+/* A link in running copy, as everywhere (styles/sections.css). */
 .post-hero__note a {
   color: inherit;
   border-bottom: 0;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
   text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.post-hero__note a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 /* The default section space under the row when there is an image to come;
@@ -391,16 +398,19 @@ one after another are a gutter apart, like images everywhere on the site.
   margin-top: 0.25em;
 }
 
+/* A link in running copy, as everywhere (styles/sections.css). */
 .post__body a {
   color: inherit;
   border-bottom: 0;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
   text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
 }
 
-.post__body a:hover {
-  text-decoration-color: var(--foreground-muted);
+.post__body a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 /* No room for columns: everything is the width of the page. */
