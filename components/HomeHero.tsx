@@ -2,6 +2,7 @@
 import type { CSSProperties } from "react";
 import AnchorLink from "@/components/AnchorLink";
 import HeroGrid from "@/components/home/HeroGrid";
+import HeroOvals from "@/components/home/HeroOvals";
 import HeroPiece from "@/components/home/HeroPiece";
 import HeroStack, { type StackImage } from "@/components/home/HeroStack";
 import PotterySpeckle from "@/components/home/PotterySpeckle";
@@ -102,7 +103,8 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             </HeroPiece>
 
             <HeroPiece className="home-hero__ovals" style={box(0, 54.481, 28.542, 11.288)}>
-              <img src="/images/hero-ovals.svg" loading="eager" draggable={false} alt="" />
+              {/* Drawn here rather than loaded: the run answers the pointer. */}
+              <HeroOvals />
             </HeroPiece>
 
             {/* Paints last, over everything, and is the one piece that stays put. */}

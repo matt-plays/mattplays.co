@@ -256,19 +256,22 @@ different crop of the same arrangement, further down.
   mask: url("/images/hero-palette.svg") center / 100% 100% no-repeat;
 }
 
-/* The ovals are outlines, so the wash is the ovals filled in. It is laid on
-   its side the same way the drawing is (.home-hero__ovals img, below). */
+/* The ovals are outlines, so the wash is the ovals filled in. They change
+   shape under the pointer, so the wash is drawn with them
+   (components/home/HeroOvals) rather than cut from a fixed mask. */
 .home-hero__ovals .home-hero__halo {
-  inset: auto;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--h) * var(--u));
-  height: calc(var(--w) * var(--u));
-  translate: -50% -50%;
-  rotate: 90deg;
-  scale: 1 -1;
-  -webkit-mask: url("/images/hero-ovals-fill.svg") center / 100% 100% no-repeat;
-  mask: url("/images/hero-ovals-fill.svg") center / 100% 100% no-repeat;
+  display: none;
+}
+
+.hero-ovals__wash {
+  fill: var(--halo-wash);
+  opacity: 0;
+  transition: opacity var(--halo-out) ease;
+}
+
+.home-hero__piece--drag[data-dragging] .hero-ovals__wash {
+  opacity: 1;
+  transition-duration: 160ms;
 }
 
 /*
@@ -338,17 +341,19 @@ different crop of the same arrangement, further down.
   height: 100%;
 }
 
-/* The file stores the ovals upright and lays them on their side. */
-.home-hero__ovals img {
+/* The run of ovals, drawn across the piece (components/home/HeroOvals). */
+.hero-ovals {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--h) * var(--u));
-  height: calc(var(--w) * var(--u));
-  translate: -50% -50%;
-  rotate: 90deg;
-  scale: 1 -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   opacity: var(--hero-art-opacity, 1);
+}
+
+.hero-ovals__line {
+  stroke: #dbd6d1;
 }
 
 /* The art is pale paper. On the dark page it is turned down rather than
