@@ -94,11 +94,14 @@ image is; a two-up centres the smaller piece against the larger.
   transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Under the pointer on any piece, link or not; and with the focus on one
-   that is a link. Only where there is a pointer that can hover: a tap would
-   leave the second picture showing. */
+/* Only while the pointer is over the picture itself: the whole piece is the
+   link, words included, but pointing at the words does not change the
+   picture. It is the same on a piece that is not a link. With the keyboard
+   there is no pointing at a part of it, so the focus on a link shows the
+   second picture. Only where there is a pointer that can hover: a tap would
+   leave it showing. */
 @media (hover: hover) {
-  .feature-item:hover .feature-item__more {
+  .feature-item__image:hover .feature-item__more {
     opacity: 1;
   }
 }
