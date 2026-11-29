@@ -48,7 +48,8 @@ const SETTLE = 60;
 
 export interface RingImage {
   id: string;
-  src: string;
+  /** Omitted, the place is drawn empty: the file's Image Placeholder. */
+  src?: string;
 }
 
 export interface RingCtaProps {
@@ -150,7 +151,9 @@ export default function RingCta({ images, contactHref = "/contact" }: RingCtaPro
                     } as CSSProperties
                   }
                 >
-                  <img src={image.src} loading="lazy" decoding="async" draggable={false} alt="" />
+                  {image.src ? (
+                    <img src={image.src} loading="lazy" decoding="async" draggable={false} alt="" />
+                  ) : null}
                 </div>
               );
             })}

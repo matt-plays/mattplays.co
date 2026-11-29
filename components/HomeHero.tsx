@@ -38,23 +38,9 @@ const box = (x: number, y: number, w: number, h: number) =>
   ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
 
 
-/*
- * The three the file draws, bottom to top, each with the nudge off centre the
- * file gives it. Whatever the page passes in is dealt in after these.
- */
-const local = (name: string) => ({
-  src: `/images/${name}.webp`,
-  srcSet: `/images/${name}-800.webp 800w, /images/${name}.webp 1200w`,
-});
-
-const RESTING: StackImage[] = [
-  { id: "notecard", ...local("hero-collage-notecard"), ratio: "3/2", oy: -2.7 },
-  { id: "photo", ...local("hero-collage-photo"), ratio: "16/9", ox: -8.5 },
-  { id: "rockdove", ...local("hero-collage-rockdove"), ratio: "4/5" },
-];
-
 export interface HomeHeroProps {
-  /** More images for the stack to turn over, after the three it rests on. */
+  /** The stack's images, bottom to top: the first three are what it rests
+      on, and the others are dealt on to it (lib/homeVisuals). */
   stack?: StackImage[];
 }
 
@@ -123,7 +109,7 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             <HeroStack
               className="home-hero__piece"
               style={box(33.688, 25, 32.625, 40.813)}
-              images={[...RESTING, ...stack]}
+              images={stack}
             />
           </div>
 
