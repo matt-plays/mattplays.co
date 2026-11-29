@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import AnchorLink from "@/components/AnchorLink";
 import HeroGrid from "@/components/home/HeroGrid";
 import HeroOvals from "@/components/home/HeroOvals";
+import HeroPalette from "@/components/home/HeroPalette";
 import HeroPiece from "@/components/home/HeroPiece";
 import HeroStack, { type StackImage } from "@/components/home/HeroStack";
 import PotterySpeckle from "@/components/home/PotterySpeckle";
@@ -97,9 +98,10 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             </HeroPiece>
 
             {/* pallette-graphic (3036:11567): six dabs of paint, drawn by hand,
-                so they are the file's own outlines and colours, not circles. */}
+                so they are the file's own outlines and colours, not circles.
+                Drawn here rather than loaded: they come up under the pointer. */}
             <HeroPiece className="home-hero__palette" style={box(75.75, 20.544, 20.063, 2.407)}>
-              <img src="/images/hero-palette.svg" width={321} height={39} loading="eager" draggable={false} alt="" />
+              <HeroPalette />
             </HeroPiece>
 
             <HeroPiece className="home-hero__ovals" style={box(0, 54.481, 28.542, 11.288)}>

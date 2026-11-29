@@ -251,24 +251,22 @@ different crop of the same arrangement, further down.
   mask: url("/images/hero-mountain-collage-1200.webp") center / 100% 100% no-repeat;
 }
 
-.home-hero__palette .home-hero__halo {
-  -webkit-mask: url("/images/hero-palette.svg") center / 100% 100% no-repeat;
-  mask: url("/images/hero-palette.svg") center / 100% 100% no-repeat;
-}
-
-/* The ovals are outlines, so the wash is the ovals filled in. They change
-   shape under the pointer, so the wash is drawn with them
-   (components/home/HeroOvals) rather than cut from a fixed mask. */
+/* The palette and the ovals change shape under the pointer, so their wash is
+   drawn with them (components/home/HeroPalette, HeroOvals) rather than cut
+   from a fixed mask: the dabs over again, and the ovals filled in. */
+.home-hero__palette .home-hero__halo,
 .home-hero__ovals .home-hero__halo {
   display: none;
 }
 
+.hero-palette__wash,
 .hero-ovals__wash {
   fill: var(--halo-wash);
   opacity: 0;
   transition: opacity var(--halo-out) ease;
 }
 
+.home-hero__piece--drag[data-dragging] .hero-palette__wash,
 .home-hero__piece--drag[data-dragging] .hero-ovals__wash {
   opacity: 1;
   transition-duration: 160ms;
@@ -335,10 +333,15 @@ different crop of the same arrangement, further down.
   opacity: var(--hero-art-opacity, 1);
 }
 
-.home-hero__palette img {
+/* The dabs, drawn across the piece (components/home/HeroPalette). A dab
+   that has come up is a little bigger than the box it was drawn in. */
+.hero-palette {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 /* The run of ovals, drawn across the piece (components/home/HeroOvals). */
