@@ -7,8 +7,9 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  * visuals in situ", 3238:6347).
  *
  * The file has a named slot for every picture on the page: Home--Hero-Stack-01
- * to 06, Home--Carousel-01 to 15, Home--Feature-01 to 05 and Home--CTA-01 to
- * 15. A slot that has been mocked up is exported from the file, under its own
+ * to 06, Home--Carousel-01 to 15, Home--Feature-01 to 05 (each with a second,
+ * -Hover, for what the picture changes to under the pointer) and Home--CTA-01
+ * to 15. A slot that has been mocked up is exported from the file, under its own
  * export settings, and kept as
  *
  *   public/images/home/personal--portfolio-home-<slot>.webp
@@ -30,6 +31,7 @@ const FILLED = {
   "hero-stack": [1, 2, 4, 5, 6],
   carousel: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   feature: [1, 2, 3, 4, 5],
+  "feature-hover": [1, 2, 3, 4, 5],
   cta: [4, 6, 10, 11],
 } as const;
 
@@ -37,11 +39,12 @@ type Group = keyof typeof FILLED;
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** The picture for a slot, or nothing if the slot is still empty. */
+/** The picture for a slot, or nothing if the slot is still empty. A hover
+    slot is named for the slot it belongs to: feature-01-hover. */
 function picture(group: Group, n: number) {
-  return (FILLED[group] as readonly number[]).includes(n)
-    ? `/images/home/personal--portfolio-home-${group}-${two(n)}.webp`
-    : undefined;
+  if (!(FILLED[group] as readonly number[]).includes(n)) return undefined;
+  const name = group === "feature-hover" ? `feature-${two(n)}-hover` : `${group}-${two(n)}`;
+  return `/images/home/personal--portfolio-home-${name}.webp`;
 }
 
 /*
@@ -99,8 +102,12 @@ export const HOME_CAROUSEL: CarouselImage[] = CAROUSEL.map(([slot, ratio], i) =>
 }));
 
 /* Feature rows, in the order they come down the page: the two of the first
-   row, the two of the second, and the one across. */
-export const HOME_FEATURES = [1, 2, 3, 4, 5].map((slot) => picture("feature", slot));
+   row, the two of the second, and the one across. `more` is the slot's
+   -Hover: the picture it changes to under the pointer. */
+export const HOME_FEATURES = [1, 2, 3, 4, 5].map((slot) => ({
+  src: picture("feature", slot),
+  more: picture("feature-hover", slot),
+}));
 
 /*
  * The ring. The file draws fifteen places round it; the ring on the site is

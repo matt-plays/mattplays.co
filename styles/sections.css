@@ -94,7 +94,15 @@ image is; a two-up centres the smaller piece against the larger.
   transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-a.feature-item:hover .feature-item__more,
+/* Under the pointer on any piece, link or not; and with the focus on one
+   that is a link. Only where there is a pointer that can hover: a tap would
+   leave the second picture showing. */
+@media (hover: hover) {
+  .feature-item:hover .feature-item__more {
+    opacity: 1;
+  }
+}
+
 a.feature-item:focus-visible .feature-item__more {
   opacity: 1;
 }
@@ -238,6 +246,15 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 
 .feature-row--full .feature-item__image {
   border-radius: 0;
+}
+
+/* The line over the one across is held to fourteen columns, so it is set on
+   two balanced lines as the file has it ("...and seasonal / identities for
+   the legendary Burton Snowboards") rather than running the picture's whole
+   width on one. Twelve is too few: the second line does not fit, and the
+   sentence goes to three. */
+.feature-row--full .feature-item__headline {
+  max-width: calc(14 * var(--col) - var(--gutter));
 }
 
 @media screen and (max-width: 767px) {
