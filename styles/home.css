@@ -334,8 +334,10 @@ different crop of the same arrangement, further down.
 }
 
 /* The dabs, drawn across the piece (components/home/HeroPalette). A dab
-   that has come up is a little bigger than the box it was drawn in. */
-.hero-palette {
+   that has come up is a little bigger than the box it was drawn in, so the
+   drawing must not be cut off at its edge -- which the reset does to every
+   svg (svg:not(:root)), and a class alone does not outrank. */
+svg.hero-palette {
   position: absolute;
   inset: 0;
   display: block;
@@ -344,8 +346,9 @@ different crop of the same arrangement, further down.
   overflow: visible;
 }
 
-/* The run of ovals, drawn across the piece (components/home/HeroOvals). */
-.hero-ovals {
+/* The run of ovals, drawn across the piece (components/home/HeroOvals). Not
+   cut off at its edge either, for the same reason. */
+svg.hero-ovals {
   position: absolute;
   inset: 0;
   display: block;

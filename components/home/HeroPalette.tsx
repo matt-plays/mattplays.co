@@ -68,7 +68,7 @@ const DABS = [
 
 /* What a dab that is all the way up does, as shares of its own size. */
 const SHAPE = {
-  swell: 0.17, //  how much bigger it is
+  swell: 0.085, // how much bigger it is
   lean: 0.09, //   how far the side nearest the pointer comes out
   drift: 0.085, // how far the slow bulges move the outline
   turn: 1.5, //    how fast the bulges go round, in radians a second
