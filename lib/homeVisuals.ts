@@ -28,11 +28,11 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  */
 
 const FILLED = {
-  "hero-stack": [1, 2, 4, 5, 6],
-  carousel: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "hero-stack": [1, 2, 3, 4, 5, 6],
+  carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   feature: [1, 2, 3, 4, 5],
   "feature-hover": [1, 2, 3, 4, 5],
-  cta: [4, 6, 10, 11],
+  cta: [3, 4, 6, 7, 10, 11, 14, 15],
 } as const;
 
 type Group = keyof typeof FILLED;
@@ -49,15 +49,20 @@ function picture(group: Group, n: number) {
 
 /*
  * Hero stack. Bottom to top; the first three are what the stack rests on and
- * the others are dealt on to it. Slot 01 is the top card in the file, 04 the
- * wide one under it, and 02 the same shape as 01, set a little to one side
- * so it is seen. Slot 03 is empty, and in the file an empty card in the
- * stack is not drawn at all, so it is left out.
+ * the others are dealt on to it. The three are the top three of the file's
+ * pile: slot 01 the top card, 02 the same shape, set a little to one side so
+ * it is seen, and 03 the wide one under them, which the file sets well to
+ * the left. Under those the file has 04, 05 and 06, and they are what is
+ * dealt.
+ *
+ * Slots 03 and Carousel-04 are films in the file. What is here is the still
+ * each exports as; nothing on the page plays yet.
  */
 const STACK: { slot: number; ratio: StackImage["ratio"]; ox?: number; oy?: number }[] = [
-  { slot: 4, ratio: "3/2", oy: -2.7 },
+  { slot: 3, ratio: "16/9", ox: -8.6 },
   { slot: 2, ratio: "4/5", ox: 2.5, oy: 0.5 },
   { slot: 1, ratio: "4/5" },
+  { slot: 4, ratio: "3/2", oy: -2.7 },
   { slot: 5, ratio: "4/5" },
   { slot: 6, ratio: "4/5" },
 ];
