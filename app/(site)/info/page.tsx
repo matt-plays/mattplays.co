@@ -95,7 +95,7 @@ const values = [
 /*
  * In the file's order, tagged as the file tags them. `note` is the few words
  * the file sets after each name: what was featured, or what kind of piece it
- * was. The first eight are the file's own; the rest are from the press list
+ * was. The first nine are the file's own; the rest are from the press list
  * in the stats inventory, where the file still has a placeholder.
  *
  * A piece marked `gone` had a page that no longer exists, and is drawn with
@@ -106,6 +106,7 @@ const press: { label: string; note?: string; source?: string; href?: string; gon
   { source: "Personal", href: "https://workspaces.xyz/p/503-matt-plays", label: "Workspaces Desk Setup", note: "Hopkinton, MA office" },
   { source: "Personal", href: "https://thelist.thenounproject.com/thelist/matt-plays", label: "Noun Project’s The List", note: "Best Designers of 2024" },
   { source: "Help Scout", href: "https://www.typewolf.com/site-of-the-day/help-scout-2023", label: "Typewolf Site of the Day", note: "helpscout.com" },
+  { source: "Help Scout", href: "https://www.navbar.gallery/navbar/help-scout", label: "Navbar Gallery", note: "helpscout.com navigation" },
   { source: "Personal", href: "https://www.killerportfolio.com/by/matt-plays", label: "Killer Portfolio", note: "mattplays.co" },
   { source: "Help Scout", href: "https://insidemarketingdesign.co/at/help-scout", label: "Inside Marketing Design at Help Scout", note: "Podcast" },
   { source: "Help Scout", href: "https://www.typewolf.com/site-of-the-day/in-the-works", label: "Typewolf Site of the Day", note: "In the Works blog" },
