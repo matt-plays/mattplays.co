@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import SlotFilm from "@/components/home/SlotFilm";
 
 /**
  * The stack of images at the centre of the home hero (2685:2484).
@@ -93,6 +94,8 @@ export interface StackImage {
   id: string;
   src: string;
   srcSet?: string;
+  /** The slot is a video in the file: this plays, and `src` is its poster. */
+  video?: string;
   ratio: StackRatio;
   /** Nudge off centre, as a percentage of the stack's width / height. */
   ox?: number;
@@ -315,15 +318,19 @@ export default function HeroStack({ images, className, style }: HeroStackProps) 
               } as CSSProperties
             }
           >
-            <img
-              src={image.src}
-              srcSet={image.srcSet}
-              sizes="(max-width: 767px) 120vw, 52vw"
-              loading={card.index < 3 ? "eager" : "lazy"}
-              decoding="async"
-              draggable={false}
-              alt=""
-            />
+            {image.video ? (
+              <SlotFilm src={image.video} poster={image.src} />
+            ) : (
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes="(max-width: 767px) 120vw, 52vw"
+                loading={card.index < 3 ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                alt=""
+              />
+            )}
           </div>
         );
       })}

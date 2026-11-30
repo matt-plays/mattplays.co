@@ -5,6 +5,7 @@ import { BlossomCarousel, type BlossomCarouselHandle } from "@blossom-carousel/r
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import CarouselHeader from "@/components/home/CarouselHeader";
+import SlotFilm from "@/components/home/SlotFilm";
 import type { CarouselImage } from "@/components/home/WorkCarousel";
 
 /**
@@ -549,9 +550,11 @@ export default function WorkZigzag({
                 const onPath = place < SLOTS.length;
                 /* Coming on to the path or going off it, it fades as it goes. */
                 const shown = mix(before < SLOTS.length ? 1 : 0, after < SLOTS.length ? 1 : 0, t);
-                const media = image.src ? (
+                const media = !image.src ? null : image.video ? (
+                  <SlotFilm src={image.video} poster={image.src} label={image.title} />
+                ) : (
                   <img src={image.src} loading="lazy" decoding="async" draggable={false} alt={image.title ?? ""} />
-                ) : null;
+                );
                 return (
                   <li
                     key={image.id}

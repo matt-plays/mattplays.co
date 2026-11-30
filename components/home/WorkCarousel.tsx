@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import CarouselHeader from "@/components/home/CarouselHeader";
+import SlotFilm from "@/components/home/SlotFilm";
 
 /**
  * Carousel (2820:6264), the Default layout -- one body of work: a title,
@@ -19,6 +20,8 @@ export interface CarouselImage {
   id: string;
   /** Omitted, the slot is drawn empty -- the file's Image Placeholder. */
   src?: string;
+  /** The slot is a video in the file: this plays, and `src` is its poster. */
+  video?: string;
   /** CSS aspect-ratio, e.g. "3 / 2". */
   ratio: string;
   href?: string;
@@ -92,9 +95,11 @@ export default function WorkCarousel({
 
         <ul ref={track} className="work-carousel__track">
           {images.map((image) => {
-            const media = image.src ? (
+            const media = !image.src ? null : image.video ? (
+              <SlotFilm src={image.video} poster={image.src} label={image.title} />
+            ) : (
               <img src={image.src} loading="lazy" decoding="async" draggable={false} alt={image.title ?? ""} />
-            ) : null;
+            );
             return (
               <li
                 key={image.id}

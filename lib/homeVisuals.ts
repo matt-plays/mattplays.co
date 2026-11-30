@@ -19,6 +19,11 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  * here either, and the page draws it as the file does: an empty box on the
  * subtle surface.
  *
+ * A slot can also be a video in the file. It is exported twice: the still,
+ * like any other slot, and one turn of the video as an .mp4 of the same name
+ * beside it. The page plays the video and uses the still as its poster
+ * (components/home/SlotFilm).
+ *
  * So this file is the record of how far the mock-ups have got. To fill a
  * slot: export it, put the .webp beside the others, and add its number to
  * the list below.
@@ -35,6 +40,13 @@ const FILLED = {
   cta: [3, 4, 6, 7, 10, 11, 14, 15],
 } as const;
 
+/* The slots that are videos in the file. Each is also in FILLED: its still
+   is its poster. */
+const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {
+  "hero-stack": [3],
+  carousel: [4],
+};
+
 type Group = keyof typeof FILLED;
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -47,6 +59,13 @@ function picture(group: Group, n: number) {
   return `/images/home/personal--portfolio-home-${name}.webp`;
 }
 
+/** The video for a slot, if the slot is one. */
+function video(group: Group, n: number) {
+  return VIDEOS[group]?.includes(n)
+    ? `/images/home/personal--portfolio-home-${group}-${two(n)}.mp4`
+    : undefined;
+}
+
 /*
  * Hero stack. Bottom to top; the first three are what the stack rests on and
  * the others are dealt on to it. The three are the top three of the file's
@@ -54,9 +73,6 @@ function picture(group: Group, n: number) {
  * it is seen, and 03 the wide one under them, which the file sets well to
  * the left. Under those the file has 04, 05 and 06, and they are what is
  * dealt.
- *
- * Slots 03 and Carousel-04 are films in the file. What is here is the still
- * each exports as; nothing on the page plays yet.
  */
 const STACK: { slot: number; ratio: StackImage["ratio"]; ox?: number; oy?: number }[] = [
   { slot: 3, ratio: "16/9", ox: -8.6 },
@@ -69,7 +85,7 @@ const STACK: { slot: number; ratio: StackImage["ratio"]; ox?: number; oy?: numbe
 
 export const HOME_STACK: StackImage[] = STACK.flatMap(({ slot, ...shape }) => {
   const src = picture("hero-stack", slot);
-  return src ? [{ id: `hero-stack-${two(slot)}`, src, ...shape }] : [];
+  return src ? [{ id: `hero-stack-${two(slot)}`, src, video: video("hero-stack", slot), ...shape }] : [];
 });
 
 /*
@@ -103,6 +119,7 @@ const CAROUSEL: [slot: number | null, ratio: string][] = [
 export const HOME_CAROUSEL: CarouselImage[] = CAROUSEL.map(([slot, ratio], i) => ({
   id: slot ? `carousel-${two(slot)}` : `carousel-waiting-${i}`,
   src: slot ? picture("carousel", slot) : undefined,
+  video: slot ? video("carousel", slot) : undefined,
   ratio,
 }));
 

@@ -450,7 +450,8 @@ pile its silhouette. See components/home/HeroStack.tsx for how it turns over.
 .hero-stack__card[data-ratio="16/9"] {--card-w: 142.5%; aspect-ratio: 16 / 9;}
 .hero-stack__card[data-ratio="1/1"]  {--card-w: 112%;   aspect-ratio: 1;}
 
-.hero-stack__card img {
+.hero-stack__card img,
+.hero-stack__card video {
   display: block;
   width: 100%;
   height: 100%;
@@ -996,7 +997,8 @@ The file draws four across. This is three, as a trial -- set --across back to
 }
 
 .work-carousel__item a,
-.work-carousel__item img {
+.work-carousel__item img,
+.work-carousel__item video {
   display: block;
   width: 100%;
   height: 100%;
@@ -1006,7 +1008,8 @@ The file draws four across. This is three, as a trial -- set --across back to
   border: 0;
 }
 
-.work-carousel__item img {
+.work-carousel__item img,
+.work-carousel__item video {
   max-width: none;
   object-fit: cover;
 }
@@ -1194,7 +1197,8 @@ size: the scroll is the motion.
 }
 
 .work-zigzag__item a,
-.work-zigzag__item img {
+.work-zigzag__item img,
+.work-zigzag__item video {
   display: block;
   width: 100%;
   height: 100%;
@@ -1205,7 +1209,8 @@ size: the scroll is the motion.
   border: 0;
 }
 
-.work-zigzag__item img {
+.work-zigzag__item img,
+.work-zigzag__item video {
   max-width: none;
   object-fit: cover;
 }
