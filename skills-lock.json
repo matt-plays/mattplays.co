@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "blossom-carousel-core": {
+      "source": "blossom-carousel.com",
+      "sourceType": "well-known",
+      "computedHash": "b8dae96af84969ca600dae076b3d587364ec3a6cdcd84e1a5ca89f2aae60febe"
+    },
+    "blossom-carousel-react": {
+      "source": "blossom-carousel.com",
+      "sourceType": "well-known",
+      "computedHash": "419a72d63fb545434638e5365a74aeb247ef6df9047585577bf47c413000921c"
+    }
+  }
+}

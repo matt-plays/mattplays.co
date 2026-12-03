@@ -1,0 +1,564 @@
+/*
+================================================================================
+Theme — semantic colour, light and dark
+================================================================================
+Three layers, in order:
+
+  1. Palette      the neutral ramps, in tokens.css. Mode-independent; never
+                  reference these directly from a component.
+  2. Semantic     this file, and it is the 2026 file's own "Website /
+                  Semantic" collection. What a colour is FOR (surface,
+                  foreground, border, action), not what it looks like. These
+                  flip per mode.
+  3. Bridge       the Webflow export has its own --clay--* / --slate--*
+                  variables driving the existing site. Remapping those onto
+                  the semantic layer carries the whole legacy stylesheet into
+                  dark mode without touching its rules.
+
+Mode resolution:
+  - `:root` holds the light values, so light is the default everywhere.
+  - the system preference applies only when the user has not chosen, hence
+    `:root:not([data-theme="light"])` inside the media query.
+  - `[data-theme]` on <html> wins over the system preference either way.
+================================================================================
+*/
+
+:root {
+/*
+================
+The 2026 file's semantic variables
+================
+"Website / Semantic" in Portfolio Core 2026, name for name and value for
+value: Light here, Dark below it, and Clay (a mode for a surface rather than
+for the page) below that. A slash in Figma is a hyphen here and nothing
+else changes, so surface/page is --surface-page and action/primary/hovered is
+--action-primary-hovered. When a variable moves in the file, it moves here.
+
+The page is white. It was clay until this pass, which is the difference a
+visitor sees first; the rest of the neutrals moved from the warm clay ramp to
+the cool slate one at the same time.
+
+--foreground-secondary is the one name the file does not have. The site uses
+a step between primary and muted for running metadata, and the file has no
+variable for it, so it is declared here from the same slate ramp and marked
+as this codebase's own.
+*/
+  --surface-page: var(--neutral-white);
+  --surface-default: var(--neutral-white);
+  --surface-subtle: var(--neutral-slate-100);
+  --surface-recessed: var(--neutral-slate-200);
+  --surface-inverse: var(--neutral-slate-1200);
+  --surface-control: var(--surface-default);
+  --surface-track: var(--neutral-slate-400);
+  /* A see-through resting fill for small UI (subtle tags, message wells). */
+  --surface-tint: var(--alpha-slate-200);
+
+  --foreground-primary: var(--neutral-slate-1200);
+  --foreground-secondary: var(--neutral-slate-1000);
+  --foreground-muted: #70777B;
+  --foreground-muted-large: #8E959A;
+  --foreground-on-inverse: var(--neutral-white);
+  --foreground-on-inverse-secondary: var(--neutral-slate-300);
+  --foreground-on-primary: var(--foreground-on-inverse);
+  --foreground-disabled: var(--neutral-slate-400);
+  /* foreground/error and border/error: Muted/Red/700 and /600 in the file. */
+  --foreground-error: #B26A59;
+  --border-error: #C98473;
+  --foreground-placeholder: var(--neutral-slate-600);
+  /* The one foreground that does not flip: Clay/600 in both modes. */
+  --foreground-blockquote: var(--neutral-clay-600);
+
+  /* The light strokes and quiet fills of the UI are see-through (the Alpha
+     ramps in tokens.css), not opaque greys, so a control sits on any page
+     colour and not only on white. 400 is the resting strength; the steps
+     either side of it are the states. The solid Primary fills stay opaque. */
+  --border-default: var(--alpha-slate-400);
+  /* A step stronger, for a ring drawn on top of a fill: it darkens whatever
+     colour is under it rather than bringing a colour of its own. */
+  --border-tonal: var(--alpha-slate-500);
+  --border-subtle: var(--neutral-clay-200);
+  --border-strong: var(--foreground-primary);
+  --border-disabled: var(--alpha-slate-200);
+
+  --action-primary-default: var(--surface-inverse);
+  --action-primary-hovered: var(--neutral-slate-1000);
+  --action-primary-pressed: var(--neutral-slate-900);
+  --action-secondary-default: var(--alpha-slate-400);
+  --action-secondary-hovered: var(--alpha-slate-500);
+  --action-secondary-pressed: var(--alpha-slate-600);
+  --action-outlined-hovered: var(--alpha-slate-200);
+  --action-outlined-pressed: var(--alpha-slate-400);
+  --action-disabled: var(--alpha-slate-200);
+
+/*
+================
+The names the site was built on
+================
+Everything written before this pass asks for --content-* and four surface
+steps. They stay, as aliases onto the variables above, so no rule has to
+change to follow the file. New work should use the file's names directly.
+*/
+  --surface-raised: var(--surface-subtle);
+  --surface-sunken: var(--surface-subtle);
+  --surface-inset: var(--surface-recessed);
+
+  --content-primary: var(--foreground-primary);
+  --content-secondary: var(--foreground-secondary);
+  --content-muted: var(--foreground-muted);
+  --content-inverse: var(--foreground-on-inverse);
+
+/*
+================
+Accent
+================
+Not from the file. Its action/* yellows are not wired up anywhere yet, and
+these are used as text, where the file's yellow would not hold contrast on a
+white page. Left as they were until that is decided.
+*/
+  --accent: #9C5D2F;
+  --accent-hover: #7D4A25;
+  --accent-content: var(--neutral-white);
+  --surface-accent: #B8D1D9;
+  --highlight: #FFDDCF;
+
+/*
+================
+Focus
+================
+*/
+  --focus-ring: var(--foreground-primary);
+  --focus-ring-offset: var(--surface-page);
+
+/*
+================
+Buttons
+================
+The file's Button reads action/*: Primary is the inverse surface, Outlined is
+transparent with border/default that strengthens to border/strong on hover.
+The button rules keep their own variable names and are pointed at those here.
+*/
+  --button-solid-bg: var(--action-primary-default);
+  --button-solid-bg-hover: var(--action-primary-hovered);
+  --button-solid-bg-active: var(--action-primary-pressed);
+  --button-solid-fg: var(--foreground-on-primary);
+
+  --button-outline-fg: var(--foreground-primary);
+  --button-outline-border: var(--border-default);
+  --button-outline-border-hover: var(--border-strong);
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
+
+  --button-disabled-bg: var(--action-disabled);
+  --button-disabled-fg: var(--foreground-disabled);
+
+  color-scheme: light;
+}
+
+/*
+================================================================================
+Dark mode
+================================================================================
+The file's Dark mode column. Only the variables whose value differs are
+restated; the rest are aliases and follow on their own.
+
+The two selectors below carry the same declarations: one for "system says dark
+and the user hasn't overridden", one for an explicit choice. Keep them in sync.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-page: var(--neutral-slate-1200);
+    --surface-default: var(--neutral-slate-1200);
+    --surface-subtle: var(--neutral-slate-1100);
+    --surface-recessed: var(--neutral-slate-1000);
+    --surface-inverse: var(--neutral-white);
+    --surface-track: var(--neutral-slate-700);
+    --surface-tint: var(--alpha-clay-200);
+
+    --foreground-primary: var(--neutral-white);
+    --foreground-secondary: var(--neutral-slate-300);
+    --foreground-muted: #747B7F;
+    --foreground-muted-large: #595F63;
+    --foreground-on-inverse: var(--neutral-slate-1200);
+    --foreground-on-inverse-secondary: var(--neutral-slate-900);
+    --foreground-disabled: var(--neutral-slate-700);
+    --foreground-error: #F1CEC5;
+    --border-error: #EAB6A9;
+    --foreground-placeholder: var(--neutral-slate-400);
+
+    --border-default: var(--alpha-clay-400);
+    --border-tonal: var(--alpha-clay-500);
+    --border-subtle: var(--neutral-clay-1100);
+    --border-disabled: var(--alpha-clay-200);
+
+    --action-primary-hovered: var(--neutral-slate-200);
+    --action-primary-pressed: var(--neutral-slate-300);
+    --action-secondary-default: var(--alpha-clay-400);
+    --action-secondary-hovered: var(--alpha-clay-500);
+    --action-secondary-pressed: var(--alpha-clay-600);
+    --action-outlined-hovered: var(--alpha-clay-200);
+    --action-outlined-pressed: var(--alpha-clay-400);
+    --action-disabled: var(--alpha-clay-200);
+
+    --accent: #D89B63;
+    --accent-hover: #E8B183;
+    --accent-content: var(--neutral-slate-1200);
+    --surface-accent: var(--neutral-slate-1000);
+    --highlight: #7A3F28;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-page: var(--neutral-slate-1200);
+  --surface-default: var(--neutral-slate-1200);
+  --surface-subtle: var(--neutral-slate-1100);
+  --surface-recessed: var(--neutral-slate-1000);
+  --surface-inverse: var(--neutral-white);
+  --surface-track: var(--neutral-slate-700);
+  --surface-tint: var(--alpha-clay-200);
+
+  --foreground-primary: var(--neutral-white);
+  --foreground-secondary: var(--neutral-slate-300);
+  --foreground-muted: #747B7F;
+  --foreground-muted-large: #595F63;
+  --foreground-on-inverse: var(--neutral-slate-1200);
+  --foreground-on-inverse-secondary: var(--neutral-slate-900);
+  --foreground-disabled: var(--neutral-slate-700);
+  --foreground-error: #F1CEC5;
+  --border-error: #EAB6A9;
+  --foreground-placeholder: var(--neutral-slate-400);
+
+  --border-default: var(--alpha-clay-400);
+  --border-tonal: var(--alpha-clay-500);
+  --border-subtle: var(--neutral-clay-1100);
+  --border-disabled: var(--alpha-clay-200);
+
+  --action-primary-hovered: var(--neutral-slate-200);
+  --action-primary-pressed: var(--neutral-slate-300);
+  --action-secondary-default: var(--alpha-clay-400);
+  --action-secondary-hovered: var(--alpha-clay-500);
+  --action-secondary-pressed: var(--alpha-clay-600);
+  --action-outlined-hovered: var(--alpha-clay-200);
+  --action-outlined-pressed: var(--alpha-clay-400);
+  --action-disabled: var(--alpha-clay-200);
+
+  --accent: #D89B63;
+  --accent-hover: #E8B183;
+  --accent-content: var(--neutral-slate-1200);
+  --surface-accent: var(--neutral-slate-1000);
+  --highlight: #7A3F28;
+
+  color-scheme: dark;
+}
+
+/*
+================================================================================
+Clay mode
+================================================================================
+The file's third column: "Clay" in Website / Semantic, taken from the footer
+(Footer/Default, 2509:9493). The warm surface, Neutral/Clay/300, with the
+controls on it still white and the greys re-cut to hold on clay what they hold
+on white.
+
+Unlike Light and Dark this is a mode on a subtree, not on the page. Put
+data-mode="clay" on an element and everything inside reads the semantic
+variables as usual and gets the clay values; nothing inside needs to know.
+The footer wears it, and any other surface that wants the same look (the menu
+overlay, say) takes the attribute and paints itself with --surface-page.
+
+Only the variables whose Clay value differs from Light are restated. The
+second group is the catch with scoping a mode: an alias declared on :root was
+resolved there, against the page's values, and is inherited already resolved.
+So every alias that reads one of the variables above is declared again here,
+to resolve against this element's values.
+
+The file's Clay mode is one fixed look. The dark half below is this
+codebase's own, as the dark footer always was: the deep end of the clay ramp
+for the surface, and Dark's own values for everything else.
+*/
+[data-mode="clay"] {
+  --surface-page: var(--neutral-clay-300);
+  --surface-default: var(--neutral-clay-300);
+  --surface-subtle: var(--neutral-clay-400);
+  --surface-recessed: var(--neutral-clay-500);
+  /* Not an alias of surface/default here: a field stays white on clay. */
+  --surface-control: var(--neutral-white);
+  --surface-track: var(--neutral-clay-600);
+
+  --foreground-muted: #585E61;
+  --foreground-muted-large: #74797D;
+  --foreground-disabled: var(--neutral-slate-600);
+  --foreground-error: #B26A59;
+  --border-error: #C98473;
+  --foreground-blockquote: var(--neutral-clay-700);
+
+  --border-subtle: var(--neutral-clay-400);
+
+  /* The aliases of the above, resolved again in this scope. */
+  --surface-raised: var(--surface-subtle);
+  --surface-sunken: var(--surface-subtle);
+  --surface-inset: var(--surface-recessed);
+  --content-muted: var(--foreground-muted);
+  --focus-ring-offset: var(--surface-page);
+  --button-disabled-fg: var(--foreground-disabled);
+  --clay--200-body: var(--surface-page);
+  --clay--50: var(--surface-raised);
+  --clay--100: var(--surface-raised);
+  --clay--300: var(--surface-sunken);
+  --clay--400: var(--border-subtle);
+  --clay--700: var(--content-muted);
+  --clay--800: var(--content-muted);
+  --slate--200: var(--content-muted);
+  --slate--50: var(--content-muted);
+}
+
+/* The same two selectors as Dark mode, carrying the same declarations. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-mode="clay"] {
+    --surface-page: var(--neutral-clay-1100);
+    --surface-default: var(--neutral-clay-1100);
+    --surface-subtle: var(--neutral-slate-1100);
+    --surface-recessed: var(--neutral-slate-1000);
+    --surface-control: var(--neutral-slate-1200);
+    --surface-track: var(--neutral-slate-700);
+
+    --foreground-muted: #747B7F;
+    --foreground-muted-large: #595F63;
+    --foreground-disabled: var(--neutral-slate-700);
+    --foreground-error: #F1CEC5;
+    --border-error: #EAB6A9;
+    --foreground-blockquote: var(--neutral-clay-600);
+
+    --border-subtle: var(--neutral-clay-1100);
+  }
+}
+
+:root[data-theme="dark"] [data-mode="clay"] {
+  --surface-page: var(--neutral-clay-1100);
+  --surface-default: var(--neutral-clay-1100);
+  --surface-subtle: var(--neutral-slate-1100);
+  --surface-recessed: var(--neutral-slate-1000);
+  --surface-control: var(--neutral-slate-1200);
+  --surface-track: var(--neutral-slate-700);
+
+  --foreground-muted: #747B7F;
+  --foreground-muted-large: #595F63;
+  --foreground-disabled: var(--neutral-slate-700);
+  --foreground-error: #F1CEC5;
+  --border-error: #EAB6A9;
+  --foreground-blockquote: var(--neutral-clay-600);
+
+  --border-subtle: var(--neutral-clay-1100);
+}
+
+/*
+================================================================================
+Webflow bridge
+================================================================================
+The ported Webflow stylesheet addresses colour through its own variables. They
+are redefined here in terms of the semantic layer — mapped by the ROLE each one
+plays in that stylesheet, not by the colour it used to be — so every legacy rule
+follows the active mode. Per-project brand colours are deliberately left alone;
+they are brand constants, not theme colours.
+*/
+:root {
+  --clay--200-body: var(--surface-page);
+  --clay--50: var(--surface-raised);
+  --clay--100: var(--surface-raised);
+  --clay--300: var(--surface-sunken);
+  --clay--400: var(--border-subtle);
+  --clay--500: var(--border-default);
+  --clay--600: var(--border-default);
+  --clay--700: var(--content-muted);
+  --clay--800: var(--content-muted);
+  --clay--900: var(--content-secondary);
+
+  --slate--900: var(--content-primary);
+  --slate--800: var(--content-primary);
+  --slate: var(--content-secondary);
+  --slate-2: var(--content-secondary);
+  --slate--200: var(--content-muted);
+  --slate--50: var(--content-muted);
+
+  --actionable--onlight: var(--accent);
+  --actionable: var(--surface-accent);
+}
+
+/*
+================================================================================
+Page
+================================================================================
+*/
+body {
+  background-color: var(--surface-page);
+  color: var(--content-primary);
+}
+
+/*
+Only animate the theme flip, and only for users who want motion. Without the
+`[data-theme-ready]` gate this transition also runs on first paint.
+
+Inside :where() so it weighs nothing. `transition` is a shorthand: a rule that
+wins does not add to a component's own transition, it replaces it. Written as
+a plain selector this one outranked every single class on the site, and so
+switched off each component's motion -- the button's icon, the postcard's
+image, the list row's arrow. As a default it now applies only where nothing
+else has asked for a transition. A component that does ask, and still wants to
+fade with the theme, lists the three colour properties in its own.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  :where(html[data-theme-ready] body, html[data-theme-ready] body *) {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Fixed surfaces
+ * ---------------------------------------------------------------------------
+ * Two kinds of surface in this site do NOT flip with the mode:
+ *
+ *   1. Case study heroes, painted with the project's brand colour from Sanity
+ *      and marked [data-brand-surface].
+ *   2. Sections in the Webflow layer that hardcode a light background — the
+ *      Icon Snowskates landing page, the site-comparison panels, the
+ *      testimonial section and friends.
+ *
+ * Text on a fixed surface cannot use the semantic content tokens, because
+ * those flip while the surface underneath stays put. That mismatch is what
+ * put near-white type on a pale lavender hero (1.16:1) and on the cream
+ * Icon page (1.06:1).
+ *
+ * So each fixed surface declares its own ink and everything inside inherits
+ * it. For the brand heroes the ink is computed from the colour's luminance
+ * (lib/brandSurface.ts); for the hardcoded light sections it is simply the
+ * dark ink. The descendant selectors are needed because the role classes set
+ * their own colour: :is() here resolves to two class levels, which beats the
+ * single level in typography.css, while still losing to the three-level
+ * .headline.size-6xl.textcolor-* brand rules that are meant to win.
+ */
+:root {
+  /* A mode-independent accent, for links sitting on a fixed surface. */
+  --accent-fixed: #9c5d2f;
+}
+
+:is(
+  [data-brand-surface],
+  .icon-lp-body,
+  .casestudy-hero-textsection,
+  .case-study__hero-image,
+  .body-8,
+  .section-testimonial,
+  .avatar-large,
+  .sitecompsection-itw,
+  .sitecompsection-hswd,
+  .sitecompsection-bwd,
+  .sitecompsection-csa,
+  .sitecompsection-icon,
+  .sitecompsection-hsbe,
+  .style-guide
+) {
+  --ink-on-brand: var(--color-slate-900);
+  color: var(--ink-on-brand);
+
+  /*
+   * An outline button's fill on hover and press has to come from this
+   * surface's own ink: --surface-sunken / --surface-inset flip with the mode,
+   * so in dark mode they would paint a dark tint onto a light fixed surface.
+   * The ink and border are handled by the fallback conditional in
+   * components.css; a tint cannot be expressed that way, so it is re-pointed
+   * here instead.
+   */
+  --button-outline-bg-hover: color-mix(in srgb, var(--ink-on-brand) 10%, transparent);
+  --button-outline-bg-active: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
+  /* The resting border, likewise: border/default is 16% of the mode's ink,
+     so here it is 16% of this surface's. */
+  --button-outline-border: color-mix(in srgb, var(--ink-on-brand) 16%, transparent);
+}
+
+/* The brand heroes override --ink-on-brand inline with their computed value. */
+:is(
+  [data-brand-surface],
+  .icon-lp-body,
+  .casestudy-hero-textsection,
+  .case-study__hero-image,
+  .body-8,
+  .section-testimonial,
+  .avatar-large,
+  .sitecompsection-itw,
+  .sitecompsection-hswd,
+  .sitecompsection-bwd,
+  .sitecompsection-csa,
+  .sitecompsection-icon,
+  .sitecompsection-hsbe,
+  .style-guide
+)
+  :is(.headline, .text, .mono, .overline, .nav-link, p, h1, h2, h3, h4, li) {
+  color: var(--ink-on-brand, var(--content-primary));
+}
+
+/*
+ * Links keep an accent, but one that does not lighten in dark mode.
+ *
+ * Scoped to .icon-lp, the Icon page's content wrapper, NOT the .icon-lp-body
+ * class it puts on <body>: a body-level scope would also recolour the global
+ * footer's links, which flip correctly on their own.
+ */
+:is(
+  [data-brand-surface],
+  .icon-lp,
+  .casestudy-hero-textsection,
+  .section-testimonial,
+  .sitecompsection-itw,
+  .sitecompsection-hswd,
+  .sitecompsection-bwd,
+  .sitecompsection-csa,
+  .sitecompsection-icon,
+  .sitecompsection-hsbe
+)
+  a {
+  color: var(--accent-fixed);
+}
+
+/* The hero's rule sits on the same fixed surface, so it takes the ink too. */
+[data-brand-surface] .hr {
+  background-color: var(--ink-on-brand, var(--border-strong));
+  opacity: 0.25;
+}
+
+/*
+ * Global chrome owns a mode-flipping surface of its own, and the Icon
+ * landing page sets its fixed class on <body> — so the footer and promo bar
+ * end up inside a fixed surface while still flipping themselves. Re-point
+ * the ink variable at the semantic colour there; because it inherits, every
+ * descendant follows without needing its own rule.
+ */
+.footer,
+.promo-bar {
+  /*
+   * `initial` on a custom property is the guaranteed-invalid value, which
+   * makes every var(--ink-on-brand, <semantic token>) reader fall back — the
+   * text rules below and the button conditional in components.css alike. That
+   * is what "not on a fixed surface" means, so say it once here rather than
+   * naming a replacement colour the readers would have to agree on.
+   */
+  --ink-on-brand: initial;
+  /* The two tints and the resting border are plain re-points, not fallback
+     readers, so they need putting back by hand. */
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
+  --button-outline-border: var(--border-default);
+  /* color inherits as a computed value, so re-pointing the variable alone
+     would leave unclassed descendants holding the fixed ink they inherited
+     from the surface above. */
+  color: var(--content-primary);
+}
+
+/*
+ * The nav has two surfaces of its own that make the same escape: the pill it
+ * becomes once the page has scrolled, and its menu. Both are painted in the
+ * page's surface whatever is behind them, so both take the page's ink back.
+ * They are with the rest of the nav, in styles/components.css (Site nav).
+ */

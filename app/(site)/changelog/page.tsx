@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import PreFooter from "@/components/PreFooter";
 import RichText from "@/components/RichText";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
@@ -22,6 +24,11 @@ function formatDate(date: string) {
   });
 }
 
+/**
+ * The changelog, from the 2026 design (3082:7226): the page header, then one
+ * ChangelogEntry after another -- title and date on the first eight columns,
+ * the image and the copy on the other sixteen -- and the ring.
+ */
 export default async function ChangelogPage() {
   const entries = await sanityFetch<ChangelogEntry[]>({
     query: allChangelogQuery,
@@ -29,81 +36,58 @@ export default async function ChangelogPage() {
   });
 
   return (
-    <>
-      <div className="section-padding">
-        <div className="container-width w-container">
-          <div className="spacer-xl"></div>
-          <h1 className="size-5xl">Changelog</h1>
-          <div className="spacer-2xl"></div>
-        </div>
-      </div>
-      <div className="section-padding">
-        <div className="container-width w-container">
-          <div className="w-dyn-list">
-            {entries.length > 0 ? (
-              <div role="list" className="changelog-list w-dyn-items">
-                {entries.map((entry) => (
-                  <div
-                    key={entry._id}
-                    role="listitem"
-                    // id makes the entry a target for /changelog#<slug> (RSS guids)
-                    id={entry.slug ?? undefined}
-                    className="changelog-item w-dyn-item"
-                  >
-                    <div className="grid-globalgrid ischangelog">
-                      <div
-                        id="w-node-d3ad3ced-d57b-921c-c14a-b6d2dacbd802-119d1169"
-                        className="changelog-heading-section"
-                      >
-                        <h4 className="changelog-headline size-2xl">{entry.title}</h4>
-                        <div className="spacer-xs"></div>
-                        <div className="text-block size-xs ischangelog">
-                          {entry.date ? formatDate(entry.date) : null}
+    <main className="changelog">
+      <PageHeader title="Changelog" />
+
+      {entries.length > 0 ? (
+        <div className="changelog__list">
+          {entries.map((entry) => (
+            /* The id makes the entry a target for /changelog#<slug>, which is
+               what the feed's items point at. */
+            <article key={entry._id} id={entry.slug ?? undefined} className="changelog-entry">
+              <div className="container-width w-container">
+                <div className="changelog-entry__inner">
+                  <div className="changelog-entry__grid">
+                    <header className="changelog-entry__label">
+                      <h2 className="site-title-sm changelog-entry__title">{entry.title}</h2>
+                      {entry.date ? (
+                        <time dateTime={entry.date} className="site-label changelog-entry__date">
+                          {formatDate(entry.date)}
+                        </time>
+                      ) : null}
+                    </header>
+                    <div className="changelog-entry__content">
+                      {entry.image?.asset ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          alt={entry.image.alt ?? ""}
+                          loading="lazy"
+                          decoding="async"
+                          src={urlFor(entry.image).width(2130).auto("format").url()}
+                          srcSet={`${urlFor(entry.image).width(800).auto("format").url()} 800w, ${urlFor(entry.image).width(1280).auto("format").url()} 1280w, ${urlFor(entry.image).width(2130).auto("format").url()} 2130w`}
+                          sizes="(max-width: 991px) 100vw, 66vw"
+                          className="changelog-entry__image"
+                        />
+                      ) : null}
+                      {entry.body?.length ? (
+                        <div className="site-body-md changelog-entry__body">
+                          <RichText value={entry.body} />
                         </div>
-                      </div>
-                      <div
-                        id="w-node-_5ce19e2c-1f94-2161-6530-8b29b72a4677-119d1169"
-                        className="changelog-content"
-                      >
-                        {entry.image?.asset ? (
-                          <div
-                            id="w-node-b7f26769-3809-28fc-a1f8-a81228f53124-119d1169"
-                            className="image-wrapper ischangelog"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              alt={entry.image.alt ?? ""}
-                              loading="lazy"
-                              decoding="async"
-                              width="1280"
-                              src={urlFor(entry.image).width(1280).auto("format").url()}
-                              srcSet={`${urlFor(entry.image).width(640).auto("format").url()} 640w, ${urlFor(entry.image).width(1280).auto("format").url()} 1280w`}
-                              sizes="(max-width: 767px) 100vw, 60vw"
-                              className="changelog-image img-border-radius"
-                            />
-                          </div>
-                        ) : null}
-                        {entry.body?.length ? (
-                          <div
-                            id="w-node-_14615c37-1e22-3847-4a9d-52e5b1860d71-119d1169"
-                            className="changelog-rte w-richtext"
-                          >
-                            <RichText value={entry.body} />
-                          </div>
-                        ) : null}
-                      </div>
+                      ) : null}
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
-            ) : (
-              <div className="w-dyn-empty">
-                <div>No items found.</div>
-              </div>
-            )}
-          </div>
+            </article>
+          ))}
         </div>
-      </div>
-    </>
+      ) : (
+        <div className="container-width w-container">
+          <p className="site-body-md">Nothing here yet.</p>
+        </div>
+      )}
+
+      <PreFooter />
+    </main>
   );
 }

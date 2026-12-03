@@ -1,64 +1,53 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export interface HoverTagProps {
   label?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
+/* Where the tag sits from the pointer, and how near the window's edge it may
+   come: the same as the tag over the home page's logos. */
+const TAG = { right: 14, down: 18, margin: 8 };
+
 /**
- * Reimplements the Webflow "Coming Soon" cursor tooltip (.tag-viewport /
- * .hover-tag). Webflow drove this with an interaction that pinned the tag to
- * the cursor; here the wrapped element shows the tag on hover and the tag
- * tracks mousemove. The viewport container is pointer-events: none via the
- * ported `.tag-viewport` CSS.
+ * HoverTag -- a small label that follows the pointer while it is over what
+ * this wraps. It is the cursor tag the home page's logo row uses (a Tag in
+ * Site/Label/Mono, just down and to the right of the pointer), here saying
+ * that something is on its way.
+ *
+ * Pointer only, and only a mouse: there is nothing to follow on a touch
+ * screen, and the tag is hidden from anything reading the page aloud, so
+ * what it wraps has to say the same thing in its own name.
  */
-export default function HoverTag({ label = "Coming Soon", children }: HoverTagProps) {
-  const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
-  const frame = useRef<number | null>(null);
+export default function HoverTag({ label = "Coming soon", children }: HoverTagProps) {
+  const tag = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
 
-  const move = useCallback((event: React.MouseEvent) => {
-    const { clientX, clientY } = event;
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      setPosition({ x: clientX, y: clientY });
-    });
-  }, []);
-
-  const leave = useCallback(() => {
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = null;
-    setPosition(null);
-  }, []);
+  const follow = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    if (!on) setOn(true);
+    const el = tag.current;
+    if (!el) return;
+    /* Beside the pointer, and pulled back in if that would put it off the
+       right-hand edge of the window. */
+    const x = Math.min(event.clientX + TAG.right, window.innerWidth - el.offsetWidth - TAG.margin);
+    el.style.setProperty("--tag-x", `${x}px`);
+    el.style.setProperty("--tag-y", `${event.clientY + TAG.down}px`);
+  };
 
   return (
-    <span
-      style={{ display: "contents" }}
-      onMouseEnter={move}
-      onMouseMove={move}
-      onMouseLeave={leave}
-    >
+    <span style={{ display: "contents" }} onPointerMove={follow} onPointerLeave={() => setOn(false)}>
       {children}
-      {position && (
-        <span
-          className="tag-viewport"
-          style={{ display: "flex", top: 0, left: 0 }}
-          aria-hidden="true"
-        >
-          <span
-            className="hover-tag"
-            style={{
-              position: "absolute",
-              left: position.x,
-              top: position.y,
-              transform: "translate(-50%, -100%)",
-            }}
-          >
-            <span className="hover-text overline size-xs">{label}</span>
-          </span>
-        </span>
-      )}
+      <span
+        ref={tag}
+        className="site-label work-tag cursor-tag"
+        data-on={on ? "" : undefined}
+        aria-hidden="true"
+      >
+        {label}
+      </span>
     </span>
   );
 }

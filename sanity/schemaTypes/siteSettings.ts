@@ -45,8 +45,18 @@ export const siteSettings = defineType({
         },
       ],
     }),
-    defineField({ name: "navLinks", type: "array", of: [defineArrayMember(link)] }),
-    defineField({ name: "footerLinks", type: "array", of: [defineArrayMember(link)] }),
+    defineField({
+      name: "navLinks",
+      type: "array",
+      of: [defineArrayMember(link)],
+      description: "No longer read by the site: the nav's links are set in components/Nav.tsx.",
+    }),
+    defineField({
+      name: "footerLinks",
+      type: "array",
+      of: [defineArrayMember(link)],
+      description: "No longer read by the site: the footer's links are set in components/Footer.tsx.",
+    }),
     defineField({
       name: "socials",
       type: "array",

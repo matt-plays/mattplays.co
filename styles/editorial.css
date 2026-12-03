@@ -1,0 +1,732 @@
+/*
+================================================================================
+Editorial -- the blog index, a blog post, and the page for choosing posts
+================================================================================
+From the 2026 file: the index is 2796:8931, a post is 2796:7933.
+
+Both are set on the site's 24-column grid: widths here are in columns
+(--col and --gutter, styles/tokens.css), so they hold at any container width
+and not only at the file's 1600. The page header they open with is in
+styles/sections.css.
+
+Colour is semantic throughout, so both pages follow the mode with no rule of
+their own, and type is the Site styles (styles/typography.css).
+================================================================================
+*/
+
+/*
+================
+Post grid
+================
+ContentGrid / Editorial. The lead post on sixteen columns with a stack of two
+on the other eight; under them, three to a row.
+*/
+.post-grid {
+  padding-bottom: var(--space-xl);
+}
+
+.post-grid__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.post-grid__lead {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.post-grid__lead > .post-card {
+  grid-column: span 16;
+}
+
+.post-grid__stack {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.post-grid__rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l) var(--gutter);
+}
+
+@media screen and (max-width: 991px) {
+  .post-grid__lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+  /* Two across still reads at tablet width; one across wastes the row. */
+  .post-grid__stack,
+  .post-grid__rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m) var(--gutter);
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .post-grid__stack,
+  .post-grid__rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+================
+Post card
+================
+.PostGridItem: a 3:2 picture, then the date, the title and (not in the stack)
+the excerpt.
+*/
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  color: inherit;
+  text-decoration: none;
+  /* The Webflow layer underlines every <a> with a border. A card is a link
+     but not a text link, so that is undone here. */
+  border-bottom: 0;
+}
+
+.post-card__media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+}
+
+.post-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The stand-in for a post with no picture: its year. */
+.post-card__media--empty {
+  display: grid;
+  place-items: center;
+}
+
+.post-card__media--empty span {
+  color: var(--foreground-muted);
+  user-select: none;
+}
+
+.post-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-card__date {
+  color: var(--foreground-muted);
+}
+
+.post-card__title {
+  margin: 0;
+}
+
+.post-card:hover .post-card__title,
+.post-card:focus-visible .post-card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.post-card__excerpt {
+  margin: 0;
+  color: var(--foreground-muted);
+  /* Three lines under a card in the rows, two under the lead: a longer
+     excerpt is cut there rather than push a row's cards out of line. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.post-card--lead .post-card__excerpt {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/*
+================
+Blog post: the hero
+================
+Hero/BlogPost. The page header's own row and space above (styles/
+sections.css), with more under it: the lead image across the container and
+the byline beneath. The space below is the open one, since the post starts
+straight after.
+*/
+.page-header.post-hero {
+  padding-bottom: var(--space-2xl);
+}
+
+/* "This post was originally shared on ...", above the title. */
+.post-hero__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-m);
+  padding: 12px 16px;
+  border: var(--stroke-default) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+}
+
+.post-hero__note-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--foreground-primary);
+}
+
+/* A link in running copy, as everywhere (styles/sections.css). */
+.post-hero__note a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.post-hero__note a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* The default section space under the row when there is an image to come;
+   without one the byline follows the title more closely. */
+.post-hero__media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.post-hero__media:has(.post-hero__image) {
+  margin-top: var(--space-xl);
+}
+
+.post-hero__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.post-hero__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px var(--space-s);
+}
+
+.post-hero__byline p {
+  margin: 0;
+}
+
+.post-hero__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-hero__avatar {
+  width: 36px;
+  height: 36px;
+  margin-right: 2px;
+  padding: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+}
+
+.post-hero__quiet {
+  color: var(--foreground-muted);
+}
+
+/*
+================
+Blog post: the body
+================
+The 24 columns. Copy is on the twelve in the middle (TextRow / Content's Text
+Column, 792 of the file's 1600); a quote takes sixteen, and an image eighteen
+unless it asks for the copy's twelve, sixteen or twenty
+(components/blog/PostBody.tsx).
+
+Space is set above each thing, by what it is and what it follows, to the
+rhythm the file draws: a line of space between paragraphs; 48 above a heading
+and above and below an image; a section heading (H2) a line above its copy
+and a sub-heading (H3) hard on top of it; 80 either side of a quote. Images
+one after another are a gutter apart, like images everywhere on the site.
+*/
+.post__article {
+  position: relative;
+  padding-bottom: var(--space-l);
+}
+
+.post__body {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.post__body > * {
+  grid-column: 7 / span 12;
+  margin: 0;
+}
+
+.post__body > * + * {
+  margin-top: var(--site-body-md);
+}
+
+.post__body > .post__h2,
+.post__body > .post__h3,
+.post__body > .post__h4 {
+  margin-top: var(--space-m);
+  /* A heading jumped to lands clear of the nav, which holds to the top. */
+  scroll-margin-top: var(--nav-height);
+}
+
+/* The Webflow layer holds every h3 to half its container. */
+.post__body > .post__h3 {
+  max-width: none;
+}
+
+.post__body > .post__h3 + *,
+.post__body > .post__h4 + * {
+  margin-top: 0;
+}
+
+.post__body > .post__figure {
+  grid-column: 4 / span 18;
+  margin-top: var(--space-m);
+}
+
+.post__body > .post__figure--text {
+  grid-column: 7 / span 12;
+}
+
+.post__body > .post__figure--wide {
+  grid-column: 5 / span 16;
+}
+
+.post__body > .post__figure--widest {
+  grid-column: 3 / span 20;
+}
+
+.post__body > .post__figure + * {
+  margin-top: var(--space-m);
+}
+
+.post__body > .post__figure + .post__figure {
+  margin-top: var(--gutter);
+}
+
+.post__body > .post__quote {
+  grid-column: 5 / span 16;
+  margin-top: var(--space-l);
+}
+
+.post__quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--foreground-blockquote);
+}
+
+/* Who said it, and after a dot where they are from: the name in ink, the
+   rest muted. */
+.post__quote-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-s);
+}
+
+.post__quote-credit span + span {
+  color: var(--foreground-muted);
+}
+
+.post__body > .post__quote + * {
+  margin-top: var(--space-l);
+}
+
+.post__body > :first-child {
+  margin-top: 0;
+}
+
+.post__figure img,
+.post__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* Image Caption: mono, muted, a little under the image, from its left edge. */
+.post__caption {
+  margin-top: 12px;
+  color: var(--foreground-muted);
+}
+
+.post__list {
+  padding-left: 1.25em;
+}
+
+.post__list li + li {
+  margin-top: 0.25em;
+}
+
+/* A link in running copy, as everywhere (styles/sections.css). */
+.post__body a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.post__body a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* No room for columns: everything is the width of the page. */
+@media screen and (max-width: 991px) {
+  .post__body {
+    display: block;
+  }
+}
+
+/*
+================
+Blog post: the rails
+================
+The post's sections on the left and the share buttons on the right
+(components/blog/PostRails.tsx), in the page's margins.
+
+Neither is drawn until there is a margin for it. The share buttons are narrow
+and clear the widest image from 1400 up, so from there they follow the reader
+down the post. The list of sections is wide, and an image runs under it on
+anything narrower than 2000. With its script (components/blog/PostNav) it
+follows the reader all the same, and goes while an image passes; without, it
+stands beside the top of the post, where the file draws it, follows only from
+2000, and steps aside for a post that opens with an image.
+*/
+.post__rail {
+  display: none;
+}
+
+@media screen and (min-width: 1400px) {
+  .post__rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  /* A 32 tick, 4, and 220 of name: the width of an item at its widest. */
+  .post__rail--nav {
+    left: var(--gridMargin);
+    width: 256px;
+  }
+
+  .post__rail--share {
+    right: var(--gridMargin);
+  }
+
+  .post__rail--share .post__rail-inner {
+    position: sticky;
+    top: var(--space-m);
+  }
+
+  .post__rail--nav .post__rail-inner[data-follow] {
+    position: sticky;
+    top: var(--space-m);
+    transition: opacity 200ms ease, visibility 0s;
+  }
+
+  /* An image is going by under it. */
+  .post__rail--nav .post__rail-inner[data-away] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s 200ms;
+  }
+
+  .post__article:has(.post__body > .post__figure:first-child)
+    .post__rail--nav:not(:has([data-follow])) {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 2000px) {
+  .post__rail--nav .post__rail-inner {
+    position: sticky;
+    top: var(--space-m);
+  }
+
+  .post__article:has(.post__body > .post__figure:first-child) .post__rail--nav {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post__rail--nav .post__rail-inner[data-follow],
+  .post__rail--nav .post__rail-inner[data-away] {
+    transition: none;
+  }
+}
+
+.post-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * .TextRow-ArticleNav-Item (2680:10072). At rest a section's name is muted,
+ * behind a 24 tick. Under the pointer, and while it is the section being
+ * read, both are in the accent and the tick is 32, which sets the name in by
+ * 8. The file's action/hovered is too pale to read as text this small on a
+ * white page, so the colour is the accent the site's other text links use.
+ */
+.post-nav__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--foreground-muted);
+  border-bottom: 0;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.post-nav__link:hover,
+.post-nav__link:focus-visible,
+.post-nav__link[aria-current] {
+  color: var(--accent);
+}
+
+/* The tick before a section's name: a hairline, level with its first line. */
+.post-nav__tick {
+  flex: none;
+  width: 24px;
+  height: 1px;
+  margin-top: calc(var(--site-label) * var(--mono-leading) / 2);
+  background-color: currentColor;
+  opacity: 0.5;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.post-nav__link:hover .post-nav__tick,
+.post-nav__link:focus-visible .post-nav__tick,
+.post-nav__link[aria-current] .post-nav__tick {
+  width: 32px;
+  opacity: 1;
+}
+
+.post-nav__text {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-nav__link,
+  .post-nav__tick {
+    transition: none;
+  }
+}
+
+.post-share {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/*
+================
+Blog post: more posts
+================
+*/
+.post__more {
+  padding-bottom: var(--space-xl);
+}
+
+.post__more > .container-width {
+  padding-top: var(--space-l);
+  border-top: var(--stroke-default) solid var(--border-subtle);
+}
+
+.post__more-title {
+  margin: 0 0 var(--space-m);
+}
+
+/*
+================
+Post review
+================
+/blog/review, on a development server only: every post in the archive with a
+switch beside it (components/blog/PostReview.tsx). A working page, not one of
+the site's: it is plain on purpose.
+*/
+.post-review {
+  padding-bottom: var(--space-xl);
+}
+
+.post-review__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px var(--space-s);
+  padding-block: 16px;
+  border-bottom: var(--stroke-default) solid var(--border-default);
+  background-color: var(--surface-page);
+}
+
+.post-review__count {
+  margin: 0;
+}
+
+.post-review__note {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.post-review__filters {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.post-review__filter {
+  padding: 6px 12px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--foreground-primary);
+  cursor: pointer;
+}
+
+.post-review__filter[aria-pressed="true"] {
+  background-color: var(--surface-inverse);
+  color: var(--foreground-on-inverse);
+}
+
+.post-review__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b3261e;
+}
+
+.post-review__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-review__row {
+  display: grid;
+  grid-template-columns: auto 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gutter) var(--space-s);
+  padding-block: 16px;
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
+}
+
+.post-review__row[data-published] {
+  background-color: color-mix(in srgb, var(--surface-subtle) 60%, transparent);
+}
+
+.post-review__check {
+  width: 22px;
+  height: 22px;
+  margin: 0 0 0 4px;
+  accent-color: var(--foreground-primary);
+  cursor: pointer;
+}
+
+.post-review__thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  color: var(--foreground-muted);
+}
+
+.post-review__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-review__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.post-review__title {
+  margin: 0;
+}
+
+.post-review__meta,
+.post-review__excerpt {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.post-review__excerpt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.post-review__open {
+  color: var(--foreground-primary);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media screen and (max-width: 639px) {
+  .post-review__row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .post-review__thumb,
+  .post-review__open {
+    display: none;
+  }
+}

@@ -1,153 +1,177 @@
+import type { CSSProperties } from "react";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageValue, SiteCompSectionBlock } from "./types";
 
 /**
- * Webflow's bespoke `.sitecompsection-<variant>` compositions. Every variant
- * shares the same shell —
- *   .sitecompsection-<variant> > .section-padding > .container-width
- *     > .w-layout-grid.grid-globalgrid > .sitecompsection-grid > children
- * — but differs in background (carried by the variant class in the ported
- * CSS), the mask class applied to each image, and optional tablet+mobile
- * pairings (.sitecompsection-tabletmobile). The `w-node` ids are preserved
- * from the export because the ported CSS positions the grid nodes by id
- * (including responsive overrides).
+ * SiteCompSection (2509:9276) -- screens of a site, set on the project's
+ * colour.
  *
- * Per-variant spec: each entry consumes images from `media` in order.
- *   string | null      → one image with that mask class
- *   [a, b]             → tablet+mobile pair (696px / 314px)
+ * The file has two layouts, and a case study's section is a run of them in
+ * one band of colour:
+ *
+ *   Desktop           one screen on sixteen columns
+ *   Tablet + Mobile   a pair side by side, 696 to 314, as tall as each other
+ *
+ * Every screen sits in a SLOT. The slot is the shape -- its width, its
+ * rounded corners, and, when the file's Comp Fade is on, a fade to nothing
+ * over its last 208 (.SiteCompFade) -- and whatever is put in it is cut to
+ * that shape. So the picture never has to be drawn with the corners or the
+ * fade in it: a comp is a plain screenshot, and the slot does the rest.
+ *
+ * A Desktop slot is as tall as its picture, since those are whole pages of
+ * different lengths. The two slots of a pair are one height, the tablet's
+ * own, and the phone beside it is cut to match from its top.
+ *
+ * Which layouts a project's section is made of, and which slots fade, is the
+ * list below, by the section's `variant` in Sanity; its pictures are taken
+ * from `media` in order. A variant that is not listed gets one Desktop slot
+ * per picture with no fade.
+ *
+ * This used to be the Webflow export's own markup, positioned by its w-node
+ * ids, with the fade as a class on each image. The compositions are the
+ * same ones; they are just said in the file's terms now.
  */
-type Mask = "sitecomp-mask" | "sitecomp-mask-long" | "sitecomp-mask-long-top" | null;
-type SpecItem = Mask | [Mask, Mask];
 
-const VARIANTS: Record<string, { gridId: string; globalGridId?: string; spec: SpecItem[] }> = {
-  rockdove: {
-    globalGridId: "w-node-_13efa352-6a77-55fc-b82e-8dd9f3003766-b2d8fe30",
-    gridId: "w-node-_3ae75b6b-47cd-d9b2-434f-dec74837876f-b2d8fe30",
-    spec: ["sitecomp-mask-long", null],
-  },
-  delightlabs: {
-    globalGridId: "w-node-_13efa352-6a77-55fc-b82e-8dd9f3003766-1711e2b5",
-    gridId: "w-node-_3ae75b6b-47cd-d9b2-434f-dec74837876f-1711e2b5",
-    spec: ["sitecomp-mask-long"],
-  },
-  hsbe: {
-    globalGridId: "w-node-_13efa352-6a77-55fc-b82e-8dd9f3003766-8c83335d",
-    gridId: "w-node-_3ae75b6b-47cd-d9b2-434f-dec74837876f-8c83335d",
-    spec: ["sitecomp-mask-long", [null, "sitecomp-mask"], "sitecomp-mask-long-top"],
-  },
-  hswd: {
-    globalGridId: "w-node-_13efa352-6a77-55fc-b82e-8dd9f3003766-119d116e",
-    gridId: "w-node-_3ae75b6b-47cd-d9b2-434f-dec74837876f-119d116e",
-    spec: ["sitecomp-mask-long", ["sitecomp-mask", "sitecomp-mask"]],
-  },
-  bwd: {
-    gridId: "w-node-_5c50d0a9-1e43-74a9-28a8-267c6015be67-119d1167",
-    spec: ["sitecomp-mask"],
-  },
-  epic: {
-    gridId: "w-node-d4642f14-ad05-1f98-5a1b-5bf599786009-119d116d",
-    spec: ["sitecomp-mask", "sitecomp-mask", null],
-  },
-  atg: {
-    gridId: "w-node-d5a8349f-32ac-62b8-413f-22d5c893feef-119d116f",
-    spec: ["sitecomp-mask"],
-  },
-  csa: {
-    gridId: "w-node-_55b008ec-84ec-c25e-6922-8b39ec58ae06-119d116f",
-    spec: ["sitecomp-mask-long"],
-  },
-  hsp: {
-    gridId: "w-node-_48fc643a-ef04-b5d9-d82b-39b5fcde8b1b-119d116f",
-    spec: ["sitecomp-mask-long", ["sitecomp-mask", "sitecomp-mask"]],
-  },
-  icon: {
-    gridId: "w-node-f282b1de-670b-d39f-9a34-baadc42598f9-119d1171",
-    spec: ["sitecomp-mask"],
-  },
-  itw: {
-    gridId: "w-node-_9f774716-e32c-d110-7aef-70d27dc91f4a-119d1172",
-    spec: ["sitecomp-mask", null, [null, "sitecomp-mask"], "sitecomp-mask", null],
-  },
-  iomw: {
-    gridId: "w-node-_2925e61a-5c2a-84c2-b875-96bc64b4e343-119d1178",
-    spec: [null],
-  },
+/** Which end of a slot fades out, if either. */
+type Fade = "bottom" | "top" | null;
+
+type Layout =
+  | { layout: "desktop"; fade?: Fade }
+  | { layout: "tablet-mobile"; fade?: [Fade, Fade] };
+
+const desktop = (fade: Fade = null): Layout => ({ layout: "desktop", fade });
+const pair = (tablet: Fade = null, mobile: Fade = null): Layout => ({
+  layout: "tablet-mobile",
+  fade: [tablet, mobile],
+});
+
+const VARIANTS: Record<string, Layout[]> = {
+  rockdove: [desktop("bottom"), desktop()],
+  delightlabs: [desktop("bottom")],
+  hsbe: [desktop("bottom"), pair(null, "bottom"), desktop("top")],
+  hswd: [desktop("bottom"), pair("bottom", "bottom")],
+  bwd: [desktop("bottom")],
+  epic: [desktop("bottom"), desktop("bottom"), desktop()],
+  atg: [desktop("bottom")],
+  csa: [desktop("bottom")],
+  hsp: [desktop("bottom"), pair("bottom", "bottom")],
+  icon: [desktop("bottom")],
+  itw: [desktop("bottom"), desktop(), pair(null, "bottom"), desktop("bottom"), desktop()],
+  iomw: [desktop()],
 };
 
-function CompImage({
+/* The widths the file draws the three slots at; pictures are asked for at
+   twice that. */
+const WIDTH = { desktop: 1058, tablet: 696, mobile: 314 };
+
+/** A Sanity asset's own size, which is written in its reference
+    (image-<id>-<width>x<height>-<format>). */
+function sizeOf(image: SanityImageValue) {
+  const asset = image.asset as { _ref?: string; _id?: string } | string | null | undefined;
+  const ref = typeof asset === "string" ? asset : (asset?._ref ?? asset?._id ?? "");
+  const match = /-(\d+)x(\d+)-[a-z0-9]+$/i.exec(ref);
+  return match ? { width: Number(match[1]), height: Number(match[2]) } : null;
+}
+
+function Slot({
   image,
-  mask,
   width,
+  fade,
+  sizes,
 }: {
   image?: SanityImageValue;
-  mask: Mask;
-  width?: number;
+  width: number;
+  fade?: Fade;
+  sizes: string;
 }) {
   if (!image?.asset) return null;
-  const cls = ["image-wrapper", "img-border-radius", mask].filter(Boolean).join(" ");
-  // The tablet+mobile pair relies on the images' INTRINSIC widths: the site
-  // CSS sets `img { width: 100% }` (overriding the width attribute) and
-  // `.sitecompsection-tabletmobile` is a flex row, so the two wrappers are
-  // sized by the images' natural widths. Requesting both at w=2000 collapses
-  // the composition into a ~50/50 split; requesting at 2x the layout width
-  // (1392/628) preserves the live 696:314 proportions.
-  const intrinsicWidth = width ? width * 2 : 2000;
+  const size = sizeOf(image);
   return (
-    <div className={cls}>
+    <div className="site-comp__slot" data-fade={fade ?? undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         loading="lazy"
         decoding="async"
-        width={width ?? 1058}
+        width={size?.width ?? width}
+        height={size?.height}
+        sizes={sizes}
         alt={image.alt ?? ""}
-        src={urlFor(image.asset).width(intrinsicWidth).auto("format").url()}
+        src={urlFor(image.asset).width(width * 2).auto("format").url()}
+        srcSet={`${urlFor(image.asset).width(width).auto("format").url()} ${width}w, ${urlFor(image.asset)
+          .width(width * 2)
+          .auto("format")
+          .url()} ${width * 2}w`}
       />
     </div>
   );
+}
+
+/** Only allow safe CSS colour values into the inline custom property. */
+function sanitizeColor(color?: string | null) {
+  if (!color) return undefined;
+  const trimmed = color.trim();
+  return /^[#a-zA-Z0-9(),.%\s-]+$/.test(trimmed) ? trimmed : undefined;
 }
 
 export default function SiteCompSection({ block }: { block: SiteCompSectionBlock }) {
   const media = block.media ?? [];
   if (!media.length) return null;
   const variant = block.variant ?? "";
-  const conf = VARIANTS[variant];
-  // Unknown variants fall back to unmasked stacked images in the shared shell.
-  const spec: SpecItem[] = conf?.spec ?? media.map(() => null);
+  const layouts: Layout[] = VARIANTS[variant] ?? [];
 
   let cursor = 0;
-  const children = spec.map((entry, i) => {
-    if (Array.isArray(entry)) {
-      const [tabletMask, mobileMask] = entry;
+  const rows = layouts.map((row, i) => {
+    if (row.layout === "tablet-mobile") {
       const tablet = media[cursor++];
       const mobile = media[cursor++];
+      if (!tablet?.asset && !mobile?.asset) return null;
       return (
-        <div key={i} className="sitecompsection-tabletmobile">
-          <CompImage image={tablet} mask={tabletMask} width={696} />
-          <CompImage image={mobile} mask={mobileMask} width={314} />
+        <div key={i} className="site-comp__pair">
+          <Slot image={tablet} width={WIDTH.tablet} fade={row.fade?.[0]} sizes="(max-width: 767px) 62vw, 30vw" />
+          <Slot image={mobile} width={WIDTH.mobile} fade={row.fade?.[1]} sizes="(max-width: 767px) 28vw, 14vw" />
         </div>
       );
     }
-    return <CompImage key={i} image={media[cursor++]} mask={entry} />;
+    return (
+      <Slot
+        key={i}
+        image={media[cursor++]}
+        width={WIDTH.desktop}
+        fade={row.fade}
+        sizes="(max-width: 991px) 100vw, 46vw"
+      />
+    );
   });
-  // Render any extra images the spec didn't account for.
+  // Any pictures the list did not account for: a plain Desktop slot each.
   while (cursor < media.length) {
-    children.push(<CompImage key={`extra-${cursor}`} image={media[cursor++]} mask={null} />);
+    rows.push(
+      <Slot
+        key={`extra-${cursor}`}
+        image={media[cursor++]}
+        width={WIDTH.desktop}
+        sizes="(max-width: 991px) 100vw, 46vw"
+      />,
+    );
   }
 
+  /*
+   * The section paints itself in its project's colour. The variant's class
+   * carries that colour as --comp-surface, and the ink that reads on it
+   * (styles/sections.css, styles/theme.css); a colour set in Sanity replaces
+   * it the same way. data-comp-surface is what paints, and it is on every
+   * comp section, including one with no variant, which simply has no colour.
+   */
+  const override = sanitizeColor(block.background);
+
   return (
-    <div
-      className={variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}
-      style={block.background ? { backgroundColor: block.background } : undefined}
+    <section
+      className={`site-comp ${variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}`}
+      data-comp-surface=""
+      style={override ? ({ "--comp-surface": override } as CSSProperties) : undefined}
     >
-      <div className="section-padding">
-        <div className="container-width w-container">
-          <div id={conf?.globalGridId} className="w-layout-grid grid-globalgrid">
-            <div id={conf?.gridId} className="sitecompsection-grid">
-              {children}
-            </div>
-          </div>
-        </div>
+      <div className="container-width w-container">
+        <div className="site-comp__stack">{rows}</div>
       </div>
-    </div>
+    </section>
   );
 }

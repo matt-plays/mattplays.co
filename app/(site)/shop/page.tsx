@@ -1,3 +1,4 @@
+import LineReveal from "@/components/LineReveal";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,7 +12,9 @@ export default function ShopPage() {
     <div className="section-padding">
       <div className="container-width w-container">
         <div className="spacer-xl"></div>
-        <h1 className="size-5xl">Coming soon!</h1>
+        <h1 className="size-5xl">
+          <LineReveal text="Coming soon!" autoplay delay="var(--hero-headline-delay)" />
+        </h1>
         <div className="spacer-2xl"></div>
       </div>
     </div>

@@ -1,222 +1,93 @@
 import Link from "next/link";
-import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
+import HoverTag from "@/components/HoverTag";
+import Mark from "@/components/Mark";
+import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
+import type { SocialLink } from "@/sanity/lib/types";
 
 export interface FooterProps {
-  footerLinks?: NavLinkItem[] | null;
   socials?: SocialLink[] | null;
 }
 
-/**
- * Fallbacks mirror the live Webflow footer. The newsletter form posts to the
- * same Kit (ConvertKit) endpoint the export uses.
+/*
+ * Footer/Default (2509:9493). The large links are the nav's, in the nav's
+ * order: Work / About / Blog / Shop. Like the nav's they are part of the
+ * design and live in the code (components/SiteLinks, which also has the
+ * small lists and the newsletter that this shares with the nav's menu); the
+ * footerLinks field in Sanity is no longer read.
  */
-const FALLBACK_NAV: NavLinkItem[] = [
-  { label: "Work", href: "/work" },
-  { label: "Info", href: "/info" },
-  // The live site styles this one .disabled (comingSoon) but keeps the link.
-  { label: "Changelog", href: "/changelog", comingSoon: true },
-];
+export default function Footer({ socials }: FooterProps) {
+  const navLinks = NAV_LINKS;
 
-const CONNECT_LINKS: NavLinkItem[] = [
-  { label: "Contact", href: "mailto:matt@mattplays.co" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/mattplays" },
-  { label: "Email", href: "mailto:matt@mattplays.co" },
-];
-
-const EXPLORE_LINKS: NavLinkItem[] = [
-  { label: "Changelog", href: "/changelog" },
-  { label: "Colophon", href: "/info#colophon" },
-  { label: "Press", href: "/info#press-mentions", comingSoon: true },
-];
-
-const FALLBACK_SOCIALS: SocialLink[] = [
-  { label: "Instagram", url: "https://www.instagram.com/mattplays.co/" },
-  { label: "Dribbble", url: "https://dribbble.com/mattplays" },
-  { label: "Twitter", url: "https://twitter.com/mattplays_" },
-];
-
-const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscriptions";
-
-function TextLink({ link }: { link: NavLinkItem }) {
-  const href = link.href ?? "#";
-  const className = `text-link size-xs${link.comingSoon ? " disabled" : ""}`;
-  if (href.startsWith("/")) {
-    return (
-      <Link href={href} className={className}>
-        {link.label}
-      </Link>
-    );
-  }
+  /*
+   * Footer/Default (2509:9493). Top to bottom on the container: the mark; the
+   * site's sections set large beside the newsletter; a hairline; three lists
+   * of small links beside the sign-off.
+   *
+   * The root keeps the `footer` class: styles/theme.css hangs the footer's
+   * own ink and button tints on it.
+   */
   return (
-    <a
-      href={href}
-      className={className}
-      {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-    >
-      {link.label}
-    </a>
-  );
-}
+    <footer className="footer" data-mode="clay">
+      <div className="container-width w-container footer__container">
+        <Link href="/" className="footer__mark">
+          <Mark label="Matt Plays home" />
+        </Link>
 
-export default function Footer({ footerLinks, socials }: FooterProps) {
-  // Webflow parity: the live footer marks Changelog `.disabled` (hidden on
-  // mobile). If the Sanity nav items don't carry the comingSoon flag, inherit
-  // it from the fallback entry with the same label.
-  const fallbackComingSoon = new Map(
-    FALLBACK_NAV.map((l) => [(l.label ?? "").toLowerCase(), l.comingSoon]),
-  );
-  const navLinks = (footerLinks?.length ? footerLinks : FALLBACK_NAV).map((link) => ({
-    ...link,
-    comingSoon:
-      link.comingSoon ?? fallbackComingSoon.get((link.label ?? "").toLowerCase()),
-  }));
-  // Webflow parity: the FOLLOW column omits networks already listed under
-  // CONNECT (LinkedIn), even though the Sanity socials list includes them.
-  const connectLabels = new Set(CONNECT_LINKS.map((l) => (l.label ?? "").toLowerCase()));
-  const allSocials = socials?.length ? socials : FALLBACK_SOCIALS;
-  const followLinks = allSocials.filter(
-    (s) => !connectLabels.has((s.label ?? "").toLowerCase()),
-  );
+        <div className="footer__lead">
+          <nav className="footer__nav" aria-label="Footer">
+            {navLinks.map((link) =>
+              /* Not open yet: the name, with nowhere to go (see Nav.tsx). */
+              link.comingSoon ? (
+                <HoverTag key={link.label}>
+                  <span
+                    aria-disabled="true"
+                    aria-label={`${link.label}, coming soon`}
+                    className="site-title-md footer__nav-link footer__nav-link--soon"
+                  >
+                    {link.label}
+                  </span>
+                </HoverTag>
+              ) : (
+                <Link
+                  key={link.label}
+                  href={link.href ?? "#"}
+                  className="site-title-md footer__nav-link"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
+          </nav>
 
-  return (
-    <div className="section-padding footer">
-      <div className="container-width w-container">
-        <div className="spacer-l"></div>
-        <div className="div-block-17">
-          <Link href="/" className="footer-logo-link w-inline-block">
-            {/* Webflow parity: animated gif logo, plain img */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/Portfolio-Logo.gif" loading="lazy" decoding="async" alt="Matt Plays home" />
-          </Link>
+          <Newsletter />
         </div>
-        <div className="spacer-l"></div>
-        {/* The w-node-* ids below are load-bearing: the ported Webflow CSS
-            assigns grid-area placement by these ids. */}
-        <div className="grid-globalgrid">
-          <div
-            id="w-node-_56276552-c4f7-4a54-b549-c58d87e310f9-9fe1e305"
-            className="footer-navlinks-container"
-          >
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href ?? "#"}
-                className={`headline size-3xl footer-navlinks${link.comingSoon ? " disabled" : ""}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-          <div
-            id="w-node-_2d1134b2-e342-3e1d-be34-df3b8e35b2c5-8e35b2c5"
-            className="form-block-2 w-form"
-          >
-            <div className="text-block-2 size-xs">
-              Stay up to date with my newsletter, &ldquo;One Cool Thing&rdquo;
-            </div>
-            <form
-              id="email-form"
-              name="email-form"
-              action={NEWSLETTER_ACTION}
-              method="post"
-              className="form-2"
-            >
-              <input
-                className="text-field-2 w-input"
-                maxLength={256}
-                name="email_address"
-                placeholder="Drop your email address here"
-                type="email"
-                id="email_address"
-                required
-              />
-              <input
-                type="submit"
-                className="submit-button-2 w-button"
-                value="Subscribe"
-              />
-            </form>
-          </div>
-        </div>
-        <div className="spacer-l"></div>
-        <div className="horizontalrule"></div>
-        <div className="spacer-l"></div>
-        <div className="w-layout-grid grid-globalgrid footer">
-          <h6
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e308-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Connect
-          </h6>
-          <h6
-            id="w-node-b7fa874c-f687-02bc-7dad-472d5f0601da-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Explore
-          </h6>
-          <h6
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30a-9fe1e305"
-            className="footer-heading size-xs overline"
-          >
-            Follow
-          </h6>
-          <div
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30f-9fe1e305"
-            className="footer-text-links"
-          >
-            {CONNECT_LINKS.map((link) => (
-              <TextLink key={link.label} link={link} />
-            ))}
-          </div>
-          <div
-            id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e316-9fe1e305"
-            className="footer-text-links"
-          >
-            {followLinks.map((social) => (
-              <TextLink
-                key={social.label}
-                link={{ label: social.label, href: social.url }}
-              />
-            ))}
-          </div>
-          <div
-            id="w-node-_1345a412-1234-b026-6214-27c6c1702874-9fe1e305"
-            className="footer-text-links"
-          >
-            {EXPLORE_LINKS.map((link) => (
-              <TextLink key={link.label} link={link} />
-            ))}
-          </div>
-          <div
-            id="w-node-_620daf10-c57e-3ccf-efae-1325fc245420-9fe1e305"
-            className="footer--tagline--container"
-          >
+
+        <hr className="footer__rule" />
+
+        <div className="footer__base">
+          <LinkLists socials={socials} />
+
+          <div className="footer__signoff">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-arrow.svg"
               loading="lazy"
               decoding="async"
               alt=""
-              className="footer--tagline--arrow"
+              className="footer__arrow"
             />
-            <h6
-              id="w-node-_24f7c769-37d4-525a-632b-059b9fe1e30c-9fe1e305"
-              className="footer-heading size-xs footer--tagline--text overline"
-            >
-              made remotely in new england
-            </h6>
+            <p className="site-label-caps footer__tagline">made remotely in new england, usa</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-logo-new-eng.webp"
               loading="lazy"
               decoding="async"
               alt=""
-              className="footer--tagline--new-eng"
+              className="footer__new-england"
             />
           </div>
         </div>
-        <div className="spacer-l"></div>
       </div>
-    </div>
+    </footer>
   );
 }

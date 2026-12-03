@@ -1,10 +1,48 @@
 import Footer from "@/components/Footer";
-import Nav from "@/components/Nav";
+import Nav, { type MenuProject } from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import PromoBar from "@/components/PromoBar";
+import RevealFooter from "@/components/RevealFooter";
+import type { ProjectCard } from "@/components/blocks/types";
 import { sanityFetch } from "@/sanity/lib/fetch";
-import { siteSettingsQuery } from "@/sanity/lib/queries";
+import { urlFor } from "@/sanity/lib/image";
+import { menuProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
 import type { SiteSettings } from "@/sanity/lib/types";
+
+/* The menu's thumbnail is 186 by 105 at most; three times that for a dense
+   screen. */
+const MENU_THUMB = { width: 558, height: 315 };
+
+/** The three pieces of work the nav's menu lists, ready to draw. */
+async function getMenuProjects(): Promise<MenuProject[]> {
+  try {
+    const projects = await sanityFetch<ProjectCard[]>({
+      query: menuProjectsQuery,
+      tags: ["project"],
+    });
+    return projects
+      .filter((project) => project.slug && project.title)
+      .map((project) => {
+        const image = project.primaryThumbnail ?? project.heroVisual;
+        return {
+          title: project.title as string,
+          href: `/work/${project.slug}`,
+          roles: project.roles ?? null,
+          image: image
+            ? urlFor(image)
+                .width(MENU_THUMB.width)
+                .height(MENU_THUMB.height)
+                .fit("crop")
+                .auto("format")
+                .url()
+            : null,
+        };
+      });
+  } catch {
+    // The menu stands without its list of work.
+    return [];
+  }
+}
 
 async function getSiteSettings(): Promise<SiteSettings | null> {
   try {
@@ -25,15 +63,22 @@ async function getSiteSettings(): Promise<SiteSettings | null> {
  * which needs a bare full-screen canvas.
  */
 export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings();
+  const [settings, menuProjects] = await Promise.all([getSiteSettings(), getMenuProjects()]);
 
   return (
     <>
-      <PageTransition />
-      <PromoBar settings={settings?.promoBar} />
-      <Nav navLinks={settings?.navLinks} />
-      {children}
-      <Footer footerLinks={settings?.footerLinks} socials={settings?.socials} />
+      {/* Everything above the footer is one opaque sheet, so it can scroll
+          away over the footer and reveal it (see RevealFooter). */}
+      <div className="site-body">
+        <PromoBar settings={settings?.promoBar} />
+        <Nav socials={settings?.socials} projects={menuProjects} />
+        {children}
+        {/* Over the page and under the nav: see PageTransition. */}
+        <PageTransition />
+      </div>
+      <RevealFooter>
+        <Footer socials={settings?.socials} />
+      </RevealFooter>
     </>
   );
 }

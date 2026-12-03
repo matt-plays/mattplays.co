@@ -1,0 +1,459 @@
+/*
+================================================================================
+Typography — Portfolio Core 2026
+================================================================================
+Ported 1:1 from the Figma library "Portfolio Core 2026".
+
+Four roles are defined in Figma; each is the same ramp of sizes:
+
+  .headline   Universal Sans Display 400 · 112.5% leading · optical tracking
+  .text       Universal Sans Display 400 · 162.5% leading · 2% tracking
+  .mono       FK Grotesk Mono Regular    · 162.5% leading · 0% tracking
+  .overline   Spezia Extended Bold       · 112.5% leading · 12% tracking · UPPER
+
+Plus one role carried over from the existing system, defined but not yet
+applied anywhere:
+
+  .quote      Tiempos Text Regular       · 112.5% leading · -3% tracking
+
+and the Button role, which lives with the button component in components.css:
+
+  .button     Universal Sans Display 540 · 125% leading · 0% tracking
+
+Sizes come from the Figma "metrics" variable collection, which defines each step
+in three modes — Mobile / Tablet / Desktop. Figma's Tablet value sits almost
+exactly on the straight line between Mobile and Desktop, so a single clamp()
+interpolating 375px → 1600px reproduces all three modes (e.g. 11xl resolves to
+90px at 1024px wide, against Figma's 88px Tablet value).
+================================================================================
+*/
+
+/*
+================
+Faces
+================
+*/
+@font-face {
+  font-family: "Universal Sans Display";
+  src: url('/fonts/Universal-Sans-Display-400.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Universal Sans Display";
+  src: url('/fonts/Universal-Sans-Display-400Italic.woff2') format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Universal Sans Display";
+  src: url('/fonts/Universal-Sans-Display-540.woff2') format("woff2");
+  font-weight: 540;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Universal Sans Display";
+  src: url('/fonts/Universal-Sans-Display-540Italic.woff2') format("woff2");
+  font-weight: 540;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FK Grotesk Mono";
+  src: url('/fonts/FKGroteskMono-Regular.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spezia Extended";
+  src: url('/fonts/SpeziaExtendedWeb-Bold.woff2') format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+/*
+================
+Families
+================
+*/
+  --font-headline: "Universal Sans Display", system-ui, sans-serif;
+  --font-text: "Universal Sans Display", system-ui, sans-serif;
+  /* Set without ligatures everywhere it is used: in a mono face they join
+     letters across what should be even cells (font-variant-ligatures: none
+     beside each font-family below, and in components.css and snake.css). */
+  --font-mono: "FK Grotesk Mono", ui-monospace, monospace;
+  --font-overline: "Spezia Extended", system-ui, sans-serif;
+  --font-button: "Universal Sans Display", system-ui, sans-serif;
+  --font-quote: "Tiempostextweb", Georgia, serif;
+
+/*
+================
+Weights
+================
+Universal Sans Display ships as two named cuts, 400 and 540; the names are the
+weights. Spezia Extended is supplied as a single Bold.
+*/
+  --weight-regular: 400;
+  --weight-medium: 540;
+  --weight-bold: 700;
+
+/*
+================
+Role metrics
+================
+Figma expresses leading and tracking as a percentage of font size, which maps
+onto CSS unitless line-height and `em` letter-spacing. Each role owns its full
+set so one can be retuned without disturbing the others.
+*/
+  /* Headline — 112.5% leading, tracking tightens as the type grows */
+  --headline-leading: 1.125;
+  --headline-tracking: 0.02em;        /* 2% — 3xl and below   */
+  --headline-tracking-large: 0.01em;  /* 1% — 4xl through 6xl */
+  --headline-tracking-display: 0em;   /* 0% — 7xl and up      */
+
+  /* Text */
+  --text-leading: 1.625;              /* 162.5% */
+  --text-tracking: 0.02em;            /* 2%     */
+
+  /* Mono */
+  --mono-leading: 1.625;              /* 162.5% */
+  --mono-tracking: 0em;               /* 0%     */
+
+  /* Overline */
+  --overline-leading: 1.125;          /* 112.5% */
+  --overline-tracking: 0.12em;        /* 12%    */
+
+  /* Button */
+  --button-leading: 1.25;             /* 125% */
+  --button-tracking: 0em;             /* 0%    */
+
+  /*
+  Quote — defined in full but not yet applied anywhere. The Quote block still
+  renders with the text role; switch it to `.quote` when the design calls for
+  it and these are the values it will pick up.
+  */
+  --quote-leading: 1.125;             /* 112.5% */
+  --quote-tracking: -0.03em;          /* -3%    */
+  --quote-hanging: first last;
+
+/*
+================
+Size ramp  (Figma "metrics" collection · Mobile → Desktop, fluid 375px → 1600px)
+================
+Figma modes per step:            Mobile / Tablet / Desktop
+*/
+  --text-2xs:  clamp(8px,  calc(8px  + (10 - 8)    * ((100vw - 375px) / (1600 - 375))), 10px);   /*  8 /   9 /  10 */
+  --text-xs:   clamp(10px, calc(10px + (12 - 10)   * ((100vw - 375px) / (1600 - 375))), 12px);   /* 10 /  11 /  12 */
+  --text-sm:   clamp(12px, calc(12px + (14 - 12)   * ((100vw - 375px) / (1600 - 375))), 14px);   /* 12 /  13 /  14 */
+  --text-md:   clamp(13px, calc(13px + (16 - 13)   * ((100vw - 375px) / (1600 - 375))), 16px);   /* 13 /  15 /  16 */
+  --text-lg:   clamp(14px, calc(14px + (18 - 14)   * ((100vw - 375px) / (1600 - 375))), 18px);   /* 14 /  16 /  18 */
+  --text-xl:   clamp(16px, calc(16px + (21 - 16)   * ((100vw - 375px) / (1600 - 375))), 21px);   /* 16 /  18 /  21 */
+  --text-2xl:  clamp(18px, calc(18px + (24 - 18)   * ((100vw - 375px) / (1600 - 375))), 24px);   /* 18 /  21 /  24 */
+  --text-3xl:  clamp(20px, calc(20px + (28 - 20)   * ((100vw - 375px) / (1600 - 375))), 28px);   /* 20 /  24 /  28 */
+  --text-4xl:  clamp(22px, calc(22px + (32 - 22)   * ((100vw - 375px) / (1600 - 375))), 32px);   /* 22 /  27 /  32 */
+  --text-5xl:  clamp(24px, calc(24px + (36 - 24)   * ((100vw - 375px) / (1600 - 375))), 36px);   /* 24 /  30 /  36 */
+  --text-6xl:  clamp(28px, calc(28px + (42 - 28)   * ((100vw - 375px) / (1600 - 375))), 42px);   /* 28 /  35 /  42 */
+  --text-7xl:  clamp(32px, calc(32px + (48 - 32)   * ((100vw - 375px) / (1600 - 375))), 48px);   /* 32 /  40 /  48 */
+  --text-8xl:  clamp(36px, calc(36px + (64 - 36)   * ((100vw - 375px) / (1600 - 375))), 64px);   /* 36 /  50 /  64 */
+  --text-9xl:  clamp(40px, calc(40px + (72 - 40)   * ((100vw - 375px) / (1600 - 375))), 72px);   /* 40 /  56 /  72 */
+  --text-10xl: clamp(44px, calc(44px + (96 - 44)   * ((100vw - 375px) / (1600 - 375))), 96px);   /* 44 /  70 /  96 */
+  --text-11xl: clamp(48px, calc(48px + (128 - 48)  * ((100vw - 375px) / (1600 - 375))), 128px);  /* 48 /  88 / 128 */
+  --text-12xl: clamp(54px, calc(54px + (160 - 54)  * ((100vw - 375px) / (1600 - 375))), 160px);  /* 54 / 107 / 160 */
+
+  /* Alias kept so existing `.size-base` / var(--text-base) markup keeps working. */
+  --text-base: var(--text-md);
+
+/*
+================
+Working set
+================
+Nine named sizes, each an alias onto one step of the ramp above. The ramp
+stays whole -- every granular step is still there for a one-off -- but new
+work should reach for one of these first, by what the type is doing rather
+than how big it is.
+
+This is the same chain the 2026 file has, name for name:
+
+  font-size/font-size-10xl  ->  site/display  ->  Site/Display
+  --text-10xl               ->  --site-display ->  .site-display
+
+A size is the reference; a style (the .site-* classes further down) is the
+application. Re-point a size here and every style built on it follows, at
+every breakpoint, without touching a component.
+
+Adopted so far by the carousel header and FeatureRow; everything older still
+uses the granular .size-* steps.
+
+16 (--text-md) is here as body-xs, the smallest running copy. Buttons and
+default text use the same step directly and keep doing so. 14 (--text-sm) is
+deliberately not here: what still uses it keeps doing so until it has been
+given a home in this set.
+
+                              step   px    what it is for
+*/
+  --site-display:  var(--text-10xl); /*  96  the one big line: hero, ring, large quote  */
+  --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
+  --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
+  --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
+  --site-body-lg:  var(--text-2xl);  /*  24  summaries and lead-ins                     */
+  --site-body-md:  var(--text-xl);   /*  21  running copy                               */
+  --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
+  --site-body-xs:  var(--text-md);   /*  16  the smallest copy: notes, fine detail      */
+  --site-label:    var(--text-xs);   /*  12  tags, metadata, overlines, captions        */
+  --site-micro:    var(--text-2xs);  /*  10  the smallest credit lines                  */
+}
+
+html {font-size: var(--text-md);}
+
+/*
+================
+Size utilities
+================
+*/
+.size-2xs  {font-size: var(--text-2xs);}
+.size-xs   {font-size: var(--text-xs);}
+.size-sm   {font-size: var(--text-sm);}
+.size-md   {font-size: var(--text-md);}
+.size-base {font-size: var(--text-md);}
+.size-lg   {font-size: var(--text-lg);}
+.size-xl   {font-size: var(--text-xl);}
+.size-2xl  {font-size: var(--text-2xl);}
+.size-3xl  {font-size: var(--text-3xl);}
+.size-4xl  {font-size: var(--text-4xl);}
+.size-5xl  {font-size: var(--text-5xl);}
+.size-6xl  {font-size: var(--text-6xl);}
+.size-7xl  {font-size: var(--text-7xl);}
+.size-8xl  {font-size: var(--text-8xl);}
+.size-9xl  {font-size: var(--text-9xl);}
+.size-10xl {font-size: var(--text-10xl);}
+.size-11xl {font-size: var(--text-11xl);}
+.size-12xl {font-size: var(--text-12xl);}
+
+/* The working set, by name: a size on its own, for use with a role class. */
+.size-display  {font-size: var(--site-display);}
+.size-title-lg {font-size: var(--site-title-lg);}
+.size-title-md {font-size: var(--site-title-md);}
+.size-title-sm {font-size: var(--site-title-sm);}
+.size-body-lg  {font-size: var(--site-body-lg);}
+.size-body-md  {font-size: var(--site-body-md);}
+.size-body-sm  {font-size: var(--site-body-sm);}
+.size-body-xs  {font-size: var(--site-body-xs);}
+.size-label    {font-size: var(--site-label);}
+.size-micro    {font-size: var(--site-micro);}
+
+/*
+================
+Roles
+================
+*/
+.headline {
+  font-family: var(--font-headline);
+  font-weight: var(--weight-regular);
+  line-height: var(--headline-leading);
+  letter-spacing: var(--headline-tracking);
+  color: var(--content-primary);
+  text-wrap: balance;
+}
+/* Headline tracking steps down as the type grows, matching the Figma styles. */
+.headline.size-4xl,
+.headline.size-5xl,
+.headline.size-6xl,
+.headline.size-title-sm {letter-spacing: var(--headline-tracking-large);}
+
+.headline.size-title-md,
+.headline.size-title-lg,
+.headline.size-display,
+.headline.size-7xl,
+.headline.size-8xl,
+.headline.size-9xl,
+.headline.size-10xl,
+.headline.size-11xl,
+.headline.size-12xl {letter-spacing: var(--headline-tracking-display);}
+
+/*
+ * Display leading. The 2026 file draws its big headline steps (8xl and up —
+ * Headline/8xl, Headline/10xl) at line-height 1, where the .headline role
+ * above uses one --headline-leading of 112.5% at every step.
+ *
+ * Tightening the role globally at 8xl+ would move every existing headline on
+ * the site, so this stays opt-in and the places that need it say so. If the
+ * whole ramp should tighten, this class goes away and the rule moves into
+ * .headline against a size threshold.
+ *
+ * It must be declared after .headline, and carry the role in the selector, to
+ * win against the role's own line-height.
+ */
+.leading-display,
+.headline.leading-display,
+.text.leading-display {line-height: 1;}
+
+/* Anything not given a style of its own is still set in the text face. */
+body {
+  font-family: var(--font-text);
+}
+
+.text {
+  font-family: var(--font-text);
+  font-weight: var(--weight-regular);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-weight: var(--weight-regular);
+  line-height: var(--mono-leading);
+  letter-spacing: var(--mono-tracking);
+  color: var(--content-primary);
+}
+
+.overline {
+  font-family: var(--font-overline);
+  font-weight: var(--weight-bold);
+  line-height: var(--overline-leading);
+  letter-spacing: var(--overline-tracking);
+  text-transform: uppercase;
+  color: var(--content-primary);
+}
+
+/*
+Quote. Nothing uses this yet — the Quote block renders with the text role —
+but the role is complete, so adopting it is a one-class change.
+*/
+.quote {
+  font-family: var(--font-quote);
+  font-weight: var(--weight-regular);
+  line-height: var(--quote-leading);
+  letter-spacing: var(--quote-tracking);
+  hanging-punctuation: var(--quote-hanging);
+  text-wrap: balance;
+}
+
+/*
+================
+Working set: styles
+================
+The application layer: one class per text style in the 2026 file's Site/
+group, each complete in itself -- face, size, leading and tracking -- so a
+single class sets a piece of type. The size always comes from a --site-*
+alias; everything else is the role the style belongs to, with the same
+values the roles above use.
+
+  .site-display      Site/Display        headline   display    100%    0%
+  .site-title-lg     Site/Title/Large    headline   title-lg   112.5%  0%
+  .site-title-md     Site/Title/Medium   headline   title-md   112.5%  0%
+  .site-title-sm     Site/Title/Small    headline   title-sm   112.5%  1%
+  .site-subhead      Site/Subhead        headline   body-md    125%    2%
+  .site-body-lg      Site/Body/Large     text       body-lg    162.5%  2%
+  .site-body-md      Site/Body/Medium    text       body-md    162.5%  2%
+  .site-body-sm      Site/Body/Small     text       body-sm    162.5%  2%
+  .site-body-xs      Site/Body/Extra Small  text    body-xs    162.5%  2%
+  .site-label        Site/Label/Mono     mono       label      162.5%  0%
+  .site-label-caps   Site/Label/Caps     overline   label      112.5%  12%
+  .site-micro        Site/Micro          mono       micro      162.5%  0%
+  .site-quote-lg     Site/Quote/Large    quote      (9xl, 72)  112.5%  -3%
+  .site-quote-sm     Site/Quote/Small    quote      title-md   112.5%  -3%
+
+The quote has two because two are in use: the testimonial that stands alone,
+and the smaller one set inside a page.
+
+Wrapping is part of the style, as it is in the file (each Figma text style
+carries the same setting): headlines, the subhead and quotes balance their
+lines; everything else wraps pretty, which only tidies the last line.
+*/
+.site-display,
+.site-title-lg,
+.site-title-md,
+.site-title-sm,
+.site-subhead {
+  font-family: var(--font-headline);
+  font-weight: var(--weight-regular);
+  line-height: var(--headline-leading);
+  letter-spacing: var(--headline-tracking-display);
+  color: var(--content-primary);
+  text-wrap: balance;
+}
+.site-display  {font-size: var(--site-display); line-height: 1;}
+.site-title-lg {font-size: var(--site-title-lg);}
+.site-title-md {font-size: var(--site-title-md);}
+.site-title-sm {font-size: var(--site-title-sm); letter-spacing: var(--headline-tracking-large);}
+.site-subhead  {font-size: var(--site-body-md); line-height: 1.25; letter-spacing: var(--headline-tracking);}
+
+.site-body-lg,
+.site-body-md,
+.site-body-sm,
+.site-body-xs {
+  font-family: var(--font-text);
+  font-weight: var(--weight-regular);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+  text-wrap: pretty;
+}
+.site-body-lg {font-size: var(--site-body-lg);}
+.site-body-md {font-size: var(--site-body-md);}
+.site-body-sm {font-size: var(--site-body-sm);}
+.site-body-xs {font-size: var(--site-body-xs);}
+
+.site-label,
+.site-micro {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-weight: var(--weight-regular);
+  line-height: var(--mono-leading);
+  letter-spacing: var(--mono-tracking);
+  color: var(--content-primary);
+  text-wrap: pretty;
+}
+.site-label {font-size: var(--site-label);}
+.site-micro {font-size: var(--site-micro);}
+
+.site-label-caps {
+  font-family: var(--font-overline);
+  font-weight: var(--weight-bold);
+  font-size: var(--site-label);
+  line-height: var(--overline-leading);
+  letter-spacing: var(--overline-tracking);
+  text-transform: uppercase;
+  color: var(--content-primary);
+  text-wrap: pretty;
+}
+
+.site-quote-lg,
+.site-quote-sm {
+  font-family: var(--font-quote);
+  font-weight: var(--weight-regular);
+  line-height: var(--quote-leading);
+  letter-spacing: var(--quote-tracking);
+  hanging-punctuation: var(--quote-hanging);
+  text-wrap: balance;
+}
+/* The file sets the large quote straight on the 72 step, a size the working
+   set has no name for: between display (96) and title-lg (48). */
+.site-quote-lg {font-size: var(--text-9xl);}
+.site-quote-sm {font-size: var(--site-title-md);}
+
+/*
+ * Hung quotes. A quote set from the left opens with its quotation mark in
+ * the margin, so it is the words that stand on the edge and not the mark.
+ * hanging-punctuation (above) does that, in Safari alone. Everywhere else a
+ * quote that opens with a mark says so with data-hang, and its first line is
+ * drawn back by the mark's width: --quote-hang, measured from the quote face.
+ */
+:root {
+  /* The opening mark's advance in Tiempos Text (0.465em), less the quote
+     styles' tracking (0.03em). */
+  --quote-hang: 0.435em;
+}
+
+@supports not (hanging-punctuation: first) {
+  [data-hang] {
+    text-indent: calc(-1 * var(--quote-hang));
+  }
+}
