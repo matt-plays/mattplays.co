@@ -39,9 +39,17 @@ State of work on the Figma file **Portfolio Core 2026** (`jk5pmJ7p9IHUAc4BchkE3Y
    - nav: links hidden <992 (menu button instead); open-panel lead/base → column (tablet), works section hidden (mobile)
 7. Screenshot the set to verify; fix overflows (common: HUG text inside colophon rows, SPACE_BETWEEN instead of fixed gaps).
 
+## SiteNav — in progress
+
+Done: all 5 existing variants renamed with `, Viewport=Desktop`. Created:
+- `State=Default, Dark mode=False, Viewport=Tablet` (3341:2, h=100) — looks right.
+- `State=Default, Dark mode=False, Viewport=Mobile` (3341:13, h=90) — looks right (Nav Links hidden).
+- `State=Open, Dark mode=False, Viewport=Tablet` (3341:24) — **needs fixing**: after stacking `Frame 68` (panel lead) vertically, the Nav List links overlap the work-cards column (`Frame 1171280008`) — the work column likely has `layoutPositioning=ABSOLUTE` or the lead frame kept FIXED height; also the base section (`Frame 9` with CONNECT/EXPLORE/FOLLOW + newsletter) overlaps after stacking — set children to HUG heights and the panel's second `container-width` frame to HUG/FILL vertical as needed. Root stays h=1200 (FIXED viewport height, fine) but inner content must fit.
+- `State=Open, Dark mode=False, Viewport=Mobile` (3341:85) — same base-section overlap; work column + Nav Links hidden correctly; some content renders past the 480 frame edge (check clipsContent / FILL on panel children).
+
 ## Remaining
 
-- Nav & Footer page: SiteNav set (3036:11304; add Viewport to 5 variants, build Tablet/Mobile for State=Default & Open light), PreFooterCTA (2969:9179 Default "ring", 3105:14949 Variant2). PromoBar master is REMOTE (MPDS library `2509:78`) — cannot add local variants; needs doing in the MPDS library file or recreating locally.
+- Nav & Footer page: fix the two SiteNav Open variants above; PreFooterCTA (2969:9179 Default "ring" — scale the absolute-positioned `Ring` frame proportionally (rescale ≈0.43 tablet / ≈0.2 mobile) and stack the CTA content row on mobile; 3105:14949 Variant2 — stack text+buttons on mobile). PromoBar master is REMOTE (MPDS library `2509:78`) — cannot add local variants; needs doing in the MPDS library file or recreating locally.
 - Hero Sections page: Hero (3077:14527 Type=Type3 + 2789:5282), CaseStudy-HeroSection (2923:7073), Bio/Hero-About (3109:7564), HomeHero (2864:7345).
 - Page Components page: TextRow (10 types), ContentGrid (3), ListSection (3+items), ProjectList (2+items), Blockquote (7, already has a Breakpoint property — note: its variants are named `Breakpoint=XL - @1600 (1600-1999)`; consider aligning with Viewport naming), Content Images (8), ImageSection (13), SiteCompSection (2), Carousel (2), FeatureRow (3), ChangelogEntry (2), CreditGrid, SocialProof (2), Logo Row (2).
 - Media Frame consolidation: swap raw rectangles/images in section components for Image Placeholder instances (PreFooterCTA ring already uses them).
