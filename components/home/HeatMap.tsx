@@ -1,15 +1,20 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { SNAPSHOT } from "@/components/home/contributions";
 
 /**
  * The contribution graph beside the home statement (2848:6434), and the
  * tooltip that answers for each day (Tooltip, Nib=South: 2911:9290).
  *
- * The grid is a year: 53 weeks across, seven days down. Each character in
- * WEEKS is one day, top to bottom through a week's column -- 0 for nothing,
- * 1 to 4 for how much. It is the file's drawing, transcribed; it is not wired
- * to GitHub, which is why a day answers with a line and never with a number.
+ * The grid is a year: 53 weeks across, seven days down, Sunday at the top.
+ * Each character in a week is one day, top to bottom through its column --
+ * 0 for nothing, 1 to 4 for how much. The weeks are handed in: Matt's GitHub
+ * graph, fetched once a day and laid over a snapshot of his profile
+ * (components/home/contributions.ts says why both). With none handed in it
+ * draws the snapshot. GitHub gives how much, never what, which is why a day
+ * answers with a line and never with a number. The last week is a short
+ * one: it ends today.
  *
  * Point at a day and it says what happened. An empty day gets an excuse; an
  * active day gets a made-up commit message, and the busier the day the bigger
@@ -24,16 +29,6 @@ import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Poin
  * pointer stays in the graph, and is put down without the slide when it first
  * appears. With the graph in focus the arrow keys walk it a day at a time.
  */
-
-const WEEKS = [
-  "0000000", "0000000", "0000000", "0100000", "0000000", "0000000", "0100000", "0001011",
-  "1011000", "0000000", "0000000", "0000000", "0000000", "0100000", "0000210", "2000000",
-  "1123100", "4210001", "1010010", "4001110", "1001010", "0111002", "2001000", "1000011",
-  "1100000", "0000001", "3211000", "0011100", "0000000", "0000000", "0000000", "0000000",
-  "0000000", "0000100", "0000000", "0004101", "0030001", "0100000", "0100100", "0011000",
-  "0004100", "0000000", "0000000", "0000000", "0000000", "1000000", "0000100", "0000000",
-  "0002100", "0000000", "0000000", "0000001", "01",
-];
 
 /* Nothing that day. */
 const EXCUSES = [
@@ -88,8 +83,8 @@ const COMMITS: Record<string, string[]> = {
 };
 
 /** The line for a day: always the same one for the same place in the grid. */
-function lineFor(week: number, day: number) {
-  const level = WEEKS[week][day];
+function lineFor(weeks: string[], week: number, day: number) {
+  const level = weeks[week][day];
   const pool = level === "0" ? EXCUSES : (COMMITS[level] ?? COMMITS.heavy);
   /* A scrambled number from the day's position, so neighbours differ. */
   const mixed = Math.imul(week * 7 + day + 1, 0x9e3779b1) >>> 0;
@@ -110,7 +105,8 @@ const NIB_INSET = 10;
    in styles/home.css. The nib rests on the top of the day at that size. */
 const ACTIVE_SCALE = 1.3;
 
-export default function HeatMap() {
+export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }) {
+  const WEEKS = weeks;
   const wrap = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -234,7 +230,7 @@ export default function HeatMap() {
         role="status"
         data-visible={at ? "" : undefined}
       >
-        <span className="site-micro heat-tip__body">{at ? lineFor(at.week, at.day) : ""}</span>
+        <span className="site-micro heat-tip__body">{at ? lineFor(WEEKS, at.week, at.day) : ""}</span>
         <span className="heat-tip__nib" aria-hidden="true" />
       </div>
     </div>

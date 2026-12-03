@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "optimize": "node scripts/optimize-images.mjs"
+    "optimize": "node scripts/optimize-images.mjs",
+    "graph:snapshot": "node scripts/contribution-snapshot.mjs"
   },
   "dependencies": {
     "@blossom-carousel/react": "^1.8.0",
