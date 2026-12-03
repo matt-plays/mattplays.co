@@ -56,7 +56,7 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
           <HeroGrid />
 
           <h1 className="headline home-hero__headline">
-            <LineReveal text="Making brands that look the part" autoplay delay="var(--hero-headline-delay)" />
+            <LineReveal text="Making wumbles that look the part" autoplay delay="var(--hero-headline-delay)" />
           </h1>
 
           <div className="home-hero__stage">
@@ -77,24 +77,14 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             */}
             <HeroPiece className="home-hero__quote" style={box(-0.208, 34.169, 63.125, 13.5)}>
               <p className="quote">
-                “We often record our meetings to share out for attendees who are unable to attend
-                and use Loom to share presentations and prep for meetings across time zones.”
+                “We often wumble our zizzles to share out for sneeps who are unable to attend
+                and use the floo to share flumments and prep for grums across time zones.”
               </p>
             </HeroPiece>
 
             <HeroPiece className="home-hero__mountain" style={box(43.906, 6.794, 73.177, 48.021)}>
-              <img
-                src="/images/hero-mountain-collage.webp"
-                srcSet="/images/hero-mountain-collage-1200.webp 1200w, /images/hero-mountain-collage.webp 2400w"
-                sizes="(max-width: 767px) 170vw, 73vw"
-                width={2400}
-                height={1345}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                draggable={false}
-                alt=""
-              />
+              {/* GRAYBOX: the paper mountain, as a plain box of its size. */}
+              <span className="graybox" />
             </HeroPiece>
 
             {/* pallette-graphic (3036:11567): six dabs of paint, drawn by hand,
@@ -122,7 +112,7 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
                 It is also the way down to the work it is talking about. */}
             <AnchorLink to="select-work" className="home-hero__tagline-link">
               <LineReveal
-                text={"System-minded\nwork by Matt Plays"}
+                text={"Snazzle-minded\nwork by Someone Soon"}
                 autoplay
                 delay="var(--hero-tagline-delay)"
                 dots={3}

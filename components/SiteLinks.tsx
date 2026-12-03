@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Button from "@/components/Button";
-import CopyLink from "@/components/CopyLink";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -67,13 +66,6 @@ export function followLinks(socials?: SocialLink[] | null): NavLinkItem[] {
 function TextLink({ link }: { link: ListLink }) {
   const href = link.href ?? "#";
   const className = `site-label footer__link${link.comingSoon ? " disabled" : ""}`;
-  if (link.copy) {
-    return (
-      <CopyLink value={link.copy} href={href} className={className}>
-        {link.label}
-      </CopyLink>
-    );
-  }
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={className}>
@@ -81,14 +73,12 @@ function TextLink({ link }: { link: ListLink }) {
       </Link>
     );
   }
+  /* GRAYBOX: nothing leaves the site and nothing copies. An outward link
+     (http, mailto) is just its name, struck quiet like a coming-soon one. */
   return (
-    <a
-      href={href}
-      className={className}
-      {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-    >
+    <span className={`site-label footer__link disabled`} aria-disabled="true">
       {link.label}
-    </a>
+    </span>
   );
 }
 
@@ -129,23 +119,27 @@ export const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscription
  * on the same page, and two fields cannot share an id.
  */
 export function Newsletter({ id = "email_address" }: { id?: string }) {
+  /* GRAYBOX: the catcher catches nothing. No form, a field that cannot be
+     typed in, and a button that goes nowhere. */
   return (
     <div className="footer__newsletter">
       <label className="site-label" htmlFor={id}>
-        Stay up to date with my monthly newsletter, &ldquo;One Cool Thing&rdquo;
+        Stay up to date with my monthly wumble, &ldquo;One Snazzy Thing&rdquo;
       </label>
-      <form action={NEWSLETTER_ACTION} method="post" className="footer__form">
+      <div className="footer__form">
         <input
           className="footer__input"
           maxLength={256}
           name="email_address"
-          placeholder="Drop your email address here"
+          placeholder="Coming soon, like everything else"
           type="email"
           id={id}
-          required
+          disabled
         />
-        <Button type="submit">Subscribe</Button>
-      </form>
+        <Button type="button" disabled>
+          Subscribe
+        </Button>
+      </div>
     </div>
   );
 }

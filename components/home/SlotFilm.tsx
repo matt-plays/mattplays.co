@@ -19,7 +19,7 @@ export default function SlotFilm({
 }: {
   src: string;
   /** The slot's still: what is shown before it plays. */
-  poster: string;
+  poster?: string;
   /** What it is, if it is worth saying; otherwise it is decoration. */
   label?: string;
 }) {

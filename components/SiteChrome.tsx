@@ -3,81 +3,39 @@ import Nav, { type MenuProject } from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import PromoBar from "@/components/PromoBar";
 import RevealFooter from "@/components/RevealFooter";
-import type { ProjectCard } from "@/components/blocks/types";
-import { sanityFetch } from "@/sanity/lib/fetch";
-import { urlFor } from "@/sanity/lib/image";
-import { menuProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
-import type { SiteSettings } from "@/sanity/lib/types";
-
-/* The menu's thumbnail is 186 by 105 at most; three times that for a dense
-   screen. */
-const MENU_THUMB = { width: 558, height: 315 };
-
-/** The three pieces of work the nav's menu lists, ready to draw. */
-async function getMenuProjects(): Promise<MenuProject[]> {
-  try {
-    const projects = await sanityFetch<ProjectCard[]>({
-      query: menuProjectsQuery,
-      tags: ["project"],
-    });
-    return projects
-      .filter((project) => project.slug && project.title)
-      .map((project) => {
-        const image = project.primaryThumbnail ?? project.heroVisual;
-        return {
-          title: project.title as string,
-          href: `/work/${project.slug}`,
-          roles: project.roles ?? null,
-          image: image
-            ? urlFor(image)
-                .width(MENU_THUMB.width)
-                .height(MENU_THUMB.height)
-                .fit("crop")
-                .auto("format")
-                .url()
-            : null,
-        };
-      });
-  } catch {
-    // The menu stands without its list of work.
-    return [];
-  }
-}
-
-async function getSiteSettings(): Promise<SiteSettings | null> {
-  try {
-    return await sanityFetch<SiteSettings | null>({
-      query: siteSettingsQuery,
-      tags: ["siteSettings"],
-    });
-  } catch {
-    // The siteSettings document may not exist yet; the chrome components
-    // fall back to hardcoded values matching the live site.
-    return null;
-  }
-}
 
 /**
- * Global site chrome (promo bar, nav, footer, page transition). Used by the
- * (site) route-group layout and the root not-found page — NOT by /studio,
- * which needs a bare full-screen canvas.
+ * Global site chrome (promo banner, nav, footer, page transition), grayboxed:
+ * nothing is fetched from Sanity. The promo banner says its one line, the
+ * nav's menu lists three stand-in pieces of work with empty pictures, and
+ * the footer falls back to its built-in links.
+ *
+ * Used by the (site) route-group layout and the root not-found page — NOT by
+ * /studio, which needs a bare full-screen canvas.
  */
-export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const [settings, menuProjects] = await Promise.all([getSiteSettings(), getMenuProjects()]);
 
+/* GRAYBOX: the menu's list of work. Each opens /work, which is Coming Soon;
+   no image means the row draws an empty box. */
+const MENU_PROJECTS: MenuProject[] = [
+  { title: "A wumble for a whatsit", href: "/work", roles: "Zibbing, Wumbling" },
+  { title: "The great flumadiddle", href: "/work", roles: "Zab direction" },
+  { title: "Snoozles, at scale", href: "/work", roles: "Floo, Zizzle systems" },
+];
+
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       {/* Everything above the footer is one opaque sheet, so it can scroll
           away over the footer and reveal it (see RevealFooter). */}
       <div className="site-body">
-        <PromoBar settings={settings?.promoBar} />
-        <Nav socials={settings?.socials} projects={menuProjects} />
+        <PromoBar />
+        <Nav projects={MENU_PROJECTS} />
         {children}
         {/* Over the page and under the nav: see PageTransition. */}
         <PageTransition />
       </div>
       <RevealFooter>
-        <Footer socials={settings?.socials} />
+        <Footer />
       </RevealFooter>
     </>
   );

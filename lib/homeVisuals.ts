@@ -32,20 +32,25 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  * the projects' own images are not used on it.
  */
 
-const FILLED = {
-  "hero-stack": [1, 2, 3, 4, 5, 6],
-  carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  feature: [1, 2, 3, 4, 5],
-  "feature-hover": [1, 2, 3, 4, 5],
-  cta: [3, 4, 6, 7, 10, 11, 14, 15],
-} as const;
+/*
+ * GRAYBOX. On this branch no slot is filled: every picture on the page is
+ * drawn the way the file draws an unmocked slot, as an empty box on the
+ * subtle surface. The real lists live on redesign/2026.
+ */
+const FILLED: Record<
+  "hero-stack" | "carousel" | "feature" | "feature-hover" | "cta",
+  readonly number[]
+> = {
+  "hero-stack": [],
+  carousel: [],
+  feature: [],
+  "feature-hover": [],
+  cta: [],
+};
 
 /* The slots that are videos in the file. Each is also in FILLED: its still
-   is its poster. */
-const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {
-  "hero-stack": [3],
-  carousel: [4],
-};
+   is its poster. None on the graybox branch. */
+const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {};
 
 type Group = keyof typeof FILLED;
 
@@ -83,10 +88,12 @@ const STACK: { slot: number; ratio: StackImage["ratio"]; ox?: number; oy?: numbe
   { slot: 6, ratio: "4/5" },
 ];
 
-export const HOME_STACK: StackImage[] = STACK.flatMap(({ slot, ...shape }) => {
-  const src = picture("hero-stack", slot);
-  return src ? [{ id: `hero-stack-${two(slot)}`, src, video: video("hero-stack", slot), ...shape }] : [];
-});
+export const HOME_STACK: StackImage[] = STACK.map(({ slot, ...shape }) => ({
+  id: `hero-stack-${two(slot)}`,
+  src: picture("hero-stack", slot),
+  video: video("hero-stack", slot),
+  ...shape,
+}));
 
 /*
  * Carousel. The file numbers its slots by row; the zigzag wants them in the

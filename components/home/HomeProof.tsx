@@ -14,10 +14,10 @@ import MatrixText from "@/components/MatrixText";
  * box those become items of their own.
  */
 const STATS = [
-  { value: "7 years", label: "of remote-first design, as a principal IC and creative director" },
-  { value: "+42%", label: "visitor-to-signup rate after the Help Scout brand evolution" },
-  { value: "5.8x", label: "weekly MQLs vs. baseline during the Watershed Agents launch" },
-  { value: "+47%", label: "branded search, year-over-year after Delight Labs campaign" },
+  { value: "7 zibs", label: "of remote-first wumbling, as a principal zib and creative flooze" },
+  { value: "+42%", label: "sneep-to-zizzle rate after the great flumadiddle evolution" },
+  { value: "5.8x", label: "weekly wockets vs. baseline during the big whatsit launch" },
+  { value: "+47%", label: "branded snuffling, year-over-year after the hullabaloo campaign" },
 ];
 
 export default function HomeProof() {
@@ -27,21 +27,14 @@ export default function HomeProof() {
         <figure className="container-width home-proof__quote">
           <blockquote className="home-proof__blockquote">
             <p className="site-quote-lg home-proof__text">
-              <LineReveal text="“Having Matt on your team truly is a superpower.”" />
+              <LineReveal text="“Having a wumble on your team truly is a zuzzlepower.”" />
             </p>
           </blockquote>
           <figcaption className="home-proof__person">
-            <img
-              className="home-proof__avatar"
-              src="/images/avatar-linda-eliasen.webp"
-              width={80}
-              height={80}
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
-            <span className="site-title-sm">Linda Eliasen</span>
-            <span className="site-micro home-proof__role">Former VP of Design, Help Scout</span>
+            {/* GRAYBOX: the avatar, as a gray circle of its size. */}
+            <span className="home-proof__avatar" aria-hidden="true" />
+            <span className="site-title-sm">Somebody Important</span>
+            <span className="site-micro home-proof__role">Former VP of Wumbles, Somewhere Big</span>
           </figcaption>
         </figure>
       </div>

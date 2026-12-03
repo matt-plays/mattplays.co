@@ -92,7 +92,8 @@ export type StackRatio = "4/5" | "3/2" | "16/9" | "1/1";
 
 export interface StackImage {
   id: string;
-  src: string;
+  /** Omitted, the card is dealt empty: a bare box on the subtle surface. */
+  src?: string;
   srcSet?: string;
   /** The slot is a video in the file: this plays, and `src` is its poster. */
   video?: string;
@@ -221,7 +222,7 @@ export default function HeroStack({ images, className, style }: HeroStackProps) 
     const index = next.current % images.length;
     next.current = index + 1;
     const upcoming = images[next.current % images.length];
-    if (upcoming) new Image().src = upcoming.src;
+    if (upcoming?.src) new Image().src = upcoming.src;
     return index;
   }, [images]);
 
@@ -320,7 +321,7 @@ export default function HeroStack({ images, className, style }: HeroStackProps) 
           >
             {image.video ? (
               <SlotFilm src={image.video} poster={image.src} />
-            ) : (
+            ) : image.src ? (
               <img
                 src={image.src}
                 srcSet={image.srcSet}
@@ -330,7 +331,7 @@ export default function HeroStack({ images, className, style }: HeroStackProps) 
                 draggable={false}
                 alt=""
               />
-            )}
+            ) : null}
           </div>
         );
       })}

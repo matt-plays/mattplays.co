@@ -9,81 +9,49 @@ import RingCta from "@/components/home/RingCta";
 import { RING_COUNT } from "@/components/home/ring";
 import WorkZigzag from "@/components/home/WorkZigzag";
 import { HOME_CAROUSEL, HOME_FEATURES, HOME_STACK, homeRing } from "@/lib/homeVisuals";
-import { sanityFetch } from "@/sanity/lib/fetch";
-import { allProjectsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Design for Brands by Matt Plays",
-  description: "System-minded design and art direction for purpose-driven brands.",
+  title: "Coming soon",
+  description: "A new site, not quite done.",
 };
 
 /**
- * Home, from the 2026 design (2650:1691).
+ * Home, grayboxed.
  *
- * Top to bottom: the hero collage, the logo row, the statement, the zigzag
- * of selected work, three feature rows, a testimonial with four numbers, and
- * the ring.
- *
- * Every picture on the page is one of the file's slots (lib/homeVisuals):
- * the ones that have been mocked up are shown, and the ones that have not
- * are empty boxes, as they are in the file. Nothing here is a project's
- * image from Sanity any more; the projects are only asked for so a feature
- * can link to its case study and take its colour.
- *
- * What is NOT real yet is marked STAND-IN where it is declared: the zigzag's
- * year, tags and description, and the feature rows' lines and which project
- * each one points at. None of that has a field in Sanity; it is written here
- * so the page can be judged with words in it.
- *
- * The snake gallery this page used to carry is parked at /home-test.
+ * The 2026 page (2650:1691), top to bottom as it is on redesign/2026 — the
+ * hero collage, the logo row, the statement, the zigzag, three feature rows,
+ * the testimonial and the ring — but with every picture an empty box
+ * (lib/homeVisuals has no filled slots on this branch) and every word a
+ * stand-in. Nothing is fetched from Sanity and nothing links to a project:
+ * the interior pages are all Coming Soon.
  */
 
-interface Project {
-  _id: string;
-  title: string | null;
-  slug: string | null;
-  /** The project's brand colour: what its feature picture is wiped in by. */
-  color?: string | null;
-}
-
-/** Only a plain colour value goes into an inline style. */
-const safeColor = (color?: string | null) =>
-  color && /^[#a-zA-Z0-9(),.%\s-]+$/.test(color) ? color.trim() : undefined;
-
-/* STAND-IN. The zigzag's words; nothing in Sanity holds them. */
+/* GRAYBOX: the zigzag's words. */
 const ZIGZAG = {
-  title: "Select work",
-  year: "2026",
-  tags: ["Web", "Brand", "Art direction", "UX"],
+  title: "Select wumbles",
+  year: "20XX",
+  tags: ["Zib", "Zab", "Wumbling", "Floo"],
   href: "/work",
   description:
-    "A cross-section of brand, web and print work for in-house teams and freelance clients.",
+    "A cross-section of zibs, zabs and wumbles for in-house sneeps and freelance floozles.",
 };
 
-/*
- * STAND-IN. The lines are the file's (3021:6937, 3021:6960, 3021:6981).
- * `slug` is the project a piece opens; without one the piece is not a link --
- * there is no Watershed project yet, and nothing in Sanity is the home-goods
- * shop. The pictures are the file's Home--Feature slots, in this order.
- */
+/* GRAYBOX: the feature rows' lines, with nowhere to go and no colour to
+   wipe in by — the wipe falls back to the surface. */
 const FEATURES: {
   layout: FeatureRowLayout;
-  /* `color` is for a piece with no project to take one from: the colour its
-     picture is wiped in by. STAND-IN, both of them. */
-  items: { leadIn: string; statement: string; slug?: string; color?: string }[];
+  items: { leadIn: string; statement: string }[];
 }[] = [
   {
     layout: "large-right",
     items: [
       {
-        leadIn: "Celebrating home",
-        statement: "with a new ecomm business launching in 2027",
-        color: "#FAAF6A",
+        leadIn: "Celebrating the glunk",
+        statement: "with a new wumble-works launching in 20XX",
       },
       {
-        leadIn: "Accelerating the climate economy",
-        statement: "by bringing Watershed to life online, at events, and out-of-home",
-        color: "#0D5560",
+        leadIn: "Accelerating the zizzle economy",
+        statement: "by bringing a whatsit to life online, at events, and out-of-home",
       },
     ],
   },
@@ -91,14 +59,12 @@ const FEATURES: {
     layout: "large-left",
     items: [
       {
-        leadIn: "Humanizing AI customer support",
-        statement: "on Help Scout’s marketing site (and beyond)",
-        slug: "help-scout-brand-evolution",
+        leadIn: "Humanizing robot snoozles",
+        statement: "on a marketing site (and beyond)",
       },
       {
-        leadIn: "Shipping snow skateboards",
-        statement: "worldwide for over a decade after co-founding Icon Snowskates",
-        slug: "icon-snowskates",
+        leadIn: "Shipping snow snoozles",
+        statement: "worldwide for over a decade after co-founding a thing with a name",
       },
     ],
   },
@@ -106,35 +72,25 @@ const FEATURES: {
     layout: "full",
     items: [
       {
-        leadIn: "Creating expressive systems",
-        statement: "and seasonal identities for the legendary Burton Snowboards",
-        slug: "burton-seasonal-identities",
+        leadIn: "Creating expressive flumments",
+        statement: "and seasonal identities for a legendary somebody",
       },
     ],
   },
 ];
 
-export default async function Home() {
-  let projects: Project[] = [];
-  try {
-    projects = await sanityFetch<Project[]>({ query: allProjectsQuery, tags: ["project"] });
-  } catch {
-    // The features stand without their links.
-  }
-
-  /* The file's five feature slots, dealt to the rows in order. */
+export default function Home() {
+  /* The file's five feature slots, dealt to the rows in order — all empty
+     here, so each item draws the file's Image Placeholder. */
   let slot = 0;
   const features = FEATURES.map((row) => ({
     layout: row.layout,
     items: row.items.map((item) => {
-      const project = projects.find((candidate) => candidate.slug === item.slug);
       const { src, more } = HOME_FEATURES[slot++];
       return {
         leadIn: item.leadIn,
         statement: item.statement,
-        href: project ? `/work/${project.slug}` : undefined,
-        color: safeColor(project?.color) ?? item.color,
-        image: src ? { src, alt: project?.title ?? "", more } : undefined,
+        image: src ? { src, alt: "", more } : undefined,
       };
     }),
   }));

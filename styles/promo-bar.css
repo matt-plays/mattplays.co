@@ -1,0 +1,75 @@
+/*
+ * Promo banner — the strip above the nav, carried over from the main branch
+ * (Figma node 3243:9255) for the graybox build, and made sticky: it holds to
+ * the top of the window while everything under it scrolls.
+ *
+ * Adapted to this branch's tokens: the surface is the semantic accent, the
+ * ink is the page's, and the loader dots take the ink via currentColor so
+ * the banner works in both themes. Dot keyframes live in the generated
+ * promo-bar-loader.css.
+ */
+
+:root {
+  --promo-banner-height: 72px;
+}
+
+.promo-banner {
+  position: sticky;
+  top: 0;
+  /* Over the page and the page transition (90), under the nav (100), so the
+     open menu still covers the window. */
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--promo-banner-height);
+  padding: 0.75rem 0;
+  color: var(--content-primary);
+  background-color: var(--surface-accent);
+}
+
+.promo-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.promo-banner__text {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--site-label);
+  font-weight: 400;
+  line-height: 1;
+  font-feature-settings: "ss02" on;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 5 dots x 2px + 4 gaps x 3px + 2px padding = 24px. */
+.promo-banner__loader {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 3px;
+  width: 24px;
+  height: 24px;
+  padding: 1px;
+}
+
+/* The generated keyframes animate opacity; the colour is the banner's ink,
+   not main's hardcoded near-black, so the dots read in dark mode too. */
+.promo-banner .promo-banner__dot {
+  background: currentColor;
+}
+
+/* The nav's pill (and the open menu) stick to the top of the window; with
+   the banner pinned there they start under it instead. */
+.navigation:is([data-scrolled], [data-open]) {
+  top: var(--promo-banner-height);
+}

@@ -76,15 +76,9 @@ export default function Footer({ socials }: FooterProps) {
               alt=""
               className="footer__arrow"
             />
-            <p className="site-label-caps footer__tagline">made remotely in new england, usa</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/portfolio-footer-logo-new-eng.webp"
-              loading="lazy"
-              decoding="async"
-              alt=""
-              className="footer__new-england"
-            />
+            <p className="site-label-caps footer__tagline">made remotely in a place with weather</p>
+            {/* GRAYBOX: the stamp, as a box of its size. */}
+            <span className="graybox footer__new-england" aria-hidden="true" />
           </div>
         </div>
       </div>

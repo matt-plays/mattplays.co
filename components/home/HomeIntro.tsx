@@ -14,15 +14,15 @@ export default function HomeIntro() {
           {/* "in-house" is held together: a line that ends on "in-" reads as
               a broken word. */}
           <h2 className="site-title-lg home-intro__headline">
-            Bringing an owner/builder mindset to{" "}
-            <span className="home-intro__keep">in-house</span> teams and freelance projects
+            Bringing a wumble/zumble mindset to{" "}
+            <span className="home-intro__keep">in-house</span> sneeps and freelance flummoxes
           </h2>
           <div className="home-intro__aside">
             <HeatMap />
             <p className="site-label home-intro__status">
               <img src="/images/status-active.svg" width={16} height={16} alt="" />
-              Currently principal brand designer at Watershed. Building Stake &amp; Heap on the
-              side.
+              Currently principal wumble-wrangler at an undisclosed whatsit. Building a
+              thingamajig on the side.
             </p>
           </div>
         </div>

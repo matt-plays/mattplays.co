@@ -161,12 +161,12 @@ export default function RingCta({ images, contactHref = "/contact" }: RingCtaPro
 
           <div className="ring-cta__content">
             <h2 className="headline ring-cta__headline">
-              <LineReveal text="Keep a good thing going" />
+              <LineReveal text="Keep a snazzy thing snazzing" />
             </h2>
             <div className="ring-cta__actions">
-              <Button href="/work">See more work</Button>
+              <Button href="/work">See more wumbles</Button>
               <Button href={contactHref} variant="outline" arrow>
-                Get in touch
+                Zend a zignal
               </Button>
             </div>
           </div>

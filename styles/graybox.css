@@ -1,0 +1,71 @@
+/*
+ * Graybox — the handful of styles this branch adds so every visual can be
+ * drawn as a plain box on the subtle surface. Everything here leans on the
+ * slot components' own empty states; these rules cover the few places that
+ * never had one (the hero's mountain, the logo marks, the avatar).
+ */
+
+/* A bare box where a picture would be. It fills whatever is holding it. */
+.graybox {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+}
+
+/* The mountain's drag halo is cut from the collage photograph; with the
+   photograph grayboxed the halo would still draw its outline. */
+.home-hero__mountain .home-hero__halo {
+  display: none;
+}
+
+/* The mountain was a cut-out: its transparent sky let the headline show
+   through. Its graybox is opaque, so the headline reads over it instead. */
+.home-hero__headline {
+  position: relative;
+  z-index: 3;
+}
+
+/* A logo mark as a box: no mask, just the surface. The size still comes from
+   the row's --w / --h, so the boxes sit the way the marks did. */
+.logo-row__logo--graybox {
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* The testimonial's avatar, as a gray circle of the same 80px. */
+span.home-proof__avatar {
+  display: block;
+  background-color: var(--surface-subtle);
+}
+
+/* The footer's stamp keeps its 44px, as a circle: height: auto would let a
+   bare span collapse. */
+span.footer__new-england {
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* Every interior page: a headline and one line, centred in the room a page
+   would have filled. */
+.coming-soon {
+  display: flex;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.coming-soon__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s, 16px);
+  text-align: center;
+}
+
+.coming-soon__line {
+  max-width: 44ch;
+  color: var(--foreground-muted);
+}
