@@ -8,8 +8,8 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  *
  * The file has a named slot for every picture on the page: Home--Hero-Stack-01
  * to 06, Home--Carousel-01 to 15, Home--Feature-01 to 05 (each with a second,
- * -Hover, for what the picture changes to under the pointer) and Home--CTA-01
- * to 15. A slot that has been mocked up is exported from the file, under its own
+ * -Hover, and any number after it, -Hover-02, -Hover-03..., for what the
+ * picture goes through under the pointer) and Home--CTA-01 to 15. A slot that has been mocked up is exported from the file, under its own
  * export settings, and kept as
  *
  *   public/images/home/personal--portfolio-home-<slot>.webp
@@ -36,7 +36,6 @@ const FILLED = {
   "hero-stack": [1, 2, 3, 4, 5, 6],
   carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   feature: [1, 2, 3, 4, 5],
-  "feature-hover": [1, 2, 3, 4, 5],
   cta: [3, 4, 6, 7, 10, 11, 14, 15],
 } as const;
 
@@ -47,16 +46,28 @@ const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {
   carousel: [4],
 };
 
+/* How many pictures each feature slot goes through after its own: 1 is the
+   slot's -Hover alone, 2 adds -Hover-02, and so on. To add one: export it,
+   put the .webp beside the others, and raise the slot's number here. */
+const FEATURE_HOVERS: Record<number, number> = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
+
 type Group = keyof typeof FILLED;
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** The picture for a slot, or nothing if the slot is still empty. A hover
-    slot is named for the slot it belongs to: feature-01-hover. */
+/** The picture for a slot, or nothing if the slot is still empty. */
 function picture(group: Group, n: number) {
   if (!(FILLED[group] as readonly number[]).includes(n)) return undefined;
-  const name = group === "feature-hover" ? `feature-${two(n)}-hover` : `${group}-${two(n)}`;
-  return `/images/home/personal--portfolio-home-${name}.webp`;
+  return `/images/home/personal--portfolio-home-${group}-${two(n)}.webp`;
+}
+
+/** The pictures a feature slot goes through after its own, named for the
+    slot: feature-01-hover, then feature-01-hover-02, feature-01-hover-03... */
+function hovers(n: number) {
+  return Array.from({ length: FEATURE_HOVERS[n] ?? 0 }, (_, i) => {
+    const name = i === 0 ? `feature-${two(n)}-hover` : `feature-${two(n)}-hover-${two(i + 1)}`;
+    return `/images/home/personal--portfolio-home-${name}.webp`;
+  });
 }
 
 /** The video for a slot, if the slot is one. */
@@ -125,10 +136,10 @@ export const HOME_CAROUSEL: CarouselImage[] = CAROUSEL.map(([slot, ratio], i) =>
 
 /* Feature rows, in the order they come down the page: the two of the first
    row, the two of the second, and the one across. `more` is the slot's
-   -Hover: the picture it changes to under the pointer. */
+   -Hovers: the pictures it goes through under the pointer. */
 export const HOME_FEATURES = [1, 2, 3, 4, 5].map((slot) => ({
   src: picture("feature", slot),
-  more: picture("feature-hover", slot),
+  more: hovers(slot),
 }));
 
 /*

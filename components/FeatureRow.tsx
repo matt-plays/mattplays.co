@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import FeatureFrame from "@/components/FeatureFrame";
 import WipeGroup from "@/components/WipeGroup";
 
 /**
@@ -24,8 +24,8 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * The pictures arrive by a wipe in the colour of the project they open
  * (components/WipeGroup): the larger of a pair first, then the smaller.
- * Pointing at one fades in a second picture of the project
- * (styles/sections.css).
+ * Moving the pointer across one goes through the rest of the project's
+ * pictures (components/FeatureFrame).
  *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,
@@ -41,8 +41,9 @@ export interface FeatureItem {
   statement: string;
   href?: string;
   /** Omitted, the image is drawn empty -- the file's Image Placeholder.
-      `more` is a second picture of the same project, shown on hover. */
-  image?: { src: string; alt?: string; more?: string };
+      `more` is the rest of the project's pictures, gone through by moving
+      the pointer across the frame. */
+  image?: { src: string; alt?: string; more?: string[] };
   /** The project's colour, for the wipe its picture arrives by. */
   color?: string;
 }
@@ -51,24 +52,28 @@ export interface FeatureRowProps {
   layout: FeatureRowLayout;
   /** Two for the two-up layouts, one for full; extras are ignored. */
   items: FeatureItem[];
+  /** The row's place in the page. Where the pictures turn by themselves
+      (components/FeatureFrame), it keeps the rows from turning together. */
+  index?: number;
 }
 
-function Item({ item, order }: { item: FeatureItem; order: number }) {
+/** How far apart the pieces start turning: a row, and the two of a row. */
+const ROW_STAGGER = 2000;
+const PAIR_STAGGER = 1000;
+
+function Item({ item, order, row }: { item: FeatureItem; order: number; row: number }) {
   const wipe = { "--wipe-order": order, "--wipe-color": item.color } as CSSProperties;
   const content = (
     <>
       <h2 className="site-title-sm feature-item__headline">
         <span className="feature-item__lead-in">{item.leadIn}</span> {item.statement}
       </h2>
-      <div className="feature-item__image">
-        {item.image ? (
-          <img src={item.image.src} alt={item.image.alt ?? ""} loading="lazy" decoding="async" />
-        ) : null}
-        {item.image?.more ? (
-          <img className="feature-item__more" src={item.image.more} alt="" loading="lazy" decoding="async" />
-        ) : null}
-        <span className="feature-item__wipe" aria-hidden="true" />
-      </div>
+      <FeatureFrame
+        src={item.image?.src}
+        alt={item.image?.alt}
+        more={item.image?.more}
+        stagger={row * ROW_STAGGER + order * PAIR_STAGGER}
+      />
     </>
   );
   return item.href ? (
@@ -82,7 +87,7 @@ function Item({ item, order }: { item: FeatureItem; order: number }) {
   );
 }
 
-export default function FeatureRow({ layout, items }: FeatureRowProps) {
+export default function FeatureRow({ layout, items, index = 0 }: FeatureRowProps) {
   const shown = items.slice(0, layout === "full" ? 1 : 2);
   return (
     <section className={`feature-row feature-row--${layout}`}>
@@ -91,7 +96,7 @@ export default function FeatureRow({ layout, items }: FeatureRowProps) {
           {shown.map((item, i) => (
             /* The larger picture goes first: it is the second of the pair
                when it is on the right. */
-            <Item key={item.leadIn} item={item} order={layout === "large-right" ? 1 - i : i} />
+            <Item key={item.leadIn} item={item} order={layout === "large-right" ? 1 - i : i} row={index} />
           ))}
         </WipeGroup>
       </div>

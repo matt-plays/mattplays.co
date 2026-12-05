@@ -145,8 +145,8 @@ export default async function Home() {
       <LogoRow />
       <HomeIntro />
       <WorkZigzag id="select-work" {...ZIGZAG} images={HOME_CAROUSEL} />
-      {features.map((row) => (
-        <FeatureRow key={row.layout} layout={row.layout} items={row.items} />
+      {features.map((row, i) => (
+        <FeatureRow key={row.layout} layout={row.layout} items={row.items} index={i} />
       ))}
       <HomeProof />
       <RingCta images={homeRing(RING_COUNT)} />

@@ -80,34 +80,26 @@ image is; a two-up centres the smaller piece against the larger.
 }
 
 /*
- * Pointing at a piece shows more of it. A second picture of the project lies
- * over the first, unseen; on hover it fades in over half a second, on the
- * Work page's curve ("Project Grid Hover"), and it fades out the same way
- * when the pointer leaves. Nothing moves -- that page's slow zoom is left
- * out here. A piece with only one picture has nothing to change to, and
- * stays as it is. The line above keeps its two tones.
+ * A piece goes through its pictures (components/FeatureFrame has how). The
+ * pictures after the first lie over it in order, unseen, and each is shown
+ * by [data-on]. Under the pointer a change is a short fade, quick enough to
+ * keep up with the mouse; where the pictures turn by themselves
+ * ([data-turning]) it is the half second of the Work page's curve ("Project
+ * Grid Hover"). Nothing moves. The line above keeps its two tones.
  */
 .feature-item__more {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: opacity 0.2s ease-out;
 }
 
-/* Only while the pointer is over the picture itself: the whole piece is the
-   link, words included, but pointing at the words does not change the
-   picture. It is the same on a piece that is not a link. With the keyboard
-   there is no pointing at a part of it, so the focus on a link shows the
-   second picture. Only where there is a pointer that can hover: a tap would
-   leave it showing. */
-@media (hover: hover) {
-  .feature-item__image:hover .feature-item__more {
-    opacity: 1;
-  }
-}
-
-a.feature-item:focus-visible .feature-item__more {
+.feature-item__more[data-on] {
   opacity: 1;
+}
+
+[data-turning] > .feature-item__more {
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,7 +159,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   background-color: transparent;
 }
 
-/* The first picture only: the second is the hover's, and stays unseen. */
+/* The first picture only: the others are the pointer's, and stay unseen. */
 [data-wipe="wait"] .feature-item__image img:not(.feature-item__more) {
   opacity: 0;
 }
