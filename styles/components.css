@@ -525,10 +525,11 @@ sentence is whole in the markup and the page's edge takes the end of it.
   left: var(--rule-17);
   overflow: hidden;
   height: 31%;
-  /* The line is measured against this, below. It also makes the panel a
-     context of its own, which is what the file's frame is: the paper screens
-     over the words inside it rather than over the picture behind it. */
-  container-type: inline-size;
+  /* The line is measured against this, below -- both ways round, so `size`
+     rather than `inline-size`. It also makes the panel a context of its own,
+     which is what the file's frame is: the paper screens over the words
+     inside it rather than over the picture behind it. */
+  container-type: size;
 }
 
 .footer-banner__paper {
@@ -544,13 +545,29 @@ sentence is whole in the markup and the page's edge takes the end of it.
 The line, set to be cut by the panel, and cut the same way at every width --
 scaled, the way a drawing of it would be, rather than reflowed.
 
-That means nothing in it may be measured against anything but itself. The
-size is a share of the panel (14.68 per cent of its width, which is the
-file's 135.47 in its 923), and every measurement around it is in ems of that
-size, so the block is one shape at every scale: the file's 29.77 and 20.84 in
-from the corner become 0.22em and 0.154em, and each line runs as long as it
-runs. The panel clips what runs past it, which at these proportions is the
-tail of both lines -- the "s" of "brands" and the "rt" of "part".
+Nothing in it is measured against anything but itself. Every distance around
+it is in ems of its own size, so the block is one shape at every scale: the
+file's 29.77 and 20.84 in from the corner of a 923 by 248 panel become 0.22em
+and, counted up from the bottom edge instead, -0.3232em.
+
+The size is what an SVG's would be, laid in this panel anchored to its bottom
+left corner and set to cover it (preserveAspectRatio: xMinYMax slice): the
+larger of the two shares of the panel, so whichever side has room to spare
+decides the scale and the other is sliced.
+
+  54.626cqh  the file's 135.47 in its 248 -- what the panel's height asks for
+  14.677cqw  the file's 135.47 in its 923 -- what its width asks for
+
+The panel is as tall as the file draws it and as wide as sixteen columns
+leave, so under a 2300-odd viewport the height is the binding side: the line
+is the file's own 135 and more of its tail runs off the page the narrower the
+page gets. Over that the width takes over and the line grows with the panel,
+keeping the tail cut where the file cuts it and taking the slice off the top
+instead.
+
+Either way it is anchored to the bottom, so the one cut that never moves is
+the one along the bottom edge: 0.3232em of the second line, always, which is
+what the file takes off it.
 
 There is no ceiling on the size on purpose. One was the whole bug: above a
 2400-odd viewport the size stopped growing with the panel while the panel
@@ -562,12 +579,12 @@ changes, and then it is a different picture.
 */
 .footer-banner__line {
   position: absolute;
-  top: 0.154em;
+  bottom: -0.3232em;
   left: 0.22em;
   margin: 0;
   color: var(--neutral-slate-1200);
   font-family: var(--font-headline);
-  font-size: 14.68cqw;
+  font-size: max(54.626cqh, 14.677cqw);
   font-weight: 400;
   line-height: 1;
   /* As wide as the longer line wants to be, so neither is squeezed by the
