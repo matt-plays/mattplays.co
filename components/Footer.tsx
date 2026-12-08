@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FooterBanner from "@/components/FooterBanner";
 import HoverTag from "@/components/HoverTag";
 import Mark from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
@@ -28,7 +29,11 @@ export default function Footer({ socials }: FooterProps) {
    */
   return (
     <footer className="footer" data-mode="clay">
-      <div className="container-width w-container footer__container">
+      <FooterBanner />
+
+      {/* The footer's own content. RevealFooter measures this to know how
+          much of the window is left for the banner over it. */}
+      <div className="container-width w-container footer__container" data-footer-body="">
         <Link href="/" className="footer__mark">
           <Mark label="Matt Plays home" />
         </Link>

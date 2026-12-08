@@ -368,6 +368,256 @@ share a left edge.
 These rules come after the ported Webflow sheet and replace what it says about
 .footer; the old footer-* classes it styled are no longer in the markup.
 */
+/*
+================
+Footer banner  (watershed--x-banner-personal, 3429:21134)
+================
+The band of picture over the footer's own content. Everything in it is placed
+as a share of a stage 2400 by 800 -- the file's viewport and the band's height
+-- so the whole composition scales with the width of the window and keeps the
+proportions it was drawn at.
+
+The band is as tall as the window can spare under the footer's content, and
+never taller than the stage. The stage sits at the bottom of it, so a window
+with less room to give loses the top of the picture: the sky goes, the line
+and the refracted band and the foot of the hill stay. That is the way round
+that matters, and it is what keeps the whole footer inside the window, which
+is the condition the reveal is switched on by (components/RevealFooter) -- the
+band gives its height up to that rather than the other way about.
+
+--footer-body is the height of the footer's own content, measured there; the
+fallback is roughly what it comes to on a desktop, used for the first paint
+before the measure lands.
+*/
+.footer-banner {
+  /*
+  The band at its full height. 800 flat, not a share of the window: the file
+  is drawn on a 2400 viewport whose container is the site's 1600, so what it
+  measures down the page it measures in the same pixels the site does -- the
+  same 96 under the band and 48 between the footer's rows. Scaling it by the
+  width instead made the band short and left the footer's own padding looking
+  twice the size the file gives it.
+  */
+  --stage: 800px;
+
+  /*
+  The two hard edges in the band, as the file draws them, and both of them
+  on the grid the band is showing. Measured from the left of the stage:
+
+    --rule-4    the right edge of the fourth column (653 of the file's 2400)
+                where the dark quarter stops
+    --rule-17   the left edge of the seventeenth (1477) where the refracted
+                band stops and the paper panel starts
+
+  Written in --col and --container-width rather than in percentages, so they
+  stay on the lines at any width -- which is the whole point of drawing the
+  grid in the first place. n columns in from the container's left is
+  n * --col; the right edge of the nth is one gutter back from the next.
+  */
+  --rule-4: calc(50% - var(--container-width) / 2 + 4 * var(--col) - var(--gutter));
+  --rule-17: calc(50% - var(--container-width) / 2 + 16 * var(--col));
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  /*
+  What the window has left under the footer's own content, and never more
+  than the stage. There is no floor on purpose: a band that insisted on a
+  height of its own would push the footer past the window and switch the
+  reveal off, and the reveal is worth more than the last inch of picture. A
+  window with nothing to spare gets no band; one with a little gets a little.
+
+  The fallback is about what the footer's content comes to on a desktop. It
+  is only read before the measure lands, and on a page whose script never
+  runs -- where a band of nothing would be a worse answer than a band of
+  roughly the right height.
+  */
+  height: min(var(--stage), max(0px, calc(100svh - var(--footer-body, 780px))));
+  background-color: var(--neutral-clay-100);
+}
+
+.footer-banner__stage {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--stage);
+}
+
+.footer-banner__stage > * {
+  position: absolute;
+}
+
+/* The hill: 2400 by 1200 at (8, -128) on the stage, which is to say it hangs
+   above the band by a sixth of it and runs half as deep again. */
+.footer-banner__ridge {
+  top: -16%;
+  left: 0.33%;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;
+}
+
+/*
+The refracted band along the bottom left. The file draws it 1477 by 295 at
+(0, 552), which runs 47 past the foot of the band; what is exported, and what
+is drawn here, is the 248 of it the band shows -- 552 to the bottom.
+*/
+.footer-banner__lens {
+  top: 69%;
+  left: 0;
+  width: var(--rule-17);
+  height: 31%;
+  object-fit: cover;
+}
+
+/* The grain that darkens the left of the band: 1202 by 801 at (-549, 0),
+   multiplied. It is what makes the dark quarter, and it ends on a hard edge
+   a little over a quarter of the way across. */
+.footer-banner__grain {
+  top: 0;
+  right: calc(100% - var(--rule-4));
+  width: 50.08%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+/*
+The site's twenty-four columns, drawn over the picture in light: each column
+a hairline either side of it, so the gutters read as pairs. Soft light rather
+than plain white, so the lines take the picture's own tone -- bright over the
+hill, barely there over the dark quarter.
+*/
+.footer-banner__grid {
+  top: 0;
+  left: 50%;
+  display: flex;
+  gap: var(--gutter);
+  width: var(--container-width);
+  height: 100%;
+  translate: -50% 0;
+  mix-blend-mode: soft-light;
+}
+
+.footer-banner__column {
+  flex: 1 0 0;
+  min-width: 1px;
+  /* The file draws half a pixel on a 2400 viewport, which at the width the
+     site is actually read at comes to about a third of one. A browser will
+     not draw a border thinner than one device pixel, so the rest of that
+     weight is taken out of the white instead. */
+  border-right: 0.5px solid rgb(255 255 255 / 0.66);
+  border-left: 0.5px solid rgb(255 255 255 / 0.66);
+}
+
+/*
+The panel at the bottom right: tracing paper, with the line set large on it
+and cut off by the edge of the page. 923 by 248 in the corner of the stage,
+its left edge sixteen columns along -- the file puts it there, and so the
+grid above runs under it.
+
+The line is wider than the panel and taller than it, and the panel clips: the
+sentence is whole in the markup and the page's edge takes the end of it.
+*/
+.footer-banner__plate {
+  right: 0;
+  bottom: 0;
+  left: var(--rule-17);
+  overflow: hidden;
+  height: 31%;
+  /* The line is measured against this, below. It also makes the panel a
+     context of its own, which is what the file's frame is: the paper screens
+     over the words inside it rather than over the picture behind it. */
+  container-type: inline-size;
+}
+
+.footer-banner__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+/*
+Set wider than the panel and taller than it, so the panel cuts it: the file
+gives the line a block of 1372.59 inside a panel of 923 and a size of 135.47,
+which is a block of 10.13 times the size showing two thirds of its width.
+
+The size is read off the panel rather than the window, because the panel is
+what does the cutting. The panel is 923 wide in the file but only as wide as
+the page's margin allows on a real screen, and a line held at 135 there would
+be chopped to a syllable. At 14.68 per cent of the panel the same two thirds
+of the sentence shows at any width, which is what the crop is for -- and it
+never goes over the 135 the file sets.
+*/
+.footer-banner__line {
+  position: absolute;
+  top: 8.4%;
+  left: 3.2%;
+  margin: 0;
+  width: 10.13em;
+  color: var(--neutral-slate-1200);
+  font-family: var(--font-headline);
+  font-size: min(135px, 14.68cqw);
+  font-weight: 400;
+  line-height: 1;
+  /* The file balances it, which is what turns the line after "brands"
+     instead of carrying "that" up and off the edge. */
+  text-wrap: balance;
+}
+
+/*
+No columns to draw on, and no room for a panel a third of the page wide: the
+picture carries the band alone and the line comes off it.
+
+The stage goes too. Three to one is a shape for a window, not for a phone:
+held to it, the crop would land under the horizon and the band would be a
+strip of hillside with nothing in it. So on a phone the band is the stage --
+nothing is cropped off the top, because there is nothing to spare -- and the
+picture is held at its horizon instead, with the refracted band along the
+foot of it.
+*/
+@media screen and (max-width: 767px) {
+  .footer-banner {
+    --stage: 240px;
+  }
+
+  /* Nothing is cropped off the top down here: the band is short enough
+     already, so the picture fills whatever height it is given rather than
+     being a crop of a crop. */
+  .footer-banner__stage {
+    height: 100%;
+  }
+
+  .footer-banner__grid,
+  .footer-banner__plate {
+    display: none;
+  }
+
+  .footer-banner__ridge {
+    top: 0;
+    left: 0;
+    height: 100%;
+    object-position: 50% 58%;
+  }
+
+  .footer-banner__lens {
+    top: auto;
+    bottom: 0;
+    width: 72%;
+    height: 42%;
+  }
+
+
+  .footer-banner__grain {
+    right: auto;
+    left: -34%;
+    width: 60%;
+  }
+}
+
 .footer {
   /* Eight of the 24 columns. */
   --footer-aside: calc((100% + var(--space-xs)) / 3 - var(--space-xs));
