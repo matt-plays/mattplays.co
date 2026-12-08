@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import LineReveal from "@/components/LineReveal";
+import WordReveal from "@/components/WordReveal";
 import MatrixText from "@/components/MatrixText";
 
 /**
@@ -27,7 +27,7 @@ export default function HomeProof() {
         <figure className="container-width home-proof__quote">
           <blockquote className="home-proof__blockquote">
             <p className="site-quote-lg home-proof__text">
-              <LineReveal text="“Having Matt on your team truly is a superpower.”" />
+              <WordReveal text="“Having Matt on your team truly is a superpower.”" />
             </p>
           </blockquote>
           <figcaption className="home-proof__person">

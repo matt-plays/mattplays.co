@@ -2137,3 +2137,103 @@ while the word says so.
     --copy-out: 0ms;
   }
 }
+
+/*
+================
+Word reveal
+================
+A passage that settles a letter at a time (components/WordReveal): the whole
+of it is there to read in the quiet colour, sitting a little low and tipped,
+and it comes up straight into the full colour the first time the passage is
+well up the window.
+
+The moves are the headline's, quieter (Line reveal, above): the same rise
+from below, the same tip hinged at the foot of the letter, the same settling
+curve, and the same left-to-right sweep -- so while a line is arriving its
+baseline is an arc, up at the left and still low at the right. What the
+headline does not do is leave the words there to read first; that is this
+one's own, and it is why the distances here are a fraction of the
+headline's. A quote is read where it stands, not performed.
+
+These are the dials, on :root so one edit changes every passage.
+
+  --wr-fade    how long one letter takes to take the colour
+  --wr-move    how long it takes to come up straight
+  --wr-step    how long after one letter starts the next one does; a small
+               fraction of the fade on purpose, so dozens are part-way at
+               once and what crosses the passage is a soft band
+  --wr-rise    how far below its place a letter waits, in ems
+  --wr-tilt    how far it waits tipped, hinged at its left foot
+  --wr-delay   before the first letter
+  --wr-ease    the curve of the colour
+  --wr-settle  the curve of the rise: the headline's, shared on purpose
+
+Each word is one nowrap span of letter spans, with the spaces between the
+words left as text: the passage breaks its lines where it always would,
+never inside a word, and the spans stay after the wave has gone by so the
+setting never shifts.
+*/
+:root {
+  --wr-fade: 680ms;
+  --wr-move: 900ms;
+  --wr-step: 22ms;
+  --wr-rise: 0.1em;
+  --wr-tilt: 2deg;
+  --wr-delay: 0ms;
+  --wr-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --wr-settle: var(--lr-ease);
+}
+
+/* A word holds its letters together: the line may break beside it, not
+   through it. */
+.word-reveal[data-state] .word-reveal__word {
+  white-space: nowrap;
+}
+
+/* Waiting: the quiet colour, low and tipped. Inline-block is what lets a
+   letter be moved at all, and the hinge is the foot of its left side, as in
+   the headline. A letter keeps its own place in the queue (--n).
+
+   An inline-block is a block container, so it inherits text-indent and is
+   measured with it: in a passage hung on a negative indent (the quote's
+   opening mark) every letter would be measured an indent narrower, down to
+   nothing, and the lines would pile up. The indent belongs to the passage,
+   not to the letters. */
+.word-reveal[data-state] .word-reveal__letter {
+  display: inline-block;
+  text-indent: 0;
+  color: var(--foreground-blockquote-light);
+  translate: 0 var(--wr-rise);
+  rotate: var(--wr-tilt);
+  transform-origin: 0 100%;
+}
+
+/* Arriving: the colour and the rise run together, the rise a little longer
+   so the letter is still settling as it finishes darkening. */
+.word-reveal[data-state="play"] .word-reveal__letter {
+  color: inherit;
+  translate: 0 0;
+  rotate: 0deg;
+  transition:
+    color var(--wr-fade) var(--wr-ease),
+    translate var(--wr-move) var(--wr-settle),
+    rotate var(--wr-move) var(--wr-settle);
+  transition-delay: calc(var(--wr-delay) + var(--n, 0) * var(--wr-step));
+}
+
+/* Over: it stays where it landed, and the delays go with the transitions,
+   so a theme change later is not replayed as a wave. */
+.word-reveal[data-state="done"] .word-reveal__letter {
+  color: inherit;
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-reveal[data-state] .word-reveal__letter {
+    color: inherit;
+    translate: none;
+    rotate: none;
+    transition: none;
+  }
+}

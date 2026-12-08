@@ -1314,12 +1314,17 @@ Proof  (2896:7910)
   border: 0;
 }
 
-/* Site/Quote/Large carries the face, size, leading and balanced wrap. */
+/* Site/Quote/Large carries the face, size, leading and balanced wrap.
+
+   The quote lands in the primary ink: it is the loudest line on the page, so
+   it is not held back to the quieter blockquote tone. The words arrive in
+   --foreground-blockquote-light and turn to this one by one
+   (components/WordReveal). */
 .home-proof__text {
   margin: 0;
   text-align: center;
   text-indent: -0.45em;
-  color: var(--foreground-blockquote);
+  color: var(--foreground-primary);
 }
 
 /* The margin is the Webflow base's, on every figcaption; it would put the
@@ -1338,15 +1343,18 @@ Proof  (2896:7910)
  * another, as the quote's second line is landing.
  *
  * It takes its cue from the quote, with no script of its own. While the quote
- * (a LineReveal) is waiting to play, these are held back; the moment it
+ * (a WordReveal) is waiting to play, these are held back; the moment it
  * starts they are let go, and the delay below is what puts them after it --
- * two of the quote's line gaps, then 90ms between each. If the quote is not
- * going to play -- it was on screen when the page woke up, the visitor wants
- * less motion, the script never ran -- nothing is ever held back.
+ * forty of the quote's letter steps, which is most of the way along this
+ * quote, then 90ms between each. A longer quote would leave them a little
+ * early, which is the right way round: they must not come in first. If the
+ * quote is not going to play -- it was on screen when the page woke up, the
+ * visitor wants less motion, the script never ran -- nothing is ever held
+ * back.
  */
 .home-proof__person > * {
   --person-rise: 8px;
-  --person-after: calc(var(--lr-line-gap) * 2 + var(--person-order, 0) * 90ms);
+  --person-after: calc(var(--wr-step) * 40 + var(--person-order, 0) * 90ms);
   /* The colour is the theme's flip, kept, and not held back with the rest. */
   transition:
     opacity 700ms ease-out var(--person-after),
@@ -1363,7 +1371,7 @@ Proof  (2896:7910)
 }
 
 /* Held back, and put there at once: it is only the coming in that moves. */
-.home-proof__quote:has(.line-reveal[data-state="wait"]) .home-proof__person > * {
+.home-proof__quote:has(.word-reveal[data-state="wait"]) .home-proof__person > * {
   opacity: 0;
   translate: 0 var(--person-rise);
   transition: none;

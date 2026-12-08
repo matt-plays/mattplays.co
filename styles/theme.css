@@ -65,8 +65,11 @@ as this codebase's own.
   --foreground-error: #B26A59;
   --border-error: #C98473;
   --foreground-placeholder: var(--neutral-slate-600);
-  /* The one foreground that does not flip: Clay/600 in both modes. */
+  /* The one foreground that does not flip: Clay/600 in both modes. The
+     -light is what a quote is set in before its words are spoken for
+     (components/WordReveal): Clay/300 here, Clay/400 on a clay page. */
   --foreground-blockquote: var(--neutral-clay-600);
+  --foreground-blockquote-light: var(--neutral-clay-300);
 
   /* The light strokes and quiet fills of the UI are see-through (the Alpha
      ramps in tokens.css), not opaque greys, so a control sits on any page
@@ -292,6 +295,7 @@ for the surface, and Dark's own values for everything else.
   --foreground-error: #B26A59;
   --border-error: #C98473;
   --foreground-blockquote: var(--neutral-clay-700);
+  --foreground-blockquote-light: var(--neutral-clay-400);
 
   --border-subtle: var(--neutral-clay-400);
 
@@ -329,6 +333,7 @@ for the surface, and Dark's own values for everything else.
     --foreground-error: #F1CEC5;
     --border-error: #EAB6A9;
     --foreground-blockquote: var(--neutral-clay-600);
+    --foreground-blockquote-light: var(--neutral-clay-300);
 
     --border-subtle: var(--neutral-clay-1100);
   }
@@ -348,6 +353,7 @@ for the surface, and Dark's own values for everything else.
   --foreground-error: #F1CEC5;
   --border-error: #EAB6A9;
   --foreground-blockquote: var(--neutral-clay-600);
+  --foreground-blockquote-light: var(--neutral-clay-300);
 
   --border-subtle: var(--neutral-clay-1100);
 }
