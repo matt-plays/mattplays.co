@@ -58,6 +58,8 @@ export const richText = defineType({
       ],
     }),
     defineArrayMember({ type: "videoEmbed" }),
+    /* Several pictures together under one caption. */
+    defineArrayMember({ type: "imageGroup" }),
     /* A quote with who said it. The Quote style above is the words alone. */
     defineArrayMember({ type: "quote" }),
   ],

@@ -5,6 +5,7 @@ import { videoEmbed } from "./blocks/videoEmbed";
 import { videoLoop } from "./blocks/videoLoop";
 import { textSection } from "./blocks/textSection";
 import { mediaGrid } from "./blocks/mediaGrid";
+import { imageGroup } from "./blocks/imageGroup";
 import { creditGrid } from "./blocks/creditGrid";
 import { siteCompSection } from "./blocks/siteCompSection";
 import { quote } from "./blocks/quote";
@@ -18,6 +19,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   richText,
   videoEmbed,
   videoLoop,
+  imageGroup,
   // case study blocks
   textSection,
   mediaGrid,

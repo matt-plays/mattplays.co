@@ -456,10 +456,79 @@ one after another are a gutter apart, like images everywhere on the site.
   border-radius: var(--radius-sm);
 }
 
-/* Image Caption: mono, muted, a little under the image, from its left edge. */
+/*
+A group of pictures under one caption (Image Grid, 3115:7642).
+
+Two arrangements:
+
+  row      every picture flexes by its own shape (--a, its width over its
+           height) from a basis of nothing, so the widths come out in
+           proportion to the shapes -- which is to say every picture lands on
+           the same height, and the row fills its columns exactly.
+  feature  the first one large, the rest stacked beside it at the comp's
+           eight to five. The two sides are centred on each other, because
+           neither is taller for a reason.
+
+Below 992px the columns are gone and so is the arrangement: the pictures go
+one under another at the width of the page, which is the only way a tile a
+third of a phone wide is worth drawing at all.
+*/
+.post__group-items {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+}
+
+.post__group--row > .post__group-items > img {
+  flex: var(--a, 1) 1 0;
+  min-width: 0;
+}
+
+/* Eight to five, which is the file's 724.667 beside 455.333. */
+.post__group--feature > .post__group-items > img {
+  flex: 8 1 0;
+  min-width: 0;
+}
+
+.post__group-stack {
+  display: flex;
+  flex: 5 1 0;
+  flex-direction: column;
+  gap: var(--gutter);
+  min-width: 0;
+}
+
+.post__group img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+@media screen and (max-width: 991px) {
+  .post__group-items,
+  .post__group-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .post__group--row > .post__group-items > img,
+  .post__group--feature > .post__group-items > img {
+    flex: none;
+  }
+}
+
+/* Image Caption: mono, muted, a little under the image, from its left edge.
+   Webflow's stylesheet centres every figcaption on the page; the file sets
+   this one from the left, where a line of it sits under the first word of
+   the picture's own left edge rather than floating in the middle of it. */
 .post__caption {
   margin-top: 12px;
   color: var(--foreground-muted);
+  text-align: left;
+  text-wrap: balance;
 }
 
 .post__list {

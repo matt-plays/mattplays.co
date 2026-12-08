@@ -118,7 +118,8 @@ export const blogPostBySlugQuery = defineQuery(`
     mainImage, thumbnail,
     body[] {
       ...,
-      _type == "image" => { asset-> }
+      _type == "image" => { asset-> },
+      _type == "imageGroup" => { items[] { ..., asset-> } }
     }
   }
 `);

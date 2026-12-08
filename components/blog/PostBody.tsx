@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import { urlFor } from "@/sanity/lib/image";
@@ -37,6 +38,14 @@ type PostImage = {
   width?: "text" | "wide" | "wider" | "widest";
 };
 
+type PostImageGroup = {
+  _type: "imageGroup";
+  items?: PostImage[];
+  layout?: "row" | "feature";
+  caption?: string;
+  width?: "text" | "wide" | "wider" | "widest";
+};
+
 type PostVideo = {
   _type: "videoEmbed";
   url?: string;
@@ -53,6 +62,23 @@ type PostQuote = {
 /* How many CSS pixels across each width is at its largest, doubled for dense
    screens: 14, 16, 18 and 20 columns of a 1600 container. */
 const PIXELS = { text: 1860, wide: 2130, wider: 2400, widest: 2660 } as const;
+
+/*
+How wide a picture is for its height, which is what lays a group of them out.
+
+The asset's own metadata first. Failing that, the reference itself says: a
+Sanity image id carries its size, as in image-<id>-1600x1200-jpg. That is
+what the dev preview of a post has to go on, where the body is read from an
+import file and nothing is dereferenced. Square when neither says, which is
+the least surprising shape to hold a space with.
+*/
+const ratioOf = (item: PostImage) => {
+  const size = item.asset?.metadata?.dimensions;
+  if (size?.width && size?.height) return size.width / size.height;
+  const fromRef = /-(\d+)x(\d+)-[a-z]+$/.exec(item.asset?._ref ?? "");
+  if (fromRef) return Number(fromRef[1]) / Number(fromRef[2]);
+  return 1;
+};
 
 /* A quote that opens with a quotation mark is hung: the mark goes in the
    margin (data-hang, styles/typography.css). */
@@ -132,6 +158,63 @@ const components = (ids: Record<string, string>): PortableTextComponents => ({
               {value.attribution && value.role ? <span aria-hidden="true">•</span> : null}
               {value.role ? <span>{value.role}</span> : null}
             </figcaption>
+          ) : null}
+        </figure>
+      );
+    },
+    /* Several pictures under one caption, side by side or with the first
+       large and the rest stacked beside it (imageGroup). */
+    imageGroup: ({ value }: { value: PostImageGroup }) => {
+      const items = (value?.items ?? []).filter((item) => item?.asset);
+      if (!items.length) return null;
+      const width = value.width && value.width in PIXELS ? value.width : "wider";
+      const layout = value.layout === "feature" && items.length > 1 ? "feature" : "row";
+      const across = PIXELS[width];
+
+      /* A picture is asked for at about the size it will be drawn, not at the
+         group's full width: a tile beside a larger one is a third of it. */
+      const shapes = items.map((item) => ratioOf(item));
+      const total = shapes.reduce((sum, a) => sum + a, 0);
+      const share = (i: number) =>
+        layout === "feature" ? (i === 0 ? 0.62 : 0.38) : shapes[i] / total;
+
+      const picture = (item: PostImage, i: number) => {
+        const size = item.asset?.metadata?.dimensions;
+        const want = Math.round(across * share(i));
+        const w = Math.min(want, size?.width ?? want);
+        return (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            key={i}
+            src={urlFor(item).width(w).auto("format").url()}
+            width={size?.width}
+            height={size?.height}
+            alt={item.alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            style={{ "--a": shapes[i] } as CSSProperties}
+          />
+        );
+      };
+
+      return (
+        <figure
+          className={`post__figure post__figure--${width} post__group post__group--${layout}`}
+        >
+          <div className="post__group-items">
+            {layout === "feature" ? (
+              <>
+                {picture(items[0], 0)}
+                <div className="post__group-stack">
+                  {items.slice(1).map((item, i) => picture(item, i + 1))}
+                </div>
+              </>
+            ) : (
+              items.map(picture)
+            )}
+          </div>
+          {value.caption ? (
+            <figcaption className="site-label post__caption">{value.caption}</figcaption>
           ) : null}
         </figure>
       );
