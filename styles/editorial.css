@@ -18,8 +18,10 @@ their own, and type is the Site styles (styles/typography.css).
 ================
 Post grid
 ================
-ContentGrid / Editorial. The lead post on sixteen columns with a stack of two
-on the other eight; under them, three to a row.
+ContentGrid / Editorial (2796:8936). Three equal columns on the site's
+gutter -- eight of the twenty-four each -- with the lead row's picture across
+two of them and its stack on the third. The rows under it put one post in
+each column.
 */
 .post-grid {
   padding-bottom: var(--space-xl);
@@ -28,25 +30,8 @@ on the other eight; under them, three to a row.
 .post-grid__container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
-}
-
-.post-grid__lead {
-  display: grid;
-  grid-template-columns: repeat(24, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  align-items: start;
-}
-
-.post-grid__lead > .post-card {
-  grid-column: span 16;
-}
-
-.post-grid__stack {
-  grid-column: span 8;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
+  /* The file's space-xl between the lead and the rows. */
+  gap: var(--space-xl);
 }
 
 .post-grid__rows {
@@ -56,22 +41,14 @@ on the other eight; under them, three to a row.
 }
 
 @media screen and (max-width: 991px) {
-  .post-grid__lead {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
   /* Two across still reads at tablet width; one across wastes the row. */
-  .post-grid__stack,
   .post-grid__rows {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-m) var(--gutter);
   }
 }
 
 @media screen and (max-width: 639px) {
-  .post-grid__stack,
   .post-grid__rows {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -81,13 +58,16 @@ on the other eight; under them, three to a row.
 ================
 Post card
 ================
-.PostGridItem: a 3:2 picture, then the date, the title and (not in the stack)
-the excerpt.
+.PostGridItem (2804:6079): a 16:9 picture, then the title and the read time.
+
+Default is the tile in the rows: the two sit on one line, the title at the
+left and the read time at the right, on the same baseline. Large is the lead,
+which is the same picture across two columns with the stack beside it.
 */
 .post-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
+  gap: var(--space-xs);
   color: inherit;
   text-decoration: none;
   /* The Webflow layer underlines every <a> with a border. A card is a link
@@ -96,7 +76,7 @@ the excerpt.
 }
 
 .post-card__media {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
@@ -120,24 +100,25 @@ the excerpt.
   user-select: none;
 }
 
+/* The tile's one line. The title may take a second line; the read time holds
+   its width and stays on the first line's baseline. */
 .post-card__details {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.post-card__head {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.post-card__date {
-  color: var(--foreground-muted);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
 }
 
 .post-card__title {
   margin: 0;
+  min-width: 0;
+}
+
+.post-card__meta {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--foreground-muted);
+  white-space: nowrap;
 }
 
 .post-card:hover .post-card__title,
@@ -147,21 +128,79 @@ the excerpt.
   text-underline-offset: 0.14em;
 }
 
+/*
+----------------
+The lead
+----------------
+The picture across two columns and the stack on the third, which holds the
+title at the top and the excerpt at the foot of it. The stack's own padding
+is the file's: it keeps the title off the picture's edge and drops the
+excerpt to about the picture's lower third.
+*/
+.post-card--lead {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: stretch;
+}
+
+.post-card--lead .post-card__media {
+  grid-column: span 2;
+  /* The file squares the picture off where the container begins and rounds
+     only the outer edge. */
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.post-card__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-s);
+}
+
+/* The title, then the read time under it: a column here, not the tiles' one
+   line, because the title is set large enough to take two or three. */
+.post-card--lead .post-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
 .post-card__excerpt {
   margin: 0;
   color: var(--foreground-muted);
-  /* Three lines under a card in the rows, two under the lead: a longer
-     excerpt is cut there rather than push a row's cards out of line. */
+  /* A longer excerpt is cut rather than pushed past the picture's foot. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   overflow: hidden;
 }
 
-.post-card--lead .post-card__excerpt {
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+@media screen and (max-width: 991px) {
+  /* Stacked, the picture is the full width and the padding that held the
+     stack off it is only distance. */
+  .post-card--lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .post-card--lead .post-card__media {
+    border-radius: var(--radius-sm);
+  }
+
+  .post-card__stack {
+    gap: var(--space-s);
+    padding: 0;
+  }
+
+  .post-card--lead .post-card__head {
+    gap: var(--space-xs);
+  }
 }
 
 /*

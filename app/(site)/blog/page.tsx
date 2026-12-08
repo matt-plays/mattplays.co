@@ -15,16 +15,17 @@ export const metadata: Metadata = {
 };
 
 /**
- * The blog index, from the 2026 design (2796:8931).
+ * The blog index, from the 2026 design (2796:8931, ContentGrid / Editorial
+ * at 2796:8936).
  *
- * A page header, then ContentGrid / Editorial: the lead post on sixteen of
- * the twenty-four columns with two more stacked on the other eight, and under
- * that the rest, three to a row.
+ * A page header, then the lead row: one post, its picture across two thirds
+ * of the container and a stack on the last third carrying the title, the
+ * read time and the excerpt. Under it the rest, three to a row, each a
+ * picture with its title and read time on one line.
  *
  * Only published posts are here -- the slugs in content/published-posts.json
- * (lib/publishedPosts.ts). The list is meant to be short, so the layout
- * holds for any length of it: one post is the lead alone, two or three fill
- * the stack beside it, and the rows start with the fourth. It closes with
+ * (lib/publishedPosts.ts). The layout holds for any length of that list: one
+ * post is the lead alone, and the rows start with the second. It closes with
  * the ring.
  */
 export default async function BlogIndexPage() {
@@ -43,9 +44,7 @@ export default async function BlogIndexPage() {
     posts.findIndex((post) => post.featured),
   );
   const lead = posts[leadIndex];
-  const remaining = posts.filter((_, i) => i !== leadIndex);
-  const side = remaining.slice(0, 2);
-  const rest = remaining.slice(2);
+  const rest = posts.filter((_, i) => i !== leadIndex);
 
   return (
     <main className="blog-index">
@@ -54,16 +53,7 @@ export default async function BlogIndexPage() {
       <section className="post-grid">
         <div className="container-width w-container post-grid__container">
           {lead ? (
-            <div className="post-grid__lead">
-              <PostCard post={lead} size="lead" />
-              {side.length ? (
-                <div className="post-grid__stack">
-                  {side.map((post) => (
-                    <PostCard key={post._id} post={post} size="side" />
-                  ))}
-                </div>
-              ) : null}
-            </div>
+            <PostCard post={lead} size="lead" />
           ) : (
             <p className="site-body-md">Nothing published yet.</p>
           )}

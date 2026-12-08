@@ -78,9 +78,20 @@ export const siteSettingsQuery = defineQuery(`
  * Which posts are published is not in Sanity: it is the list of slugs in
  * content/published-posts.json (lib/publishedPosts.ts), passed in as $slugs.
  */
+/*
+ * What a card on an index needs. The cover falls back through the post's own
+ * lead image, its thumbnail, and then the first image in its body that is
+ * really an image: a post can carry an image block with no asset on it (a
+ * video embed's placeholder), and without the `defined(asset)` the card is
+ * handed a cover it cannot draw.
+ *
+ * `characters` is the body's plain text measured, for the read time
+ * (components/blog/readTime): the prose itself never leaves the server.
+ */
 const BLOG_CARD = `
   _id, title, "slug": slug.current, date, featured, color,
-  "cover": coalesce(mainImage, thumbnail, body[_type == "image"][0]),
+  "characters": length(pt::text(body)),
+  "cover": coalesce(mainImage, thumbnail, body[_type == "image" && defined(asset)][0]),
   "excerpt": coalesce(
     summary,
     pt::text(body[_type == "block" && style == "normal"][0])
@@ -95,7 +106,6 @@ export const publishedBlogPostsQuery = defineQuery(`
 export const reviewBlogPostsQuery = defineQuery(`
   *[_type == "blogPost" && defined(slug.current)] | order(date desc) {
     ${BLOG_CARD},
-    "characters": length(pt::text(body)),
     "images": count(body[_type == "image"]),
     "videos": count(body[_type == "videoEmbed"])
   }

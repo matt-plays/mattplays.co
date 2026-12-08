@@ -82,11 +82,12 @@ export interface BlogPostCard {
   cover?: BlogImage | null;
   /** `summary` when an editor wrote one, else the first paragraph's text. */
   excerpt?: string | null;
+  /** Characters of body text, for the read time (components/blog/readTime). */
+  characters?: number | null;
 }
 
 /** Shape returned by `reviewBlogPostsQuery`: a card, and how much is in it. */
 export interface BlogPostReview extends BlogPostCard {
-  characters?: number | null;
   images?: number | null;
   videos?: number | null;
 }

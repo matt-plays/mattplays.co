@@ -1843,25 +1843,26 @@ everything else on the page. Asked for less motion, the page is simply there.
   }
 
   /* The order they come in. */
-  :is(.about-bio__portrait, .post-hero__media, .cs-hero__stage, .post-grid__stack > :nth-child(1)) {
+  :is(.about-bio__portrait, .post-hero__media, .cs-hero__stage) {
     --enter-i: 1;
   }
 
-  :is(.infostrip-section, .post__article, .logo-row, .post-grid__stack > :nth-child(2)) {
+  :is(.infostrip-section, .post__article, .logo-row) {
     --enter-i: 2;
   }
 
-  .post-grid__stack > :nth-child(n + 3),
+  /* The lead comes in on its own (--enter-i 0), then the first row of tiles
+     one at a time across, then the rest of them together. */
   .post-grid__rows > .post-card:nth-child(1) {
-    --enter-i: 3;
+    --enter-i: 1;
   }
 
   .post-grid__rows > .post-card:nth-child(2) {
-    --enter-i: 4;
+    --enter-i: 2;
   }
 
   .post-grid__rows > .post-card:nth-child(n + 3) {
-    --enter-i: 5;
+    --enter-i: 3;
   }
 
   .collectionitem.isgrid:nth-child(2),

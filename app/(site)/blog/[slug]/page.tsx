@@ -5,6 +5,7 @@ import PostCard from "@/components/PostCard";
 import PostBody, { postHeadings } from "@/components/blog/PostBody";
 import PostRails from "@/components/blog/PostRails";
 import { formatPostDate } from "@/components/blog/postDate";
+import { readTimeFromWords } from "@/components/blog/readTime";
 import { isPublished, PREVIEW_UNPUBLISHED, PUBLISHED_SLUGS } from "@/lib/publishedPosts";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
@@ -109,15 +110,15 @@ export default async function BlogPostPage({
 
   const { headings, ids } = postHeadings(post.body);
 
-  /* How long it takes to read, at 225 words a minute, counted from the
-     post's own text. */
+  /* How long it takes to read, counted from the post's own text
+     (components/blog/readTime, which the index uses too). */
   const words = (post.body ?? [])
     .flatMap((block) => ("children" in block && Array.isArray(block.children) ? block.children : []))
     .map((child) => ("text" in child && typeof child.text === "string" ? child.text : ""))
     .join(" ")
     .split(/\s+/)
     .filter(Boolean).length;
-  const readTime = words >= 100 ? `${Math.max(1, Math.round(words / 225))} min read` : null;
+  const readTime = readTimeFromWords(words);
 
   /* Up to three other published posts, the nearest in date first, so an old
      post points at its contemporaries rather than always at the newest. */
