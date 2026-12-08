@@ -20,6 +20,12 @@
  * the page is what takes the rest of it away. The sheet of tracing paper is
  * laid over it, so the words read through the paper rather than sit on it.
  *
+ * It is cropped the same way at every width, the way a drawing of it would
+ * be: the size is a share of the panel, the measurements around it are in
+ * ems, and the turn after "brands" is written in rather than left to the
+ * wrapper. Nothing in the block is free to change its mind about where it
+ * breaks, so the same two thirds of the sentence shows on every screen.
+ *
  * The photographic layers are pictures, and they are pictures on purpose.
  * The file builds two of them with a WebGPU shader (Pattern refraction, set
  * to circles), which would mean shipping a shader runtime to every page of
@@ -76,7 +82,13 @@ export default function FooterBanner() {
         <div className="footer-banner__plate">
           {/* The line first and the paper over it, as the file has it: the
               sheet is laid on top of the words, not under them. */}
-          <p className="footer-banner__line">Making brands that look the part</p>
+          {/* The turn is written in, not left to the wrapper: a line that
+              rewraps is a different crop, and the crop is the point. The
+              trailing space keeps it one sentence when it is read aloud. */}
+          <p className="footer-banner__line">
+            <span>Making brands </span>
+            <span>that look the part</span>
+          </p>
           <img
             className="footer-banner__paper"
             src="/images/portfolio-footer-paper.webp"

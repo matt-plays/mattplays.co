@@ -541,31 +541,43 @@ sentence is whole in the markup and the page's edge takes the end of it.
 }
 
 /*
-Set wider than the panel and taller than it, so the panel cuts it: the file
-gives the line a block of 1372.59 inside a panel of 923 and a size of 135.47,
-which is a block of 10.13 times the size showing two thirds of its width.
+The line, set to be cut by the panel, and cut the same way at every width --
+scaled, the way a drawing of it would be, rather than reflowed.
 
-The size is read off the panel rather than the window, because the panel is
-what does the cutting. The panel is 923 wide in the file but only as wide as
-the page's margin allows on a real screen, and a line held at 135 there would
-be chopped to a syllable. At 14.68 per cent of the panel the same two thirds
-of the sentence shows at any width, which is what the crop is for -- and it
-never goes over the 135 the file sets.
+That means nothing in it may be measured against anything but itself. The
+size is a share of the panel (14.68 per cent of its width, which is the
+file's 135.47 in its 923), and every measurement around it is in ems of that
+size, so the block is one shape at every scale: the file's 29.77 and 20.84 in
+from the corner become 0.22em and 0.154em, and each line runs as long as it
+runs. The panel clips what runs past it, which at these proportions is the
+tail of both lines -- the "s" of "brands" and the "rt" of "part".
+
+There is no ceiling on the size on purpose. One was the whole bug: above a
+2400-odd viewport the size stopped growing with the panel while the panel
+kept widening, so the crop loosened and then stopped being a crop at all.
+
+The turn after "brands" is written into the markup (components/FooterBanner).
+A balanced or wrapped line is free to turn somewhere else when the measure
+changes, and then it is a different picture.
 */
 .footer-banner__line {
   position: absolute;
-  top: 8.4%;
-  left: 3.2%;
+  top: 0.154em;
+  left: 0.22em;
   margin: 0;
-  width: 10.13em;
   color: var(--neutral-slate-1200);
   font-family: var(--font-headline);
-  font-size: min(135px, 14.68cqw);
+  font-size: 14.68cqw;
   font-weight: 400;
   line-height: 1;
-  /* The file balances it, which is what turns the line after "brands"
-     instead of carrying "that" up and off the edge. */
-  text-wrap: balance;
+  /* As wide as the longer line wants to be, so neither is squeezed by the
+     panel it is meant to be running past. */
+  width: max-content;
+}
+
+.footer-banner__line span {
+  display: block;
+  white-space: nowrap;
 }
 
 /*

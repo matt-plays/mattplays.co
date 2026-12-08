@@ -32,8 +32,13 @@ export default function Footer({ socials }: FooterProps) {
       <FooterBanner />
 
       {/* The footer's own content. RevealFooter measures this to know how
-          much of the window is left for the banner over it. */}
-      <div className="container-width w-container footer__container" data-footer-body="">
+          much of the window is left for the banner over it.
+
+          .container-width alone, not .w-container: this is a flex column, and
+          the clearfix ::before and ::after the ported sheet gives .w-container
+          become items of it, each taking a gap -- 48 more over the mark and 48
+          more under the sign-off than the padding asks for. */}
+      <div className="container-width footer__container" data-footer-body="">
         <Link href="/" className="footer__mark">
           <Mark label="Matt Plays home" />
         </Link>
