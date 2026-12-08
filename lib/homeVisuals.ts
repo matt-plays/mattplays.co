@@ -36,14 +36,15 @@ const FILLED = {
   "hero-stack": [1, 2, 3, 4, 5, 6],
   carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   feature: [1, 2, 3, 4, 5],
-  cta: [3, 4, 6, 7, 10, 11, 14, 15],
+  cta: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
 } as const;
 
 /* The slots that are videos in the file. Each is also in FILLED: its still
    is its poster. */
 const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {
   "hero-stack": [3],
-  carousel: [4],
+  carousel: [1, 4],
+  feature: [1],
 };
 
 /* How many pictures each feature slot goes through after its own: 1 is the
@@ -139,6 +140,7 @@ export const HOME_CAROUSEL: CarouselImage[] = CAROUSEL.map(([slot, ratio], i) =>
    -Hovers: the pictures it goes through under the pointer. */
 export const HOME_FEATURES = [1, 2, 3, 4, 5].map((slot) => ({
   src: picture("feature", slot),
+  video: video("feature", slot),
   more: hovers(slot),
 }));
 

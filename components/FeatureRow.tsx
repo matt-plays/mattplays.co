@@ -24,8 +24,8 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * The pictures arrive by a wipe in the colour of the project they open
  * (components/WipeGroup): the larger of a pair first, then the smaller.
- * Moving the pointer across one goes through the rest of the project's
- * pictures (components/FeatureFrame).
+ * Each piece then turns through the rest of the project's pictures on a
+ * timer while it is on screen (components/FeatureFrame).
  *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,
@@ -41,9 +41,10 @@ export interface FeatureItem {
   statement: string;
   href?: string;
   /** Omitted, the image is drawn empty -- the file's Image Placeholder.
-      `more` is the rest of the project's pictures, gone through by moving
-      the pointer across the frame. */
-  image?: { src: string; alt?: string; more?: string[] };
+      `more` is the rest of the project's pictures, turned through on a
+      timer. `video` is for a slot that is a video in the file: it plays in
+      place of the picture, which becomes its poster. */
+  image?: { src: string; video?: string; alt?: string; more?: string[] };
   /** The project's colour, for the wipe its picture arrives by. */
   color?: string;
 }
@@ -52,8 +53,8 @@ export interface FeatureRowProps {
   layout: FeatureRowLayout;
   /** Two for the two-up layouts, one for full; extras are ignored. */
   items: FeatureItem[];
-  /** The row's place in the page. Where the pictures turn by themselves
-      (components/FeatureFrame), it keeps the rows from turning together. */
+  /** The row's place in the page. It staggers the turning
+      (components/FeatureFrame) so the rows do not turn together. */
   index?: number;
 }
 
@@ -70,6 +71,7 @@ function Item({ item, order, row }: { item: FeatureItem; order: number; row: num
       </h2>
       <FeatureFrame
         src={item.image?.src}
+        video={item.image?.video}
         alt={item.image?.alt}
         more={item.image?.more}
         stagger={row * ROW_STAGGER + order * PAIR_STAGGER}

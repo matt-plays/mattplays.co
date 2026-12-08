@@ -71,7 +71,7 @@ image is; a two-up centres the smaller piece against the larger.
   background-color: var(--surface-subtle);
 }
 
-.feature-item__image img {
+.feature-item__image :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
@@ -80,26 +80,21 @@ image is; a two-up centres the smaller piece against the larger.
 }
 
 /*
- * A piece goes through its pictures (components/FeatureFrame has how). The
- * pictures after the first lie over it in order, unseen, and each is shown
- * by [data-on]. Under the pointer a change is a short fade, quick enough to
- * keep up with the mouse; where the pictures turn by themselves
- * ([data-turning]) it is the half second of the Work page's curve ("Project
- * Grid Hover"). Nothing moves. The line above keeps its two tones.
+ * A piece turns through its pictures by itself (components/FeatureFrame has
+ * how). The pictures after the first lie over it in order, unseen, and each
+ * is shown by [data-on]. A change is the half second of the Work page's
+ * curve ("Project Grid Hover"). Nothing moves. The line above keeps its two
+ * tones.
  */
 .feature-item__more {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.2s ease-out;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .feature-item__more[data-on] {
   opacity: 1;
-}
-
-[data-turning] > .feature-item__more {
-  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,7 +155,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 }
 
 /* The first picture only: the others are the pointer's, and stay unseen. */
-[data-wipe="wait"] .feature-item__image img:not(.feature-item__more) {
+[data-wipe="wait"] .feature-item__image :is(img, video):not(.feature-item__more) {
   opacity: 0;
 }
 
@@ -171,7 +166,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
 }
 
-[data-wipe="play"] .feature-item__image img:not(.feature-item__more) {
+[data-wipe="play"] .feature-item__image :is(img, video):not(.feature-item__more) {
   animation: feature-show 1ms steps(1, end) both;
   animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
 }
@@ -208,7 +203,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 
 @media (prefers-reduced-motion: reduce) {
   [data-wipe] .feature-item__image,
-  [data-wipe] .feature-item__image img:not(.feature-item__more),
+  [data-wipe] .feature-item__image :is(img, video):not(.feature-item__more),
   [data-wipe] .feature-item__wipe {
     animation: none;
     opacity: 1;
