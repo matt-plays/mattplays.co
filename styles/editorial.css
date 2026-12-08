@@ -63,7 +63,23 @@ Post card
 Default is the tile in the rows: the two sit on one line, the title at the
 left and the read time at the right, on the same baseline. Large is the lead,
 which is the same picture across two columns with the stack beside it.
+
+Hovered, the picture answers and the words do not: the title is not
+underlined, because a card is a link whole and underlining the words inside
+it says the words are the link.
+
+  --post-zoom       how far in the picture goes
+  --post-zoom-in    how long it takes to get there
+  --post-zoom-out   how long it takes to come back
+  --post-zoom-ease  the curve of both
 */
+:root {
+  --post-zoom: 1.05;
+  --post-zoom-in: 3s;
+  --post-zoom-out: 600ms;
+  --post-zoom-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
 .post-card {
   display: flex;
   flex-direction: column;
@@ -87,6 +103,30 @@ which is the same picture across two columns with the stack beside it.
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Hovered, the picture pushes in, as a project's does on /work: the same
+     1.05 over the same three seconds, which is slow enough that it reads as
+     the picture leaning in under the cursor rather than as a state
+     changing. The way out is quicker -- there the second picture fades off
+     and takes the scale with it, while here there is one picture and a
+     three-second retreat would still be moving long after the cursor had
+     gone. */
+  scale: 1;
+  transition: scale var(--post-zoom-out) var(--post-zoom-ease);
+}
+
+.post-card:hover .post-card__media img,
+.post-card:focus-visible .post-card__media img {
+  scale: var(--post-zoom);
+  transition: scale var(--post-zoom-in) var(--post-zoom-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card__media img,
+  .post-card:hover .post-card__media img,
+  .post-card:focus-visible .post-card__media img {
+    scale: 1;
+    transition: none;
+  }
 }
 
 /* The stand-in for a post with no picture: its year. */
@@ -119,13 +159,6 @@ which is the same picture across two columns with the stack beside it.
   margin: 0;
   color: var(--foreground-muted);
   white-space: nowrap;
-}
-
-.post-card:hover .post-card__title,
-.post-card:focus-visible .post-card__title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
 }
 
 /*

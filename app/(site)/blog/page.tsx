@@ -24,10 +24,15 @@ export const metadata: Metadata = {
  * picture with its title and read time on one line.
  *
  * Only published posts are here -- the slugs in content/published-posts.json
- * (lib/publishedPosts.ts). The layout holds for any length of that list: one
- * post is the lead alone, and the rows start with the second. It closes with
- * the ring.
+ * (lib/publishedPosts.ts) -- and at most SHOWN of them: the lead and two full
+ * rows. The index is a way in, not an archive, and a part-filled third row
+ * reads as the page having run out rather than having chosen. The layout
+ * holds for any length of that list under the cap too: one post is the lead
+ * alone, and the rows start with the second. It closes with the ring.
  */
+
+/** The lead and two rows of three. */
+const SHOWN = 7;
 export default async function BlogIndexPage() {
   const posts = PUBLISHED_SLUGS.length
     ? await sanityFetch<BlogPostCard[]>({
@@ -38,13 +43,14 @@ export default async function BlogIndexPage() {
     : [];
 
   /* An editor's pick leads; otherwise the newest post does. `posts` arrives
-     newest first. */
+     newest first. The lead is chosen from the whole list and the rows are
+     filled from what is left, so a pick is never cut off by the cap. */
   const leadIndex = Math.max(
     0,
     posts.findIndex((post) => post.featured),
   );
   const lead = posts[leadIndex];
-  const rest = posts.filter((_, i) => i !== leadIndex);
+  const rest = posts.filter((_, i) => i !== leadIndex).slice(0, SHOWN - 1);
 
   return (
     <main className="blog-index">
