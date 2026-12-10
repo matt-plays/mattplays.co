@@ -1371,11 +1371,12 @@ the moment the image's top edge reaches the top of the screen:
           its own top edge, so that edge never moves and only the bottom of
           it comes down. It is the window's width by the time that edge
           lands at the top of the screen
-  hand    the sheet fades and the page's own surface comes up under it, and
-          is finished well before that: the page is white, and has been for a
-          while, by the time the image arrives
-  lede    the title and the summary go with the colour -- on its clock and
-          its easing -- so that the band is empty at the moment it is white
+  lede    the title and the summary lift and fade, and are away before the
+          run is half over
+  hold    then nothing, for 150 of scrolling: the band is the project's
+          colour with nothing on it but the image, still opening
+  hand    the sheet fades and the page's own surface comes up under it,
+          finishing in time to be white for a while before the image arrives
 
 Both are eased rather than tracked: most of the move early and the last of it
 settling, so the edges arrive rather than snap.
@@ -1383,10 +1384,16 @@ settling, so the edges arrive rather than snap.
 THE LEDE LEAVES
 The title and the summary are not held, pinned or carried: they go up with
 the page at the page's own speed, like anything else on it. What is added is
-a little more of the same -- another --enter-rise of upward travel over the
-whole of the opening, and a fade -- so they lift out of the band rather than
-simply scrolling off the top of it. The distance is the one the page came in
-on, so the way they leave is the way they arrived.
+a little more of the same -- another --enter-rise of upward travel, and a
+fade -- so they lift out of the band rather than simply scrolling off the top
+of it. The distance is the one the page came in on, so the way they leave is
+the way they arrived.
+
+They are away before the run is half over, and the colour does not begin to
+go until 150 of scrolling after that. The band is held as the
+project's colour with nothing on it but the image, which is still opening:
+the one moment in the hero where the colour is the whole of what is being
+looked at.
 
 What this is not is the parallax this hero used to have, where they sank and
 drew back behind the image. That ran the text one way and the page the other
@@ -1628,8 +1635,25 @@ animations -- or a visitor who asked for less motion -- gets.
     .cs-page {
       timeline-scope: --cs-hero-travel;
       --cs-hero-ease-open: cubic-bezier(0.22, 0.61, 0.21, 1);
-      --cs-hero-ease-wash: cubic-bezier(0.7, 0, 0.3, 1);
-      --cs-hero-settled: 70%;
+      --cs-hero-ease-lede: cubic-bezier(0.33, 0, 0.67, 1);
+      --cs-hero-ease-wash: cubic-bezier(0.33, 0, 0.2, 1);
+
+      /*
+       * The three moments of the hand-over, as shares of the run except the
+       * hold, which is a distance because that is what it is for: a pause
+       * long enough to be read as one.
+       *
+       *   gone     the title and summary are away
+       *   hold     nothing happens. The band is the project's colour with
+       *            nothing on it but the image, which is still opening
+       *   settled  the page is white
+       *
+       * Then the rest of the run is white before the image lands: 65 of
+       * scrolling at 1600 by 900, 71 at 1280 by 760, 60 on a phone.
+       */
+      --cs-hero-lede-gone: 38%;
+      --cs-hero-hold: 150px;
+      --cs-hero-settled: 88%;
     }
 
     /*
@@ -1669,13 +1693,14 @@ animations -- or a visitor who asked for less motion -- gets.
       will-change: opacity;
       animation: cs-hero-wash-out var(--cs-hero-ease-wash) both;
       animation-timeline: --cs-hero-travel;
-      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-settled);
+      animation-range: exit-crossing calc(var(--cs-hero-lede-gone) + var(--cs-hero-hold))
+        exit-crossing var(--cs-hero-settled);
     }
 
     /*
-     * The title and the summary leave on the colour's own clock and on its
-     * own easing, so the band is empty at the moment it is white: they hold
-     * while it holds, then lift and go together with it.
+     * The title and the summary go first, and the band is left as the
+     * project's colour with nothing on it but the opening image for a good
+     * while afterwards -- see --cs-hero-hold.
      *
      * They do not lag, sink or draw back -- that is the parallax this hero
      * used to have, and it read as the page coming apart. They keep going
@@ -1686,9 +1711,9 @@ animations -- or a visitor who asked for less motion -- gets.
     .cs-hero__lede {
       --cs-hero-lede-lift: var(--enter-rise);
       will-change: translate, opacity;
-      animation: cs-hero-lede-leave var(--cs-hero-ease-wash) both;
+      animation: cs-hero-lede-leave var(--cs-hero-ease-lede) both;
       animation-timeline: --cs-hero-travel;
-      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-settled);
+      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-lede-gone);
     }
 
     /* The figure keeps its place, at the size the image starts at, and stops
