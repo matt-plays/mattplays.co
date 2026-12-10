@@ -13,7 +13,7 @@ export const allProjectsQuery = defineQuery(`
  */
 export const menuProjectsQuery = defineQuery(`
   *[_type == "project" && defined(slug.current)] | order(order asc) [0...3] {
-    _id, title, "slug": slug.current, roles, primaryThumbnail, heroVisual
+    _id, title, "slug": slug.current, roles, color, primaryThumbnail, heroVisual
   }
 `);
 

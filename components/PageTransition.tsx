@@ -2,6 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { ms } from "@/components/cssTime";
+import { NAV_CLOSE } from "@/components/Nav";
 
 /**
  * The way from one page to the next.
@@ -38,12 +40,24 @@ import { useEffect, useRef } from "react";
  * the nav is legible over the sheet for the 200ms it is opaque, and is in
  * the same ink it will be in on the page it is about to be on.
  *
+ * LEAVING FROM THE MENU
+ *
+ * The open menu is a cover of its own, so there is nothing to fade: an
+ * ordinary link in it is left to follow itself and the menu goes up over the
+ * page it lands on. But a link to a case study knows its colour, and then
+ * the sheet takes that colour at once -- unseen, behind the menu -- and the
+ * menu is sent up (Nav, NAV_CLOSE). What it uncovers is the colour of the
+ * page being opened rather than the page being left, and the new page is
+ * asked for only once the menu has passed, so its headline starts on a clear
+ * screen. The nav waits as long for the colour's ink: until then it is
+ * standing on the menu's own surface, not on the sheet.
+ *
  * To fade first and go second, the click is taken before the link gets it:
  * the link is stopped from following itself, and the router is sent there
  * when the fade is done. Anything this cannot do properly is left to follow
  * itself, at once -- a new tab, a download, a file, the studio, a link
- * within the page. So is every link while the menu is open (the menu is the
- * cover there), and every link for a visitor who has asked for less motion.
+ * within the page, and every link for a visitor who has asked for less
+ * motion.
  */
 
 /* Links whose page we fetch as soon as the pointer is on them. Everything
@@ -98,6 +112,20 @@ export default function PageTransition() {
   useEffect(() => {
     const pending = timers.current;
 
+    /* The nav's ink for as long as the sheet is what it stands on: the ink
+       that reads on the colour it is showing, which is also the ink it will
+       be in on arrival (styles/components.css, Site nav). */
+    function takeInk(surface: string | null, ink: string | null) {
+      const root = document.documentElement;
+      if (surface && ink) {
+        root.style.setProperty("--leaving-ink", ink);
+        root.setAttribute("data-leaving-ink", "");
+      } else {
+        root.style.removeProperty("--leaving-ink");
+        root.removeAttribute("data-leaving-ink");
+      }
+    }
+
     function onClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -115,45 +143,59 @@ export default function PageTransition() {
       if (NOT_A_PAGE.test(url.pathname)) return;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (document.querySelector(".navigation[data-open]")) return;
 
       const el = ref.current;
       if (!el) return;
-
-      /* The link's own handlers still run; it just does not follow itself. */
-      event.preventDefault();
-      const to = url.pathname + url.search + url.hash;
-      router.prefetch(to);
 
       /* The colour the page being gone to opens on, if it has one. Assigning
          a single style property cannot escape into another declaration, and
          a value the browser cannot parse as a colour is simply dropped. */
       const surface = anchor.getAttribute("data-surface");
       const ink = anchor.getAttribute("data-surface-ink");
+
+      /* An ordinary link in the open menu is left to the menu. One with a
+         colour to arrive on is not. */
+      const menu = document.querySelector(".navigation[data-open]");
+      if (menu && !surface) return;
+
+      /* The link's own handlers still run; it just does not follow itself. */
+      event.preventDefault();
+      const to = url.pathname + url.search + url.hash;
+      router.prefetch(to);
+
       const root = document.documentElement;
       el.style.backgroundColor = surface ?? "";
-      if (surface && ink) {
-        root.style.setProperty("--leaving-ink", ink);
-        root.setAttribute("data-leaving-ink", "");
-      } else {
-        root.style.removeProperty("--leaving-ink");
-        root.removeAttribute("data-leaving-ink");
-      }
 
       clearTimeout(pending.go);
       clearTimeout(pending.hide);
       clearTimeout(pending.quit);
       el.style.display = "block";
+      root.setAttribute("data-leaving", "");
+
+      const go = () => {
+        router.push(to);
+        pending.quit = setTimeout(lift, GIVE_UP_MS);
+      };
+
+      if (menu) {
+        /* Nothing to fade: the menu is over the sheet until it goes up. */
+        el.style.transitionDuration = "0ms";
+        el.style.opacity = "1";
+        window.dispatchEvent(new Event(NAV_CLOSE));
+        pending.go = setTimeout(() => {
+          takeInk(surface, ink);
+          go();
+        }, ms(getComputedStyle(root).getPropertyValue("--nav-close")));
+        return;
+      }
+
+      takeInk(surface, ink);
       el.style.transitionDuration = `${OUT_MS}ms`;
       // Force a reflow so the opacity change transitions from where it is.
       void el.offsetHeight;
       el.style.opacity = "1";
-      document.documentElement.setAttribute("data-leaving", "");
 
-      pending.go = setTimeout(() => {
-        router.push(to);
-        pending.quit = setTimeout(lift, GIVE_UP_MS);
-      }, OUT_MS);
+      pending.go = setTimeout(go, OUT_MS);
     }
 
     /* Fetch what the pointer is on, so the click has nothing to wait for.

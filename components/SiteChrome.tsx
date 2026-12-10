@@ -28,6 +28,7 @@ async function getMenuProjects(): Promise<MenuProject[]> {
           title: project.title as string,
           href: `/work/${project.slug}`,
           roles: project.roles ?? null,
+          color: project.color ?? null,
           image: image
             ? urlFor(image)
                 .width(MENU_THUMB.width)

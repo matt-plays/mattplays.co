@@ -9,6 +9,7 @@ import IconButton from "@/components/IconButton";
 import Mark, { MARK_FILE } from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
 import ThemeToggle from "@/components/ThemeToggle";
+import { surfaceOf } from "@/lib/brandSurface";
 import type { SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -98,6 +99,14 @@ function milliseconds(time: string) {
 /** Dispatch on window to open the menu and close it again (MotionTuner). */
 export const NAV_REPLAY = "site-nav:replay";
 
+/**
+ * Dispatch on window to send the menu up. The page transition does this when
+ * a link in the menu is followed to a page whose colour it can fade through
+ * to: the menu goes up to that colour rather than back to the page being
+ * left (components/PageTransition).
+ */
+export const NAV_CLOSE = "site-nav:close";
+
 /* How long a replay holds the menu open, in milliseconds. */
 const REPLAY_HOLD = 2400;
 
@@ -109,6 +118,8 @@ export interface MenuProject {
   title: string;
   href: string;
   roles?: string | null;
+  /** The project's own colour, for the transition to fade through to. */
+  color?: string | null;
   /** The picture's address, already cut to the row's 16:9. */
   image?: string | null;
 }
@@ -388,6 +399,13 @@ export default function Nav({ socials, projects }: NavProps) {
     };
   }, []);
 
+  // The page transition, on its way out of the menu.
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener(NAV_CLOSE, close);
+    return () => window.removeEventListener(NAV_CLOSE, close);
+  }, []);
+
   /* A link to the page already showing goes nowhere, so nothing else would
      close the menu: the colophon from the About page, say. */
   const closeIfHere = (event: MouseEvent) => {
@@ -532,6 +550,7 @@ export default function Nav({ socials, projects }: NavProps) {
                       className="nav-panel__project"
                       style={nth(2 + i)}
                       data-rise=""
+                      {...surfaceOf(project.color)}
                     >
                       <span className="nav-panel__project-text">
                         <span className="site-subhead nav-panel__project-title">{project.title}</span>
