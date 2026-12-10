@@ -1371,15 +1371,16 @@ the moment the image's top edge reaches the top of the screen:
           its own top edge, so that edge never moves and only the bottom of
           it comes down. It is the window's width by the time that edge
           lands at the top of the screen
-  lede    the title and the summary lift and fade, and are away before the
-          run is half over
-  hold    then nothing, for 150 of scrolling: the band is the project's
-          colour with nothing on it but the image, still opening
-  hand    the sheet fades and the page's own surface comes up under it,
-          finishing in time to be white for a while before the image arrives
+  lede    the title and the summary lift and fade, and are away over the
+          first --cs-hero-lede-run of scrolling
+  hold    then nothing, for --cs-hero-hold: the band is the project's colour
+          with nothing on it but the image, still opening
+  hand    the sheet fades and the page's own surface comes up under it
 
-Both are eased rather than tracked: most of the move early and the last of it
-settling, so the edges arrive rather than snap.
+The first two are eased rather than tracked: most of the move early and the
+last of it settling, so the edges arrive rather than snap.
+
+The third is not on the scroll at all. See THE COLOUR TAKES ITS OWN TIME.
 
 THE LEDE LEAVES
 The title and the summary are not held, pinned or carried: they go up with
@@ -1389,8 +1390,8 @@ fade -- so they lift out of the band rather than simply scrolling off the top
 of it. The distance is the one the page came in on, so the way they leave is
 the way they arrived.
 
-They are away before the run is half over, and the colour does not begin to
-go until 150 of scrolling after that. The band is held as the
+They are away over the first --cs-hero-lede-run of scrolling, and the colour
+does not begin to go until --cs-hero-hold after that. The band is held as the
 project's colour with nothing on it but the image, which is still opening:
 the one moment in the hero where the colour is the whole of what is being
 looked at.
@@ -1398,6 +1399,33 @@ looked at.
 What this is not is the parallax this hero used to have, where they sank and
 drew back behind the image. That ran the text one way and the page the other
 and read as the page coming apart.
+
+THE COLOUR TAKES ITS OWN TIME
+Everything else here is on the scroll, and should be: an image that opens as
+you scroll is being moved by you. A page that changes colour is not. Tied to
+the scroll it has no duration of its own -- a flick of a trackpad takes it
+from the project's colour to white inside a frame or two, which does not read
+as a page changing colour. It reads as a page breaking.
+
+So the sheet is the one thing here on a clock instead. The scroll only says
+when to start it: a mark in the band (.cs-hero__mark), --cs-hero-lede-run
+plus --cs-hero-hold below the top edge, and a one-line observer that notes
+when it passes the top of the screen. The fade itself is an ordinary CSS
+transition of --cs-hero-wash-time, so it takes that long however fast the
+page was moving when it began, and it runs backwards at the same rate going
+up.
+
+What this gives up is the promise that the page is white before the image
+lands. It is not, at any ordinary speed -- the colour is still going while
+the first blocks under the hero are on the screen. That is the trade, and it
+is the right way round: a hand-over that reads is worth more than one that
+has finished by a particular line.
+
+This is also the only part of the hero that needs JavaScript, and the only
+part that can be absent. Until the observer has run, and where less motion is
+asked for, the sheet is display: none and the band simply keeps a colour of
+its own -- which is the same still hero a browser without scroll-driven
+animations gets.
 
 WHY IT IS BUILT THIS WAY
 The image is laid out once, at the size it ends at, and scaled down to the
@@ -1414,10 +1442,9 @@ padding under it -- so the ruler is hung from the band's bottom and lands on
 the top of the image wherever the title's line count put it. Its exit from
 the screen therefore begins the moment the page begins to move and ends at
 the moment the image's top edge reaches the top of the screen. The opening
-runs the length of it; the fade is done at --cs-hero-settled of it, and the
-rest is the while the page has been white for by the time the image lands.
-`timeline-scope` on the page's main is what lets the image and the sheet --
-which is outside the band -- both read it.
+runs the length of it, and the lede's leaving the first --cs-hero-lede-run
+of it. `timeline-scope` on the page's main is what lets the image read it
+from inside the band.
 
 The open image reaches past the still one below it by --cs-hero-grow, which
 the band's bottom padding allows for on top of the file's own 208. Nothing
@@ -1440,6 +1467,19 @@ something to animate around.
    * six. Stated as the formula rather than as a percentage so the grid stays
    * legible and it is six columns at every width.
    */
+  /*
+   * The two moments of the hand-over, both distances: how far the page has
+   * to move for the title and summary to be away, and how long the band is
+   * then held as nothing but colour and the opening image. Lengths rather
+   * than shares of the run because a pause has to be long enough to be read
+   * as one, and the same 300 reads the same at every size.
+   *
+   * On .cs-hero rather than on .cs-page because the mark is positioned by
+   * them as well as the lede being timed by them.
+   */
+  --cs-hero-lede-run: 180px;
+  --cs-hero-hold: 300px;
+
   --cs-hero-gutter: 16px;
   --cs-hero-aside: calc((6 * var(--container-width) - 18 * var(--cs-hero-gutter)) / 24);
 
@@ -1458,14 +1498,14 @@ something to animate around.
    */
   padding-top: calc(var(--nav-height) + var(--space-2xl));
   /*
-   * One section space under the image, not two. The file draws 208 closing
-   * the coloured section and 208 opening the page under it, but there is no
-   * coloured section to close any more -- the sheet has gone white well
-   * before the band ends -- so the two ran together into 416 of undivided
-   * white, twice what anything else on the page is set apart by. The blocks
-   * carry no padding of their own above them, so this is the whole of it.
+   * One space under the image, and the smaller one. The file draws 208
+   * closing the coloured section and 208 opening the page under it, but
+   * there is no coloured section to close any more -- the colour is a sheet,
+   * and it goes -- so the two ran together into 416 of undivided white,
+   * twice what anything else on the page is set apart by. The blocks carry
+   * no padding of their own above them, so this is the whole of it.
    */
-  padding-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
 
   /*
    * The colour of the band itself. Where the sheet runs this is turned off
@@ -1481,12 +1521,51 @@ something to animate around.
 }
 
 /*
- * The sheet of colour over the window. Off by default: it is only ever right
- * where there is something to take it away again, and that is the fade in the
- * @supports block below. Without that the band's own colour is the hero.
+ * The sheet of colour over the window, and the mark in the band that says
+ * when to take it away. See THE COLOUR TAKES ITS OWN TIME.
+ *
+ * The sheet is off until the observer in CaseStudyHero has run and turned it
+ * on, because it is only ever right where there is something to take it away
+ * again. Until then, and where less motion is asked for, the band's own
+ * colour is the hero.
  */
 .cs-hero__wash {
   display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--cs-hero-surface);
+  will-change: opacity;
+}
+
+.cs-hero__wash[data-ready] {
+  display: block;
+  transition: opacity var(--cs-hero-wash-time) var(--cs-hero-ease-wash);
+}
+
+.cs-hero__wash[data-ready]:not([data-lit]) {
+  opacity: 0;
+}
+
+/* Once the sheet is carrying the colour the band must not also paint it, or
+   the band would still be the project's colour after the sheet had gone. */
+.cs-hero__wash[data-ready] + .cs-hero {
+  background-color: transparent;
+}
+
+/*
+ * Where the colour starts to go: --cs-hero-lede-run and then --cs-hero-hold
+ * below the top of the band, which is also the top of the page on this
+ * route, so it passes the top of the screen at exactly that much scrolling.
+ */
+.cs-hero__mark {
+  position: absolute;
+  top: calc(var(--cs-hero-lede-run) + var(--cs-hero-hold));
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 /*
@@ -1496,6 +1575,11 @@ something to animate around.
  */
 .cs-page {
   isolation: isolate;
+
+  /* The sheet's own clock. It is outside the band, so the page's main is the
+     nearest thing both of them are inside. */
+  --cs-hero-wash-time: 900ms;
+  --cs-hero-ease-wash: cubic-bezier(0.33, 0, 0.2, 1);
 }
 
 /*
@@ -1566,12 +1650,6 @@ animations -- or a visitor who asked for less motion -- gets.
   }
 }
 
-@keyframes cs-hero-wash-out {
-  to {
-    opacity: 0;
-  }
-}
-
 /* The title and summary carry on up and go. See THE LEDE LEAVES. */
 @keyframes cs-hero-lede-leave {
   to {
@@ -1616,44 +1694,22 @@ animations -- or a visitor who asked for less motion -- gets.
       --cs-hero-settled: 70%;
 
       position: relative;
-      /* The file's 208, and room for what the open image gains below it. */
-      padding-bottom: calc(var(--space-2xl) + var(--cs-hero-grow));
+      /* The space under the image, and room for what it gains below it. */
+      padding-bottom: calc(var(--space-xl) + var(--cs-hero-grow));
       /* The sheet has it now. */
       background-color: transparent;
     }
 
     /*
-     * The page's main is where the ruler is declared and where it is read:
-     * the sheet is outside the band, so this is the nearest thing both of
-     * them are inside.
+     * The page's main is where the ruler is declared and where it is read.
      *
-     * The two easings are set here for the same reason -- a custom property
-     * the sheet cannot see would take the whole `animation` shorthand down
-     * with it. Eased rather than tracked is what makes both read as motion
-     * rather than as a value being dragged.
+     * The easings are set here because eased rather than tracked is what
+     * makes both read as motion rather than as a value being dragged.
      */
     .cs-page {
       timeline-scope: --cs-hero-travel;
       --cs-hero-ease-open: cubic-bezier(0.22, 0.61, 0.21, 1);
       --cs-hero-ease-lede: cubic-bezier(0.33, 0, 0.67, 1);
-      --cs-hero-ease-wash: cubic-bezier(0.33, 0, 0.2, 1);
-
-      /*
-       * The three moments of the hand-over, as shares of the run except the
-       * hold, which is a distance because that is what it is for: a pause
-       * long enough to be read as one.
-       *
-       *   gone     the title and summary are away
-       *   hold     nothing happens. The band is the project's colour with
-       *            nothing on it but the image, which is still opening
-       *   settled  the page is white
-       *
-       * Then the rest of the run is white before the image lands: 65 of
-       * scrolling at 1600 by 900, 71 at 1280 by 760, 60 on a phone.
-       */
-      --cs-hero-lede-gone: 38%;
-      --cs-hero-hold: 150px;
-      --cs-hero-settled: 88%;
     }
 
     /*
@@ -1676,25 +1732,11 @@ animations -- or a visitor who asked for less motion -- gets.
       left: 0;
       width: 1px;
       bottom: calc(
-        var(--cs-hero-main-height) + var(--space-2xl) + var(--cs-hero-grow)
+        var(--cs-hero-main-height) + var(--space-xl) + var(--cs-hero-grow)
       );
       pointer-events: none;
       view-timeline-name: --cs-hero-travel;
       view-timeline-axis: block;
-    }
-
-    .cs-hero__wash {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-color: var(--cs-hero-surface);
-      will-change: opacity;
-      animation: cs-hero-wash-out var(--cs-hero-ease-wash) both;
-      animation-timeline: --cs-hero-travel;
-      animation-range: exit-crossing calc(var(--cs-hero-lede-gone) + var(--cs-hero-hold))
-        exit-crossing var(--cs-hero-settled);
     }
 
     /*
@@ -1713,7 +1755,7 @@ animations -- or a visitor who asked for less motion -- gets.
       will-change: translate, opacity;
       animation: cs-hero-lede-leave var(--cs-hero-ease-lede) both;
       animation-timeline: --cs-hero-travel;
-      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-lede-gone);
+      animation-range: exit-crossing 0 exit-crossing var(--cs-hero-lede-run);
     }
 
     /* The figure keeps its place, at the size the image starts at, and stops

@@ -1,6 +1,7 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
 import LineReveal from "@/components/LineReveal";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
  * Case study hero, from the 2026 design (3510:15407).
@@ -16,19 +17,21 @@ import type { CSSProperties } from "react";
  * without scroll-driven animations, or a visitor who asked for less motion --
  * because there the sheet would have nothing to take it away again.
  *
- * Scrolling does two things, both on the scroll and neither to a schedule:
+ * Scrolling does three things. Two of them are on the scroll: the image
+ * opens from the container's width to the window's, and the title and the
+ * summary lift away. Both are CSS scroll-driven animations of transforms and
+ * opacity in styles/sections.css, so they cost no JavaScript, no scroll
+ * handler and no layout. Nothing is held or pinned: the page scrolls at the
+ * page's own speed throughout.
  *
- *   the image opens from the container's width to the window's, eased, and
- *   is at the window's width by the time its centre is at the middle of the
- *   screen
- *
- *   then, as it leaves the fold, the sheet fades and the page's own surface
- *   comes up under it
- *
- * Both are CSS scroll-driven animations of transforms and opacity in
- * styles/sections.css, so they cost no JavaScript, no scroll handler and no
- * layout, and nothing is held or pinned: the page scrolls at the page's own
- * speed throughout.
+ * The third is the sheet going, and that one is on a clock -- see THE COLOUR
+ * TAKES ITS OWN TIME in styles/sections.css. Tied to the scroll, a flick of a
+ * trackpad takes the whole page from the project's colour to white inside a
+ * frame or two, which reads as a page breaking rather than a page changing
+ * colour. So the scroll only says when to start it. That is the one observer
+ * below, on a mark in the band, and it is the only JavaScript this hero has:
+ * until it has run, and where less motion is asked for, the sheet stays off
+ * and the band's own colour is the hero.
  *
  * An earlier draft of this hero put three images in a row, the middle one
  * large and two flanking it off both edges. The file simplified it to one.
@@ -57,12 +60,48 @@ export default function CaseStudyHero({ title, summary, color, ink, image }: Cas
       } as CSSProperties)
     : undefined;
 
+  const markRef = useRef<HTMLDivElement>(null);
+  /* ready: the sheet may show at all. lit: it is showing the colour.
+     Both are set from the first reading, so the sheet is never painted in
+     the wrong state and the transition has nothing to run on at mount. */
+  const [sheet, setSheet] = useState<{ ready: boolean; lit: boolean }>({
+    ready: false,
+    lit: true,
+  });
+
+  useEffect(() => {
+    const mark = markRef.current;
+    if (!mark || !color) return;
+    /* Less motion asked for: leave the sheet off and let the band keep its
+       own colour, which is the same still hero a browser without
+       scroll-driven animations gets. */
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+    /* The mark's own rect, not whether it intersects: the band clips its
+       overflow, and a clipped target reports an empty intersection while its
+       own top is still a true reading of where the page is. */
+    const watch = new IntersectionObserver(
+      ([entry]) => setSheet({ ready: true, lit: entry.boundingClientRect.top > 0 }),
+      { threshold: 0 },
+    );
+    watch.observe(mark);
+    return () => watch.disconnect();
+  }, [color]);
+
   return (
     <>
       {/* The sheet of colour over the window. Behind everything in <main>,
           which is why the page's main carries .cs-page: it is what makes the
           sheet a layer of its own, under the page and over its surface. */}
-      {color ? <div className="cs-hero__wash" style={surface} aria-hidden="true" /> : null}
+      {color ? (
+        <div
+          className="cs-hero__wash"
+          style={surface}
+          data-ready={sheet.ready ? "" : undefined}
+          data-lit={sheet.lit ? "" : undefined}
+          aria-hidden="true"
+        />
+      ) : null}
 
       <section
         className="cs-hero"
@@ -70,6 +109,10 @@ export default function CaseStudyHero({ title, summary, color, ink, image }: Cas
         data-brand-surface={color ? "" : undefined}
         style={surface}
       >
+        {/* Where the colour starts to go. Placed by the stylesheet, which
+            is where the two distances that put it there are written. */}
+        <div ref={markRef} className="cs-hero__mark" aria-hidden="true" />
+
         <div className="container-width">
           <div className="cs-hero__lede">
             <h1 className="headline size-10xl leading-display cs-hero__title">
