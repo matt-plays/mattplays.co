@@ -30,6 +30,11 @@ const SWING = {
   still: 0.04,
 };
 
+/* Every tag on the page. One coming up tells the rest to go quickly: a tag
+   left hanging where the pointer used to be, in front of the one that is
+   now under it, reads as a second tag rather than as one on its way out. */
+const hanging = new Set<HTMLSpanElement>();
+
 /**
  * HoverTag -- a small label that hangs from the pointer while it is over
  * what this wraps, saying that something is on its way.
@@ -42,8 +47,9 @@ const SWING = {
  * a transition: it is worked out every frame while there is something to
  * work out, and the loop stops the moment it has settled.
  *
- * What it wraps gets the no-entry pointer (styles/components.css), since
- * there is nothing there to click.
+ * When the pointer goes it is not taken with it: it is left hanging where
+ * it was, finishing whatever swing it was in, and fades from there
+ * (styles/components.css). Only another tag coming up cuts that short.
  *
  * Pointer only, and only a mouse: there is nothing to follow on a touch
  * screen, and the tag is hidden from anything reading the page aloud, so
@@ -100,7 +106,12 @@ export default function HoverTag({ label = "Coming soon", children }: HoverTagPr
 
   const follow = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return;
-    if (!on) setOn(true);
+    if (!on) {
+      setOn(true);
+      const mine = tag.current;
+      mine?.removeAttribute("data-hurry");
+      hanging.forEach((other) => other !== mine && other.setAttribute("data-hurry", ""));
+    }
     at.current = { x: event.clientX, y: event.clientY };
 
     /* Asked for less motion: it hangs straight and simply goes where the
@@ -115,7 +126,14 @@ export default function HoverTag({ label = "Coming soon", children }: HoverTagPr
 
   /* A swing left running when this goes is a frame asked for and never
      answered. */
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useEffect(() => {
+    const mine = tag.current;
+    if (mine) hanging.add(mine);
+    return () => {
+      cancelAnimationFrame(frame.current);
+      if (mine) hanging.delete(mine);
+    };
+  }, []);
 
   return (
     <span

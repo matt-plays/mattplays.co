@@ -747,11 +747,22 @@ foot of it.
 .cursor-tag--hangs {
   rotate: var(--tag-angle, 0deg);
   transform-origin: 50% calc(-1 * var(--tag-drop, 0px));
+  /* Going: it is left hanging a moment, and then takes its time. The swing
+     it was in the middle of carries on under the fade, so it comes to rest
+     as it goes rather than being cut off mid-air. */
+  transition: opacity 480ms cubic-bezier(0.37, 0, 0.63, 1) 180ms;
 }
 
-/* Only while it is up: every page has a few of these standing by. */
+/* Coming: at once, since it is answering the pointer. */
 .cursor-tag--hangs[data-on] {
+  transition: opacity 140ms ease;
   will-change: translate, rotate;
+}
+
+/* Unless another has come up in the meantime -- two of these hanging about
+   at once reads as a second tag, not as one on its way out (HoverTag). */
+.cursor-tag--hangs[data-hurry] {
+  transition: opacity 120ms ease;
 }
 
 .footer__newsletter {
