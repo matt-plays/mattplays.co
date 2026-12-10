@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { ms } from "@/components/cssTime";
 
 export interface HoverTagProps {
   /** Given, this is what it says, every time. Left out, it picks. */
@@ -62,9 +63,13 @@ const hanging = new Set<HTMLSpanElement>();
  * a transition: it is worked out every frame while there is something to
  * work out, and the loop stops the moment it has settled.
  *
- * When the pointer goes it is not taken with it: it is left hanging where
- * it was, finishing whatever swing it was in, and fades from there
- * (styles/components.css). Only another tag coming up cuts that short.
+ * When the pointer goes the tag does not stop with it. It goes on hanging
+ * from the pointer, and swinging as the pointer moves, for as long as it
+ * takes to fade (styles/components.css) -- so it is not a label dropped at
+ * the place the pointer happened to leave, it is the same tag still on the
+ * pointer, going quiet. For that stretch the pointer is followed from the
+ * window rather than from what this wraps, since what it wraps is no longer
+ * under it. Only another tag coming up cuts the stretch short.
  *
  * Pointer only, and only a mouse: there is nothing to follow on a touch
  * screen, and the tag is hidden from anything reading the page aloud, so
@@ -77,6 +82,8 @@ export default function HoverTag({ label, children }: HoverTagProps) {
      going to change under the pointer. The first of them is never seen --
      it is what the page is sent with, and it is sent hidden. */
   const [says, setSays] = useState(label ?? PHRASES[1]);
+  /* Up, or on its way out and still being followed. */
+  const [live, setLive] = useState(false);
 
   /* Where the pointer is, where it was when the swing was last worked out,
      and the swing itself: how far over it is and how fast that is changing.
@@ -123,26 +130,59 @@ export default function HoverTag({ label, children }: HoverTagProps) {
     frame.current = requestAnimationFrame(step);
   };
 
-  const follow = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    if (!on) {
-      setOn(true);
-      if (!label) setSays(somethingElse());
-      const mine = tag.current;
-      mine?.removeAttribute("data-hurry");
-      hanging.forEach((other) => other !== mine && other.setAttribute("data-hurry", ""));
-    }
-    at.current = { x: event.clientX, y: event.clientY };
+  /* The pointer has moved; wherever that was read from. */
+  const goes = (x: number, y: number) => {
+    at.current = { x, y };
 
     /* Asked for less motion: it hangs straight and simply goes where the
        pointer goes. */
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      was.current = { x: at.current.x, y: at.current.y };
+      was.current = { x, y };
       place();
       return;
     }
     if (!frame.current) frame.current = requestAnimationFrame(step);
   };
+
+  const follow = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    if (!on) {
+      setOn(true);
+      setLive(true);
+      if (!label) setSays(somethingElse());
+      const mine = tag.current;
+      mine?.removeAttribute("data-hurry");
+      hanging.forEach((other) => other !== mine && other.setAttribute("data-hurry", ""));
+    }
+    goes(event.clientX, event.clientY);
+  };
+
+  /* Up, or fading: either way the pointer is somewhere on the page and this
+     is hanging from it. The listener goes on the window because once the
+     pointer has left what this wraps, nothing it wraps will hear it. */
+  useEffect(() => {
+    if (!live) return;
+    const track = (event: globalThis.PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      goes(event.clientX, event.clientY);
+    };
+    window.addEventListener("pointermove", track, { passive: true });
+    return () => window.removeEventListener("pointermove", track);
+    // goes only reads refs and the element.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live]);
+
+  /* Gone, and faded: there is nothing left to follow it with. How long that
+     takes is the stylesheet's to say -- read off the tag as it is leaving,
+     so a tag told to hurry is let go of sooner. */
+  useEffect(() => {
+    if (on || !live) return;
+    const el = tag.current;
+    const style = el && getComputedStyle(el);
+    const over = style ? ms(style.transitionDuration) + ms(style.transitionDelay) : 0;
+    const timer = setTimeout(() => setLive(false), over + 60);
+    return () => clearTimeout(timer);
+  }, [on, live]);
 
   /* A swing left running when this goes is a frame asked for and never
      answered. */

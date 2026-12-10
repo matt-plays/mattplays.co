@@ -13,7 +13,7 @@ export default function ShopPage() {
       <div className="container-width w-container">
         <div className="spacer-xl"></div>
         <h1 className="size-5xl">
-          <LineReveal text="coming soon!" autoplay delay="var(--hero-headline-delay)" />
+          <LineReveal text="Shop" autoplay delay="var(--hero-headline-delay)" />
         </h1>
         <div className="spacer-2xl"></div>
       </div>
