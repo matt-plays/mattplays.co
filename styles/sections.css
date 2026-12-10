@@ -1374,9 +1374,23 @@ the moment the image's top edge reaches the top of the screen:
   hand    the sheet fades and the page's own surface comes up under it, and
           is finished well before that: the page is white, and has been for a
           while, by the time the image arrives
+  lede    the title and the summary go with the colour -- on its clock and
+          its easing -- so that the band is empty at the moment it is white
 
 Both are eased rather than tracked: most of the move early and the last of it
 settling, so the edges arrive rather than snap.
+
+THE LEDE LEAVES
+The title and the summary are not held, pinned or carried: they go up with
+the page at the page's own speed, like anything else on it. What is added is
+a little more of the same -- another --enter-rise of upward travel over the
+whole of the opening, and a fade -- so they lift out of the band rather than
+simply scrolling off the top of it. The distance is the one the page came in
+on, so the way they leave is the way they arrived.
+
+What this is not is the parallax this hero used to have, where they sank and
+drew back behind the image. That ran the text one way and the page the other
+and read as the page coming apart.
 
 WHY IT IS BUILT THIS WAY
 The image is laid out once, at the size it ends at, and scaled down to the
@@ -1436,9 +1450,15 @@ something to animate around.
    * --nav-height is the nav's own (styles/components.css, Site nav).
    */
   padding-top: calc(var(--nav-height) + var(--space-2xl));
+  /*
+   * One section space under the image, not two. The file draws 208 closing
+   * the coloured section and 208 opening the page under it, but there is no
+   * coloured section to close any more -- the sheet has gone white well
+   * before the band ends -- so the two ran together into 416 of undivided
+   * white, twice what anything else on the page is set apart by. The blocks
+   * carry no padding of their own above them, so this is the whole of it.
+   */
   padding-bottom: var(--space-2xl);
-  /* The file's second 208, under the band and before the first block. */
-  margin-bottom: var(--space-2xl);
 
   /*
    * The colour of the band itself. Where the sheet runs this is turned off
@@ -1545,6 +1565,14 @@ animations -- or a visitor who asked for less motion -- gets.
   }
 }
 
+/* The title and summary carry on up and go. See THE LEDE LEAVES. */
+@keyframes cs-hero-lede-leave {
+  to {
+    translate: 0 calc(-1 * var(--cs-hero-lede-lift));
+    opacity: 0;
+  }
+}
+
 @supports (animation-timeline: view()) and (timeline-scope: --x) {
   @media (prefers-reduced-motion: no-preference) {
     .cs-hero {
@@ -1640,6 +1668,25 @@ animations -- or a visitor who asked for less motion -- gets.
       background-color: var(--cs-hero-surface);
       will-change: opacity;
       animation: cs-hero-wash-out var(--cs-hero-ease-wash) both;
+      animation-timeline: --cs-hero-travel;
+      animation-range: exit-crossing 0% exit-crossing var(--cs-hero-settled);
+    }
+
+    /*
+     * The title and the summary leave on the colour's own clock and on its
+     * own easing, so the band is empty at the moment it is white: they hold
+     * while it holds, then lift and go together with it.
+     *
+     * They do not lag, sink or draw back -- that is the parallax this hero
+     * used to have, and it read as the page coming apart. They keep going
+     * the way the page is already taking them, a little further and a little
+     * faster, and the distance is the one the page came in on (--enter-rise,
+     * Page entrance), so the way they leave is the way they arrived.
+     */
+    .cs-hero__lede {
+      --cs-hero-lede-lift: var(--enter-rise);
+      will-change: translate, opacity;
+      animation: cs-hero-lede-leave var(--cs-hero-ease-wash) both;
       animation-timeline: --cs-hero-travel;
       animation-range: exit-crossing 0% exit-crossing var(--cs-hero-settled);
     }
