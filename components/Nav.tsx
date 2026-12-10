@@ -460,10 +460,14 @@ export default function Nav({ socials, projects }: NavProps) {
               </nav>
 
               {/* Button Group (3003:10638): the mode switch and the menu
-                  button. */}
+                  button. Both outlined: the file draws the pair the same
+                  way, and a filled menu button beside an outlined mode
+                  switch read as two controls of different weight rather
+                  than as one group. */}
               <div className="nav-actions">
                 <ThemeToggle />
                 <IconButton
+                  variant="outline"
                   className="nav-toggle"
                   label={open ? "Close menu" : "Open menu"}
                   aria-expanded={open}
