@@ -69,30 +69,24 @@ export default async function CaseStudyPage({
   // The hero surface does not flip with the mode, so neither can its ink.
   const brandInk = inkOnBrandSurface(color);
   /*
-   * The 2026 hero puts three images in a row. The middle one is the project's
-   * primary thumbnail, at sixteen of the twenty-four columns; the other two
-   * flank it at ten columns each, the left cropped 16:9 and the right 4:3
-   * by the hero's own CSS. Both sizes are about twice what the widest
-   * wrapper needs, for dense screens.
+   * The 2026 hero is one image on all twenty-four columns, which opens out to
+   * the width of the window as the page moves. 2400 wide is about twice the
+   * widest it is ever drawn, for dense screens.
    *
-   * heroVisual is the fallback for a project with no thumbnail set, in which
-   * case it is the middle one and there is nothing to its left: the hero
-   * renders whatever of the three it is given.
+   * heroVisual is the fallback for a project with no thumbnail set.
    */
   const heroSource = project.primaryThumbnail ?? project.heroVisual;
   const heroImage = heroSource
     ? urlFor(heroSource).width(2400).auto("format").url()
     : undefined;
-  const flankingSources = [
-    project.primaryThumbnail ? project.heroVisual : undefined,
-    project.secondaryThumbnail,
-  ] as const;
-  const flankingImages = flankingSources.map((source) =>
-    source ? { src: urlFor(source).width(1400).auto("format").url() } : undefined,
-  ) as [{ src: string } | undefined, { src: string } | undefined];
 
   return (
-    <main>
+    /* .cs-page is what gives the hero's sheet of colour a layer of its own:
+       it makes main a stacking context, so the sheet sits under the page and
+       over the page's surface rather than behind both. It also holds the
+       name of the timeline the sheet fades on, which is declared inside the
+       hero (styles/sections.css). */
+    <main className="cs-page">
       {/* Background images aren't discovered until CSSOM builds; preload the
           above-fold hero so it starts alongside the document. */}
       {heroImage ? (
@@ -138,7 +132,6 @@ export default async function CaseStudyPage({
         color={color}
         ink={brandInk}
         image={heroImage ? { src: heroImage } : undefined}
-        flankingImages={flankingImages}
       />
       <BlockRenderer blocks={project.body} />
       <ProjectList projects={projects} currentSlug={slug} />

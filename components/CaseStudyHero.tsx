@@ -3,46 +3,35 @@ import LineReveal from "@/components/LineReveal";
 import type { CSSProperties } from "react";
 
 /**
- * Case study hero, from the 2026 design (2923:7073).
+ * Case study hero, from the 2026 design (3510:15407).
  *
- * A band of the project's brand colour that reads top to bottom: the title
- * with the summary beside it on six columns, then three images on one centre
- * line -- the primary thumbnail at eighteen of the twenty-four columns,
- * flanked by two at ten columns each, the left one 16:9 and the right one
- * 4:3, each centred top to bottom against the middle one. The row is
- * wider than the page, so the flanking pair runs off both edges and the
- * section clips them; that crop is the composition, not an accident.
+ * The project's colour, and on it the title with the summary beside it on six
+ * columns, then one image on all twenty-four -- 1600 by 899 in the file,
+ * which is sixteen by nine of the container.
  *
- * The band is as tall as what is in it, not a screen. On the 2560 x 1440
- * artboard the file is drawn at the two happen to be the same, but on a
- * laptop the text and its spacing take more than half the screen, and a hero
- * held to one screen would leave the images a strip. So it runs on past the
- * fold there and the page scrolls through it.
+ * The colour is not the band's: it is a sheet fixed over the whole window
+ * (.cs-hero__wash), so there is no page under the hero to be seen at any
+ * edge, above the image, below it, or past it once it has opened. The band
+ * itself paints the colour only where that sheet cannot run -- a browser
+ * without scroll-driven animations, or a visitor who asked for less motion --
+ * because there the sheet would have nothing to take it away again.
  *
- * Then it opens, and it starts to as soon as the page moves. The middle
- * image grows from the first scroll, on its way up the screen, and fills
- * the viewport as its centre reaches the middle of it; the row is never
- * held, and goes on up with the page. The title and
- * summary do not go up with the page: they sink a little where they stand,
- * draw back and fade, and the images, a layer above, come up over them. The two beside the middle one are pushed out to the left and right
- * by exactly as much as it gains -- they never change size, never lose the
- * gap between them and it, and stay on its centre line as it grows. Nothing
- * rests or changes speed: full screen, the image goes on up with the page.
- * It is a scroll-driven animation of transforms alone, in sections.css, so it
- * costs no JavaScript and this stays a server component; without support for
- * it, or for a visitor who asked for less motion, the hero is the still
- * composition above.
+ * Scrolling does two things, both on the scroll and neither to a schedule:
  *
- * On a project's colour the flanking pair is drained of colour, pushed in
- * contrast and screened onto it (styles/sections.css), so the middle image is
- * the only one in full colour. The file draws all three in full colour.
+ *   the image opens from the container's width to the window's, eased, and
+ *   is at the window's width by the time its centre is at the middle of the
+ *   screen
  *
- * Below the band the page's own surface shows for a full section's padding
- * before the first block (styles/sections.css).
+ *   then, as it leaves the fold, the sheet fades and the page's own surface
+ *   comes up under it
  *
- * An earlier draft of this variant opened with a "Case Study" overline and a
- * row of tags (a year, a rule, the project's roles). The file dropped them,
- * so they are gone here too; the roles are still on the project in Sanity.
+ * Both are CSS scroll-driven animations of transforms and opacity in
+ * styles/sections.css, so they cost no JavaScript, no scroll handler and no
+ * layout, and nothing is held or pinned: the page scrolls at the page's own
+ * speed throughout.
+ *
+ * An earlier draft of this hero put three images in a row, the middle one
+ * large and two flanking it off both edges. The file simplified it to one.
  */
 
 export interface HeroShot {
@@ -57,64 +46,50 @@ export interface CaseStudyHeroProps {
   color?: string;
   /** Ink chosen for that colour's luminance (lib/brandSurface), as a token. */
   ink: string;
-  /** The middle of the three. */
   image?: HeroShot;
-  /** The pair beside it: left is drawn 16:9, right 4:3. Either may be missing. */
-  flankingImages?: [HeroShot | undefined, HeroShot | undefined];
 }
 
-export default function CaseStudyHero({
-  title,
-  summary,
-  color,
-  ink,
-  image,
-  flankingImages,
-}: CaseStudyHeroProps) {
-  const [left, right] = flankingImages ?? [];
+export default function CaseStudyHero({ title, summary, color, ink, image }: CaseStudyHeroProps) {
+  const surface = color
+    ? ({
+        "--cs-hero-surface": color,
+        "--ink-on-brand": ink,
+      } as CSSProperties)
+    : undefined;
 
   return (
-    <section
-      className="cs-hero"
-      data-hero=""
-      data-brand-surface={color ? "" : undefined}
-      style={
-        color
-          ? ({
-              backgroundColor: color,
-              "--cs-hero-surface": color,
-              "--ink-on-brand": ink,
-            } as CSSProperties)
-          : undefined
-      }
-    >
-      <div className="container-width">
-        <div className="cs-hero__lede">
-          <h1 className="headline size-10xl leading-display cs-hero__title">
-            <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
-          </h1>
-          {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
+    <>
+      {/* The sheet of colour over the window. Behind everything in <main>,
+          which is why the page's main carries .cs-page: it is what makes the
+          sheet a layer of its own, under the page and over its surface. */}
+      {color ? <div className="cs-hero__wash" style={surface} aria-hidden="true" /> : null}
+
+      <section
+        className="cs-hero"
+        data-hero=""
+        data-brand-surface={color ? "" : undefined}
+        style={surface}
+      >
+        <div className="container-width">
+          <div className="cs-hero__lede">
+            <h1 className="headline size-10xl leading-display cs-hero__title">
+              <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
+            </h1>
+            {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
+          </div>
         </div>
-      </div>
 
-      {/*
-        The stage is the row's own height and a layer above the text, which
-        the row comes up over as it opens.
-      */}
-      {image ? (
-        <div className="cs-hero__stage">
-          <div className="cs-hero__row">
-            {left ? (
-              <figure className="cs-hero__shot cs-hero__shot--side">
-                <img src={left.src} alt={left.alt ?? ""} loading="eager" decoding="async" />
-              </figure>
-            ) : null}
-
+        {/*
+          The stage is the image's own height and a layer above the text,
+          which the image comes up over as it opens.
+        */}
+        {image ? (
+          <div className="cs-hero__stage">
             {/*
               Eager and high priority: it is the largest thing above the fold
               and the whole hero is built around it.
             */}
-            <figure className="cs-hero__shot cs-hero__shot--main">
+            <figure className="cs-hero__shot">
               <img
                 src={image.src}
                 alt={image.alt ?? ""}
@@ -123,15 +98,9 @@ export default function CaseStudyHero({
                 decoding="async"
               />
             </figure>
-
-            {right ? (
-              <figure className="cs-hero__shot cs-hero__shot--side cs-hero__shot--tall">
-                <img src={right.src} alt={right.alt ?? ""} loading="eager" decoding="async" />
-              </figure>
-            ) : null}
           </div>
-        </div>
-      ) : null}
-    </section>
+        ) : null}
+      </section>
+    </>
   );
 }
