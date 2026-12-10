@@ -3,8 +3,23 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export interface HoverTagProps {
+  /** Given, this is what it says, every time. Left out, it picks. */
   label?: string;
   children: ReactNode;
+}
+
+/* What it says when it has not been told. The same four words at every
+   turn read as a label printed on the page; four of them, in no order,
+   read as somebody answering. */
+const PHRASES = ["workin’ on it", "coming soon", "on its way", "almost ready"];
+
+/* The last one said anywhere on the page, so that the next one is not it:
+   the same words twice running is the one draw that gives the game away. */
+let said = Math.floor(Math.random() * PHRASES.length);
+
+function somethingElse() {
+  said = (said + 1 + Math.floor(Math.random() * (PHRASES.length - 1))) % PHRASES.length;
+  return PHRASES[said];
 }
 
 /*
@@ -55,9 +70,13 @@ const hanging = new Set<HTMLSpanElement>();
  * screen, and the tag is hidden from anything reading the page aloud, so
  * what it wraps has to say the same thing in its own name.
  */
-export default function HoverTag({ label = "Coming soon", children }: HoverTagProps) {
+export default function HoverTag({ label, children }: HoverTagProps) {
   const tag = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
+  /* Settled on when it comes up, not while it is up: the words are not
+     going to change under the pointer. The first of them is never seen --
+     it is what the page is sent with, and it is sent hidden. */
+  const [says, setSays] = useState(label ?? PHRASES[1]);
 
   /* Where the pointer is, where it was when the swing was last worked out,
      and the swing itself: how far over it is and how fast that is changing.
@@ -108,6 +127,7 @@ export default function HoverTag({ label = "Coming soon", children }: HoverTagPr
     if (event.pointerType !== "mouse") return;
     if (!on) {
       setOn(true);
+      if (!label) setSays(somethingElse());
       const mine = tag.current;
       mine?.removeAttribute("data-hurry");
       hanging.forEach((other) => other !== mine && other.setAttribute("data-hurry", ""));
@@ -149,7 +169,7 @@ export default function HoverTag({ label = "Coming soon", children }: HoverTagPr
         data-on={on ? "" : undefined}
         aria-hidden="true"
       >
-        {label}
+        {says}
       </span>
     </span>
   );
