@@ -704,22 +704,23 @@ foot of it.
 }
 
 /*
- * Not open yet. A name in the nav or the footer with nowhere to go: set
- * muted, with an ordinary pointer, and a tag at the pointer that says
- * "Coming soon" (components/HoverTag).
+ * Not open yet. A name in the nav or the footer with nowhere to go yet
+ * reads as any other -- there is nothing wrong with it, it is simply not
+ * there to be gone to. All that is missing is the answer to the pointer:
+ * it holds its colour where a link would change, and the tag hanging from
+ * the pointer says why (components/HoverTag).
  */
-.nav-link.nav-link--soon,
-.nav-link.nav-link--soon:hover,
-.footer__nav-link--soon,
-.footer__nav-link--soon:hover {
-  color: var(--foreground-muted);
+.nav-link--soon:hover,
+.footer__nav-link--soon:hover,
+.nav-panel__link--soon:hover {
+  color: inherit;
 }
 
-/* Nothing here to click, wherever a tag is saying that something is on its
-   way. The wrapper is display: contents, so this is the thing it wraps
-   (components/HoverTag). */
+/* The pointer it would have if it were a link: the tag is doing the saying,
+   and a second thing saying it would be one too many. The wrapper is
+   display: contents, so this is the thing it wraps. */
 .hover-tag > * {
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
 /* The tag that follows the pointer: a Tag, fixed to the window and moved by
@@ -1442,11 +1443,6 @@ If the window is too short for it all, the menu scrolls.
 
 .nav-panel a.nav-panel__link:hover,
 .nav-panel a.nav-panel__link:focus-visible {
-  color: var(--foreground-muted);
-}
-
-/* Not open yet: see .nav-link--soon. */
-.nav-panel__link--soon {
   color: var(--foreground-muted);
 }
 

@@ -12,13 +12,13 @@ import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
  * Nav Links (2509:9070): Work / About / Blog / Shop. "About" is the page at
- * /info. Shop is not open yet: it is a name with nowhere to go, and says
- * "Coming soon" at the pointer.
+ * /info. Blog and Shop are not open yet: each is a name with nowhere to go,
+ * reading as any other, that says "Coming soon" at the pointer.
  */
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/info" },
-  { label: "Blog", href: "/blog" },
+  { label: "Blog", href: "/blog", comingSoon: true },
   { label: "Shop", href: "/shop", comingSoon: true },
 ];
 

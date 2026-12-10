@@ -23,10 +23,10 @@ export interface HoverTagProps {
 const SWING = {
   drop: 42,
   margin: 8,
-  lag: 1.12,
-  most: 22,
-  pull: 0.075,
-  keep: 0.9,
+  lag: 1.6,
+  most: 30,
+  pull: 0.032,
+  keep: 0.915,
   still: 0.04,
 };
 
