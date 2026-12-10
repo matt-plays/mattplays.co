@@ -1402,9 +1402,14 @@ The open image reaches past the still one below it by --cs-hero-grow, which
 the band's bottom padding allows for on top of the file's own 208. Nothing
 has to be allowed for above it: the top edge is what it grows out of.
 
-The image ends a little wider than the window (--cs-hero-overscan), so its
-rounded corners are off the screen by then and the radius need not be
-animated.
+Where the image ends edge to edge it ends a little wider than the window
+(--cs-hero-overscan), so its rounded corners are off the screen by then and
+the radius is never seen to change. Where it stops short of the edges instead
+they stay on the screen. The radius is written at the size the image is drawn
+at and divided by the scale it starts at, so it is the file's 4 on the still
+image and grows with everything else -- to 4.64 at the widest the band is
+ever drawn. Two thirds of a pixel over the length of the opening is not
+something to animate around.
 ================================================================================
 */
 .cs-hero {
@@ -1543,10 +1548,23 @@ animations -- or a visitor who asked for less motion -- gets.
 @supports (animation-timeline: view()) and (timeline-scope: --x) {
   @media (prefers-reduced-motion: no-preference) {
     .cs-hero {
-      /* What the image ends as: the width of the window and a little more,
-         sixteen by nine of it. */
+      /*
+       * What the image ends as, sixteen by nine of it: the width of the
+       * window and a little more, but never wider than the container and a
+       * space-xl past it on each side.
+       *
+       * The two meet at a 1856 window -- the container has capped at 1600 by
+       * then and space-xl at 128 -- so under that the image opens edge to
+       * edge as before, and over it it stops there and the page is seen
+       * either side of it. Running a 1600 image out to a 2560 window is a
+       * different picture, not a wider one.
+       */
       --cs-hero-overscan: 32px;
-      --cs-hero-cover-width: calc(100vw + var(--cs-hero-overscan));
+      --cs-hero-open-max: calc(var(--container-width) + 2 * var(--space-xl));
+      --cs-hero-cover-width: min(
+        calc(100vw + var(--cs-hero-overscan)),
+        var(--cs-hero-open-max)
+      );
       --cs-hero-cover-height: calc(var(--cs-hero-cover-width) * 9 / 16);
 
       /* What it starts as, as a share of that. Two lengths cannot be divided
