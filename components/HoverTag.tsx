@@ -21,10 +21,10 @@ export interface HoverTagProps {
  *   still   the swing under which it is taken to have settled
  */
 const SWING = {
-  drop: 22,
+  drop: 42,
   margin: 8,
-  lag: 1.5,
-  most: 30,
+  lag: 1.12,
+  most: 22,
   pull: 0.075,
   keep: 0.9,
   still: 0.04,
