@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import FeatureFrame from "@/components/FeatureFrame";
+import HoverTag from "@/components/HoverTag";
 import WipeGroup from "@/components/WipeGroup";
 
 /**
@@ -62,7 +63,20 @@ export interface FeatureRowProps {
 const ROW_STAGGER = 2000;
 const PAIR_STAGGER = 1000;
 
-function Item({ item, order, row }: { item: FeatureItem; order: number; row: number }) {
+function Item({
+  item,
+  slot,
+  order,
+  row,
+}: {
+  item: FeatureItem;
+  /** Which place in the row this is, counted from one: the layouts set their
+      columns by it (styles/sections.css). A piece with no project of its own
+      is wrapped, so its place cannot be counted off the grid. */
+  slot: number;
+  order: number;
+  row: number;
+}) {
   const wipe = { "--wipe-order": order, "--wipe-color": item.color } as CSSProperties;
   const content = (
     <>
@@ -78,14 +92,23 @@ function Item({ item, order, row }: { item: FeatureItem; order: number; row: num
       />
     </>
   );
-  return item.href ? (
-    <Link href={item.href} className="feature-item" style={wipe}>
-      {content}
-    </Link>
-  ) : (
-    <div className="feature-item" style={wipe}>
-      {content}
-    </div>
+  if (item.href) {
+    return (
+      <Link href={item.href} className="feature-item" data-slot={slot} style={wipe}>
+        {content}
+      </Link>
+    );
+  }
+
+  /* No project to open yet -- see the stand-in list on the home page. The
+     piece is still the whole pitch and the whole picture; it just says so at
+     the pointer, and takes the no-entry pointer with it. */
+  return (
+    <HoverTag>
+      <div className="feature-item" data-slot={slot} style={wipe}>
+        {content}
+      </div>
+    </HoverTag>
   );
 }
 
@@ -98,7 +121,13 @@ export default function FeatureRow({ layout, items, index = 0 }: FeatureRowProps
           {shown.map((item, i) => (
             /* The larger picture goes first: it is the second of the pair
                when it is on the right. */
-            <Item key={item.leadIn} item={item} order={layout === "large-right" ? 1 - i : i} row={index} />
+            <Item
+              key={item.leadIn}
+              item={item}
+              slot={i + 1}
+              order={layout === "large-right" ? 1 - i : i}
+              row={index}
+            />
           ))}
         </WipeGroup>
       </div>

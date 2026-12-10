@@ -713,7 +713,13 @@ foot of it.
 .footer__nav-link--soon,
 .footer__nav-link--soon:hover {
   color: var(--foreground-muted);
-  cursor: default;
+}
+
+/* Nothing here to click, wherever a tag is saying that something is on its
+   way. The wrapper is display: contents, so this is the thing it wraps
+   (components/HoverTag). */
+.hover-tag > * {
+  cursor: not-allowed;
 }
 
 /* The tag that follows the pointer: a Tag, fixed to the window and moved by
@@ -731,6 +737,20 @@ foot of it.
 
 .cursor-tag[data-on] {
   opacity: 1;
+}
+
+/* The one that hangs instead of sitting: centred under the pointer, on a
+   string --tag-drop long, and turning about the pointer itself rather than
+   about any part of itself. All three properties are the component's, and
+   are written straight to the element every frame it swings. */
+.cursor-tag--hangs {
+  rotate: var(--tag-angle, 0deg);
+  transform-origin: 50% calc(-1 * var(--tag-drop, 0px));
+}
+
+/* Only while it is up: every page has a few of these standing by. */
+.cursor-tag--hangs[data-on] {
+  will-change: translate, rotate;
 }
 
 .footer__newsletter {
@@ -1428,7 +1448,6 @@ If the window is too short for it all, the menu scrolls.
 /* Not open yet: see .nav-link--soon. */
 .nav-panel__link--soon {
   color: var(--foreground-muted);
-  cursor: default;
 }
 
 /*

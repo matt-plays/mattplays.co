@@ -1,21 +1,49 @@
 "use client";
 
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export interface HoverTagProps {
   label?: string;
   children: ReactNode;
 }
 
-/* Where the tag sits from the pointer, and how near the window's edge it may
-   come: the same as the tag over the home page's logos. */
-const TAG = { right: 14, down: 18, margin: 8 };
+/*
+ * The sign, and the string it hangs on.
+ *
+ *   drop    how far under the pointer the tag hangs. The pointer itself is
+ *           what it turns about, so this is the length of the string
+ *   margin  how near the window's edge it may come
+ *   lag     how far the pointer leaves it behind: degrees for every pixel
+ *           the pointer covers in a frame
+ *   most    and the furthest it may be left behind
+ *   pull    how hard it is drawn back to hanging straight
+ *   keep    how much of a swing is left after a frame; the rest is the air
+ *   still   the swing under which it is taken to have settled
+ */
+const SWING = {
+  drop: 22,
+  margin: 8,
+  lag: 1.5,
+  most: 30,
+  pull: 0.075,
+  keep: 0.9,
+  still: 0.04,
+};
 
 /**
- * HoverTag -- a small label that follows the pointer while it is over what
- * this wraps. It is the cursor tag the home page's logo row uses (a Tag in
- * Site/Label/Mono, just down and to the right of the pointer), here saying
- * that something is on its way.
+ * HoverTag -- a small label that hangs from the pointer while it is over
+ * what this wraps, saying that something is on its way.
+ *
+ * It hangs rather than sits: centred under the pointer, on a short string,
+ * turning about the pointer itself like the sign in a shop door. The pointer
+ * leaving it behind is the whole of the motion -- move and it trails, flick
+ * and it swings past itself and rings back down to straight, which is a
+ * spring with the air taken out of it a frame at a time. Nothing about it is
+ * a transition: it is worked out every frame while there is something to
+ * work out, and the loop stops the moment it has settled.
+ *
+ * What it wraps gets the no-entry pointer (styles/components.css), since
+ * there is nothing there to click.
  *
  * Pointer only, and only a mouse: there is nothing to follow on a touch
  * screen, and the tag is hidden from anything reading the page aloud, so
@@ -25,24 +53,81 @@ export default function HoverTag({ label = "Coming soon", children }: HoverTagPr
   const tag = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
 
+  /* Where the pointer is, where it was when the swing was last worked out,
+     and the swing itself: how far over it is and how fast that is changing.
+     All of it in refs -- the page is not drawn again for any of this. */
+  const at = useRef({ x: 0, y: 0 });
+  const was = useRef({ x: 0, y: 0 });
+  const swing = useRef({ angle: 0, speed: 0 });
+  const frame = useRef(0);
+
+  /* Centred on the pointer and hanging under it, pulled back in if that
+     would put it off either edge of the window. */
+  const place = () => {
+    const el = tag.current;
+    if (!el) return;
+    const room = window.innerWidth - el.offsetWidth - SWING.margin;
+    const x = Math.max(SWING.margin, Math.min(at.current.x - el.offsetWidth / 2, room));
+    el.style.setProperty("--tag-drop", `${SWING.drop}px`);
+    el.style.setProperty("--tag-x", `${Math.round(x)}px`);
+    el.style.setProperty("--tag-y", `${Math.round(at.current.y + SWING.drop)}px`);
+    el.style.setProperty("--tag-angle", `${swing.current.angle.toFixed(2)}deg`);
+  };
+
+  const step = () => {
+    const moved = at.current.x - was.current.x;
+    was.current = { x: at.current.x, y: at.current.y };
+
+    /* Where the pointer's own speed leaves it, and the pull back to
+       straight. It swings past that and comes back because the speed it
+       picks up on the way is not spent at the bottom. */
+    const want = Math.max(-SWING.most, Math.min(SWING.most, -moved * SWING.lag));
+    const s = swing.current;
+    s.speed = (s.speed + (want - s.angle) * SWING.pull) * SWING.keep;
+    s.angle += s.speed;
+    place();
+
+    const settled = moved === 0 && Math.abs(s.speed) < SWING.still && Math.abs(s.angle) < SWING.still;
+    if (settled) {
+      s.angle = 0;
+      s.speed = 0;
+      place();
+      frame.current = 0;
+      return;
+    }
+    frame.current = requestAnimationFrame(step);
+  };
+
   const follow = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return;
     if (!on) setOn(true);
-    const el = tag.current;
-    if (!el) return;
-    /* Beside the pointer, and pulled back in if that would put it off the
-       right-hand edge of the window. */
-    const x = Math.min(event.clientX + TAG.right, window.innerWidth - el.offsetWidth - TAG.margin);
-    el.style.setProperty("--tag-x", `${x}px`);
-    el.style.setProperty("--tag-y", `${event.clientY + TAG.down}px`);
+    at.current = { x: event.clientX, y: event.clientY };
+
+    /* Asked for less motion: it hangs straight and simply goes where the
+       pointer goes. */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      was.current = { x: at.current.x, y: at.current.y };
+      place();
+      return;
+    }
+    if (!frame.current) frame.current = requestAnimationFrame(step);
   };
 
+  /* A swing left running when this goes is a frame asked for and never
+     answered. */
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
   return (
-    <span style={{ display: "contents" }} onPointerMove={follow} onPointerLeave={() => setOn(false)}>
+    <span
+      className="hover-tag"
+      style={{ display: "contents" }}
+      onPointerMove={follow}
+      onPointerLeave={() => setOn(false)}
+    >
       {children}
       <span
         ref={tag}
-        className="site-label work-tag cursor-tag"
+        className="site-label work-tag cursor-tag cursor-tag--hangs"
         data-on={on ? "" : undefined}
         aria-hidden="true"
       >

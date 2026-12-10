@@ -213,19 +213,19 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   }
 }
 
-.feature-row--large-right .feature-item:nth-child(1) {
+.feature-row--large-right .feature-item[data-slot="1"] {
   grid-column: 1 / span 9;
 }
-.feature-row--large-right .feature-item:nth-child(2) {
+.feature-row--large-right .feature-item[data-slot="2"] {
   grid-column: 13 / span 12;
   --feature-ratio: 4 / 5;
 }
 
-.feature-row--large-left .feature-item:nth-child(1) {
+.feature-row--large-left .feature-item[data-slot="1"] {
   grid-column: 1 / span 11;
   --feature-ratio: 4 / 5;
 }
-.feature-row--large-left .feature-item:nth-child(2) {
+.feature-row--large-left .feature-item[data-slot="2"] {
   grid-column: 15 / span 10;
 }
 
@@ -252,7 +252,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   .feature-row__grid {
     row-gap: var(--space-xl);
   }
-  .feature-row .feature-item:nth-child(n) {
+  .feature-row .feature-item[data-slot] {
     grid-column: 1 / -1;
   }
   .feature-item {
