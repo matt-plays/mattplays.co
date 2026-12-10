@@ -8,18 +8,35 @@ import { useEffect, useRef } from "react";
  *
  * STORYBOARD
  *
- *     0ms   a link to another page is followed. The page fades out to the
- *           page's own surface, under the nav, which stays where it is
- *   200ms   the page is gone, and only now is the next one asked for (it
- *           has been fetched in the meantime)
+ *  hover    the page under the pointer is fetched, so that by the time it
+ *           is clicked there is usually nothing left to wait for
+ *     0ms   a link to another page is followed. The page fades out to a
+ *           surface, under the nav, which stays where it is
+ *   200ms   the page is gone, and only now is the next one asked for
  *  arrival  the surface clears off the new page over 300ms, as that page's
  *           headline starts and what is under it comes up after (styles/
  *           sections.css, Page entrance)
  *
- * The surface is the ported `.page-transition` overlay: a sheet in the
- * page's colour, laid over the page and under the nav (styles/components.css,
- * Site nav). <html data-leaving> is on for as long as it is, so the nav can
- * take the page's ink while it stands on it.
+ * The surface is the ported `.page-transition` overlay: a sheet laid over the
+ * page and under the nav (styles/components.css, Site nav). <html
+ * data-leaving> is on for as long as it is, so the nav can take the ink of
+ * whatever the sheet is showing while it stands on it.
+ *
+ * FADING THROUGH TO THE COLOUR
+ *
+ * The sheet is the page's own surface by default. But a link to a case study
+ * knows the colour that page opens on -- the project's own, put on the link
+ * as data-surface by lib/brandSurface -- and then the sheet is that colour
+ * instead. The page being left fades out to the colour of the page being
+ * gone to, and the new page's hero is already painting that same colour when
+ * the sheet lifts off it, so the colour never changes across the whole
+ * transition: it arrives early and simply stays. What used to happen was a
+ * fade out to white and then a second fade in to the colour, which read as
+ * two moves rather than one.
+ *
+ * Both ends carry the ink that goes with the colour (data-surface-ink), so
+ * the nav is legible over the sheet for the 200ms it is opaque, and is in
+ * the same ink it will be in on the page it is about to be on.
  *
  * To fade first and go second, the click is taken before the link gets it:
  * the link is stopped from following itself, and the router is sent there
@@ -28,6 +45,10 @@ import { useEffect, useRef } from "react";
  * within the page. So is every link while the menu is open (the menu is the
  * cover there), and every link for a visitor who has asked for less motion.
  */
+
+/* Links whose page we fetch as soon as the pointer is on them. Everything
+   here is a link to a page worth the fetch, not every link on the page. */
+const WORTH_PREFETCHING = "a[href^='/'][data-surface], a.projectgrid-item, a[href^='/work/']";
 
 const OUT_MS = 200;
 const IN_MS = 300;
@@ -47,17 +68,24 @@ export default function PageTransition() {
   const ref = useRef<HTMLDivElement>(null);
   const timers = useRef<{ go?: Timer; hide?: Timer; quit?: Timer }>({});
 
-  /* Clear the surface off whatever page is there. */
+  /* Clear the surface off whatever page is there. The colour stays on the
+     sheet until it is hidden: taking it off while the sheet is still partly
+     opaque would show the page's own surface through the last of the fade,
+     which is the flash this is all here to avoid. */
   const lift = () => {
     const el = ref.current;
     if (!el || el.style.display !== "block") return;
     clearTimeout(timers.current.quit);
     clearTimeout(timers.current.hide);
-    document.documentElement.removeAttribute("data-leaving");
+    const root = document.documentElement;
+    root.removeAttribute("data-leaving");
+    root.removeAttribute("data-leaving-ink");
     el.style.transitionDuration = `${IN_MS}ms`;
     el.style.opacity = "0";
     timers.current.hide = setTimeout(() => {
       el.style.display = "none";
+      el.style.backgroundColor = "";
+      root.style.removeProperty("--leaving-ink");
     }, IN_MS);
   };
 
@@ -97,6 +125,21 @@ export default function PageTransition() {
       const to = url.pathname + url.search + url.hash;
       router.prefetch(to);
 
+      /* The colour the page being gone to opens on, if it has one. Assigning
+         a single style property cannot escape into another declaration, and
+         a value the browser cannot parse as a colour is simply dropped. */
+      const surface = anchor.getAttribute("data-surface");
+      const ink = anchor.getAttribute("data-surface-ink");
+      const root = document.documentElement;
+      el.style.backgroundColor = surface ?? "";
+      if (surface && ink) {
+        root.style.setProperty("--leaving-ink", ink);
+        root.setAttribute("data-leaving-ink", "");
+      } else {
+        root.style.removeProperty("--leaving-ink");
+        root.removeAttribute("data-leaving-ink");
+      }
+
       clearTimeout(pending.go);
       clearTimeout(pending.hide);
       clearTimeout(pending.quit);
@@ -113,10 +156,26 @@ export default function PageTransition() {
       }, OUT_MS);
     }
 
+    /* Fetch what the pointer is on, so the click has nothing to wait for.
+       `capture` because these events do not bubble, and focus as well as
+       hover so that a visitor on a keyboard gets the same head start. */
+    function onPoint(event: Event) {
+      const anchor = (event.target as Element | null)?.closest?.("a");
+      if (!anchor || !anchor.matches(WORTH_PREFETCHING)) return;
+      const href = anchor.getAttribute("href");
+      if (!href || !href.startsWith("/") || NOT_A_PAGE.test(href)) return;
+      if (href === window.location.pathname) return;
+      router.prefetch(href);
+    }
+
     /* On the way down, so this is asked before the link is. */
     document.addEventListener("click", onClick, true);
+    document.addEventListener("pointerenter", onPoint, true);
+    document.addEventListener("focusin", onPoint, true);
     return () => {
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerenter", onPoint, true);
+      document.removeEventListener("focusin", onPoint, true);
       clearTimeout(pending.go);
       clearTimeout(pending.hide);
       clearTimeout(pending.quit);

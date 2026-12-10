@@ -102,3 +102,24 @@ export function inkOnBrandSurface(surface?: string | null): string {
 export function inkOnBrandSurfaceValue(surface?: string | null): string {
   return pickInk(surface).value;
 }
+
+/**
+ * What a link to a brand-coloured page tells the page transition: the colour
+ * that page opens on, and the ink that reads on it. components/PageTransition
+ * fades out to this instead of to the page's own surface, so arriving on a
+ * case study is a page appearing on a colour that was already there rather
+ * than a fade to white and a second fade to the colour.
+ *
+ * Returns nothing for a project with no colour, so the link is an ordinary
+ * link and the transition is the ordinary one.
+ *
+ * Only safe CSS colour values pass, on the same rule the case study page
+ * itself uses: these end up in a style attribute.
+ */
+export function surfaceOf(color?: string | null) {
+  if (!color || !/^[#a-zA-Z0-9(),.%\s-]+$/.test(color)) return undefined;
+  return {
+    "data-surface": color.trim(),
+    "data-surface-ink": inkOnBrandSurface(color),
+  } as const;
+}

@@ -1208,7 +1208,7 @@ html[data-load] {
  * escape the footer makes (styles/theme.css). So does the bar while a page is
  * being left: that page fades out to the page's surface under it.
  */
-html[data-leaving] .navigation .nav-items,
+html[data-leaving]:not([data-leaving-ink]) .navigation .nav-items,
 .navigation:is([data-scrolled], [data-open]) .nav-items,
 .nav-panel {
   --ink-on-brand: initial;
@@ -1216,6 +1216,27 @@ html[data-leaving] .navigation .nav-items,
   --button-outline-bg-active: var(--action-outlined-pressed);
   --button-outline-border: var(--border-default);
   color: var(--content-primary);
+}
+
+/*
+ * Leaving for a page whose own surface is a brand colour -- a case study --
+ * where the sheet under the nav is that colour rather than the page's. The
+ * nav takes that brand's ink for the 200ms it stands on it, which is also
+ * the ink it will be in on the page it is about to be on, so it does not
+ * change again on arrival. components/PageTransition sets both.
+ */
+html[data-leaving-ink] .navigation .nav-items {
+  --ink-on-brand: var(--leaving-ink);
+  --button-outline-bg-hover: color-mix(in srgb, var(--leaving-ink) 10%, transparent);
+  --button-outline-bg-active: color-mix(in srgb, var(--leaving-ink) 16%, transparent);
+  --button-outline-border: color-mix(in srgb, var(--leaving-ink) 16%, transparent);
+  color: var(--leaving-ink);
+}
+
+html[data-leaving-ink] .navigation .nav-link,
+html[data-leaving-ink] .navigation .mono,
+html[data-leaving-ink] .navigation .text {
+  color: var(--leaving-ink);
 }
 
 .navbar .brand,

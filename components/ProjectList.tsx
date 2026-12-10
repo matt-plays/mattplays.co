@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { surfaceOf } from "@/lib/brandSurface";
 import { urlFor } from "@/sanity/lib/image";
 import type { ProjectCard } from "@/components/blocks/types";
 
@@ -63,6 +64,7 @@ export default function ProjectList({
                 <Link
                   href={`/work/${project.slug}`}
                   aria-current={project.slug === currentSlug ? "page" : undefined}
+                  {...surfaceOf(project.color)}
                   className="link-block w-inline-block"
                 >
                   <div className="projectlist-item">

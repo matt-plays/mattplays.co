@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { surfaceOf } from "@/lib/brandSurface";
 import IconButton from "@/components/IconButton";
 import type { ProjectCard } from "@/components/blocks/types";
 import { urlFor } from "@/sanity/lib/image";
@@ -52,7 +53,11 @@ export default function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
               role="listitem"
               className="collectionitem isgrid w-dyn-item"
             >
-              <Link href={`/work/${project.slug}`} className="projectgrid-item w-inline-block">
+              <Link
+                href={`/work/${project.slug}`}
+                className="projectgrid-item w-inline-block"
+                {...surfaceOf(project.color)}
+              >
                 <div className="projectgrid-item-image">
                   <div
                     id="w-node-_47bab917-9445-42b1-2aff-d2de39b2f4d9-39b2f4d2"
