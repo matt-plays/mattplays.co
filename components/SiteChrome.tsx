@@ -1,3 +1,4 @@
+import CursorTag from "@/components/CursorTag";
 import Footer from "@/components/Footer";
 import Nav, { type MenuProject } from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
@@ -76,6 +77,9 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
         {children}
         {/* Over the page and under the nav: see PageTransition. */}
         <PageTransition />
+        {/* The page's one hover tag, raised by whatever has nothing to
+            open yet (components/HoverTag). */}
+        <CursorTag />
       </div>
       <RevealFooter>
         <Footer socials={settings?.socials} />
