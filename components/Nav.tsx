@@ -1,5 +1,6 @@
 "use client";
 
+import { Glass } from "glisse";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
@@ -431,6 +432,17 @@ export default function Nav({ socials, projects }: NavProps) {
         <div role="banner" className="navbar">
           <div className="container-width w-container">
             <div className="nav-items">
+              {/* The pill's surface. Liquid Glass (glisse): the page runs
+                  under it rather than behind an opaque pill. It is a layer
+                  of its own, so it can come up with the pill without the
+                  bar's contents going with it.
+
+                  Regular, not the thinner glass the controls are made of:
+                  anything at all can be under this -- a dark photograph as
+                  easily as a white page -- and regular frosts enough that
+                  the names on it hold their own ink over any of it. */}
+              <Glass variant="regular" className="nav-glass" aria-hidden="true" />
+
               <Link
                 href="/"
                 aria-current={isHome ? "page" : undefined}

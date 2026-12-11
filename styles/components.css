@@ -1177,7 +1177,8 @@ html[data-load] {
 }
 
 /* The bar. Its surface is a layer of its own so it can fade in without the
-   colour passing through grey on the way. */
+   colour passing through grey on the way, and so what is on the bar is not
+   on the glass. */
 .nav-items {
   position: relative;
   isolation: isolate;
@@ -1193,14 +1194,16 @@ html[data-load] {
   pointer-events: auto;
 }
 
-.nav-items::before {
-  content: "";
+/* Liquid Glass (components/Nav, glisse). Its shape is read off this
+   radius, and the page bends and frosts through it. Behind everything on
+   the bar: .nav-items isolates, so a layer below is still the bar's own. */
+.nav-items .nav-glass {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: inherit;
-  background-color: var(--surface-page);
+  border-radius: var(--radius-pill);
   opacity: 0;
+  pointer-events: none;
 }
 
 /*
@@ -1216,7 +1219,7 @@ html[data-load] {
               padding var(--nav-shift) var(--nav-ease);
 }
 
-.navigation:is([data-open], [data-in], [data-expanding]) .nav-items::before {
+.navigation:is([data-open], [data-in], [data-expanding]) .nav-items .nav-glass {
   transition: opacity var(--nav-shift) var(--nav-ease);
 }
 
@@ -1229,7 +1232,7 @@ html[data-load] {
   padding: var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-12, 12px);
 }
 
-.navigation[data-scrolled]:not([data-open]) .nav-items::before {
+.navigation[data-scrolled]:not([data-open]) .nav-items .nav-glass {
   opacity: 1;
 }
 

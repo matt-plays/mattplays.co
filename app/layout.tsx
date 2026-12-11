@@ -4,6 +4,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 /* Blossom's own defaults for a carousel (@blossom-carousel/react), in a
    cascade layer of their own so anything in globals.css overrides them. */
 import "@blossom-carousel/react/style.css";
+/* Liquid Glass (glisse). The package inserts this itself on first use;
+   importing it here as well puts it in the first paint, before anything is
+   drawn. Ahead of globals.css, so this site's own styles win a tie. */
+import "glisse/styles.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
