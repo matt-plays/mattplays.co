@@ -2117,3 +2117,151 @@ section's space.
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/*
+================================================================================
+Pre-footer CTA (3105:14948) — components/PreFooter
+================================================================================
+The last line of every page but the home page. One of three, picked on
+arrival: two of them a line and its buttons side by side, and the third the
+sentence with pictures set into it.
+
+The type is sized off the frame, not the window (container-type below), which
+is what the ring at the foot of the home page does — both are the file's one
+big line, and they should be the same size as each other wherever the page is
+read.
+*/
+.prefooter-cta {
+  padding-bottom: var(--space-3xl);
+}
+
+.prefooter-cta__frame {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-m);
+}
+
+.prefooter-cta__headline {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: clamp(2.5rem, 6cqw, 7.5rem);
+  line-height: 1;
+  letter-spacing: var(--headline-tracking-display);
+  text-wrap: balance;
+}
+
+.prefooter-cta__actions {
+  flex: none;
+  display: flex;
+  gap: var(--button-group-space);
+  /* Seated on the line's baseline rather than its box, as the file has it. */
+  padding-bottom: 0.81cqw;
+}
+
+/*
+ * The rebus. Its sentence is long enough to need two lines, so the buttons
+ * go under it rather than beside it, at the right-hand end.
+ */
+.prefooter-cta[data-shape="rebus"] .prefooter-cta__frame {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5cqw;
+}
+
+.prefooter-cta__rebus {
+  align-self: stretch;
+  /* The measure that breaks it after "direction", as the file breaks it.
+     In ems, so the break holds wherever the line is read: the type is sized
+     off this frame, so both sides of that sum move together. */
+  max-width: 15em;
+  text-wrap: initial;
+}
+
+/*
+ * A picture standing in the line, as tall as the type and cropped to its own
+ * shape. It is set in the flow rather than placed, so the line wraps round it
+ * at any width and the pictures move with the words.
+ */
+.prefooter-cta__pic {
+  display: inline-block;
+  height: 1em;
+  aspect-ratio: var(--ratio, 1);
+  margin-inline: 0.08em;
+  vertical-align: -0.12em;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.prefooter-cta__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * The frame round "Design" and the picture after it: the selection you would
+ * see round them in the tool they were made in, corner handles and all.
+ *
+ * Drawn, never pictured — a border on one pseudo-element, and the four
+ * handles painted into the corners of a second one three pixels larger all
+ * round, so each lands centred on a corner of the frame. It is as live as the
+ * type it is round: it takes the page's ink, follows it into dark mode, and
+ * holds at whatever size the line is being read at.
+ */
+.prefooter-cta__framed {
+  /* Both measured off the type, as they are in the file -- 8 and 6 against a
+     96 line -- so the frame keeps its proportion as the line is read bigger
+     or smaller, down to a floor where a handle would stop reading as one. */
+  --frame-pad: max(4px, 0.083em);
+  --frame-node: max(4px, 0.063em);
+  position: relative;
+  display: inline-block;
+}
+
+.prefooter-cta__framed::before,
+.prefooter-cta__framed::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.prefooter-cta__framed::before {
+  inset: calc(-1 * var(--frame-pad));
+  border: var(--stroke-default) solid var(--content-primary);
+}
+
+.prefooter-cta__framed::after {
+  inset: calc(-1 * (var(--frame-pad) + var(--frame-node) / 2));
+  background-image:
+    linear-gradient(var(--content-primary) 0 0),
+    linear-gradient(var(--content-primary) 0 0),
+    linear-gradient(var(--content-primary) 0 0),
+    linear-gradient(var(--content-primary) 0 0);
+  background-size: var(--frame-node) var(--frame-node);
+  background-repeat: no-repeat;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+}
+
+/* Phones: the line has the width to itself and the buttons go under it. */
+@media screen and (max-width: 767px) {
+  .prefooter-cta {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .prefooter-cta__frame,
+  .prefooter-cta[data-shape="rebus"] .prefooter-cta__frame {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+
+  .prefooter-cta__rebus {
+    max-width: none;
+  }
+
+  .prefooter-cta__actions {
+    padding-bottom: 0;
+  }
+}

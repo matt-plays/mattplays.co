@@ -1,14 +1,124 @@
-import RingCta from "@/components/home/RingCta";
-import { ringImages } from "@/lib/ringImages";
+"use client";
+/* eslint-disable @next/next/no-img-element */
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type CSSProperties } from "react";
+import Button from "@/components/Button";
+import LineReveal from "@/components/LineReveal";
 
 /**
- * PreFooterCTA (2969:9179) for any page: the ring of work, with its own
- * pictures. The home page renders RingCta directly, with the list it already
- * has; every other page that closes with the ring uses this.
+ * PreFooterCTA (3105:14948) for every page but the home page: a last line
+ * and two buttons, above the footer.
  *
- * Its second button is "Get in touch", to the contact page. The contact page
- * points it at its own form instead (`contactHref`).
+ * The ring of work (components/home/RingCta) is the home page's own ending
+ * and is not here. What is here are the file's other three, and which one a
+ * page closes with is not fixed: a page shuffles on arrival, and never opens
+ * on the one the page before it closed with. Three endings over a visit read
+ * as somebody still talking; one, repeated at the foot of every page, reads
+ * as a footer.
+ *
+ *   next        "What's next?"
+ *   beginning   "This feels more like a beginning"
+ *   rebus       the sentence with the pictures set into it
+ *
+ * Each sends you on in the same two ways: more work, or a word with him.
  */
-export default async function PreFooter({ contactHref }: { contactHref?: string }) {
-  return <RingCta images={await ringImages()} contactHref={contactHref} />;
+
+type Shape = "next" | "beginning" | "rebus";
+
+const SHAPES: Shape[] = ["next", "beginning", "rebus"];
+
+const SAYS: Record<"next" | "beginning", string> = {
+  next: "What’s next?",
+  beginning: "This feels more like a beginning",
+};
+
+/* What is on screen, and the page it was picked for. Module state, so it
+   holds while the visit lasts and across pages -- the site is one app once
+   it has loaded -- and starts over on a reload. */
+let onScreen = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+let pickedFor: string | null = null;
+
+/**
+ * One pick a page, and never the one the page before it closed with.
+ *
+ * Keyed on the page rather than counted, because the number of times this is
+ * asked for one page is not something to rely on: React runs an effect twice
+ * on purpose while developing, and a page can be rendered again for reasons
+ * of its own. Asked twice for the same page it answers the same thing, which
+ * is what makes "not the last one" hold.
+ */
+function pickFor(path: string) {
+  if (pickedFor !== path) {
+    pickedFor = path;
+    const others = SHAPES.filter((shape) => shape !== onScreen);
+    onScreen = others[Math.floor(Math.random() * others.length)];
+  }
+  return onScreen;
+}
+
+/* The pictures set into the rebus, and the shape of each one's box. One cut
+   each for now; they are named so another can be dealt into the same place
+   when there are more to cycle through. */
+const REBUS = {
+  ad: { src: "/images/hero-ad-fpo.webp", ratio: "105 / 80" },
+  brands: { src: "/images/hero-brands-fpo.webp", ratio: "1" },
+};
+
+/** A picture standing in the line of type, as tall as the type is. */
+function Pic({ src, ratio }: { src: string; ratio: string }) {
+  return (
+    <span className="prefooter-cta__pic" style={{ "--ratio": ratio } as CSSProperties}>
+      <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
+    </span>
+  );
+}
+
+export default function PreFooter({ contactHref = "/contact" }: { contactHref?: string }) {
+  /*
+   * The page is built once and served to everybody, so a choice made where
+   * it is rendered would be the same choice until the next build. It is
+   * made here instead, on arrival, which also covers moving between pages
+   * without a reload. The page is sent with the first of the three and
+   * settles on its own before anybody has scrolled this far down.
+   */
+  const [shape, setShape] = useState<Shape>(SHAPES[0]);
+  const path = usePathname();
+
+  /* On the path, not on mounting: this sits under the page, inside the
+     chrome, so going to another page does not mount it again -- the words
+     above it change and this would be left saying what the last page said. */
+  useEffect(() => {
+    setShape(pickFor(path));
+  }, [path]);
+
+  return (
+    <section className="prefooter-cta" data-shape={shape}>
+      <div className="container-width w-container prefooter-cta__frame">
+        {shape === "rebus" ? (
+          /* The sentence the pictures are set into. Plain type, not a
+             LineReveal: that one measures where every letter landed and
+             stands a copy of it on top, which is a line of letters, not a
+             line with pictures in it. */
+          <h2 className="headline prefooter-cta__headline prefooter-cta__rebus">
+            <span className="prefooter-cta__framed">
+              Design <Pic {...REBUS.ad} />
+            </span>{" "}
+            and creative direction for purpose-driven brands <Pic {...REBUS.brands} />
+          </h2>
+        ) : (
+          <h2 className="headline prefooter-cta__headline">
+            <LineReveal text={SAYS[shape]} />
+          </h2>
+        )}
+
+        <div className="prefooter-cta__actions">
+          <Button href="/work">See more work</Button>
+          <Button href={contactHref} variant="outline" arrow>
+            Get in touch
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
 }
