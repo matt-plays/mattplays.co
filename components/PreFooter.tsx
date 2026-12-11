@@ -2,8 +2,9 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Button from "@/components/Button";
+import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
 
 /**
@@ -57,19 +58,79 @@ function pickFor(path: string) {
   return onScreen;
 }
 
-/* The pictures set into the rebus, and the shape of each one's box. One cut
-   each for now; they are named so another can be dealt into the same place
-   when there are more to cycle through. */
+/*
+ * The two places the rebus sets a picture into. A place keeps its shape and
+ * runs through its own cuts; the picture is cropped to the place rather than
+ * the place being cut to the picture, so the line never re-wraps as they
+ * change and no cut has to arrive at a particular size.
+ *
+ * Two cuts each for now, the same pair in each place in the other order, so
+ * the places start on different pictures. With only two to go round they
+ * do come together for part of each cycle; a third in either list stops
+ * that, and nothing else has to change.
+ */
 const REBUS = {
-  ad: { src: "/images/hero-ad-fpo.webp", ratio: "105 / 80" },
-  brands: { src: "/images/hero-brands-fpo.webp", ratio: "1" },
+  ad: {
+    ratio: "105 / 80",
+    cuts: ["/images/hero-ad-fpo.webp", "/images/hero-brands-fpo.webp"],
+  },
+  brands: {
+    ratio: "1",
+    cuts: ["/images/hero-brands-fpo.webp", "/images/hero-ad-fpo.webp"],
+  },
 };
 
-/** A picture standing in the line of type, as tall as the type is. */
-function Pic({ src, ratio }: { src: string; ratio: string }) {
+interface PicProps {
+  ratio: string;
+  cuts: string[];
+  /** Which place in the line this is, counted from zero: the second one runs
+      a stagger behind the first, so they never turn over together. */
+  nth: number;
+  /** Whether the section can be seen. Nothing turns over where nobody is. */
+  live: boolean;
+}
+
+/**
+ * A picture standing in the line of type, as tall as the type is.
+ *
+ * Every cut is in the place at once, stacked, and the one showing is the one
+ * marked: what gives way to what is a CSS transition (styles/sections.css),
+ * so this only says when. The timing is read from the stylesheet rather than
+ * written here, the way the rest of the site's motion is.
+ */
+function Pic({ ratio, cuts, nth, live }: PicProps) {
+  const [at, setAt] = useState(0);
+
+  useEffect(() => {
+    if (!live || cuts.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const dial = (name: string) =>
+      ms(getComputedStyle(document.documentElement).getPropertyValue(name));
+    const hold = dial("--rebus-hold") || 3600;
+    const stagger = dial("--rebus-stagger") * nth;
+
+    let timer = window.setTimeout(function turn() {
+      setAt((i) => (i + 1) % cuts.length);
+      timer = window.setTimeout(turn, hold);
+    }, hold + stagger);
+
+    return () => clearTimeout(timer);
+  }, [live, cuts, nth]);
+
   return (
     <span className="prefooter-cta__pic" style={{ "--ratio": ratio } as CSSProperties}>
-      <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
+      {cuts.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          data-on={i === at ? "" : undefined}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      ))}
     </span>
   );
 }
@@ -92,31 +153,49 @@ export default function PreFooter({ contactHref = "/contact" }: { contactHref?: 
     setShape(pickFor(path));
   }, [path]);
 
-  return (
-    <section className="prefooter-cta" data-shape={shape}>
-      <div className="container-width w-container prefooter-cta__frame">
-        {shape === "rebus" ? (
-          /* The sentence the pictures are set into. Plain type, not a
-             LineReveal: that one measures where every letter landed and
-             stands a copy of it on top, which is a line of letters, not a
-             line with pictures in it. */
-          <h2 className="headline prefooter-cta__headline prefooter-cta__rebus">
-            <span className="prefooter-cta__framed">
-              Design <Pic {...REBUS.ad} />
-            </span>{" "}
-            and creative direction for purpose-driven brands <Pic {...REBUS.brands} />
-          </h2>
-        ) : (
-          <h2 className="headline prefooter-cta__headline">
-            <LineReveal text={SAYS[shape]} />
-          </h2>
-        )}
+  /* Whether it can be seen, which is all the pictures need to know. */
+  const root = useRef<HTMLElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const section = root.current;
+    if (!section || shape !== "rebus") return;
+    const watch = new IntersectionObserver(([seen]) => setLive(seen.isIntersecting));
+    watch.observe(section);
+    return () => watch.disconnect();
+  }, [shape]);
 
-        <div className="prefooter-cta__actions">
-          <Button href="/work">See more work</Button>
-          <Button href={contactHref} variant="outline" arrow>
-            Get in touch
-          </Button>
+  return (
+    <section ref={root} className="prefooter-cta" data-shape={shape}>
+      {/* The container stays a plain block and the row inside it does the
+          laying out: .w-container draws a clearfix before and after itself,
+          which in a flex row of its own would be two more things in the row
+          (webflow.css). */}
+      <div className="container-width w-container prefooter-cta__frame">
+        <div className="prefooter-cta__row">
+          {shape === "rebus" ? (
+            /* The sentence the pictures are set into. Plain type, not a
+               LineReveal: that one measures where every letter landed and
+               stands a copy of it on top, which is a line of letters, not a
+               line with pictures in it. */
+            <h2 className="headline prefooter-cta__headline prefooter-cta__rebus">
+              <span className="prefooter-cta__framed">
+                Design <Pic {...REBUS.ad} nth={0} live={live} />
+              </span>{" "}
+              and creative direction for purpose-driven brands{" "}
+              <Pic {...REBUS.brands} nth={1} live={live} />
+            </h2>
+          ) : (
+            <h2 className="headline prefooter-cta__headline">
+              <LineReveal text={SAYS[shape]} />
+            </h2>
+          )}
+
+          <div className="prefooter-cta__actions">
+            <Button href="/work">See more work</Button>
+            <Button href={contactHref} variant="outline" arrow>
+              Get in touch
+            </Button>
+          </div>
         </div>
       </div>
     </section>

@@ -2122,6 +2122,21 @@ section's space.
 ================================================================================
 Pre-footer CTA (3105:14948) — components/PreFooter
 ================================================================================
+Dials, as everywhere else the site moves: the component only says when, and
+how long is written here.
+
+  --rebus-hold      how long one picture is held before the next
+  --rebus-fade      how long it takes one to give way to the next
+  --rebus-stagger   how far behind the first place the second one runs, so
+                    the two never turn over together
+*/
+:root {
+  --rebus-hold: 3600ms;
+  --rebus-fade: 560ms;
+  --rebus-stagger: 1800ms;
+}
+
+/*
 The last line of every page but the home page. One of three, picked on
 arrival: two of them a line and its buttons side by side, and the third the
 sentence with pictures set into it.
@@ -2135,8 +2150,18 @@ read.
   padding-bottom: var(--space-3xl);
 }
 
+/*
+ * The container stays a plain block and the row inside it lays the parts
+ * out. .w-container draws a clearfix before and after itself (webflow.css),
+ * and in a flex row those are two more things in the row: a gap's worth of
+ * air at each end, inside the measure everything else on the page is set
+ * to. The ring at the foot of the home page is built the same way round.
+ */
 .prefooter-cta__frame {
   container-type: inline-size;
+}
+
+.prefooter-cta__row {
   display: flex;
   align-items: flex-end;
   gap: var(--space-m);
@@ -2163,7 +2188,7 @@ read.
  * The rebus. Its sentence is long enough to need two lines, so the buttons
  * go under it rather than beside it, at the right-hand end.
  */
-.prefooter-cta[data-shape="rebus"] .prefooter-cta__frame {
+.prefooter-cta[data-shape="rebus"] .prefooter-cta__row {
   flex-direction: column;
   align-items: flex-end;
   gap: 5cqw;
@@ -2184,6 +2209,7 @@ read.
  * at any width and the pictures move with the words.
  */
 .prefooter-cta__pic {
+  position: relative;
   display: inline-block;
   height: 1em;
   aspect-ratio: var(--ratio, 1);
@@ -2193,11 +2219,31 @@ read.
   overflow: hidden;
 }
 
+/*
+ * Every cut is in the place at once and the one showing is the one marked,
+ * so one gives way to the next without the line being touched. Cropped to
+ * the place rather than the place cut to it: a new cut can arrive at any
+ * size and the sentence will not move.
+ */
 .prefooter-cta__pic img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--rebus-fade) ease;
+}
+
+.prefooter-cta__pic img[data-on] {
+  opacity: 1;
+}
+
+/* Nothing turning over for somebody who has asked for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .prefooter-cta__pic img {
+    transition: none;
+  }
 }
 
 /*
@@ -2250,8 +2296,8 @@ read.
     padding-bottom: var(--space-2xl);
   }
 
-  .prefooter-cta__frame,
-  .prefooter-cta[data-shape="rebus"] .prefooter-cta__frame {
+  .prefooter-cta__row,
+  .prefooter-cta[data-shape="rebus"] .prefooter-cta__row {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-s);
@@ -2264,4 +2310,16 @@ read.
   .prefooter-cta__actions {
     padding-bottom: 0;
   }
+}
+
+/*
+ * The project list that closes a case study (components/ProjectList). The
+ * Webflow export sets both collection lists 8rem apart from what follows;
+ * this one closes a page rather than sitting in it, so it takes the larger
+ * of the two steps the page is set out on. Padding rather than a margin,
+ * since it is the end of the list's own block and not a space between two.
+ */
+.collectionlistwrapper.is-list {
+  margin-bottom: 0;
+  padding-bottom: var(--space-2xl);
 }
