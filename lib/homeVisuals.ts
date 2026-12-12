@@ -35,6 +35,8 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
 const FILLED = {
   "hero-stack": [1, 2, 3, 4, 5, 6],
   carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  /* 06 and 07 are the wedding and prAna: the rows are wired, the comps are
+     not drawn, so the page gives them the file's empty box. */
   feature: [1, 2, 3, 4, 5],
   cta: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
 } as const;
@@ -138,7 +140,7 @@ export const HOME_CAROUSEL: CarouselImage[] = CAROUSEL.map(([slot, ratio], i) =>
 /* Feature rows, in the order they come down the page: the two of the first
    row, the two of the second, and the one across. `more` is the slot's
    -Hovers: the pictures it goes through under the pointer. */
-export const HOME_FEATURES = [1, 2, 3, 4, 5].map((slot) => ({
+export const HOME_FEATURES = [1, 2, 3, 4, 5, 6, 7].map((slot) => ({
   src: picture("feature", slot),
   video: video("feature", slot),
   more: hovers(slot),

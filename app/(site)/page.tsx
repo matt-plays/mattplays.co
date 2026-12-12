@@ -78,7 +78,9 @@ const FEATURES: {
       {
         leadIn: "Celebrating home",
         statement: "with a new ecomm business launching in 2027",
-        color: "#FAAF6A",
+        /* project/stake-and-heap in the file; this piece was called
+           Celebrating Home while the project was. */
+        color: "#C2B4AC",
       },
       {
         leadIn: "Accelerating the climate economy",
@@ -103,12 +105,36 @@ const FEATURES: {
     ],
   },
   {
-    layout: "full",
+    layout: "20-col",
     items: [
       {
         leadIn: "Creating expressive systems",
         statement: "and seasonal identities for the legendary Burton Snowboards",
         slug: "burton-seasonal-identities",
+      },
+    ],
+  },
+  /*
+   * The two newest pieces, on slots 06 and 07. They are last so that the
+   * five above keep the slots their pictures were exported for; moving them
+   * up would deal every picture to a different shape.
+   *
+   * STAND-IN copy, both of them, waiting on the comps. The wedding takes
+   * project/sarah-and-matt-wedding; there is no colour for prAna yet and no
+   * project behind either, so neither is a link.
+   */
+  {
+    layout: "large-right",
+    items: [
+      {
+        leadIn: "Making a day our own",
+        statement: "with an identity for a wedding in Vermont",
+        color: "#EAC5C0",
+      },
+      {
+        leadIn: "Moving with prAna",
+        statement: "on brand and product work for a lifestyle label",
+        // TODO: no project colour for prAna yet.
       },
     ],
   },

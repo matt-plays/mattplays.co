@@ -18,7 +18,11 @@ import WipeGroup from "@/components/WipeGroup";
  *
  *   large-right   a 3:2 over 9 columns, centred against a 4:5 over the last 12
  *   large-left    a 4:5 over the first 11, with a 3:2 over the last 10 centred
- *   full          one 3:1 across all 24
+ *   20-col        one 16:9 over twenty columns, from the third
+
+ * The last was called `full` until the file was corrected: it never did run
+ * the full width, and the name hid the fact that the code had it a column
+ * wide and a column late.
  *
  * The shape of each image comes from its place in the layout, not from the
  * item, so the same item can be dropped into any of the three.
@@ -33,7 +37,7 @@ import WipeGroup from "@/components/WipeGroup";
  * which is components/home/WorkCarousel and WorkZigzag.
  */
 
-export type FeatureRowLayout = "large-right" | "large-left" | "full";
+export type FeatureRowLayout = "large-right" | "large-left" | "20-col";
 
 export interface FeatureItem {
   /** The opening words, in the primary ink. */
@@ -113,7 +117,7 @@ function Item({
 }
 
 export default function FeatureRow({ layout, items, index = 0 }: FeatureRowProps) {
-  const shown = items.slice(0, layout === "full" ? 1 : 2);
+  const shown = items.slice(0, layout === "20-col" ? 1 : 2);
   return (
     <section className={`feature-row feature-row--${layout}`}>
       <div className="container-width w-container">

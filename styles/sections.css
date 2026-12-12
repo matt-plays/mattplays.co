@@ -35,7 +35,11 @@ image is; a two-up centres the smaller piece against the larger.
 
   large-right   9 columns (3:2), then the last 12 (4:5)
   large-left    the first 11 (4:5), then the last 10 (3:2)
-  full          the last 21, from the fourth column (16:9)
+  20-col        twenty columns, from the third (16:9)
+
+It was `full` here, running 4 / -1: twenty-one columns beginning one column
+too late. The file has it on the third column over twenty, which is where it
+sits now, and the name says so.
 */
 .feature-row__grid {
   display: grid;
@@ -229,12 +233,12 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   grid-column: 15 / span 10;
 }
 
-.feature-row--full .feature-item {
-  grid-column: 4 / -1;
+.feature-row--20-col .feature-item {
+  grid-column: 3 / span 20;
   --feature-ratio: 16 / 9;
 }
 
-.feature-row--full .feature-item__image {
+.feature-row--20-col .feature-item__image {
   border-radius: 0;
 }
 
@@ -243,7 +247,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
    the legendary Burton Snowboards") rather than running the picture's whole
    width on one. Twelve is too few: the second line does not fit, and the
    sentence goes to three. */
-.feature-row--full .feature-item__headline {
+.feature-row--20-col .feature-item__headline {
   max-width: calc(14 * var(--col) - var(--gutter));
 }
 

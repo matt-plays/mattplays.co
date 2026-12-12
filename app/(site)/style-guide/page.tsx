@@ -488,11 +488,11 @@ export default function StyleGuidePage() {
         ]}
       />
       <FeatureRow
-        layout="full"
+        layout="20-col"
         items={[
           {
             leadIn: "One piece",
-            statement: "across the whole container, three to one",
+            statement: "over twenty columns from the third, sixteen to nine",
             image: { src: "/images/HelpScout-PrimaryVisual.webp" },
           },
         ]}
