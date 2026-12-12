@@ -359,16 +359,18 @@ last six columns, both standing on the same line.
 ================
 Statement  (TextRow / Section Header (Lead-in), 2812:10077)
 ================
-A sentence in Site/Title/Large that opens a section: its first words in ink
-and the rest of it muted, the way the home page's feature rows are written.
+A sentence in Site/Title/Large that opens a section, all of it in the page's
+own ink.
+
+It used to be written the way the home page's feature rows still are -- the
+first words in ink and the rest of the sentence muted, which is what the
+`Lead-in` in the Figma component's name is. The About hero was the only
+place that used it, and it does not any more, so the muted half has gone
+with it rather than being left behind as a class nothing sets.
 */
 .statement {
   margin: 0;
   text-wrap: pretty;
-}
-
-.statement__rest {
-  color: var(--foreground-muted-large);
 }
 
 /*

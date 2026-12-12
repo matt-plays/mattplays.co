@@ -136,12 +136,10 @@ export default function InfoPage() {
         <div className="container-width w-container">
           <div className="about-bio__grid">
             <div className="about-bio__copy">
-              {/* Its first words in ink, the rest muted. */}
+              {/* One sentence, one ink: no lead-in and muted remainder. */}
               <p className="site-title-lg statement">
-                New England-based designer{" "}
-                <span className="statement__rest">
-                  with a thing for skateboarding, rock climbing, and chicken parm&rsquo;
-                </span>
+                New England-based designer with a thing for skateboarding, rock climbing,
+                and chicken parm&rsquo;
               </p>
               <div className="site-body-sm about-bio__body">
                 <p>
