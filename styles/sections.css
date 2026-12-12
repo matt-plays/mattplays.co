@@ -2467,3 +2467,21 @@ spacer the export puts between the two, which is the file's 16.
 .textsection-head {
   margin: 0;
 }
+
+/*
+================
+The credits grid
+================
+Who did what, at the foot of a case study (components/blocks/CreditGrid): a
+label over a list, repeated across the grid. The label was already the
+page's ink; the list was not, because the Webflow export colours
+`.mono.size-sm.creditgrid-list` muted. It is all one ink now, the mono
+included -- these are names, and a name is not an aside.
+
+Written with all three classes because that is how the rule it replaces is
+written, and sections.css is read after the export.
+*/
+.mono.size-sm.creditgrid-list,
+.mono.size-sm.creditgrid-list a {
+  color: var(--content-primary);
+}
