@@ -10,7 +10,8 @@
     "currentAlt": null,
     "context": "Inspired by America's first sun — The Acadia poster is inspired by Cadillac Mountain's sunrise. Its elevation and eastern location sets it up to be the first spot in America to see the sun.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "Five copies of the Acadia National Park poster tiled at an angle: charcoal ground, a coral line-drawn sunrise, and \"Acadia\" in tall coral script over a duotone photograph of granite shoreline and pines."
   },
   {
     "id": "acadia-type-hike#2",
@@ -23,7 +24,8 @@
     "currentAlt": null,
     "context": "Inspired by America's first sun — The Acadia poster is inspired by Cadillac Mountain's sunrise. Its elevation and eastern location sets it up to be the first spot in America to see the sun.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The poster's top corner, with a coral sunrise radiating in fine lines over the words \"America's first sun\", above a sepia photograph of sky and cloud marked \"National Park Service\"."
   },
   {
     "id": "acadia-type-hike#3",
@@ -36,7 +38,8 @@
     "currentAlt": null,
     "context": "Inspired by America's first sun — The Acadia poster is inspired by Cadillac Mountain's sunrise. Its elevation and eastern location sets it up to be the first spot in America to see the sun.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Close crop of the poster's wordmark: \"Acadia\" in tall coral script with \"National Park\" beneath it in a looping hand, over weathered granite, and \"Celebrating 100 years\" set small below."
   },
   {
     "id": "acadia-type-hike#4",
@@ -49,7 +52,8 @@
     "currentAlt": null,
     "context": "Inspired by America's first sun — The Acadia poster is inspired by Cadillac Mountain's sunrise. Its elevation and eastern location sets it up to be the first spot in America to see the sun.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A heather-grey t-shirt printed with the circular Cadillac Mountain survey-marker design, beside the words \"Available now on Cotton Bureau\" and a coral sunrise mark."
   },
   {
     "id": "acadia-type-hike#5",
@@ -62,7 +66,8 @@
     "currentAlt": null,
     "context": "Inspired by America's first sun — The Acadia poster is inspired by Cadillac Mountain's sunrise. Its elevation and eastern location sets it up to be the first spot in America to see the sun.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The survey-marker badge alone: concentric coral rings reading \"U.S. Department of Interior, Geological Survey\" and \"Cadillac 1975, elev. 1530 ft. above sea\", around a small triangle."
   },
   {
     "id": "acadia-type-hike#6",
@@ -75,7 +80,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A weathered barn wall covered in salvaged roadside signs, stop signs, speed limits, \"Antiques\", \"Mountainview Campground\", with picnic tables and pines beside it in flat evening light."
   },
   {
     "id": "acadia-type-hike#7",
@@ -88,7 +94,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Lettering practice on a cutting mat: a notebook page filled with hand-drawn variations of the word \"Acadia\", surrounded by pens, markers, a pencil and a sharpener."
   },
   {
     "id": "acadia-type-hike#8",
@@ -101,7 +108,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Looking down at two pairs of feet on lichen-covered granite, either side of a brass summit survey marker set into the rock."
   },
   {
     "id": "acadia-type-hike#9",
@@ -114,7 +122,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A steel camp mug steaming on a backpacking stove on a picnic table, with thermoses and a jar of oats beside it in morning light."
   },
   {
     "id": "acadia-type-hike#10",
@@ -127,7 +136,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A roadside sign reading \"Mountainview Campground, tents and trailers\" in red letters, lit by low sun, with a car and bike rack behind it."
   },
   {
     "id": "acadia-type-hike#11",
@@ -140,7 +150,8 @@
     "currentAlt": null,
     "context": "Process & research — We found inspiration on roadside pitstops and seaside summits. Camping in the park gave us the chance to witness the classics, get off the beaten path, and inform our design with experience.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Surf breaking white over pink granite ledges on the Acadia shoreline, late sun catching the spray."
   },
   {
     "id": "acadia-type-hike#12",
@@ -153,7 +164,8 @@
     "currentAlt": null,
     "context": "Printed to protect public lands — All 59 posters are available as 12\" × 18\" inkjet prints and as 4\" × 6\" postcards. A select few parks, including Acadia, are screenprinted at 24\" × 36\". Some secondary badges and lockups ",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "Macro of the printed poster showing the paper's tooth, a fine coral sunburst mark and the pale band of sky above the duotone photograph."
   },
   {
     "id": "acadia-type-hike#13",
@@ -166,7 +178,8 @@
     "currentAlt": null,
     "context": "Printed to protect public lands — All 59 posters are available as 12\" × 18\" inkjet prints and as 4\" × 6\" postcards. A select few parks, including Acadia, are screenprinted at 24\" × 36\". Some secondary badges and lockups ",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Macro of the poster's lower corner: \"Estd. park no. 16 of 59, 1916\" set in white caps on charcoal stock, with \"Coast, Maine\" running below."
   },
   {
     "id": "acadia-type-hike#14",
@@ -179,7 +192,8 @@
     "currentAlt": null,
     "context": "Printed to protect public lands — All 59 posters are available as 12\" × 18\" inkjet prints and as 4\" × 6\" postcards. A select few parks, including Acadia, are screenprinted at 24\" × 36\". Some secondary badges and lockups ",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Raking light across the printed poster, the coral \"Acadia\" script and a white outline map sitting over the granite photograph."
   },
   {
     "id": "acadia-type-hike#15",
@@ -192,7 +206,8 @@
     "currentAlt": null,
     "context": "Printed to protect public lands — All 59 posters are available as 12\" × 18\" inkjet prints and as 4\" × 6\" postcards. A select few parks, including Acadia, are screenprinted at 24\" × 36\". Some secondary badges and lockups ",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The framed Acadia poster on a grey-green wall above a knitted pouf and a stack of magazines, with a plant on a stool beside it."
   },
   {
     "id": "acadia-type-hike#16",
@@ -205,7 +220,8 @@
     "currentAlt": null,
     "context": "Printed to protect public lands — All 59 posters are available as 12\" × 18\" inkjet prints and as 4\" × 6\" postcards. A select few parks, including Acadia, are screenprinted at 24\" × 36\". Some secondary badges and lockups ",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Macro of the t-shirt print: the Cadillac survey marker in coral ink on charcoal cotton, its ring reading \"U.S. Department of Interior, Geological Survey\"."
   },
   {
     "id": "acadia-type-hike#17",
@@ -218,7 +234,8 @@
     "currentAlt": null,
     "context": "Press & exhibitions — The fifty-nine-poster series is scheduled for exhibit across the country. Pictured is the collection in its entirety at Poler's Laguna Flagship store in Laguna Beach, CA.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Typeroom site open in a browser, the Acadia poster first in a row of Type Hike designs including Rocky Mountain and Carlsbad Caverns."
   },
   {
     "id": "acadia-type-hike#18",
@@ -231,7 +248,8 @@
     "currentAlt": null,
     "context": "Press & exhibitions — The fifty-nine-poster series is scheduled for exhibit across the country. Pictured is the collection in its entirety at Poler's Laguna Flagship store in Laguna Beach, CA.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A shop interior with marquee letters along the ceiling and a row of Type Hike posters, Acadia among them, pinned above a patterned bench."
   },
   {
     "id": "acadia-type-hike#19",
@@ -244,7 +262,8 @@
     "currentAlt": null,
     "context": "Press & exhibitions — The fifty-nine-poster series is scheduled for exhibit across the country. Pictured is the collection in its entirety at Poler's Laguna Flagship store in Laguna Beach, CA.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The checkout counter of an REI store, the Acadia poster framed on the wall beside the REI Co-op sign as a customer waits with a pack."
   },
   {
     "id": "burton-campaigns#1",
@@ -257,7 +276,8 @@
     "currentAlt": null,
     "context": "Burton’s take on re-commerce — Burton Pass Along is a new sustainability program keeping clothing & gear out of the garage, in use, and away from the landfill.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Burton Pass Along identity on tan: the wordmark in heavy condensed caps, a badge of a hand making a peace sign reading \"Giving gear a second chance\", and three columns listing gear categories."
   },
   {
     "id": "burton-campaigns#2",
@@ -270,7 +290,8 @@
     "currentAlt": null,
     "context": "Burton’s take on re-commerce — Burton Pass Along is a new sustainability program keeping clothing & gear out of the garage, in use, and away from the landfill.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A yellow rounded badge reading \"Burton Pass Along, trade in your gear, official location\", circled by \"Reduce, reuse, and redeem\", with the peace-sign mark below."
   },
   {
     "id": "burton-campaigns#3",
@@ -283,7 +304,8 @@
     "currentAlt": null,
     "context": "Burton’s take on re-commerce — Burton Pass Along is a new sustainability program keeping clothing & gear out of the garage, in use, and away from the landfill.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A rail of second-hand Burton jackets, the nearest tagged with a yellow \"Burton Pass Along, priced as marked\" swing tag."
   },
   {
     "id": "burton-campaigns#4",
@@ -296,7 +318,8 @@
     "currentAlt": null,
     "context": "Burton’s take on re-commerce — Burton Pass Along is a new sustainability program keeping clothing & gear out of the garage, in use, and away from the landfill.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A shop counter with a framed \"Burton Pass Along, trade in your gear\" sign beside a folded jacket, snowboards racked along the wall behind."
   },
   {
     "id": "burton-campaigns#5",
@@ -309,7 +332,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A page of Burton holiday guidelines on cream: a palette down the left named Gold, Cream, Juniper, Lime, Candycane, Peppermint, Barn Night, Light Snow, Silver and Slate, beside a \"Burton Holiday Sale\" lockup in a line-drawn sunburst."
   },
   {
     "id": "burton-campaigns#6",
@@ -322,7 +346,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Holiday graphic elements on teal: a gift box in a radiating burst, two coral triangles stacked into a tree, dotted and outlined trees, ornaments and a geometric snowflake."
   },
   {
     "id": "burton-campaigns#7",
@@ -335,7 +360,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A tilted grid of dark advent tiles numbered Dec 16 through 22, each carrying line-drawn chairlifts, trees and sunbursts in gold, cream and coral."
   },
   {
     "id": "burton-campaigns#8",
@@ -348,7 +374,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton holiday gift guide banner, \"Stocking Stuffers\" in a green serif on cream with a line of body copy, a coral \"Shop now\" button and torn colour shapes in the corners."
   },
   {
     "id": "burton-campaigns#9",
@@ -361,7 +388,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Gifts wrapped in red Burton holiday paper patterned with snowed-in A-frames, campers and campfires, tied with gold ribbon among pine cones and spruce sprigs."
   },
   {
     "id": "burton-campaigns#10",
@@ -374,7 +402,8 @@
     "currentAlt": null,
     "context": "burton for the holidays — Seasonal palettes and graphic toolkits, used across digital and retail, keep things fresh throughout the holiday season.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A December calendar card in bronze with a large \"20\", the twentieth circled, and dotted halftone shapes in the corners."
   },
   {
     "id": "burton-campaigns#11",
@@ -387,7 +416,8 @@
     "currentAlt": null,
     "context": "Print ads & campaigns — Bold ad creative that tips its hat to the 90s while looking towards the future.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A Burton [ak] layout: \"no service\" in lime over a muted backcountry photograph, copy about cabin trips and untracked zones, an olive Gore-Tex shell, and a rider dropping through snow-loaded pines."
   },
   {
     "id": "burton-campaigns#12",
@@ -400,7 +430,8 @@
     "currentAlt": null,
     "context": "Print ads & campaigns — Bold ad creative that tips its hat to the 90s while looking towards the future.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Several versions of a \"Backcountry Essentials\" web section tilted across a grey field, each pairing the headline and a \"Shop now\" button with an olive shell and a snowy backcountry photograph."
   },
   {
     "id": "burton-campaigns#13",
@@ -413,7 +444,8 @@
     "currentAlt": null,
     "context": "Print ads & campaigns — Bold ad creative that tips its hat to the 90s while looking towards the future.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A black-and-white Burton ad: a rider crouched on a snowboard spanning a hotel bed, with torn gold lettering reading \"Burton\" and \"Heavy Medal\"."
   },
   {
     "id": "burton-seasonal-identities#1",
@@ -426,7 +458,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton SS17 brand sheet on off-white: \"Outside Versatility\" in a bold serif, \"Built to Last\" in outlined caps, hand-drawn mountain, tree and raindrop accents, and a palette named Salmon, Rain, Indigo, Lichen, Sun and Fog."
   },
   {
     "id": "burton-seasonal-identities#2",
@@ -439,7 +472,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton web layout: a coral band reading \"good times going with Burton jackets and insulators\" over a \"Shop the collection\" button, above photographs of two people on a forest road and on a misty overlook, beside the headline \"Mikkel and Anna adapting to the ever changing environment\"."
   },
   {
     "id": "burton-seasonal-identities#3",
@@ -452,7 +486,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton \"Durable Goods\" poster on yellow: someone in a yellow tee sitting in the doorway of a wooden outhouse marked \"Cabin 13\", framed by coral hand-drawn trees."
   },
   {
     "id": "burton-seasonal-identities#4",
@@ -465,7 +500,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton shop window seen at an angle, vinyl reading \"Burton Durable Goods, jackets and insulators are the key to good times in the great outdoors\", with teal hand-drawn mountains and a Gore-Tex badge."
   },
   {
     "id": "burton-seasonal-identities#5",
@@ -478,7 +514,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The same shop window straight on, a teal patterned jacket on a mannequin behind the \"Burton Durable Goods\" vinyl and an \"Outside Versatility SS17\" stamp."
   },
   {
     "id": "burton-seasonal-identities#6",
@@ -491,7 +528,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Close view of the window vinyl, teal hand-drawn mountains stepping along the sill with the Burton Durable Goods lockup behind them."
   },
   {
     "id": "burton-seasonal-identities#7",
@@ -504,7 +542,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A catalogue spread: \"Built for a lifetime of adventures\" in outlined and solid type on dusty red with a lifetime-warranty badge, facing a photograph of a green Burton backpack on a car seat."
   },
   {
     "id": "burton-seasonal-identities#8",
@@ -517,7 +556,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton brand sheet on tan: \"Keep On Camping On\" in outlined serif caps, line-drawn weather icons, a Big Agnes x Burton tent, and swatches named Blackberry, Mulberry, Sugar Maple, Squash, Dust and Fog."
   },
   {
     "id": "burton-seasonal-identities#9",
@@ -530,7 +570,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A magazine spread edged in orange: one person lifting another overhead on a coastal roadside, with \"Outside Versatility\" in outlined type and \"Stuff to keep you out there, whatever the weather.\""
   },
   {
     "id": "burton-seasonal-identities#10",
@@ -543,7 +584,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Burton spread printed in Men's Journal, the magazine open on its cover, showing a shouting figure in a hooded jacket beside the \"Outside Versatility\" headline."
   },
   {
     "id": "burton-seasonal-identities#11",
@@ -556,7 +598,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Macro of the printed spread, halftone rosettes visible in the red ink behind \"Stuff to keep you out there, whatever the weather.\""
   },
   {
     "id": "burton-seasonal-identities#12",
@@ -569,7 +612,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A mauve layout with a large black flower-like print motif beside a cropped photograph of a snowboarder dropping off a dirt lip, six palette dots along the bottom."
   },
   {
     "id": "burton-seasonal-identities#13",
@@ -582,7 +626,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Burton new-arrivals sheet: \"Welcome To Winter\" in a dark teal serif beside a circular snowflake stamp reading \"Welcome to winter, Burton 2018\", with swatches named Mood Indigo, Jasper, Fir, Hearth, Bitters and Ochre."
   },
   {
     "id": "burton-seasonal-identities#14",
@@ -595,7 +640,8 @@
     "currentAlt": null,
     "context": "Giving each season a signature — Rotating takes on type, color, and graphic accents give each season its own signature direction across print, retail, and burton.com.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A retail wall with a large backlit \"Welcome To Winter\" panel of a snowboarder throwing spray, flanked by two lightboxes of riders in deep snow."
   },
   {
     "id": "burton-web-design#1",
@@ -608,7 +654,8 @@
     "currentAlt": null,
     "context": "bringing stories to market — The homepage and landing pages for Men, Women, Youth, and Bags are merchandised, and constantly updated, using this modular system.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Burton site at an angle: a \"Now launching, Burton Fall/Winter\" panel with a \"Shop now\" button over a photograph of a rider in goggles, a second shot of a snowboarder in trees, and a \"Best in snow\" section below."
   },
   {
     "id": "burton-web-design#2",
@@ -621,7 +668,8 @@
     "currentAlt": null,
     "context": "bringing stories to market — The homepage and landing pages for Men, Women, Youth, and Bags are merchandised, and constantly updated, using this modular system.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three Burton category cards on screen, \"Women's Daypacks\", \"Checked Bags\" and \"Men's Daypacks\", each a photograph above a title and a \"Shop now\" button."
   },
   {
     "id": "burton-web-design#3",
@@ -634,7 +682,8 @@
     "currentAlt": null,
     "context": "bringing stories to market — The homepage and landing pages for Men, Women, Youth, and Bags are merchandised, and constantly updated, using this modular system.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A \"Built for Adventure\" gallery section on the Burton site, a row of lifestyle photographs under copy inviting shoppers to share their own."
   },
   {
     "id": "burton-web-design#4",
@@ -647,7 +696,8 @@
     "currentAlt": null,
     "context": "bringing stories to market — The homepage and landing pages for Men, Women, Youth, and Bags are merchandised, and constantly updated, using this modular system.",
     "block": "siteCompSection",
-    "layout": "bwd"
+    "layout": "bwd",
+    "draftAlt": "The full Burton homepage: a \"Jackets & Outerwear\" hero, three category cards, an \"Insulators & Fleece\" feature, three apparel cards including Burton x Playboy, and a \"Built for Adventure\" gallery at the foot."
   },
   {
     "id": "burton-web-design#5",
@@ -660,7 +710,8 @@
     "currentAlt": null,
     "context": "documented for clarity & iteration — We kept record of the grid system, type scale, character counts, and key interactions. This foundation allowed us to stay consistent and evolve.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A documentation screen annotating a Burton module in red, labels for overline, headline, body and CTA beside a \"Hoodies\" card marked \"108pt XL modular headline\"."
   },
   {
     "id": "burton-web-design#6",
@@ -673,7 +724,8 @@
     "currentAlt": null,
     "context": "documented for clarity & iteration — We kept record of the grid system, type scale, character counts, and key interactions. This foundation allowed us to stay consistent and evolve.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Burton Travel Bags module on screen under a fine measurement grid, its headline and \"Shop now\" button beside a photograph of someone loading a bag into a car."
   },
   {
     "id": "burton-web-design#7",
@@ -686,7 +738,8 @@
     "currentAlt": null,
     "context": "documented for clarity & iteration — We kept record of the grid system, type scale, character counts, and key interactions. This foundation allowed us to stay consistent and evolve.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Four modular headline sizes side by side, 108pt \"Hoodies\", 80pt \"Jackets & Outerwear\", 64pt \"Face Masks & Neckwarmers\" and 48pt \"Disney Frozen Collection by Burton\", annotated with overline, headline, body, CTA and a pop-over menu."
   },
   {
     "id": "burton-web-design#8",
@@ -699,7 +752,8 @@
     "currentAlt": null,
     "context": "documented for clarity & iteration — We kept record of the grid system, type scale, character counts, and key interactions. This foundation allowed us to stay consistent and evolve.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A wireframe sheet of the module library in teal and grey: feature modules in two mirrored arrangements, narrative modules, and a column of secondary and tertiary layouts."
   },
   {
     "id": "burton-web-design#9",
@@ -712,7 +766,8 @@
     "currentAlt": null,
     "context": "flexibility at scale — While the core structure served the brand for many years, style and content updates made way for new creative, campaigns, and an always-fresh site.",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "The Burton homepage under a dusty pink wash, a person in a raincoat with arms outstretched beneath an arc of type reading \"When the sun's out, make it rain\"."
   },
   {
     "id": "burton-web-design#10",
@@ -725,7 +780,8 @@
     "currentAlt": null,
     "context": "flexibility at scale — While the core structure served the brand for many years, style and content updates made way for new creative, campaigns, and an always-fresh site.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A tilted field of finished Burton web modules on tan, among them \"Backcountry Essentials\", \"Living Lining\", \"Lifetime Warranty\", \"Winter '18\", \"Burton [ak]\", \"Equal Pay Day: 4/10\" and \"20% Off\", each pairing a headline card with a photograph."
   },
   {
     "id": "delight-labs#1",
@@ -738,7 +794,8 @@
     "currentAlt": null,
     "context": "Engineering the campaign — To increase brand awareness in new channels, we partnered with Fuzzco. Our internal team brought deep brand insights while Fuzzco’s fresh-eye creative vision pushed us to new heights, maximizin",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A spread of claymation objects on white: a red sneaker, a classical bust, a poison dart frog, a balloon dog, an eyeball, a monarch butterfly, a cloud, a mixing desk, a bubbling beaker, a fire extinguisher, cracked glasses, a beige computer, a microscope, a circuit board, a pixel frog, an octopus working an espresso machine, a snail, the globe, a winged orca and a horse-headed apple."
   },
   {
     "id": "delight-labs#2",
@@ -751,7 +808,8 @@
     "currentAlt": null,
     "context": "Engineering the campaign — To increase brand awareness in new channels, we partnered with Fuzzco. Our internal team brought deep brand insights while Fuzzco’s fresh-eye creative vision pushed us to new heights, maximizin",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Six Help Scout \"Delight Test\" posters fanned out, each pairing a claymation character with a line such as \"We checked. People-first customer support outperforms whatever this is.\""
   },
   {
     "id": "delight-labs#3",
@@ -764,7 +822,8 @@
     "currentAlt": null,
     "context": "Taking It to the Streets — With a David-not-Goliath budget, we leaned on novel creative to draw attention. Absurd characters on billboards and pedestrian signage certainly turned heads, but the real win? Our team capture",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A long Help Scout hoarding under an overpass reading \"The only customer support platform scientifically* proven to amplify delight\", claymation objects set into the line and a block of joke small print beneath."
   },
   {
     "id": "delight-labs#4",
@@ -777,7 +836,8 @@
     "currentAlt": null,
     "context": "Taking It to the Streets — With a David-not-Goliath budget, we leaned on novel creative to draw attention. Absurd characters on billboards and pedestrian signage certainly turned heads, but the real win? Our team capture",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A Help Scout billboard above a parking garage reading \"We tested thousands of ways to delight customers. Help Scout was the answer.\", a car passing in the foreground."
   },
   {
     "id": "delight-labs#5",
@@ -790,7 +850,8 @@
     "currentAlt": null,
     "context": "Taking It to the Streets — With a David-not-Goliath budget, we leaned on novel creative to draw attention. Absurd characters on billboards and pedestrian signage certainly turned heads, but the real win? Our team capture",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Help Scout street panel on a city sidewalk reading \"Breaking news from our lab: people are more delightful than robots\", with a claymation microscope and a tiny figure on its stage, passers-by either side."
   },
   {
     "id": "delight-labs#6",
@@ -803,7 +864,8 @@
     "currentAlt": null,
     "context": "Taking It to the Streets — With a David-not-Goliath budget, we leaned on novel creative to draw attention. Absurd characters on billboards and pedestrian signage certainly turned heads, but the real win? Our team capture",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Seven Help Scout colleagues standing beside a street panel showing the lobster-on-a-doughnut \"Delight Test #314\" poster."
   },
   {
     "id": "delight-labs#7",
@@ -816,7 +878,8 @@
     "currentAlt": null,
     "context": "Scaling the experiment — The video captured Delight Labs’ spirit with a driving, synth soundtrack and scientific narration. Deployed across YouTube pre-rolls, paid social, display, and our site, the system proved thought",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Help Scout mark, a blue double slash, rendered in three dimensions against a scan-lined sky of cloud."
   },
   {
     "id": "delight-labs#8",
@@ -829,7 +892,8 @@
     "currentAlt": null,
     "context": "Scaling the experiment — The video captured Delight Labs’ spirit with a driving, synth soundtrack and scientific narration. Deployed across YouTube pre-rolls, paid social, display, and our site, the system proved thought",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A claymation winged orca flying through a blue sky, a bloodshot eyeball and a rocketing fire extinguisher beside it."
   },
   {
     "id": "delight-labs#9",
@@ -842,7 +906,8 @@
     "currentAlt": null,
     "context": "Scaling the experiment — The video captured Delight Labs’ spirit with a driving, synth soundtrack and scientific narration. Deployed across YouTube pre-rolls, paid social, display, and our site, the system proved thought",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A claymation cowboy swinging a lasso while riding a piece of nigiri like a surfboard, a ghostly lightbulb behind him in the clouds."
   },
   {
     "id": "delight-labs#10",
@@ -855,7 +920,8 @@
     "currentAlt": null,
     "context": "Scaling the experiment — The video captured Delight Labs’ spirit with a driving, synth soundtrack and scientific narration. Deployed across YouTube pre-rolls, paid social, display, and our site, the system proved thought",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A rounded app window on vivid blue, the Help Scout mark at its top, two speech bubbles carrying a waving hand and a heart between two people's portraits."
   },
   {
     "id": "delight-labs#11",
@@ -868,7 +934,8 @@
     "currentAlt": null,
     "context": "Scaling the experiment — The video captured Delight Labs’ spirit with a driving, synth soundtrack and scientific narration. Deployed across YouTube pre-rolls, paid social, display, and our site, the system proved thought",
     "block": "siteCompSection",
-    "layout": "delightlabs"
+    "layout": "delightlabs",
+    "draftAlt": "The Help Scout homepage: \"We tested thousands of ways to delight customers. Help Scout was the answer.\" around a video still of claymation objects, with body copy, an \"Explore the Platform\" button, and a carousel headed \"We couldn't bottle delight. But we did create whatever these are.\""
   },
   {
     "id": "epicurrence#1",
@@ -881,7 +948,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "White type on navy reading \"Epicurrence is where we find community and stoke our fires\", a coral brush stroke slashed through the last line."
   },
   {
     "id": "epicurrence#2",
@@ -894,7 +962,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A tan poster with \"Get Stoked\" in heavy distressed caps behind a black campfire mark, \"Epicurrence\" beneath."
   },
   {
     "id": "epicurrence#3",
@@ -907,7 +976,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Black-and-white photograph of hand-painted lettering tests on paper, \"Yeww! Yeww!\" and \"Smoky Mountains\", with brush-stroke studies beside them on a cutting mat."
   },
   {
     "id": "epicurrence#4",
@@ -920,7 +990,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence identity set out: the abbreviated wordmark \"Epic\", the full \"Epicurrence\" wordmark and the campfire mark, each labelled as a vector."
   },
   {
     "id": "epicurrence#5",
@@ -933,7 +1004,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence colour system as a grid, four tints and shades across hues labelled 0, 30, 50, 90, 140, 180, 210, 320 degrees and Neutral."
   },
   {
     "id": "epicurrence#6",
@@ -946,7 +1018,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A type specimen reading \"Epicurrence, the original activity-focused non-conference\", annotated with Maison Neue Bold for the overline, Maison Neue Demi for the headline and Tiempos Text Book for the body, with tracking values."
   },
   {
     "id": "epicurrence#7",
@@ -959,7 +1032,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Smoky Mountains event identity: the name in heavy condensed caps above a hand-painted illustration of ridgelines under a coral sunburst, beside a circular badge reading \"Epicurrence Smoky Mountains 2019\"."
   },
   {
     "id": "epicurrence#8",
@@ -972,7 +1046,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Eight hand-painted texture swatches in black on grey tiles: splayed brush bursts, dry-brush scrapes, solid blocks and a radiating circle."
   },
   {
     "id": "epicurrence#9",
@@ -985,7 +1060,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A grid of hand-painted marks and wordmarks, brush rules, dots and strokes across the top rows, then the campfire mark and \"Big Sur\", with \"Get Stoked\", \"Breckenridge\", \"Tahoe\", \"Yeww!\", \"Epic\" and \"Epicurrence\" in heavy caps along the bottom."
   },
   {
     "id": "epicurrence#10",
@@ -998,7 +1074,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence Smoky Mountains badge on teal: a coral sky over layered blue ridgelines and a spruce, the name in heavy caps, the campfire triangle at the foot."
   },
   {
     "id": "epicurrence#11",
@@ -1011,7 +1088,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence Grand Canyon badge on plum: an apricot sky over the canyon's buttes, \"Grand Canyon\" in heavy caps, 2019, and the campfire triangle below."
   },
   {
     "id": "epicurrence#12",
@@ -1024,7 +1102,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence Tahoe badge on teal: \"Montues Tahoe\" in heavy caps over a lake between snowy ridges, the campfire triangle at the foot."
   },
   {
     "id": "epicurrence#13",
@@ -1037,7 +1116,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence Big Sur badge on rust: Bixby Bridge below a coral sky with the Pacific to the right, \"Big Sur\" in heavy caps and the campfire triangle."
   },
   {
     "id": "epicurrence#14",
@@ -1050,7 +1130,8 @@
     "currentAlt": null,
     "context": "a new look & feel — Approachable, hand-done elements, travel-inspired badges, and community-centric marks aim to invite folks to join in.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Epicurrence Breckenridge badge on ochre: a snow-covered peak under a gold sky, the name in heavy caps, 2019, and the campfire triangle."
   },
   {
     "id": "epicurrence#15",
@@ -1063,7 +1144,8 @@
     "currentAlt": null,
     "context": "a noteworthy site — Unsurprisingly, Dann Petty assembled a powerhouse team to design and build the site. Brand elements came together as larger-than-life paper illustration allowing folks to register and play in a fluid,",
     "block": "siteCompSection",
-    "layout": "epic"
+    "layout": "epic",
+    "draftAlt": "The Epicurrence site: \"Colorado\" in huge white caps over a miniature snow-dusted mountain set, the Breckenridge badge at the left, \"The most epic conference for creatives\", hosts Dann Petty, InVision and Dribbble, and a bar reading March 21-22 2019, Breckenridge, tickets $1099."
   },
   {
     "id": "epicurrence#16",
@@ -1076,7 +1158,8 @@
     "currentAlt": null,
     "context": "a noteworthy site — Unsurprisingly, Dann Petty assembled a powerhouse team to design and build the site. Brand elements came together as larger-than-life paper illustration allowing folks to register and play in a fluid,",
     "block": "siteCompSection",
-    "layout": "epic"
+    "layout": "epic",
+    "draftAlt": "A section of the Epicurrence site on navy, photographs tilted around the line \"Come participate in 2 days of intimate discussions, interactive workshops, and lots of action adventure in Breckenridge, CO with hundreds of creatives.\""
   },
   {
     "id": "epicurrence#17",
@@ -1089,7 +1172,8 @@
     "currentAlt": null,
     "context": "a noteworthy site — Unsurprisingly, Dann Petty assembled a powerhouse team to design and build the site. Brand elements came together as larger-than-life paper illustration allowing folks to register and play in a fluid,",
     "block": "siteCompSection",
-    "layout": "epic"
+    "layout": "epic",
+    "draftAlt": "The foot of the Epicurrence site: a schedule of dinners and group discussions over a snowbank with a miniature campfire and skis, \"Yeww!\" in white, a \"Get tickets\" button, and sponsor panels for Dribbble and InVision."
   },
   {
     "id": "epicurrence#18",
@@ -1102,7 +1186,8 @@
     "currentAlt": null,
     "context": "a noteworthy site — Unsurprisingly, Dann Petty assembled a powerhouse team to design and build the site. Brand elements came together as larger-than-life paper illustration allowing folks to register and play in a fluid,",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A panel discussion at Epicurrence, three speakers with microphones on sofas beside a yellow snowboard, an audience watching in a room with floor-to-ceiling windows onto snowy trees."
   },
   {
     "id": "help-scout-brand-evolution#1",
@@ -1115,7 +1200,8 @@
     "currentAlt": null,
     "context": "Sensing the need for change — While brand is always evolving at Help Scout, it became clear we’d outgrown our current look & feel. The way we thought about ourselves, and framed our product, became disconnected from how ",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Two Help Scout marketing pages overlapping: an older one headed \"A better way to talk with your customers\" and the newer \"Simple Powerful Personal\", with product screenshots and \"Every customer conversation, one unified platform\"."
   },
   {
     "id": "help-scout-brand-evolution#2",
@@ -1128,7 +1214,8 @@
     "currentAlt": null,
     "context": "Establishing a sturdy foundation — To guide the upcoming changes, we created an ~80 page brand guidelines artifact to set the foundation for rollout. By defining each facet of the brand and creating core deliverables wit",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "The cover of the Help Scout brand guidelines, the wordmark and double-slash mark in blue and white on near-black, with \"Brand Guidelines / 2023\" set small at the right."
   },
   {
     "id": "help-scout-brand-evolution#3",
@@ -1141,7 +1228,8 @@
     "currentAlt": null,
     "context": "Refining our Identity — Rather than overhaul, we opted to preserve equity and refine our logo. We modernized the wordmark, recolored it, and adjusted spacing & proportions so it could scale from mobile to billboards.",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "Logo construction pages: the Help Scout mark on a pink grid marked 24 by 10 units under \"Built on a grid\", beside enlarged letterforms annotated \"Streamlined terminals\", \"Eased corners\" and \"Balanced\"."
   },
   {
     "id": "help-scout-brand-evolution#4",
@@ -1154,7 +1242,8 @@
     "currentAlt": null,
     "context": "Refining our Identity — Rather than overhaul, we opted to preserve equity and refine our logo. We modernized the wordmark, recolored it, and adjusted spacing & proportions so it could scale from mobile to billboards.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Overhead of a desk: a printed sheet of the blue Help Scout mark propped behind an iMac, two Pantone fans opened on a felt mat beside it."
   },
   {
     "id": "help-scout-brand-evolution#5",
@@ -1167,7 +1256,9 @@
     "currentAlt": null,
     "context": "Refining our Identity — Rather than overhaul, we opted to preserve equity and refine our logo. We modernized the wordmark, recolored it, and adjusted spacing & proportions so it could scale from mobile to billboards.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "needsAttention": true,
+    "draftAlt": "Poster frame for the logo refinement video; the frame itself is blank white, so there is nothing to describe."
   },
   {
     "id": "help-scout-brand-evolution#6",
@@ -1180,7 +1271,8 @@
     "currentAlt": null,
     "context": "creating a Brand system — To be sure our team had the tools to deliver on the promise of our simple, powerful product & brand, we redefined core elements to drive consistency and allow teams to design & build at scale.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Help Scout colour system: ten named ramps, Red, Orange, Yellow, Green, Slate, Cobalt, Purple, Magenta, Color and Ebony, each a column of tints with hex values, and a row of accent swatches beneath."
   },
   {
     "id": "help-scout-brand-evolution#7",
@@ -1193,7 +1285,8 @@
     "currentAlt": null,
     "context": "creating a Brand system — To be sure our team had the tools to deliver on the promise of our simple, powerful product & brand, we redefined core elements to drive consistency and allow teams to design & build at scale.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A code editor open over a Help Scout page, showing evolution.scss with clamp-based font-size custom properties and font-family declarations for FK Screamer, GT America, Victor Serif, Garnett and Space Mono."
   },
   {
     "id": "help-scout-brand-evolution#8",
@@ -1206,7 +1299,8 @@
     "currentAlt": null,
     "context": "Elevating Visuals & typography — We shored up our overarching visual direction and repositioned the product as our primary storytelling tool in our marketing materials. Fullscreen views, isolated crops, and animated flow",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Help Scout app on a plum ground: a conversation with a contact card open for Josie Cannon of Primary in Salt Lake City, beside a properties panel."
   },
   {
     "id": "help-scout-brand-evolution#9",
@@ -1219,7 +1313,8 @@
     "currentAlt": null,
     "context": "Elevating Visuals & typography — We shored up our overarching visual direction and repositioned the product as our primary storytelling tool in our marketing materials. Fullscreen views, isolated crops, and animated flow",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A type specimen on blush: \"Simple Powerful Personal\" in FK Screamer for display, a Garnett headline, a Victor Serif subheadline, text sections in Garnett and GT America, and a Victor Serif blockquote."
   },
   {
     "id": "help-scout-brand-evolution#10",
@@ -1232,7 +1327,8 @@
     "currentAlt": null,
     "context": "unlocking scale through System design — Have you ever heard the Johnny Cash track, One Piece at a Time? In it, Cash sings from the perspective of an assembly line worker who would steal one part per day, eventually build",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three project covers side by side: \"Brand Guidelines\" over layers labelled Brand Foundation, Messaging, Identity and System; \"HSDS Evolution\" over a testimonial component and its code; and \"Site Refresh\" over the new marketing pages, each tagged with the tools used."
   },
   {
     "id": "help-scout-brand-evolution#11",
@@ -1245,7 +1341,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "An empty Figma canvas, the file named \"Marketing - Evolved Pages\" with a new page open and the cursor on a blank artboard."
   },
   {
     "id": "help-scout-brand-evolution#12",
@@ -1258,7 +1355,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "siteCompSection",
-    "layout": "hsbe"
+    "layout": "hsbe",
+    "draftAlt": "The Help Scout homepage: \"The customer-first platform your whole team will love\" over a video still of the app, then cards for \"Power your team\" and \"Empower customers\", stats for simple, powerful and personal, a Threadless testimonial and a customer logo row."
   },
   {
     "id": "help-scout-brand-evolution#13",
@@ -1271,7 +1369,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "siteCompSection",
-    "layout": "hsbe"
+    "layout": "hsbe",
+    "draftAlt": "The Beacon page: \"The most delightful site right within reach\" above the messaging widget shown in place on a customer's site, three feature columns, and cards for knowledge base, live chat and messages."
   },
   {
     "id": "help-scout-brand-evolution#14",
@@ -1284,7 +1383,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "siteCompSection",
-    "layout": "hsbe"
+    "layout": "hsbe",
+    "draftAlt": "A long marketing page: \"All your conversations in one place\" with app logos for Gmail, Outlook, Messenger, Shopify and Instagram, \"Powerful, not perplexing\" with an inbox reply, a video still of the shared inbox, and \"Tools that help the team move faster\"."
   },
   {
     "id": "help-scout-brand-evolution#15",
@@ -1297,7 +1397,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "siteCompSection",
-    "layout": "hsbe"
+    "layout": "hsbe",
+    "draftAlt": "The foot of a Help Scout page: \"Happy to help, every step of the way\" with cards for the support team, a newsletter, free guides and a quarterly publication, a customer logo row, a pink \"Get Started\" panel and the dark footer."
   },
   {
     "id": "help-scout-brand-evolution#16",
@@ -1310,7 +1411,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A navigation menu open on the Help Scout site, cards for Inbox, Help Center and Messaging above tabs reading Powered by, Apps & Integrations, Customer Data, AI and Insights."
   },
   {
     "id": "help-scout-brand-evolution#17",
@@ -1323,7 +1425,8 @@
     "currentAlt": null,
     "context": "Each section component weaves our new visual direction into it. Now that all the building blocks are new & dialed-in, the whole site feels dialed-in. By focusing on the building blocks, we’ve enabled multiple teams to cr",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A laptop on a kitchen counter in raking light, the Help Scout \"Simple Powerful Personal\" homepage on screen."
   },
   {
     "id": "help-scout-brand-evolution#18",
@@ -1336,7 +1439,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A duotone plum and peach collage of folded paper planes in rows, \"Key customer service skills\" repeated in mono caps along the foot."
   },
   {
     "id": "help-scout-brand-evolution#19",
@@ -1349,7 +1453,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Help Scout swag on blue: a lanyard badge reading \"Jacqueline Dellanno Lindsey, Duxbury Massachusetts, she/her, Product\", beside a black t-shirt printed with a grid of blue brand shapes and \"Craft over convention\"."
   },
   {
     "id": "help-scout-brand-evolution#20",
@@ -1362,7 +1467,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A set of podcast graphics in purple and black: a square for \"The Supportive Podcast\" with a duotone portrait and the episode title \"Self-Service is the Future of Online Support\", plus pull-quote, \"Shawna Explains\" and \"Supportive Shorts\" variants."
   },
   {
     "id": "help-scout-brand-evolution#21",
@@ -1375,7 +1481,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A dark purple composition of Help Scout AI interface pieces: an \"AI answers, instant answers from the help center\" card and an \"AI draft\" button over a reply being written."
   },
   {
     "id": "help-scout-brand-evolution#22",
@@ -1388,7 +1495,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three white LARQ water bottles on blush, one printed with the LARQ wordmark and one with the Help Scout mark in silver."
   },
   {
     "id": "help-scout-brand-evolution#23",
@@ -1401,7 +1509,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A navy collage of duotone photographs: redwoods in green, two colleagues bumping fists in blue, and a black-and-white shot of a woman speaking into a microphone to a seated audience, the word \"values\" in script along the foot."
   },
   {
     "id": "help-scout-brand-evolution#24",
@@ -1414,7 +1523,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A pink and green collage: a grid, soft gradients, a duotone photograph of hands on a keyboard, and the word \"Chatbots\" in a green serif along the foot."
   },
   {
     "id": "help-scout-brand-evolution#25",
@@ -1427,7 +1537,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Help Scout app in dark mode on a coral gradient, a conversation tagged response-time, live-chat and email beside a contact card for Tina Hsu of Art Finance."
   },
   {
     "id": "help-scout-brand-evolution#26",
@@ -1440,7 +1551,8 @@
     "currentAlt": null,
     "context": "Forecasting the future — All told, we completed our brand evolution in just over a year. This lean timeline was made possible by the talent of our in-house team and because our systems were built with change in mind. Our",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Slides from \"Building Your AI Support Stack, a guide to AI customer service tools\": an iridescent cover and numbered chapter slides on near-black, the first reading \"The Role of AI in Customer Service\"."
   },
   {
     "id": "help-scout-marketing-site#1",
@@ -1453,7 +1565,8 @@
     "currentAlt": null,
     "context": "Built on a system — Our team maintains HSDS/Marketing, a small part of the Help Scout Design System that brings our software and company culture to market. Type, spacing, color, and illustration guidelines keep pages fee",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three documentation boards: \"Anatomy of a Marketing Site Page\" annotating a full page, \"Grids & Common Spacing\" with pink overlays, and \"Hero Sections\" listing the variants."
   },
   {
     "id": "help-scout-marketing-site#2",
@@ -1466,7 +1579,8 @@
     "currentAlt": null,
     "context": "For window-shoppers & tire-kickers alike — From the homepage to a trial form, our system provides a toolkit for creating pages that meet people where they are on their journey.",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "An earlier Help Scout homepage: \"Customer support for growing businesses\" with illustrated characters in conversation, a customer logo row, \"Over 80% of Help Scout customers stick around for 4 or more years\", and comparison cards against Zendesk, Intercom, Front and Freshdesk."
   },
   {
     "id": "help-scout-marketing-site#3",
@@ -1479,7 +1593,8 @@
     "currentAlt": null,
     "context": "For window-shoppers & tire-kickers alike — From the homepage to a trial form, our system provides a toolkit for creating pages that meet people where they are on their journey.",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "A page section headed \"The customer support platform for growth\" above a composite of the shared inbox and the Beacon widget, then \"Everything you need for world-class support\" with illustrated icons."
   },
   {
     "id": "help-scout-marketing-site#4",
@@ -1492,7 +1607,8 @@
     "currentAlt": null,
     "context": "For window-shoppers & tire-kickers alike — From the homepage to a trial form, our system provides a toolkit for creating pages that meet people where they are on their journey.",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "A narrow page column: \"Voted Best ROI by Customers on G2\" with three illustrated points, Designed for simplicity, Built to scale and Committed to customers."
   },
   {
     "id": "help-scout-marketing-site#5",
@@ -1505,7 +1621,8 @@
     "currentAlt": null,
     "context": "A DEI Dashboard to keep us Growing — Diverse teams build better products and stronger cultures. Our DEI Dashboard visualizes the internal data we’ve published since 2017, sharing where we’re at and charting a course towa",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "The Help Scout Diversity, Equity & Inclusion page: the title and intro beside a ribbon of patterned blocks winding down the page, \"Our Principles\" with Follow the data, Be proactive and Keep improving, and \"Help Scout by the numbers\" with a team-by-race breakdown and a dot chart."
   },
   {
     "id": "help-scout-marketing-site#6",
@@ -1518,7 +1635,8 @@
     "currentAlt": null,
     "context": "A DEI Dashboard to keep us Growing — Diverse teams build better products and stronger cultures. Our DEI Dashboard visualizes the internal data we’ve published since 2017, sharing where we’re at and charting a course towa",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "An \"Our teams by the numbers\" section with tabs for Leadership, Support, Sales, Marketing and more, a doughnut chart of leadership by race for June 2020, and a key reading Black/African American 4%, Latinx 4%, Asian 4%, White 87%."
   },
   {
     "id": "help-scout-marketing-site#7",
@@ -1531,7 +1649,8 @@
     "currentAlt": null,
     "context": "A DEI Dashboard to keep us Growing — Diverse teams build better products and stronger cultures. Our DEI Dashboard visualizes the internal data we’ve published since 2017, sharing where we’re at and charting a course towa",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "The \"Help Scout by the numbers\" panel on a narrow screen: a note on the limits of what is reported, a dot chart of the full team by race, tabs for January 2021, June 2020 and October 2019, and figures of 8% Black/African American, 10% Latinx, 6% Asian, 74% White and 1% prefers not to disclose."
   },
   {
     "id": "help-scout-marketing-site#8",
@@ -1544,7 +1663,8 @@
     "currentAlt": null,
     "context": "a vibrant, remote-first culture — Our Careers and About pages bring our team and culture to the forefront, shining a light on the people, rituals, and values that make us Help Scout.",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "The Help Scout careers page: \"Join the movement to make customer service more human\" beside an illustrated laptop on a video call, then \"Flexibility to do your best work from anywhere\" with an illustrated globe, and \"Not a rocket ship\" beside a photograph of four colleagues."
   },
   {
     "id": "help-scout-marketing-site#9",
@@ -1557,7 +1677,8 @@
     "currentAlt": null,
     "context": "a vibrant, remote-first culture — Our Careers and About pages bring our team and culture to the forefront, shining a light on the people, rituals, and values that make us Help Scout.",
     "block": "siteCompSection",
-    "layout": "hswd"
+    "layout": "hswd",
+    "draftAlt": "A culture page: photographs of a company gathering under palms, colleagues on a sofa under the Help Scout sign, a video-call grid and a desk conversation, then \"Our values\" with sections for \"For profit and for purpose\" over redwoods with B Corp and Pledge 1% badges, \"Diverse team, better everything\", \"Do less, do it better\" and \"Remote first\"."
   },
   {
     "id": "help-scout-microbrands#1",
@@ -1570,7 +1691,8 @@
     "currentAlt": null,
     "context": "Amplifying stories with against the grain — Against the Grain is a documentary series that highlights value-driven businesses who forge a different path to success by putting people and community at the center of what th",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The \"Against the Grain\" title card on navy, the name in white italic sans beside a duotone still of a woman speaking, \"Presented by Help Scout\" at the right."
   },
   {
     "id": "help-scout-microbrands#2",
@@ -1583,7 +1705,8 @@
     "currentAlt": null,
     "context": "Amplifying stories with against the grain — Against the Grain is a documentary series that highlights value-driven businesses who forge a different path to success by putting people and community at the center of what th",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Against the Grain identity sheet on navy: the logotype, treated photography with type set behind the subject, episode cover art of layered dunes under a coral sun, a player comp for \"Episode 01, Death Wish Coffee\" with a waveform, and a colour palette."
   },
   {
     "id": "help-scout-microbrands#3",
@@ -1596,7 +1719,8 @@
     "currentAlt": null,
     "context": "Amplifying stories with against the grain — Against the Grain is a documentary series that highlights value-driven businesses who forge a different path to success by putting people and community at the center of what th",
     "block": "siteCompSection",
-    "layout": "atg"
+    "layout": "atg",
+    "draftAlt": "The Against the Grain site: the logotype and a line about telling stories of companies doing business more thoughtfully, \"Watch Trailer\" and \"Subscribe for updates\" buttons, a duotone still of a woman with a coffee mug, and three episode cards."
   },
   {
     "id": "help-scout-microbrands#4",
@@ -1609,7 +1733,8 @@
     "currentAlt": null,
     "context": "highlighting customer service leaders — Help Scout’s Customer Service Awards recognize people and brands delivering exceptional customer experiences across categories.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Help Scout 2020 Customer Service Awards title card, the mark set between \"20\" and \"20\" above \"Customer Service Awards\", with pale brush-stroke circles around the edges."
   },
   {
     "id": "help-scout-microbrands#5",
@@ -1622,7 +1747,8 @@
     "currentAlt": null,
     "context": "highlighting customer service leaders — Help Scout’s Customer Service Awards recognize people and brands delivering exceptional customer experiences across categories.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three award story cards on tan: \"Webflow, Top 5 in B2B Customer Service\", \"Hadas Look, Spikeball\" with a portrait, and \"Tuft & Needle, Top 5 in Ecomm Customer Service\", each with a shield-shaped award badge."
   },
   {
     "id": "help-scout-microbrands#6",
@@ -1635,7 +1761,8 @@
     "currentAlt": null,
     "context": "highlighting customer service leaders — Help Scout’s Customer Service Awards recognize people and brands delivering exceptional customer experiences across categories.",
     "block": "siteCompSection",
-    "layout": "csa"
+    "layout": "csa",
+    "draftAlt": "A \"Top 25 in Ecomm Customer Service\" list page, the banner in brush-stroke pastels, then numbered entries for Spikeball, Snag, Cloth & Paper, Let's Make Art and Tuft & Needle with one-line descriptions."
   },
   {
     "id": "help-scout-microbrands#7",
@@ -1648,7 +1775,8 @@
     "currentAlt": null,
     "context": "Distilling an essence — Personas is an internal Help Scout resource that distills customer behavior and motivation down to its very essence. Our aura-inspired art direction visualizes roles in an interactive, inclusive w",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Personas title card: \"Personas\" in a white serif on a dark iridescent ground, a rainbow, a star and a stacked triangle drawn in line above it."
   },
   {
     "id": "help-scout-microbrands#8",
@@ -1661,7 +1789,8 @@
     "currentAlt": null,
     "context": "Distilling an essence — Personas is an internal Help Scout resource that distills customer behavior and motivation down to its very essence. Our aura-inspired art direction visualizes roles in an interactive, inclusive w",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three persona cards on near-black: \"The Helper, customer service manager\" under a pink dome, \"The Founder, founder/owner\" under a teal circle, and \"The Builder, operations manager\" under a purple triangle."
   },
   {
     "id": "help-scout-microbrands#9",
@@ -1674,7 +1803,8 @@
     "currentAlt": null,
     "context": "Distilling an essence — Personas is an internal Help Scout resource that distills customer behavior and motivation down to its very essence. Our aura-inspired art direction visualizes roles in an interactive, inclusive w",
     "block": "siteCompSection",
-    "layout": "hsp"
+    "layout": "hsp",
+    "draftAlt": "The Builder persona page: the title and a line that builders are problem solvers, a \"Behaviors\" column of expandable patterns, and a \"By the Numbers\" column showing 63% against a criterion and four industry figures."
   },
   {
     "id": "help-scout-microbrands#10",
@@ -1687,7 +1817,8 @@
     "currentAlt": null,
     "context": "Distilling an essence — Personas is an internal Help Scout resource that distills customer behavior and motivation down to its very essence. Our aura-inspired art direction visualizes roles in an interactive, inclusive w",
     "block": "siteCompSection",
-    "layout": "hsp"
+    "layout": "hsp",
+    "draftAlt": "The Founder persona page on a narrow screen: layered blue and purple gradient shapes above the title, \"Founder / Owner\", a line about founders trying the product first, and the start of a \"Behaviors\" section."
   },
   {
     "id": "help-scout-microbrands#11",
@@ -1700,7 +1831,8 @@
     "currentAlt": null,
     "context": "Distilling an essence — Personas is an internal Help Scout resource that distills customer behavior and motivation down to its very essence. Our aura-inspired art direction visualizes roles in an interactive, inclusive w",
     "block": "siteCompSection",
-    "layout": "hsp"
+    "layout": "hsp",
+    "draftAlt": "The Personas page on a narrow screen: the Help Scout mark, line-drawn rainbow, star and triangle, \"Personas\" in a white serif, an intro about the three personas, and \"The Founder\" card below under a teal circle."
   },
   {
     "id": "icon-snowskates#1",
@@ -1713,7 +1845,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Black-and-white fisheye shot of a roadside sign reading \"Icon Snowskates\" with the drop-shaped mark, snowbanks and bare trees behind it."
   },
   {
     "id": "icon-snowskates#2",
@@ -1726,7 +1859,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Close focus along a tall stack of snowskate decks, their red, cream and dark plies showing at the cut edges."
   },
   {
     "id": "icon-snowskates#3",
@@ -1739,7 +1873,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Black-and-white fisheye of the Icon shop at night: decks mounted along the wall, a bar and stools, and a lit \"Icon\" sign."
   },
   {
     "id": "icon-snowskates#4",
@@ -1752,7 +1887,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Close-up of stacked snowskate decks in raking light, laminated maple and dark plies curving through the nose shapes."
   },
   {
     "id": "icon-snowskates#5",
@@ -1765,7 +1901,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Two snowskate decks stood on a counter showing their layered cores and concave, four graphic decks mounted on the wall behind."
   },
   {
     "id": "icon-snowskates#6",
@@ -1778,7 +1915,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A snowboarder in a yellow jacket jumping a set of wooden stairs and a rail at night under floodlights."
   },
   {
     "id": "icon-snowskates#7",
@@ -1791,7 +1929,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Black-and-white night shot of a rider boned out over a gap between two plywood jump structures, lit by a work lamp."
   },
   {
     "id": "icon-snowskates#8",
@@ -1804,7 +1943,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Stacks of pressed snowskate decks in a workshop, coloured plies striping the cut edges, a turquoise base below."
   },
   {
     "id": "icon-snowskates#9",
@@ -1817,7 +1957,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A stack of snowskate decks fresh from the press, foam still clinging to the edges, a worker in ear defenders at a machine behind."
   },
   {
     "id": "icon-snowskates#10",
@@ -1830,7 +1971,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "An Icon Snowskates web hero on tan: a black-and-white photograph of a man beside an upright board, \"Skateboards for the snow\" in spaced caps, and four circular terrain icons after the word \"Wherever.\""
   },
   {
     "id": "icon-snowskates#11",
@@ -1843,7 +1985,8 @@
     "currentAlt": null,
     "context": "skate the snow — Icon Snowskates was founded upon one simple truth: with just an inch of snow the world becomes your skatepark. From 2008 until 2021, our handmade skateboards for the snow were built one-by-one at our sho",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Black-and-white close shot of a rider's feet on a snowskate mid-trick, snow spraying, with \"Wherever,\" and four circular terrain icons along the foot."
   },
   {
     "id": "icon-snowskates#12",
@@ -1856,7 +1999,8 @@
     "currentAlt": null,
     "context": "WHEREVER, WHATEVER THE WEATHER — We framed our marketing efforts by a simple brand narrative: wherever, whatever the weather. Despite cold weather, our site & social posts encouraged people to keep skating their local sk",
     "block": "siteCompSection",
-    "layout": "icon"
+    "layout": "icon",
+    "draftAlt": "The Icon Snowskates homepage: the mark and nav, a hero reading \"Skateboards for the snow\" over a rider in flight, \"Wherever, whatever the weather\" with a cluster of action photographs, and \"Made one-by-one in the USA\" beside a workshop shot of stacked decks."
   },
   {
     "id": "icon-snowskates#13",
@@ -1869,7 +2013,8 @@
     "currentAlt": null,
     "context": "made here with love — Icon Snowskates were handmade at our shop in small batches, using sustainably-sourced materials, and a hefty dose of rider input. Over the past decade our graphics have been sublimated, die-cut, and",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A snowskate in profile against pale grey, showing its upturned nose and laminated plies, the Icon mark printed large on the deck behind."
   },
   {
     "id": "icon-snowskates#14",
@@ -1882,7 +2027,8 @@
     "currentAlt": null,
     "context": "made here with love — Icon Snowskates were handmade at our shop in small batches, using sustainably-sourced materials, and a hefty dose of rider input. Over the past decade our graphics have been sublimated, die-cut, and",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A monitor showing deck artwork in progress, the Icon wordmark broken up by an organic black camouflage pattern."
   },
   {
     "id": "icon-snowskates#15",
@@ -1895,7 +2041,8 @@
     "currentAlt": null,
     "context": "made here with love — Icon Snowskates were handmade at our shop in small batches, using sustainably-sourced materials, and a hefty dose of rider input. Over the past decade our graphics have been sublimated, die-cut, and",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Close-up of a printed board graphic: a yellow beer bottle outlined in black over fine grey contour lines, the grip texture showing through."
   },
   {
     "id": "icon-snowskates#16",
@@ -1908,7 +2055,8 @@
     "currentAlt": null,
     "context": "made here with love — Icon Snowskates were handmade at our shop in small batches, using sustainably-sourced materials, and a hefty dose of rider input. Over the past decade our graphics have been sublimated, die-cut, and",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A snowskate deck printed in blue and white drip camouflage, the Icon wordmark showing through the pattern."
   },
   {
     "id": "icon-snowskates#17",
@@ -1921,7 +2069,8 @@
     "currentAlt": null,
     "context": "made here with love — Icon Snowskates were handmade at our shop in small batches, using sustainably-sourced materials, and a hefty dose of rider input. Over the past decade our graphics have been sublimated, die-cut, and",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A snowskate deck in silver and grey, the Icon wordmark printed large across a ribbed metallic ground."
   },
   {
     "id": "icon-snowskates#18",
@@ -1934,7 +2083,8 @@
     "currentAlt": null,
     "context": "driving progression with media & events — Since the beginning, we’ve made it our mission to show the world the potential of skateboarding on snow. Through hundreds of videos, and annual events like Go Snowskating Day, we",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A task-list poster: a circular stamp reading \"Worldwide event, do 10 tasks in 24 hours, estd 2010, February 25 2017\" above ten numbered tasks set large, among them knock something over, land something fakie, kickflip indy, hippie-jump a friend, nose grab and do a trick live on Instagram."
   },
   {
     "id": "in-the-works#1",
@@ -1947,7 +2097,8 @@
     "currentAlt": null,
     "context": "Creating a sub-brand — In the Works is a new publication from Help Scout geared towards mission-driven founders. The visual direction embodies the authenticity, grit, and work-in-progress ethos of company builders.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The In the Works masthead on cream, the logotype in white on black slabs amid torn-paper collage, a coral arrow, a teal starburst and black-and-white photography; below, a \"Founded on Purpose\" feature, a podcast player for East Fork Pottery, and a colour palette grid."
   },
   {
     "id": "in-the-works#2",
@@ -1960,7 +2111,8 @@
     "currentAlt": null,
     "context": "Creating a sub-brand — In the Works is a new publication from Help Scout geared towards mission-driven founders. The visual direction embodies the authenticity, grit, and work-in-progress ethos of company builders.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A type specimen for In the Works: \"How East Fork Pottery forms connections with their most loyal customers\" annotated with GT America Mono for the overline, GT America Cond. Black at 72/100 for the headline, and the text, button and article-detail styles."
   },
   {
     "id": "in-the-works#3",
@@ -1973,7 +2125,8 @@
     "currentAlt": null,
     "context": "Creating a sub-brand — In the Works is a new publication from Help Scout geared towards mission-driven founders. The visual direction embodies the authenticity, grit, and work-in-progress ethos of company builders.",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The In the Works colour system: rows of tints, accents and neutrals, each in two values across hues from 0 to 340 degrees, with notes on their use."
   },
   {
     "id": "in-the-works#4",
@@ -1986,7 +2139,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Four documentation boards from the In the Works design system: spacing with pink overlays, type styles across XL, desktop and mobile viewports, and panels for logo, buttons, text links and inputs."
   },
   {
     "id": "in-the-works#5",
@@ -1999,7 +2153,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "The In the Works \"Grow\" section: a collaged laptop with green arrows climbing out of it, \"Grow with purpose\", a lead story on 100 coffee meetings with three cut-out portraits, and two series cards."
   },
   {
     "id": "in-the-works#6",
@@ -2012,7 +2167,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "The In the Works menu open: Read, Listen, Watch, Grow and Snack stacked large at the left, a featured story panel from The Community Issue with an illustrated portrait of two people and \"Bridging the Belonging Gap\", and a subscribe field."
   },
   {
     "id": "in-the-works#7",
@@ -2025,7 +2181,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "An In the Works episode page: \"Saraa Green focuses on mental health to move forward\", a play button, a black-and-white portrait on layered yellow shapes, listening links, and a playback bar at the foot."
   },
   {
     "id": "in-the-works#8",
@@ -2038,7 +2195,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "A \"Read founder stories\" section: five women founders photographed on a tree-lined road above a teal panel reading \"For women founders and funders, there's power in community\", then a collage of three portraits on a pink-scribbled ground."
   },
   {
     "id": "in-the-works#9",
@@ -2051,7 +2209,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "An article page from In the Works: copy about founding a creative coworking community, a photograph of Tina Roth Eisenberg seated on a sofa, and a pull quote, \"I decided that the universe was cheering me on, and I couldn't ignore the signs.\""
   },
   {
     "id": "in-the-works#10",
@@ -2064,7 +2223,8 @@
     "currentAlt": null,
     "context": "Built on a design system — We’re no strangers to design systems at Help Scout, but In the Works presented a green-field opportunity to build something from the ground up. Responsive spacing & typography plus a component-",
     "block": "siteCompSection",
-    "layout": "itw"
+    "layout": "itw",
+    "draftAlt": "A feature story opening: a photograph of Connie Matisse before a white brick wall carrying the East Fork mark, above a plum panel reading \"Radical self-honesty is Connie Matisse's superpower\"."
   },
   {
     "id": "in-the-works#11",
@@ -2077,7 +2237,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "An illustration of two people shaking hands on lily pads in a pond, pale stepped platforms rising behind them under a small sun."
   },
   {
     "id": "in-the-works#12",
@@ -2090,7 +2251,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A portrait of a woman in a blue wrap against layered coral and lilac brush shapes and looping white lines."
   },
   {
     "id": "in-the-works#13",
@@ -2103,7 +2265,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "An isometric illustration of raised garden plots and small buildings linked by winding vines, people tending crops, riding a bike and working at screens, with oversized coral flowers."
   },
   {
     "id": "in-the-works#14",
@@ -2116,7 +2279,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A duotone portrait of two women side by side on layered mauve and peach waves patterned with looping lines."
   },
   {
     "id": "in-the-works#15",
@@ -2129,7 +2293,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "An illustration of two hands at a coffee machine whose buttons show dollar-sign drinks, a panel reading \"Freshly Brewed Funds\" and an arrow marked \"Place cup\"."
   },
   {
     "id": "in-the-works#16",
@@ -2142,7 +2307,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three cut-out black-and-white portraits on sage, framed by broad orange brush strokes."
   },
   {
     "id": "in-the-works#17",
@@ -2155,7 +2321,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "An illustration of a huge open book laid flat with small figures standing on its pages facing one speaker, against a dark ground scribbled with lightning, dollar bills and storm clouds."
   },
   {
     "id": "in-the-works#18",
@@ -2168,7 +2335,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A duotone portrait of three people holding glasses of beer, against a lilac and pink collage of brewery tanks."
   },
   {
     "id": "in-the-works#19",
@@ -2181,7 +2349,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "An illustration of an open laptop showing a login screen, surrounded by hand-drawn flowers, leaves and running shoes on near-black."
   },
   {
     "id": "in-the-works#20",
@@ -2194,7 +2363,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A pale collage of cut-out portraits, the central figure in a sweatshirt reading \"Resilient and Relentless\"."
   },
   {
     "id": "in-the-works#21",
@@ -2207,7 +2377,8 @@
     "currentAlt": null,
     "context": "topnotch visual content — In the Works is a multimedia publication with a range of visual treatments. Our team leverages systematic collages, photography, and commissioned editorial illustration to bring serialized conte",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "The In the Works issue cover, the logotype on grey slabs above \"August 2021, The Community Issue\", a cut-out group photograph at the right and a coral arrow at the left."
   },
   {
     "id": "rock-dove#1",
@@ -2220,7 +2391,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Rock Dove wordmark in white on near-black beside its roundel mark, a line-drawn dove within a circle."
   },
   {
     "id": "rock-dove#2",
@@ -2233,7 +2405,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A projecting white sign on a brick corner carrying the Rock Dove dove roundel and wordmark."
   },
   {
     "id": "rock-dove#3",
@@ -2246,7 +2419,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Rock Dove palette on a dark photographic ground: large swatches named Ink, Lazuli and Cream above smaller ones named Terracotta, Peach, Gold, Sage, Slate and Blush, each with its hex value."
   },
   {
     "id": "rock-dove#4",
@@ -2259,7 +2433,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Rock Dove logo on a construction grid, the dove roundel measured six units tall with two units of clear space on every side and the wordmark set one unit below."
   },
   {
     "id": "rock-dove#5",
@@ -2272,7 +2447,9 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "needsAttention": true,
+    "draftAlt": "A woman arching back in a stretch on a studio floor in low evening light, a reformer and straps behind her. The image carries a \"Generated Image\" label in its lower corner."
   },
   {
     "id": "rock-dove#6",
@@ -2285,7 +2462,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Rock Dove typography sheet on a dark photographic ground: \"Anyone can do it. No one outgrows it.\" in a light serif, annotated with Fragment Mono for the overline, Feature Display Light at 80/100 for the headline, and Instrument Sans for body and buttons."
   },
   {
     "id": "rock-dove#7",
@@ -2298,7 +2476,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "An A-board outside a studio doorway carrying the Rock Dove mark and \"No pain, just gain\", with a line about zero-impact strength workouts in 40 minutes or less."
   },
   {
     "id": "rock-dove#8",
@@ -2311,7 +2490,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A hand holding a phone showing the Rock Dove site: \"Zero impact, real results\" above \"Strength training for every body\", small studio photographs set into the headline, and a \"Find your class\" button."
   },
   {
     "id": "rock-dove#9",
@@ -2324,7 +2504,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A sage canvas tote printed with the Rock Dove dove roundel, lying on a dark wooden table in raking sunlight."
   },
   {
     "id": "rock-dove#10",
@@ -2337,7 +2518,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "siteCompSection",
-    "layout": "rockdove"
+    "layout": "rockdove",
+    "draftAlt": "The Rock Dove homepage: \"Strength training for every body\" with studio photographs set into the line, \"Find your class\" and \"Learn more\" buttons, then a violet section headed \"Worldclass equipment, expert instruction\" with points on zero-impact movement, evidence-based training and expert instruction."
   },
   {
     "id": "rock-dove#11",
@@ -2350,7 +2532,8 @@
     "currentAlt": null,
     "context": "strength training for every body — Rock Dove is expert-led and humble. Along with Wide Awake Studio, we crafted a brand package that captures an approachable, strength-forward vibe—fit for a studio that provides affordab",
     "block": "siteCompSection",
-    "layout": "rockdove"
+    "layout": "rockdove",
+    "draftAlt": "The foot of the Rock Dove site: \"Visit our studio\" with the Prospect Lefferts Gardens address, hours and a map, a \"Get Started\" band over a toned photograph, and a dark footer carrying the wordmark."
   },
   {
     "id": "the-island-of-misfit-work#1",
@@ -2363,7 +2546,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A Type Hike poster titled \"Ours\": layered line-shaded buttes in coral and grey against a dark sky, with a Terry Tempest Williams quote on public lands beneath."
   },
   {
     "id": "the-island-of-misfit-work#2",
@@ -2376,7 +2560,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Hand-cut paper on a cutting mat: a black ink mountain shape with fine hatching, a scalpel and a canvas pencil case beside it."
   },
   {
     "id": "the-island-of-misfit-work#3",
@@ -2389,7 +2574,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A close view of the printed \"Ours\" spread in a book, the coral hatched butte and the Terry Tempest Williams quote running across the gutter."
   },
   {
     "id": "the-island-of-misfit-work#4",
@@ -2402,7 +2588,8 @@
     "currentAlt": null,
     "context": "",
     "block": "videoLoop",
-    "layout": null
+    "layout": null,
+    "draftAlt": "An early Burton homepage: the nav and wordmark, a hero of a rider in falling snow with a \"Shop Jackets\" panel, and three category cards for outerwear, tech fleece and base layer."
   },
   {
     "id": "the-island-of-misfit-work#5",
@@ -2415,7 +2602,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "A framed poster on a slatted wood wall: six beer cans lettered RI, VT, MA, NH, ME and CT on pale blue with \"New England, one hell of a 6-pack\", a plant leaf in the foreground."
   },
   {
     "id": "the-island-of-misfit-work#6",
@@ -2428,7 +2616,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Two cream t-shirts printed with a New England map and \"Beautiful\" in script, between them circular stats for successive print runs reading 408%, 233%, 117% and 42%, and \"2 days left on Cotton Bureau\"."
   },
   {
     "id": "the-island-of-misfit-work#7",
@@ -2441,7 +2630,8 @@
     "currentAlt": null,
     "context": "",
     "block": "siteCompSection",
-    "layout": "iomw"
+    "layout": "iomw",
+    "draftAlt": "A Thrive marketing page: devices showing the app above \"Take people from awareness to action\" and an \"Explore our Platform\" button, then \"An all-in-one platform to beat burnout\" with numbered sections for Diagnose Burnout, Empower Managers and Change Behavior beside a burnout-measurement screen."
   },
   {
     "id": "the-island-of-misfit-work#8",
@@ -2454,7 +2644,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A title card on slate: a line-drawn sunburst around a coral disc, three circular phase marks, and \"the light in demos\", with \"A Video Project by The Tallest Man On Earth\" below."
   },
   {
     "id": "the-island-of-misfit-work#9",
@@ -2467,7 +2658,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Looking straight up the trunk of a tall pine into a canopy of bare branches, duotoned coral and near-black."
   },
   {
     "id": "the-island-of-misfit-work#10",
@@ -2480,7 +2672,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The cover of \"The Light in Demos Brand System\" styleguide, the title in white on slate with a line-drawn sunburst and coral disc at the right, dated July 28 2017."
   },
   {
     "id": "the-island-of-misfit-work#11",
@@ -2493,7 +2686,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A Seven Hills Wheelmen cycling jersey: white body with pale blue sleeves and orange trim, an orange triple-peak mark above \"Seven Hills Wheelmen\" in a stencil serif."
   },
   {
     "id": "the-island-of-misfit-work#12",
@@ -2506,7 +2700,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "The Seven Hills Wheelmen brand sheet: the custom stencil \"Seven\" logotype, its geometric construction at 12, 24 and 36 degrees, \"Wheelmen\" in Replica Bold with its alphabet, a four-colour palette, and the full lockup on a grid."
   },
   {
     "id": "the-island-of-misfit-work#13",
@@ -2519,7 +2714,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A circular route badge on pale blue: a geometric \"7\" ringed by place names, Pakachoag, Vernon, Airport, Bancroft, Belmont, Grafton and Green, separated by triangles."
   },
   {
     "id": "the-island-of-misfit-work#14",
@@ -2532,7 +2728,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "fullViewport"
+    "layout": "fullViewport",
+    "draftAlt": "Black-and-white photograph from behind a cyclist in a Seven Hills Wheelmen jersey riding a wooded back road."
   },
   {
     "id": "the-island-of-misfit-work#15",
@@ -2545,7 +2742,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A wedding mark on cream with soft tan brush strokes: \"Matty & Lesley\" in a looping script, ringed by \"We are doing the thing, West Monitor Barn\" and \"Richmond, VT, September 1, 2018\"."
   },
   {
     "id": "the-island-of-misfit-work#16",
@@ -2558,7 +2756,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A line-drawn roundel on tan: a tall rock monolith with the sun behind it, flanked by spruce and distant ridges."
   },
   {
     "id": "the-island-of-misfit-work#17",
@@ -2571,7 +2770,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A free shipping promo: a tan panel patterned with line-drawn planes, trucks and vans in motion, beside \"All orders over $50, free shipping\" in teal."
   },
   {
     "id": "the-island-of-misfit-work#18",
@@ -2584,7 +2784,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Three letterpress holiday cards on pale blue with burgundy, green and ochre envelopes, each printed with a potted plant and \"Happy Holidays to you and yours\"."
   },
   {
     "id": "the-island-of-misfit-work#19",
@@ -2597,7 +2798,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "Stacks of the letterpress holiday cards on a wooden table, the plant illustration and \"Happy Holidays to you and yours\" in view."
   },
   {
     "id": "the-island-of-misfit-work#20",
@@ -2610,7 +2812,8 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A close view of one letterpress card on a kraft envelope, the deboss visible around the potted plant and the words \"Happy Holidays to you and yours\"."
   },
   {
     "id": "the-island-of-misfit-work#21",
@@ -2623,6 +2826,7 @@
     "currentAlt": null,
     "context": "",
     "block": "mediaGrid",
-    "layout": "grid"
+    "layout": "grid",
+    "draftAlt": "A dense grey lettering collage of Burton promotional phrases, among them \"Presents\", \"Things\", \"Coalition\", \"The best shit's outside\", \"Built for a lifetime of adventure\", \"Freedom & unity\", \"Leave No Trace\", \"50% off\" and \"13 things backed by Danny Davis\", with a dreamcatcher and a numbered 13."
   }
 ]
