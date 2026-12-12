@@ -1367,9 +1367,11 @@ summary go up at the page's own speed, and nothing is held, pinned, slowed or
 carried. Two things happen on top of that, and both answer to one moment --
 the moment the image's top edge reaches the top of the screen:
 
-  open    the image grows from the container's width to the window's, out of
-          its own top edge, so that edge never moves and only the bottom of
-          it comes down. It is the window's width by the time that edge
+  open    the frame opens from the container's width to the window's, out
+          of its own top edge, so that edge never moves and only the bottom
+          of it comes down. The image behind it neither moves nor scales:
+          what grows is the opening, and what it lets in is the rest of the
+          picture. The frame is the window's width by the time that edge
           lands at the top of the screen
   lede    the title and the summary lift and fade, and are away over the
           first --cs-hero-lede-run of scrolling
@@ -1427,12 +1429,25 @@ asked for, the sheet is display: none and the band simply keeps a colour of
 its own -- which is the same still hero a browser without scroll-driven
 animations gets.
 
-WHY IT IS BUILT THIS WAY
-The image is laid out once, at the size it ends at, and scaled down to the
-size it starts at. Scaling down keeps it sharp, there is no layout and no
-image work per frame, and the animation can run off the main thread. Opening
-it by animating width and height would re-flow and re-sample a large image
-every frame, on the main thread.
+WHAT OPENS IS THE FRAME, NOT THE IMAGE
+The image is laid out once, at the size it ends at, and a mask over it is
+what starts at the size of the container. Nothing about the image changes as
+the hero opens: it is drawn once, at one scale, in one place, and the
+opening is the mask letting go of it edge by edge. So the still hero is a
+crop -- the middle of the picture, the width of the container -- and
+scrolling gives back the pixels the crop was holding.
+
+An image scaled up instead would end in the same place, but it is a
+different move: everything in the picture drifts outward from the top centre
+and nothing new comes in. Here the picture is still and the frame is what
+moves, which is the only way a wider frame can be seen to be showing more
+rather than showing bigger.
+
+It is cheap for the same reasons the scale was. The image is rasterised once
+at its final size, so there is no layout and no image work per frame, and
+clip-path -- like a transform, and unlike width -- is a property the
+compositor can animate. Opening it by animating width and height would
+re-flow and re-sample a large image every frame, on the main thread.
 
 THE CLOCK
 Both are read off one ruler: an empty box down the side of the band
@@ -1451,13 +1466,10 @@ the band's bottom padding allows for on top of the file's own 208. Nothing
 has to be allowed for above it: the top edge is what it grows out of.
 
 Where the image ends edge to edge it ends a little wider than the window
-(--cs-hero-overscan), so its rounded corners are off the screen by then and
-the radius is never seen to change. Where it stops short of the edges instead
-they stay on the screen. The radius is written at the size the image is drawn
-at and divided by the scale it starts at, so it is the file's 4 on the still
-image and grows with everything else -- to 4.64 at the widest the band is
-ever drawn. Two thirds of a pixel over the length of the opening is not
-something to animate around.
+(--cs-hero-overscan), so its rounded corners are off the screen by then.
+Where it stops short of the edges instead they stay on the screen. The
+radius belongs to the mask (inset ... round), so it is the file's 4 at both
+ends and at every point between: one corner, travelling, at one size.
 ================================================================================
 */
 .cs-hero {
@@ -1646,7 +1658,7 @@ animations -- or a visitor who asked for less motion -- gets.
 */
 @keyframes cs-hero-open {
   to {
-    scale: 1;
+    clip-path: inset(0 0 0 round var(--radius-sm));
   }
 }
 
@@ -1680,9 +1692,11 @@ animations -- or a visitor who asked for less motion -- gets.
       );
       --cs-hero-cover-height: calc(var(--cs-hero-cover-width) * 9 / 16);
 
-      /* What it starts as, as a share of that. Two lengths cannot be divided
-         for a number, but the tangent of the angle they make is one. */
-      --cs-hero-rest-scale: tan(atan2(var(--cs-hero-main-width), var(--cs-hero-cover-width)));
+      /* What the mask holds back at each side to start with: the difference
+         between the two widths, halved, because the still frame is centred
+         on the open one. What it holds back below is all of the difference
+         in height (--cs-hero-grow), because the two share a top edge. */
+      --cs-hero-mask-x: calc((var(--cs-hero-cover-width) - var(--cs-hero-main-width)) / 2);
 
       /* How far the open image reaches below the still one. All of the
          difference, not half of it: it grows out of its top edge, so none of
@@ -1758,9 +1772,9 @@ animations -- or a visitor who asked for less motion -- gets.
       animation-range: exit-crossing 0 exit-crossing var(--cs-hero-lede-run);
     }
 
-    /* The figure keeps its place, at the size the image starts at, and stops
-       cropping; the image in it is the size it ends at, hung from the
-       figure's top edge on its centre line and scaled down to fit it. */
+    /* The figure keeps its place and the size the file draws it at, and
+       stops cropping: the mask on the image does that now, and has to be
+       free to open out past the figure's edges. */
     .cs-hero__shot {
       position: relative;
       overflow: visible;
@@ -1774,13 +1788,15 @@ animations -- or a visitor who asked for less motion -- gets.
       width: var(--cs-hero-cover-width);
       height: var(--cs-hero-cover-height);
       max-width: none;
-      /* Drawn small, so made big enough to come out at the file's radius. */
-      border-radius: calc(var(--radius-sm) / var(--cs-hero-rest-scale));
       translate: -50% 0;
-      /* Top centre: the edge it grows out of is the edge that has to stay. */
-      transform-origin: 50% 0;
-      scale: var(--cs-hero-rest-scale);
-      will-change: scale;
+      /*
+       * The mask, closed: exactly the figure's rect. Nothing off the top,
+       * because the two share that edge and it is the one that never moves;
+       * the sides and the bottom hold back everything the still frame has
+       * no room for.
+       */
+      clip-path: inset(0 var(--cs-hero-mask-x) var(--cs-hero-grow) round var(--radius-sm));
+      will-change: clip-path;
       animation: cs-hero-open var(--cs-hero-ease-open) both;
       animation-timeline: --cs-hero-travel;
       animation-range: exit-crossing 0% exit-crossing 100%;

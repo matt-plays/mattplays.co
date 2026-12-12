@@ -17,9 +17,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
  * without scroll-driven animations, or a visitor who asked for less motion --
  * because there the sheet would have nothing to take it away again.
  *
- * Scrolling does three things. Two of them are on the scroll: the image
- * opens from the container's width to the window's, and the title and the
- * summary lift away. Both are CSS scroll-driven animations of transforms and
+ * Scrolling does three things. Two of them are on the scroll: the image's
+ * frame opens from the container's width to the window's -- the image
+ * itself never moves or scales, so what the opening does is give back the
+ * pixels the still crop was holding -- and the title and the summary lift
+ * away. Both are CSS scroll-driven animations of transforms and
  * opacity in styles/sections.css, so they cost no JavaScript, no scroll
  * handler and no layout. Nothing is held or pinned: the page scrolls at the
  * page's own speed throughout.
