@@ -2450,11 +2450,11 @@ are built on it (components/blocks/TextSection, components/blocks/CreditGrid).
 What it used to be was an overline -- Spezia Extended, upper case, tracked
 out a twelfth of an em -- standing over a paragraph in the muted grey the
 export had left on the container. Neither is in the file any more. The
-line is a heading now, set in Site/Title/XS -- the subhead's size held at
-headline leading -- and the paragraph under it is the same ink as the rest
-of the page's prose. It sat in Site/Title/Small first, at 32, which put it
-nearer the weight of a section title than of a line introducing a
-paragraph; XS is the step this block was waiting for. The paragraph is named as well as the block it is in,
+line is a heading now, set in Site/Title/xs -- 24, held at headline leading
+-- and the paragraph under it is the same ink as the rest of the page's
+prose. It sat in Site/Title/Small first, at 32, which put it nearer the
+weight of a section title than of a line introducing a paragraph; xs is the
+step this block was waiting for. The paragraph is named as well as the block it is in,
 because the export colours `.text.size-lg` wherever it finds it and the
 block is the only place that is being taken back here.
 
