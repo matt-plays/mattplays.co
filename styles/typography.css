@@ -201,6 +201,7 @@ given a home in this set.
   --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
   --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
   --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
+  --site-title-xs: var(--text-xl);   /*  21  the smallest title: the subhead's own size  */
   --site-body-lg:  var(--text-2xl);  /*  24  summaries and lead-ins                     */
   --site-body-md:  var(--text-xl);   /*  21  running copy                               */
   --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
@@ -240,6 +241,7 @@ Size utilities
 .size-title-lg {font-size: var(--site-title-lg);}
 .size-title-md {font-size: var(--site-title-md);}
 .size-title-sm {font-size: var(--site-title-sm);}
+.size-title-xs {font-size: var(--site-title-xs);}
 .size-body-lg  {font-size: var(--site-body-lg);}
 .size-body-md  {font-size: var(--site-body-md);}
 .size-body-sm  {font-size: var(--site-body-sm);}
@@ -350,6 +352,7 @@ values the roles above use.
   .site-title-lg     Site/Title/Large    headline   title-lg   112.5%  0%
   .site-title-md     Site/Title/Medium   headline   title-md   112.5%  0%
   .site-title-sm     Site/Title/Small    headline   title-sm   112.5%  1%
+  .site-title-xs     Site/Title/XS       headline   title-xs   112.5%  2%
   .site-subhead      Site/Subhead        headline   body-md    125%    2%
   .site-body-lg      Site/Body/Large     text       body-lg    162.5%  2%
   .site-body-md      Site/Body/Medium    text       body-md    162.5%  2%
@@ -364,6 +367,14 @@ values the roles above use.
 The quote has two because two are in use: the testimonial that stands alone,
 and the smaller one set inside a page.
 
+Title XS and the subhead stand on the same step, 21, and that is the point
+of it: a level of hierarchy that costs no new size. What separates them is
+how they are set. A title closes up -- headline leading, 112.5% -- and a
+subhead opens out at 125%, because one is a heading with copy under it and
+the other is a line of lead-in beside a title. Tracking follows the size
+rather than the role in this set, so at 21 both take 2%, the same way
+Title/Large and Title/Medium both take 0% at 48 and 42.
+
 Wrapping is part of the style, as it is in the file (each Figma text style
 carries the same setting): headlines, the subhead and quotes balance their
 lines; everything else wraps pretty, which only tidies the last line.
@@ -372,6 +383,7 @@ lines; everything else wraps pretty, which only tidies the last line.
 .site-title-lg,
 .site-title-md,
 .site-title-sm,
+.site-title-xs,
 .site-subhead {
   font-family: var(--font-headline);
   font-weight: var(--weight-regular);
@@ -384,6 +396,7 @@ lines; everything else wraps pretty, which only tidies the last line.
 .site-title-lg {font-size: var(--site-title-lg);}
 .site-title-md {font-size: var(--site-title-md);}
 .site-title-sm {font-size: var(--site-title-sm); letter-spacing: var(--headline-tracking-large);}
+.site-title-xs {font-size: var(--site-title-xs); letter-spacing: var(--headline-tracking);}
 .site-subhead  {font-size: var(--site-body-md); line-height: 1.25; letter-spacing: var(--headline-tracking);}
 
 .site-body-lg,
