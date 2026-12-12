@@ -201,7 +201,7 @@ given a home in this set.
   --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
   --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
   --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
-  --site-title-xs: var(--text-2xl);  /*  24  the smallest title: a lead-in's own size    */
+  --site-title-xs: var(--text-xl);   /*  21  the smallest title: the subhead's own size  */
   --site-body-lg:  var(--text-2xl);  /*  24  summaries and lead-ins                     */
   --site-body-md:  var(--text-xl);   /*  21  running copy                               */
   --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
@@ -367,16 +367,13 @@ values the roles above use.
 The quote has two because two are in use: the testimonial that stands alone,
 and the smaller one set inside a page.
 
-Title xs stands on 24, the step Body/Large already uses, and that is the
-point of it: a level of hierarchy that costs no new size. What separates
-the two is how they are set. A title closes up -- headline leading, 112.5%
--- where running copy opens out to 162.5%, and the title is set in the
-headline face where the body is not. Tracking follows the size rather than
-the role in this set, so at 24 both take 2%, the same way Title/Large and
-Title/Medium both take 0% at 48 and 42.
-
-It began a step lower, on the subhead's 21, which sat too close to the copy
-under it to lead anything.
+Title xs and the subhead stand on the same step, 21, and that is the point
+of it: a level of hierarchy that costs no new size. What separates them is
+how they are set. A title closes up -- headline leading, 112.5% -- and a
+subhead opens out at 125%, because one is a heading with copy under it and
+the other is a line of lead-in beside a title. Tracking follows the size
+rather than the role in this set, so at 21 both take 2%, the same way
+Title/Large and Title/Medium both take 0% at 48 and 42.
 
 Wrapping is part of the style, as it is in the file (each Figma text style
 carries the same setting): headlines, the subhead and quotes balance their
