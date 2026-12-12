@@ -2234,7 +2234,9 @@ read.
 .prefooter-cta__headline {
   flex: 1 1 auto;
   margin: 0;
-  font-size: clamp(2.5rem, 6cqw, 7.5rem);
+  /* Site/Display; this was clamp(2.5rem, 6cqw, 7.5rem), which is the old 96
+     written out by hand rather than taken from the token. */
+  font-size: var(--site-display);
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
   text-wrap: balance;

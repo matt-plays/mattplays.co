@@ -380,8 +380,10 @@ svg.hero-ovals {
   /* 922 of the 1600: the measure that breaks it after "brands". */
   width: 57.625cqw;
   margin: 0;
-  /* Site/Display, 96 in a 1600 container. */
-  font-size: 6cqw;
+  /* Site/Display. This was 6cqw, which is 96 in a 1600 container: the
+     display size written out by hand rather than taken from the token, so
+     when display dropped to 72 the hero stayed where it was. */
+  font-size: var(--site-display);
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
   text-wrap: balance;
@@ -537,7 +539,6 @@ running off both sides.
 
   .home-hero__headline {
     padding-top: var(--space-l);
-    font-size: var(--text-9xl);
   }
 
   .home-hero__tagline {
@@ -1619,11 +1620,11 @@ and shows the ring in place, which is the right thing for it to fall back to.
 }
 
 .ring-cta__headline {
-  /* The measure that breaks it after "good". Headline/10xl, 96 in a 1600
-     container. */
+  /* The measure that breaks it after "good". Site/Display; this was
+     clamp(2.5rem, 6cqw, 7.5rem), the old 96 written out by hand. */
   max-width: 7.4em;
   margin: 0;
-  font-size: clamp(2.5rem, 6cqw, 7.5rem);
+  font-size: var(--site-display);
   line-height: 1;
   letter-spacing: var(--headline-tracking-display);
   text-wrap: balance;
