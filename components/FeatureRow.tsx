@@ -29,9 +29,9 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * The pictures arrive by a wipe in the colour of the project they open
  * (components/WipeGroup): the larger of a pair first, then the smaller.
- * Under the pointer a picture leans in a little and settles back when the
- * pointer goes. It used to turn through a second picture on a timer
- * instead; one picture, met properly, says more.
+ * A piece is one picture and does nothing under the pointer: it turned
+ * through a second on a timer once, and leaned in on hover after that, and
+ * neither earned its keep.
  *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,

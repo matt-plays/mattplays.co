@@ -1,0 +1,145 @@
+[
+  {
+    "docId": "project-652ec4400f93914b119d137a",
+    "slug": "acadia-type-hike",
+    "project": "Acadia Type Hike",
+    "description": "Poster for Type Hike, a typography-driven project to celebrate the National Park Service's Centennial",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/41c07337777c8abbe2d3329c10aa29a3ed8bf305-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d137d",
+    "slug": "burton-campaigns",
+    "project": "Burton Campaigns",
+    "description": "A collection of ads and campaign creative for various holidays, partnerships, and programs",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/af9bc9232de1bea666c8b4eda471fef4c385e86f-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d137b",
+    "slug": "burton-seasonal-identities",
+    "project": "Burton Seasonal Identities",
+    "description": "Seasonal identities rooted in organic texture, vibrant color palettes, and the irreverence of counterculture zines",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/4590de816b26aa9b11dc424a698f777abd478c60-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d137c",
+    "slug": "burton-web-design",
+    "project": "Burton Web Design",
+    "description": "A system of modular website sections that give visitors a beautiful start to their ecommerce experience",
+    "roles": "Web & System Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/eec49ce7e551e518e29b7cdb46f28c5cec84268f-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-68bb5f193603aa0665297485",
+    "slug": "delight-labs",
+    "project": "Delight Labs",
+    "description": "A whimsical brand campaign turning billboards into conversations, and science into signups",
+    "roles": "In-house Creative Lead, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/077a4b10445060c7615f1c019342dde22852a624-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d1379",
+    "slug": "epicurrence",
+    "project": "Epicurrence",
+    "description": "A destination-driven look & feel for the design community’s favorite non-conference",
+    "roles": "Art Direction, Brand Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/ecfb02b5de57c90de7e3f30f14e24f298af78506-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-674617901a7242270055c983",
+    "slug": "help-scout-brand-evolution",
+    "project": "Help Scout Brand Evolution",
+    "description": "A bold, product-driven revamp of Help Scout’s brand foundation, messaging, and visual identity.",
+    "roles": "Creative Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/9bc887da718eca7d2df092ba0fadc5129c00047f-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "drafts.project-652ec4400f93914b119d1376",
+    "slug": "help-scout-marketing-site",
+    "project": "Help Scout Marketing Site",
+    "description": "A suite of pages that loop folks into the Help Scout product, culture, and company values.",
+    "roles": "Web & System Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/1a32496c57cd14703b3723bbd903b73dcba9885b-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d1378",
+    "slug": "help-scout-microbrands",
+    "project": "Help Scout Microbrands",
+    "description": "Visual identities for series, campaigns, resources, and other spin-offs of the core Help Scout brand",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/9e9edf1cf5573681d8606a82aad5a4ac0693004b-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d137e",
+    "slug": "icon-snowskates",
+    "project": "Icon Snowskates",
+    "description": "Design, photography, and video for a niche ecomm business shipping snow skateboards worldwide",
+    "roles": "Co-founder, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/d58e66e1ce113b2c49d70c9d806704e315297ebe-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d1375",
+    "slug": "in-the-works",
+    "project": "In the Works",
+    "description": "Site and brand direction for In the Works, an online publication for mission-driven founders",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/a622d45982014ad2d64df1f2aa6c5b0a1b8b749e-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-6907975f3a746dc0a7f12319",
+    "slug": "rock-dove",
+    "project": "Rock Dove",
+    "description": "Brand identity for a new studio in Brooklyn, NY built around inclusivity and approachable strength training",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/7e55c43dc3d4c7658b6b83968f296628242e883f-1232x693.jpg",
+    "currentAlt": null
+  },
+  {
+    "docId": "project-652ec4400f93914b119d137f",
+    "slug": "the-island-of-misfit-work",
+    "project": "The Island of Misfit Work",
+    "description": "Odds & ends from soon-to-be case studies, smaller jobs, and things that just didn't make the cut",
+    "roles": "Art Direction, Design",
+    "field": "primaryThumbnail",
+    "path": "primaryThumbnail.alt",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/1c6798a1eae07dcc8d1ef379c0dfe1a7dcf5debe-1232x693.jpg",
+    "currentAlt": null
+  }
+]

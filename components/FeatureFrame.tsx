@@ -12,9 +12,9 @@ import SlotFilm from "@/components/home/SlotFilm";
  * project's colour crosses it and leaves the picture behind. That is all in
  * styles/sections.css; nothing here has to help.
  *
- * Under the pointer the picture leans in a little and settles back when the
- * pointer goes -- a scale, nothing else. It used to turn through a second
- * picture on a timer instead; one picture, met properly, says more.
+ * The picture does nothing under the pointer. It turned through a second
+ * picture on a timer once, and leaned in on hover after that; the frame
+ * holds one picture and leaves it alone.
  */
 
 export interface FeatureFrameProps {

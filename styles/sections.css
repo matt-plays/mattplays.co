@@ -83,36 +83,9 @@ sits now, and the name says so.
   object-fit: cover;
 }
 
-/*
- * Under the pointer the picture leans in, and settles back when the pointer
- * goes. Two per cent over eight tenths of a second: slow enough to read as
- * a drift rather than a snap, small enough that nothing in the frame seems
- * to move. The curve is a plain ease-out, gentler than the one this started
- * on, and the same curve carries it back -- the return is the move
- * reversed, not an afterthought.
- *
- * The frame clips it (overflow above), so the picture grows into its own
- * crop and the corners stay where they are.
- *
- * Only where there is a real pointer: on a touch screen :hover sticks after
- * a tap, which would leave a picture zoomed with no way to let it go. And
- * not at all for a visitor who has asked for less motion.
- */
-.feature-item__image :is(img, video) {
-  transition: transform 800ms cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .feature-item:hover .feature-item__image :is(img, video) {
-    transform: scale(1.02);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .feature-item__image :is(img, video) {
-    transition: none;
-  }
-}
+/* A feature's picture does nothing under the pointer. It turned through a
+   second picture on a timer once, and leaned in on hover after that;
+   neither earned its keep. The picture is the picture. */
 
 /*
 ----------------
