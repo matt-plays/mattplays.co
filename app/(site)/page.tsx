@@ -134,7 +134,10 @@ const FEATURES: {
       {
         leadIn: "Moving with prAna",
         statement: "on brand and product work for a lifestyle label",
-        // TODO: no project colour for prAna yet.
+        /* project/prana in the file. Darker than the other project colours,
+           so the ink on it clears large text and not body copy -- see
+           lib/brandSurface, which picks the ink from the surface. */
+        color: "#538A8A",
       },
     ],
   },
