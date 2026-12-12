@@ -10,7 +10,7 @@ import type { TextSectionBlock } from "./types";
  *
  * The field is still called an overline, which is what it was: Spezia
  * Extended, upper case, tracked out. The file has it as a heading in
- * Site/Title/Small now, in the page's own ink like the copy under it — see
+ * Site/Title/XS now, in the page's own ink like the copy under it — see
  * THE TEXT BLOCK in styles/sections.css. Because the style no longer does
  * the shouting, the first letter is capitalised on the way out — see
  * lib/headline.
@@ -26,7 +26,7 @@ export default function TextSection({ block }: { block: TextSectionBlock }) {
               className="textsection-container"
             >
               {block.overline ? (
-                <h2 className="site-title-sm textsection-head">
+                <h2 className="site-title-xs textsection-head">
                   {withCapitalFirstLetter(block.overline)}
                 </h2>
               ) : null}

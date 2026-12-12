@@ -56,7 +56,7 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
                 className="textsection-container"
               >
                 {block.overline ? (
-                  <h2 className="site-title-sm textsection-head">
+                  <h2 className="site-title-xs textsection-head">
                     {withCapitalFirstLetter(block.overline)}
                   </h2>
                 ) : null}
