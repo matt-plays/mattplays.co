@@ -66,7 +66,7 @@ const TYPE_ROLES = [
  * is the ramp step that alias points at today.
  */
 const WORKING_SIZES = [
-  { name: "display", step: "10xl", px: "96 / 70 / 44" },
+  { name: "display", step: "9xl", px: "72 / 56 / 40" },
   { name: "title-lg", step: "7xl", px: "48 / 40 / 32" },
   { name: "title-md", step: "6xl", px: "42 / 35 / 28" },
   { name: "title-sm", step: "4xl", px: "32 / 27 / 22" },

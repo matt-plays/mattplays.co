@@ -181,7 +181,7 @@ than how big it is.
 This is the same chain the 2026 file has, name for name:
 
   font-size/font-size-10xl  ->  site/display  ->  Site/Display
-  --text-10xl               ->  --site-display ->  .site-display
+  --text-9xl                ->  --site-display ->  .site-display
 
 A size is the reference; a style (the .site-* classes further down) is the
 application. Re-point a size here and every style built on it follows, at
@@ -197,7 +197,7 @@ given a home in this set.
 
                               step   px    what it is for
 */
-  --site-display:  var(--text-10xl); /*  96  the one big line: hero, ring, large quote  */
+  --site-display:  var(--text-9xl);  /*  72  the one big line: hero, ring, large quote  */
   --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
   --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
   --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
