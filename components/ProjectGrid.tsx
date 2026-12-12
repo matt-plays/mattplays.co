@@ -56,7 +56,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
               <Link
                 href={`/work/${project.slug}`}
                 className="projectgrid-item w-inline-block"
-                {...surfaceOf(project.color)}
+                {...surfaceOf(project.color, project.colorDark)}
               >
                 <div className="projectgrid-item-image">
                   <div

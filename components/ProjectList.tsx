@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { surfaceOf } from "@/lib/brandSurface";
+import { brandSurface, surfaceOf } from "@/lib/brandSurface";
 import { urlFor } from "@/sanity/lib/image";
 import type { ProjectCard } from "@/components/blocks/types";
 
@@ -54,7 +54,12 @@ export default function ProjectList({
         <style dangerouslySetInnerHTML={{ __html: HOVER_CSS }} />
         <div className="collectionlistwrapper is-list w-dyn-list">
           <div role="list" className="collectionlist is-list w-dyn-items">
-            {projects.map((project) => (
+            {projects.map((project) => {
+              /* One value for both modes: light-dark(), resolved in the
+                 cascade rather than picked here, since this is rendered on
+                 the server where the mode is not known yet. */
+              const surface = brandSurface(project.color, project.colorDark);
+              return (
               <div
                 key={project._id}
                 id="w-node-_9cba2268-2fec-28ce-38b7-0d6298a9b775-98a9b771"
@@ -64,7 +69,7 @@ export default function ProjectList({
                 <Link
                   href={`/work/${project.slug}`}
                   aria-current={project.slug === currentSlug ? "page" : undefined}
-                  {...surfaceOf(project.color)}
+                  {...surfaceOf(project.color, project.colorDark)}
                   className="link-block w-inline-block"
                 >
                   <div className="projectlist-item">
@@ -75,7 +80,7 @@ export default function ProjectList({
                       >
                         <div className="projectlist-hoverrule"></div>
                         <div
-                          style={project.color ? { color: project.color } : undefined}
+                          style={surface ? { color: surface } : undefined}
                           className="projectlist-triangle w-embed"
                         >
                           <Triangle />
@@ -103,7 +108,7 @@ export default function ProjectList({
                       </div>
                     </div>
                     <div
-                      style={project.color ? { backgroundColor: project.color } : undefined}
+                      style={surface ? { backgroundColor: surface } : undefined}
                       className="projectlist-hovercard elevation-m"
                     >
                       <div className="projectlist-thumb-container">
@@ -124,7 +129,8 @@ export default function ProjectList({
                   </div>
                 </Link>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

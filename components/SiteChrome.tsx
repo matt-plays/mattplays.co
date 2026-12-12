@@ -30,6 +30,7 @@ async function getMenuProjects(): Promise<MenuProject[]> {
           href: `/work/${project.slug}`,
           roles: project.roles ?? null,
           color: project.color ?? null,
+          colorDark: project.colorDark ?? null,
           image: image
             ? urlFor(image)
                 .width(MENU_THUMB.width)

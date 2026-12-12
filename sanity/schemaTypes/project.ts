@@ -35,7 +35,15 @@ export const project = defineType({
       name: "color",
       type: "string",
       title: "Project color",
-      description: "CSS color used for hovers/accents (hex or hsl)",
+      description: "CSS color used for hovers/accents in light mode (hex or hsl)",
+      group: "card",
+    }),
+    defineField({
+      name: "colorDark",
+      type: "string",
+      title: "Project color (dark mode)",
+      description:
+        "The same colour deepened for dark mode — project/<slug> Dark in the 2026 file. Left empty, the light colour is used in both modes.",
       group: "card",
     }),
     defineField({ name: "heroVisual", type: "image", options: { hotspot: true }, group: "card" }),

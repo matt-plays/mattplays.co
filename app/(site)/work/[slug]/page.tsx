@@ -8,7 +8,7 @@ import ProjectList from "@/components/ProjectList";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
-import { inkOnBrandSurface } from "@/lib/brandSurface";
+import { brandSurface, inkOnBrandSurface } from "@/lib/brandSurface";
 import { allProjectsQuery, projectBySlugQuery, projectSlugsQuery } from "@/sanity/lib/queries";
 
 export async function generateStaticParams() {
@@ -65,9 +65,13 @@ export default async function CaseStudyPage({
   ]);
   if (!project) notFound();
 
+  /* The hero surface flips with the mode now, so its ink has to follow it
+     rather than the page's. Both arrive as one light-dark() value, resolved
+     in the cascade -- see lib/brandSurface. */
   const color = safeColor(project.color);
-  // The hero surface does not flip with the mode, so neither can its ink.
-  const brandInk = inkOnBrandSurface(color);
+  const colorDark = safeColor(project.colorDark);
+  const surface = brandSurface(color, colorDark);
+  const brandInk = inkOnBrandSurface(color, colorDark);
   /*
    * The 2026 hero is one image on all twenty-four columns, which opens out to
    * the width of the window as the page moves. 2400 wide is about twice the
@@ -129,7 +133,7 @@ export default async function CaseStudyPage({
       <CaseStudyHero
         title={project.title ?? "Work"}
         summary={project.description}
-        color={color}
+        color={surface}
         ink={brandInk}
         image={heroImage ? { src: heroImage } : undefined}
       />

@@ -2,7 +2,7 @@ import { defineQuery } from "next-sanity";
 
 export const allProjectsQuery = defineQuery(`
   *[_type == "project"] | order(order asc) {
-    _id, title, "slug": slug.current, description, roles, color, order,
+    _id, title, "slug": slug.current, description, roles, color, colorDark, order,
     heroVisual, primaryThumbnail, secondaryThumbnail
   }
 `);
@@ -13,7 +13,7 @@ export const allProjectsQuery = defineQuery(`
  */
 export const menuProjectsQuery = defineQuery(`
   *[_type == "project" && defined(slug.current)] | order(order asc) [0...3] {
-    _id, title, "slug": slug.current, roles, color, primaryThumbnail, heroVisual
+    _id, title, "slug": slug.current, roles, color, colorDark, primaryThumbnail, heroVisual
   }
 `);
 
@@ -23,7 +23,7 @@ export const projectSlugsQuery = defineQuery(`
 
 export const projectBySlugQuery = defineQuery(`
   *[_type == "project" && slug.current == $slug][0] {
-    _id, title, "slug": slug.current, description, roles, color, order,
+    _id, title, "slug": slug.current, description, roles, color, colorDark, order,
     heroVisual, primaryThumbnail, secondaryThumbnail,
     body[] {
       ...,

@@ -121,6 +121,8 @@ export interface MenuProject {
   roles?: string | null;
   /** The project's own colour, for the transition to fade through to. */
   color?: string | null;
+  /** Its dark-mode twin, so the sheet fades to the colour the page will open on. */
+  colorDark?: string | null;
   /** The picture's address, already cut to the row's 16:9. */
   image?: string | null;
 }
@@ -562,7 +564,7 @@ export default function Nav({ socials, projects }: NavProps) {
                       className="nav-panel__project"
                       style={nth(2 + i)}
                       data-rise=""
-                      {...surfaceOf(project.color)}
+                      {...surfaceOf(project.color, project.colorDark)}
                     >
                       <span className="nav-panel__project-text">
                         <span className="site-subhead nav-panel__project-title">{project.title}</span>

@@ -104,6 +104,8 @@ export interface ProjectCard {
   description?: string | null;
   roles?: string | null;
   color?: string | null;
+  /** The same colour deepened for dark mode; absent means one colour for both. */
+  colorDark?: string | null;
   order?: number | null;
   heroVisual?: SanityImageSource | null;
   primaryThumbnail?: SanityImageSource | null;

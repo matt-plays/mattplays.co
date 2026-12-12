@@ -1,16 +1,28 @@
 /*
- * Ink for a brand-coloured surface.
+ * A brand-coloured surface, and the ink that reads on it.
  *
- * Case study heroes paint themselves with the project's own brand colour out
- * of Sanity. That surface is mode-independent — it is the same lavender or
- * clay in light and dark — so the text on it cannot use the semantic content
- * tokens, which flip. Doing that is what put near-white type on a pale
- * lavender hero at 1.16:1.
+ * Case study heroes, the work list's hover card and the menu's rows paint
+ * themselves with the project's own colour out of Sanity. A project now
+ * carries two: `color` for light mode and `colorDark` for dark, the pair the
+ * 2026 file keeps as project/<slug> in Website / Semantic.
  *
- * So the ink is chosen from the surface's own luminance and locked to a raw
- * palette value. Every brand colour in the dataset today is light and gets
- * the dark ink; the light branch is here so a dark brand colour added later
- * stays readable without anyone remembering this file.
+ * The surface used to be mode-independent -- the same lavender in both -- so
+ * the text on it could not use the semantic content tokens, which flip.
+ * Ignoring that is what once put near-white type on a pale lavender hero at
+ * 1.16:1. The ink is still not a semantic token for exactly that reason: it
+ * is chosen from whichever surface is actually showing, and locked to a raw
+ * palette value.
+ *
+ * Both halves travel as one CSS value, `light-dark(light, dark)`, rather than
+ * as a choice made in JavaScript. These colours are server-rendered into
+ * style attributes and a <style> tag, where nothing knows the mode yet, and a
+ * value that resolves in the cascade cannot flash the wrong colour on first
+ * paint or go stale when the system flips at sunset. styles/theme.css sets
+ * color-scheme on :root in all three paths -- light, the dark media query,
+ * and [data-theme="dark"] -- which is what light-dark() reads.
+ *
+ * A project with no dark twin gets its one colour in both modes, which is
+ * where every project started.
  */
 
 /*
@@ -77,6 +89,12 @@ function parseHsl(value: string): [number, number, number] | null {
   return [f(0) * 255, f(8) * 255, f(4) * 255];
 }
 
+/** Only safe CSS colour values pass: these end up in a style attribute. */
+function safe(color?: string | null): string | undefined {
+  if (!color || !/^[#a-zA-Z0-9(),.%\s-]+$/.test(color)) return undefined;
+  return color.trim();
+}
+
 /**
  * Picks the ink for `surface`. Returns the dark ink when the colour cannot be
  * parsed, since every brand colour in use is light — a readable guess beats
@@ -90,9 +108,34 @@ function pickInk(surface?: string | null) {
   return relativeLuminance(rgb[0], rgb[1], rgb[2]) > 0.179 ? DARK_INK : LIGHT_INK;
 }
 
-/** The ink to use on `surface`, as a token for the cascade to resolve. */
-export function inkOnBrandSurface(surface?: string | null): string {
-  return pickInk(surface).token;
+/**
+ * The project's colour as one CSS value: its light colour in light mode, its
+ * dark one in dark. Undefined for a project with no colour at all, so the
+ * caller leaves the surface alone rather than painting it with nothing.
+ */
+export function brandSurface(
+  color?: string | null,
+  colorDark?: string | null,
+): string | undefined {
+  const light = safe(color);
+  if (!light) return undefined;
+  const dark = safe(colorDark);
+  return dark ? `light-dark(${light}, ${dark})` : light;
+}
+
+/**
+ * The ink to use on that surface, as a token for the cascade to resolve. A
+ * pale light colour and a deep dark one want opposite ink, so this is a pair
+ * too -- unless both ends land on the same ink, which is the common case and
+ * does not need the extra function around it.
+ */
+export function inkOnBrandSurface(
+  color?: string | null,
+  colorDark?: string | null,
+): string {
+  const light = pickInk(color).token;
+  const dark = safe(colorDark) ? pickInk(colorDark).token : null;
+  return dark && dark !== light ? `light-dark(${light}, ${dark})` : light;
 }
 
 /**
@@ -113,13 +156,15 @@ export function inkOnBrandSurfaceValue(surface?: string | null): string {
  * Returns nothing for a project with no colour, so the link is an ordinary
  * link and the transition is the ordinary one.
  *
- * Only safe CSS colour values pass, on the same rule the case study page
- * itself uses: these end up in a style attribute.
+ * The sheet is painted by assigning the value to `style.backgroundColor` on
+ * the click, where the element has inherited color-scheme from the root, so
+ * the pair resolves there the same as anywhere else.
  */
-export function surfaceOf(color?: string | null) {
-  if (!color || !/^[#a-zA-Z0-9(),.%\s-]+$/.test(color)) return undefined;
+export function surfaceOf(color?: string | null, colorDark?: string | null) {
+  const surface = brandSurface(color, colorDark);
+  if (!surface) return undefined;
   return {
-    "data-surface": color.trim(),
-    "data-surface-ink": inkOnBrandSurface(color),
+    "data-surface": surface,
+    "data-surface-ink": inkOnBrandSurface(color, colorDark),
   } as const;
 }
