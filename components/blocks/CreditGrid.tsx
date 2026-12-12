@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import RichText from "@/components/RichText";
+import { withCapitalFirstLetter } from "@/lib/headline";
 import type { CreditGridBlock } from "./types";
 
 /**
@@ -55,7 +56,9 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
                 className="textsection-container"
               >
                 {block.overline ? (
-                  <h2 className="site-title-sm textsection-head">{block.overline}</h2>
+                  <h2 className="site-title-sm textsection-head">
+                    {withCapitalFirstLetter(block.overline)}
+                  </h2>
                 ) : null}
                 <div
                   id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded169-e8ded162"
