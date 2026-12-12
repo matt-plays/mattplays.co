@@ -106,7 +106,9 @@ export function PressRow({ source, label, note, href, gone }: PressRowProps) {
         {note ? <span className="site-micro list-row__meta">{note}</span> : null}
       </span>
       <span className="list-row__mid">
-        {source ? <span className="site-micro tag list-row__tag">{source}</span> : null}
+        {source ? (
+          <span className="site-micro tag list-row__tag list-row__tag--outline">{source}</span>
+        ) : null}
       </span>
     </>
   );
