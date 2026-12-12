@@ -85,7 +85,9 @@ const FEATURES: {
       {
         leadIn: "Accelerating the climate economy",
         statement: "by bringing Watershed to life online, at events, and out-of-home",
-        color: "#0D5560",
+        /* project/watershed in the file. It was the deep teal #0D5560 until
+           the file moved it; this is the one the variable carries. */
+        color: "#C1D2FE",
       },
     ],
   },

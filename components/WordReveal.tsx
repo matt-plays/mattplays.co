@@ -8,10 +8,12 @@ import { ms } from "@/components/cssTime";
  *
  * STORYBOARD
  *
- *   before   the whole passage is there to read, in the quiet colour
- *            (--foreground-blockquote-light), sitting --wr-rise low and
- *            --wr-tilt tipped: the words are waiting, not missing
- *      0ms   the first letter comes up straight and takes the full colour
+ *   before   nothing is there
+ *      0ms   the passage comes up and in as one block, in the quiet colour
+ *            (--foreground-blockquote-light) -- the headline's move, at the
+ *            headline's curve, over --wr-lift-move
+ *   +lead    it has landed, and only now does the colour start to cross it:
+ *            the first letter comes up straight and takes the full colour
  *   +step    the next one starts --wr-step later. The step is a fraction of
  *            the fade, so dozens of letters are part-way at any moment and
  *            what crosses the passage is a soft band, not a row of switches.
@@ -19,14 +21,13 @@ import { ms } from "@/components/cssTime";
  *            and still low at the right, and it levels as the line lands
  *   the end  the passage is straight, in the full colour, and stays there
  *
- * The moves are the headline's (components/LineReveal), quieter: the same
- * rise, the same tip hinged at the foot of the letter, the same settling
- * curve (--wr-settle is --lr-ease), the same sweep. What the headline does
- * not do is leave the words there to read first. That is this one's own, and
- * it is why the distances are a fraction of the headline's: a passage long
- * enough to want this -- a quote -- is readable the whole way through, which
- * is what makes it safe to leave quiet until it is scrolled to, and it would
- * be unreadable if it were really in flight.
+ * The moves are the headline's (components/LineReveal): the passage takes
+ * the headline's rise and curve whole, and the letters' own tip and settle
+ * are the same move a fraction of the size. The two phases are the point --
+ * the words arrive and are readable in the quiet colour, and the ink comes
+ * through them afterwards rather than with them. A passage long enough to
+ * want this is readable the whole way through, which is what makes the
+ * second phase safe: nothing is withheld, only coloured.
  *
  * The letters stay in their spans after the wave has gone by (the state is
  * "done", which only drops the transitions). Splitting a line into spans
@@ -101,7 +102,10 @@ export default function WordReveal({ text, delay = 0, className }: WordRevealPro
     const style = getComputedStyle(el);
     const time = (name: string) => ms(style.getPropertyValue(name));
     const last = Math.max(time("--wr-fade"), time("--wr-move"));
-    const total = time("--wr-delay") + Math.max(letters - 1, 0) * time("--wr-step") + last;
+    /* The passage comes up first and the colour follows --wr-lead later, so
+       the end is the last letter's, not the lift's. */
+    const total =
+      time("--wr-delay") + time("--wr-lead") + Math.max(letters - 1, 0) * time("--wr-step") + last;
     const finished = window.setTimeout(() => setState("done"), total + 80);
     return () => window.clearTimeout(finished);
   }, [state, letters]);

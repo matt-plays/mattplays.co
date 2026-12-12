@@ -2511,12 +2511,51 @@ setting never shifts.
   --wr-delay: 0ms;
   --wr-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --wr-settle: var(--lr-ease);
+
+  /* The passage's own arrival, before any letter takes the colour: it comes
+     up and in as one block, the way a headline does, in the quiet colour.
+     The rise and the curve are the headline's (--lr-rise, --lr-ease), so the
+     two read as the same move at two sizes. */
+  --wr-lift-rise: var(--lr-rise);
+  --wr-lift-fade: var(--lr-fade);
+  --wr-lift-move: var(--lr-duration);
+  --wr-lift-ease: var(--lr-ease);
+
+  /* How long after the passage starts arriving the colour starts crossing
+     it. A full --wr-lift-move, so the words have landed before the first
+     letter darkens rather than the two running together. */
+  --wr-lead: var(--wr-lift-move);
 }
 
 /* A word holds its letters together: the line may break beside it, not
    through it. */
 .word-reveal[data-state] .word-reveal__word {
   white-space: nowrap;
+}
+
+/* Waiting: the passage is not there yet. Block, not inline-block, because
+   it is the whole of its paragraph and has to break its lines the way the
+   paragraph would; an inline-block would shrink to fit and run past the
+   measure. */
+.word-reveal[data-state] {
+  display: block;
+  opacity: 0;
+  translate: 0 var(--wr-lift-rise);
+}
+
+/* Arriving: up and in, all of it together, still in the quiet colour. */
+.word-reveal[data-state="play"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--wr-lift-fade) var(--wr-lift-ease),
+    translate var(--wr-lift-move) var(--wr-lift-ease);
+  transition-delay: var(--wr-delay);
+}
+
+.word-reveal[data-state="done"] {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* Waiting: the quiet colour, low and tipped. Inline-block is what lets a
@@ -2537,8 +2576,11 @@ setting never shifts.
   transform-origin: 0 100%;
 }
 
-/* Arriving: the colour and the rise run together, the rise a little longer
-   so the letter is still settling as it finishes darkening. */
+/* Then the colour crosses it. The letters start --wr-lead after the
+   passage did, which is once it has arrived: first the words come up in the
+   quiet colour, and only then does the primary ink run through them. The
+   colour and the letter's own small rise run together, the rise a little
+   longer so a letter is still settling as it finishes darkening. */
 .word-reveal[data-state="play"] .word-reveal__letter {
   color: inherit;
   translate: 0 0;
@@ -2547,7 +2589,7 @@ setting never shifts.
     color var(--wr-fade) var(--wr-ease),
     translate var(--wr-move) var(--wr-settle),
     rotate var(--wr-move) var(--wr-settle);
-  transition-delay: calc(var(--wr-delay) + var(--n, 0) * var(--wr-step));
+  transition-delay: calc(var(--wr-delay) + var(--wr-lead) + var(--n, 0) * var(--wr-step));
 }
 
 /* Over: it stays where it landed, and the delays go with the transitions,
@@ -2559,6 +2601,11 @@ setting never shifts.
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .word-reveal[data-state] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
   .word-reveal[data-state] .word-reveal__letter {
     color: inherit;
     translate: none;
