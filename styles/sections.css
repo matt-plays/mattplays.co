@@ -1364,25 +1364,32 @@ there it is simply a coloured band, as it was.
 WHAT SCROLLING DOES
 Everything on the band scrolls as it would on any page: the title and the
 summary go up at the page's own speed, and nothing is held, pinned, slowed or
-carried. Two things happen on top of that, and both answer to one moment --
-the moment the image's top edge reaches the top of the screen:
+carried. Three things happen on top of that, and all three answer to one
+moment -- the moment the image's top edge reaches the top of the screen:
 
   open    the frame opens from the container's width to the window's, out
           of its own top edge, so that edge never moves and only the bottom
-          of it comes down. The image behind it neither moves nor scales:
-          what grows is the opening, and what it lets in is the rest of the
-          picture. The frame is the window's width by the time that edge
-          lands at the top of the screen
+          of it comes down. What grows is the opening, and what it lets in
+          is the picture the still crop was holding back. The frame is the
+          window's width by the time that edge lands at the top of the
+          screen
+  settle  the picture inside the frame starts a little over size
+          (--cs-hero-rest-zoom) and eases back to its own. Its top edge is
+          welded to the frame's and its centre to the frame's centre, so it
+          draws in towards that edge while the frame opens away from it.
+          Both hand in the same pixels; neither takes any back
   lede    the title and the summary lift and fade, and are away over the
           first --cs-hero-lede-run of scrolling
   hold    then nothing, for --cs-hero-hold: the band is the project's colour
           with nothing on it but the image, still opening
   hand    the sheet fades and the page's own surface comes up under it
 
-The first two are eased rather than tracked: most of the move early and the
-last of it settling, so the edges arrive rather than snap.
+The first three are eased rather than tracked: most of the move early and
+the last of it settling, so the edges arrive rather than snap. Opening and
+settling share the one easing, which is what keeps the frame inside the
+picture at every point between the ends and not only at them.
 
-The third is not on the scroll at all. See THE COLOUR TAKES ITS OWN TIME.
+The last is not on the scroll at all. See THE COLOUR TAKES ITS OWN TIME.
 
 THE LEDE LEAVES
 The title and the summary are not held, pinned or carried: they go up with
@@ -1429,23 +1436,39 @@ asked for, the sheet is display: none and the band simply keeps a colour of
 its own -- which is the same still hero a browser without scroll-driven
 animations gets.
 
-WHAT OPENS IS THE FRAME, NOT THE IMAGE
-The image is laid out once, at the size it ends at, and a mask over it is
-what starts at the size of the container. Nothing about the image changes as
-the hero opens: it is drawn once, at one scale, in one place, and the
-opening is the mask letting go of it edge by edge. So the still hero is a
-crop -- the middle of the picture, the width of the container -- and
-scrolling gives back the pixels the crop was holding.
+WHAT OPENS IS THE FRAME, AND THE PICTURE ONLY SETTLES
+Two things move, and they are not the same size of move. The frame is a mask
+over the image -- the figure's own clip-path -- and it starts at the width of
+the container and opens to the width of the window. The picture inside it
+starts a little over size (--cs-hero-rest-zoom) and eases back to its own,
+which is the smaller move of the two on purpose: the frame opening is what
+the hero is, and the picture settling is a breath underneath it.
 
-An image scaled up instead would end in the same place, but it is a
-different move: everything in the picture drifts outward from the top centre
-and nothing new comes in. Here the picture is still and the frame is what
-moves, which is the only way a wider frame can be seen to be showing more
-rather than showing bigger.
+So the still hero is a crop twice over -- the middle of the picture, the
+width of the container, at a shade over the size the picture ends at -- and
+scrolling gives back the pixels both of them were holding.
 
-It is cheap for the same reasons the scale was. The image is rasterised once
-at its final size, so there is no layout and no image work per frame, and
-clip-path -- like a transform, and unlike width -- is a property the
+Which property sits on which element is the whole of why this works. The
+mask is on the figure and the scale is on the image inside it, so neither
+can disturb the other: the clip is measured in the figure's box, which never
+moves or changes size, and the scaling happens inside that clip. Put both on
+the image and the mask scales with it, and then the frame's rest width --
+which is the container's exactly, because the design says so -- would depend
+on how far the picture happened to be zoomed.
+
+Scaling the image ALONE, which is what this hero did before, ends in the
+same place and is a different move again: everything in the picture drifts
+outward from the top centre and nothing new comes in. A frame cannot be seen
+to be showing more of a picture unless the frame is what grows.
+
+The frame never shows past the picture's edges on the way. Both run on the
+one easing and both arrive at the same size -- the frame growing to it, the
+picture shrinking to it -- so the picture is the larger of the two at every
+point before the end, whatever the easing does in between.
+
+It is cheap for the same reasons the old scale was. The image is rasterised
+once, at the largest size it is ever drawn at, so there is no layout and no
+image work per frame, and clip-path and scale are both properties the
 compositor can animate. Opening it by animating width and height would
 re-flow and re-sample a large image every frame, on the main thread.
 
@@ -1457,8 +1480,8 @@ padding under it -- so the ruler is hung from the band's bottom and lands on
 the top of the image wherever the title's line count put it. Its exit from
 the screen therefore begins the moment the page begins to move and ends at
 the moment the image's top edge reaches the top of the screen. The opening
-runs the length of it, and the lede's leaving the first --cs-hero-lede-run
-of it. `timeline-scope` on the page's main is what lets the image read it
+and the settling run the length of it, and the lede's leaving the first
+--cs-hero-lede-run of it. `timeline-scope` on the page's main is what lets the image read it
 from inside the band.
 
 The open image reaches past the still one below it by --cs-hero-grow, which
@@ -1468,8 +1491,10 @@ has to be allowed for above it: the top edge is what it grows out of.
 Where the image ends edge to edge it ends a little wider than the window
 (--cs-hero-overscan), so its rounded corners are off the screen by then.
 Where it stops short of the edges instead they stay on the screen. The
-radius belongs to the mask (inset ... round), so it is the file's 4 at both
-ends and at every point between: one corner, travelling, at one size.
+radius belongs to the mask (inset ... round) and the mask is on the figure,
+so it is the file's 4 at both ends and at every point between, and the
+picture scaling inside it cannot reach it: one corner, travelling, at one
+size.
 ================================================================================
 */
 .cs-hero {
@@ -1658,7 +1683,17 @@ animations -- or a visitor who asked for less motion -- gets.
 */
 @keyframes cs-hero-open {
   to {
-    clip-path: inset(0 0 0 round var(--radius-sm));
+    clip-path: inset(
+      0 calc(-1 * var(--cs-hero-mask-x)) calc(-1 * var(--cs-hero-grow))
+      round var(--radius-sm)
+    );
+  }
+}
+
+/* And the picture inside it eases back to its own size. */
+@keyframes cs-hero-settle {
+  to {
+    scale: 1;
   }
 }
 
@@ -1702,6 +1737,10 @@ animations -- or a visitor who asked for less motion -- gets.
          difference, not half of it: it grows out of its top edge, so none of
          it goes up. */
       --cs-hero-grow: calc(var(--cs-hero-cover-height) - var(--cs-hero-main-height));
+
+      /* How far over size the picture starts inside the frame. Deliberately
+         a smaller move than the frame's own: see WHAT OPENS IS THE FRAME. */
+      --cs-hero-rest-zoom: 1.06;
 
       /* How far through the run the page is white by. The rest of it is the
          while it has been white for by the time the image lands. */
@@ -1772,15 +1811,35 @@ animations -- or a visitor who asked for less motion -- gets.
       animation-range: exit-crossing 0 exit-crossing var(--cs-hero-lede-run);
     }
 
-    /* The figure keeps its place and the size the file draws it at, and
-       stops cropping: the mask on the image does that now, and has to be
-       free to open out past the figure's edges. */
+    /*
+     * The frame. The figure keeps its place in the flow and the size the
+     * file draws it at; what moves is its mask, which starts as exactly its
+     * own box -- hence inset(0 0 0) -- and opens out past it on three
+     * sides. Nothing off the top: that edge is shared with the picture and
+     * it is the one that never moves. The radius rides in the mask, so the
+     * corner is the file's the whole way.
+     *
+     * overflow is visible because the clip does the cropping now, and has
+     * to be free to let go of the image past the figure's own edges.
+     */
     .cs-hero__shot {
       position: relative;
       overflow: visible;
       border-radius: 0;
+      clip-path: inset(0 0 0 round var(--radius-sm));
+      will-change: clip-path;
+      animation: cs-hero-open var(--cs-hero-ease-open) both;
+      animation-timeline: --cs-hero-travel;
+      animation-range: exit-crossing 0% exit-crossing 100%;
     }
 
+    /*
+     * The picture: drawn at the size the frame ends at, and held a little
+     * over that to start with. The origin is its top centre, which is the
+     * one point the frame shares with it and never gives up, so settling
+     * draws the picture in towards that edge while the frame opens away
+     * from it and the two hand in the same pixels.
+     */
     .cs-hero__shot img {
       position: absolute;
       top: 0;
@@ -1789,15 +1848,10 @@ animations -- or a visitor who asked for less motion -- gets.
       height: var(--cs-hero-cover-height);
       max-width: none;
       translate: -50% 0;
-      /*
-       * The mask, closed: exactly the figure's rect. Nothing off the top,
-       * because the two share that edge and it is the one that never moves;
-       * the sides and the bottom hold back everything the still frame has
-       * no room for.
-       */
-      clip-path: inset(0 var(--cs-hero-mask-x) var(--cs-hero-grow) round var(--radius-sm));
-      will-change: clip-path;
-      animation: cs-hero-open var(--cs-hero-ease-open) both;
+      scale: var(--cs-hero-rest-zoom);
+      transform-origin: center top;
+      will-change: scale;
+      animation: cs-hero-settle var(--cs-hero-ease-open) both;
       animation-timeline: --cs-hero-travel;
       animation-range: exit-crossing 0% exit-crossing 100%;
     }
