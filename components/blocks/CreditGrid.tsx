@@ -54,7 +54,9 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
                 id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded166-e8ded162"
                 className="textsection-container"
               >
-                {block.overline ? <div className="overline size-sm">{block.overline}</div> : null}
+                {block.overline ? (
+                  <h2 className="site-title-sm textsection-head">{block.overline}</h2>
+                ) : null}
                 <div
                   id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded169-e8ded162"
                   className="spacer-xs"

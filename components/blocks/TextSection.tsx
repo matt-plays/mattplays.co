@@ -6,6 +6,11 @@ import type { TextSectionBlock } from "./types";
  * export (same wrapper as the credits block), with the copy in a
  * `.textsection-container` placed on the global grid. The duplicated
  * `w-node` ids are intentional — the ported CSS positions these nodes by id.
+ *
+ * The field is still called an overline, which is what it was: Spezia
+ * Extended, upper case, tracked out. The file has it as a heading in
+ * Site/Title/Small now, in the page's own ink like the copy under it — see
+ * THE TEXT BLOCK in styles/sections.css.
  */
 export default function TextSection({ block }: { block: TextSectionBlock }) {
   return (
@@ -17,7 +22,9 @@ export default function TextSection({ block }: { block: TextSectionBlock }) {
               id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded166-e8ded162"
               className="textsection-container"
             >
-              {block.overline ? <div className="overline size-sm">{block.overline}</div> : null}
+              {block.overline ? (
+                <h2 className="site-title-sm textsection-head">{block.overline}</h2>
+              ) : null}
               <div
                 id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded169-e8ded162"
                 className="spacer-xs"

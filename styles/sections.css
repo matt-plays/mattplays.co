@@ -1509,13 +1509,17 @@ size.
    * to move for the title and summary to be away, and how long the band is
    * then held as nothing but colour and the opening image. Lengths rather
    * than shares of the run because a pause has to be long enough to be read
-   * as one, and the same 300 reads the same at every size.
+   * as one, and the same 500 reads the same at every size.
+   *
+   * The hold was 300. The copy below the hero is the page's own ink now
+   * rather than a muted grey (see THE TEXT BLOCK), so the colour has less
+   * to make way for and can be kept a good deal longer than it was.
    *
    * On .cs-hero rather than on .cs-page because the mark is positioned by
    * them as well as the lede being timed by them.
    */
   --cs-hero-lede-run: 180px;
-  --cs-hero-hold: 300px;
+  --cs-hero-hold: 500px;
 
   --cs-hero-gutter: 16px;
   --cs-hero-aside: calc((6 * var(--container-width) - 18 * var(--cs-hero-gutter)) / 24);
@@ -2392,4 +2396,70 @@ read.
 .collectionlistwrapper.is-list {
   margin-bottom: 0;
   padding-bottom: var(--space-2xl);
+}
+
+/*
+================
+The air above the last line
+================
+Every page but the home one ends with the pre-footer CTA, and the pre-footer
+has no top padding of its own: the space over it is the last section's to
+give. Left to each page to give it, six pages gave six different amounts --
+a space-xl under the About page's photograph and under the blog's grid,
+neither one thing nor the other under the work grid, and a space-2xl under
+the three that happened to be right.
+
+So it is said once, here, for every page there is and every page there will
+be. `:has(+ ...)` is the previous-sibling selector CSS never had: whatever
+a page ended with, that is the thing that ends it with a space-2xl.
+
+The second rule is the other half of the same thought. Three of those pages
+carry their trailing space on something inside the last section rather than
+on the section itself, where the rule above cannot see it to replace it and
+would only be added to it. So where that section is the last thing on the
+page, the space inside it is given up and the one rule above is the whole of
+it. The selectors are written out in full rather than by the class alone
+because what they have to beat is written that way: it is the changelog's
+LAST entry that opens up, and that is three classes to this rule's two.
+*/
+main > :has(+ .prefooter-cta) {
+  padding-bottom: var(--space-2xl);
+}
+
+main > :has(+ .prefooter-cta) :is(
+    .collectionlistwrapper,
+    .changelog-entry:last-child .changelog-entry__inner
+  ) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/*
+================
+The text block
+================
+TextRow / Text block (2796:9277) -- a line over a paragraph, both of them in
+the page's own ink. The Webflow export calls the shell
+`.textsection-container`, and both the text section and the credits block
+are built on it (components/blocks/TextSection, components/blocks/CreditGrid).
+
+What it used to be was an overline -- Spezia Extended, upper case, tracked
+out a twelfth of an em -- standing over a paragraph in the muted grey the
+export had left on the container. Neither is in the file any more. The
+line is a heading now, set in Site/Title/Small like every other small
+heading on the site, and the paragraph under it is the same ink as the rest
+of the page's prose. The paragraph is named as well as the block it is in,
+because the export colours `.text.size-lg` wherever it finds it and the
+block is the only place that is being taken back here.
+
+The heading's own margins go, because the space under it is the block's: the
+spacer the export puts between the two, which is the file's 16.
+*/
+.textsection-container,
+.textsection-container .text {
+  color: var(--content-primary);
+}
+
+.textsection-head {
+  margin: 0;
 }
