@@ -5,12 +5,23 @@ import IconButton from "@/components/IconButton";
 
 type Theme = "light" | "dark";
 
-/**
- * The sun the file gives the nav's Icon Button (2761:16247), from the Central
- * icon set MPDS re-exports. Drawn here in currentColor: MPDS's icon entry
- * needs the central-icons package, which this project does not have.
+/*
+ * Two suns, because the button says what it will do rather than what is on.
+ *
+ * In light mode it is the low sun the file gives the nav's Icon Button
+ * (2761:16247) -- the mode you are in, with the rays still short. In dark
+ * mode it is the high sun, rays out: the light the button would bring back.
+ *
+ * Both are drawn here in currentColor rather than imported. MPDS's icon
+ * entry needs the central-icons package, which this project does not have.
+ * They are copied from the MPDS - Icons sets at filled=off, stroke=1.5,
+ * join=square, and left on the file's own 24 viewBox; .icon-button__icon
+ * draws them at 20, where a 1.5 stroke lands at the same 1.25 the nav's
+ * other icons have.
  */
-function SunIcon() {
+
+/** sun-low, light-mode, day, today -- rays in, the mode you are in. */
+function SunLowIcon() {
   return (
     <svg
       className="icon-button__icon"
@@ -24,6 +35,25 @@ function SunIcon() {
     >
       <path d="M13.0936 6.90641C14.8021 8.61495 14.8021 11.3851 13.0936 13.0936C11.3851 14.8021 8.61495 14.8021 6.90641 13.0936C5.19786 11.3851 5.19786 8.61495 6.90641 6.90641C8.61495 5.19786 11.3851 5.19786 13.0936 6.90641Z" />
       <path d="M10 2.70833V2.5M10 17.5V17.2917M17.2917 10L17.5 10M2.5 10H2.70833M4.84401 4.84401L4.6967 4.6967M15.3033 15.3033L15.156 15.156M15.156 4.84402L15.3033 4.6967M4.69671 15.3033L4.84402 15.156" />
+    </svg>
+  );
+}
+
+/** sun-high, light-mode, day, today -- rays out, the mode the button offers. */
+function SunHighIcon() {
+  return (
+    <svg
+      className="icon-button__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M15.7123 8.28769C17.7626 10.3379 17.7626 13.6621 15.7123 15.7123C13.6621 17.7626 10.3379 17.7626 8.28769 15.7123C6.23744 13.6621 6.23744 10.3379 8.28769 8.28769C10.3379 6.23744 13.6621 6.23744 15.7123 8.28769Z" />
+      <path d="M12 3.25V0.75M12 23.25V20.75M20.75 12H23.25M0.75 12H3.25M5.81282 5.81282L4.04505 4.04505M19.955 19.955L18.1872 18.1872M18.1872 5.81282L19.955 4.04506M4.04506 19.955L5.81282 18.1872" />
     </svg>
   );
 }
@@ -85,7 +115,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
     // Placeholder keeps the layout from shifting once the real control arrives.
     return (
       <IconButton decorative variant="outline" className={className}>
-        <SunIcon />
+        <SunLowIcon />
       </IconButton>
     );
   }
@@ -98,7 +128,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-pressed={theme === "dark"}
       onClick={toggle}
     >
-      <SunIcon />
+      {theme === "dark" ? <SunHighIcon /> : <SunLowIcon />}
     </IconButton>
   );
 }
