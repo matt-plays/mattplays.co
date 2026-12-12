@@ -84,25 +84,32 @@ sits now, and the name says so.
 }
 
 /*
- * A piece turns through its pictures by itself (components/FeatureFrame has
- * how). The pictures after the first lie over it in order, unseen, and each
- * is shown by [data-on]. A change is the half second of the Work page's
- * curve ("Project Grid Hover"). Nothing moves. The line above keeps its two
- * tones.
+ * Under the pointer the picture leans in, and settles back when the pointer
+ * goes. Two per cent over eight tenths of a second: slow enough to read as
+ * a drift rather than a snap, small enough that nothing in the frame seems
+ * to move. The curve is a plain ease-out, gentler than the one this started
+ * on, and the same curve carries it back -- the return is the move
+ * reversed, not an afterthought.
+ *
+ * The frame clips it (overflow above), so the picture grows into its own
+ * crop and the corners stay where they are.
+ *
+ * Only where there is a real pointer: on a touch screen :hover sticks after
+ * a tap, which would leave a picture zoomed with no way to let it go. And
+ * not at all for a visitor who has asked for less motion.
  */
-.feature-item__more {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.feature-item__image :is(img, video) {
+  transition: transform 800ms cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-.feature-item__more[data-on] {
-  opacity: 1;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-item:hover .feature-item__image :is(img, video) {
+    transform: scale(1.02);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feature-item__more {
+  .feature-item__image :is(img, video) {
     transition: none;
   }
 }
@@ -159,7 +166,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 }
 
 /* The first picture only: the others are the pointer's, and stay unseen. */
-[data-wipe="wait"] .feature-item__image :is(img, video):not(.feature-item__more) {
+[data-wipe="wait"] .feature-item__image :is(img, video) {
   opacity: 0;
 }
 
@@ -170,7 +177,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
 }
 
-[data-wipe="play"] .feature-item__image :is(img, video):not(.feature-item__more) {
+[data-wipe="play"] .feature-item__image :is(img, video) {
   animation: feature-show 1ms steps(1, end) both;
   animation-delay: calc(var(--wipe-wait) + var(--wipe-in));
 }
@@ -207,7 +214,7 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 
 @media (prefers-reduced-motion: reduce) {
   [data-wipe] .feature-item__image,
-  [data-wipe] .feature-item__image :is(img, video):not(.feature-item__more),
+  [data-wipe] .feature-item__image :is(img, video),
   [data-wipe] .feature-item__wipe {
     animation: none;
     opacity: 1;
@@ -401,7 +408,9 @@ the two standing on the same line.
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-l);
+  /* The statement and the copy under it: medium, not large. Large let the
+     two read as separate blocks rather than one thought. */
+  gap: var(--space-m);
 }
 
 .about-bio__body {

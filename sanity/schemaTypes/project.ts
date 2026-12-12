@@ -46,9 +46,34 @@ export const project = defineType({
         "The same colour deepened for dark mode — project/<slug> Dark in the 2026 file. Left empty, the light colour is used in both modes.",
       group: "card",
     }),
-    defineField({ name: "heroVisual", type: "image", options: { hotspot: true }, group: "card" }),
-    defineField({ name: "primaryThumbnail", type: "image", options: { hotspot: true }, group: "card" }),
-    defineField({ name: "secondaryThumbnail", type: "image", options: { hotspot: true }, group: "card" }),
+    /*
+     * Alt text on all three, because the same picture plays two parts. As a
+     * case study's hero it is content and wants describing; as a thumbnail
+     * inside a link that already carries the project's title it is
+     * decoration, and the list renders it with an empty alt so a screen
+     * reader does not read the project twice.
+     */
+    defineField({
+      name: "heroVisual",
+      type: "image",
+      options: { hotspot: true },
+      group: "card",
+      fields: [{ name: "alt", type: "string", title: "Alt text" }],
+    }),
+    defineField({
+      name: "primaryThumbnail",
+      type: "image",
+      options: { hotspot: true },
+      group: "card",
+      fields: [{ name: "alt", type: "string", title: "Alt text" }],
+    }),
+    defineField({
+      name: "secondaryThumbnail",
+      type: "image",
+      options: { hotspot: true },
+      group: "card",
+      fields: [{ name: "alt", type: "string", title: "Alt text" }],
+    }),
     defineField({
       name: "order",
       type: "number",

@@ -117,7 +117,7 @@ export default function CaseStudyHero({ title, summary, color, ink, image }: Cas
 
         <div className="container-width">
           <div className="cs-hero__lede">
-            <h1 className="headline size-10xl leading-display cs-hero__title">
+            <h1 className="headline size-display leading-display cs-hero__title">
               <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
             </h1>
             {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}

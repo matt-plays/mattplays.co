@@ -154,13 +154,13 @@ export default async function Home() {
     layout: row.layout,
     items: row.items.map((item) => {
       const project = projects.find((candidate) => candidate.slug === item.slug);
-      const { src, video, more } = HOME_FEATURES[slot++];
+      const { src, video } = HOME_FEATURES[slot++];
       return {
         leadIn: item.leadIn,
         statement: item.statement,
         href: project ? `/work/${project.slug}` : undefined,
         color: safeColor(project?.color) ?? item.color,
-        image: src ? { src, video, alt: project?.title ?? "", more } : undefined,
+        image: src ? { src, video, alt: project?.title ?? "" } : undefined,
       };
     }),
   }));
@@ -172,7 +172,8 @@ export default async function Home() {
       <HomeIntro />
       <WorkZigzag id="select-work" {...ZIGZAG} images={HOME_CAROUSEL} />
       {features.map((row, i) => (
-        <FeatureRow key={row.layout} layout={row.layout} items={row.items} index={i} />
+        /* Keyed by position, not layout: two rows share a layout now. */
+        <FeatureRow key={i} layout={row.layout} items={row.items} index={i} />
       ))}
       <HomeProof />
       <RingCta images={homeRing(RING_COUNT)} />

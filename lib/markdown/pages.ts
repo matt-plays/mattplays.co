@@ -118,7 +118,11 @@ function caseStudy(project: ProjectDetail): string {
   if (project.description) out.push(project.description, "");
   if (project.roles) out.push(`**Role:** ${project.roles}`, "");
 
-  const hero = describeImage(project.heroVisual as never, project.title ?? undefined);
+  /* The page draws its hero from primaryThumbnail when there is one
+     (app/(site)/work/[slug]), so the markdown describes that same picture
+     rather than a different one. */
+  const heroSource = project.primaryThumbnail ?? project.heroVisual;
+  const hero = describeImage(heroSource as never, project.title ?? undefined);
   if (hero) out.push(...imageToMarkdown(hero), "");
 
   const body = projectBodyToMarkdown(project.body);

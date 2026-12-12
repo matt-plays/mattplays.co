@@ -29,8 +29,9 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * The pictures arrive by a wipe in the colour of the project they open
  * (components/WipeGroup): the larger of a pair first, then the smaller.
- * Each piece then turns through the rest of the project's pictures on a
- * timer while it is on screen (components/FeatureFrame).
+ * Under the pointer a picture leans in a little and settles back when the
+ * pointer goes. It used to turn through a second picture on a timer
+ * instead; one picture, met properly, says more.
  *
  * This name used to belong to an earlier row (2650:1745: a heading, four
  * staggered tiles and a details band). The file turned that into Carousel,
@@ -46,10 +47,10 @@ export interface FeatureItem {
   statement: string;
   href?: string;
   /** Omitted, the image is drawn empty -- the file's Image Placeholder.
-      `more` is the rest of the project's pictures, turned through on a
+      (A second picture used to be turned through on a
       timer. `video` is for a slot that is a video in the file: it plays in
       place of the picture, which becomes its poster. */
-  image?: { src: string; video?: string; alt?: string; more?: string[] };
+  image?: { src: string; video?: string; alt?: string };
   /** The project's colour, for the wipe its picture arrives by. */
   color?: string;
 }
@@ -58,20 +59,15 @@ export interface FeatureRowProps {
   layout: FeatureRowLayout;
   /** Two for the two-up layouts, one for full; extras are ignored. */
   items: FeatureItem[];
-  /** The row's place in the page. It staggers the turning
-      (components/FeatureFrame) so the rows do not turn together. */
+  /** The row's place in the page. Kept for the caller's sake; the pictures
+      no longer turn, so nothing here reads it. */
   index?: number;
 }
-
-/** How far apart the pieces start turning: a row, and the two of a row. */
-const ROW_STAGGER = 2000;
-const PAIR_STAGGER = 1000;
 
 function Item({
   item,
   slot,
   order,
-  row,
 }: {
   item: FeatureItem;
   /** Which place in the row this is, counted from one: the layouts set their
@@ -79,7 +75,6 @@ function Item({
       is wrapped, so its place cannot be counted off the grid. */
   slot: number;
   order: number;
-  row: number;
 }) {
   const wipe = { "--wipe-order": order, "--wipe-color": item.color } as CSSProperties;
   const content = (
@@ -91,8 +86,6 @@ function Item({
         src={item.image?.src}
         video={item.image?.video}
         alt={item.image?.alt}
-        more={item.image?.more}
-        stagger={row * ROW_STAGGER + order * PAIR_STAGGER}
       />
     </>
   );
@@ -130,7 +123,6 @@ export default function FeatureRow({ layout, items, index = 0 }: FeatureRowProps
               item={item}
               slot={i + 1}
               order={layout === "large-right" ? 1 - i : i}
-              row={index}
             />
           ))}
         </WipeGroup>

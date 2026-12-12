@@ -80,6 +80,8 @@ export default async function CaseStudyPage({
    * heroVisual is the fallback for a project with no thumbnail set.
    */
   const heroSource = project.primaryThumbnail ?? project.heroVisual;
+  /* Whatever the hero is drawn from is what describes it. */
+  const heroAlt = (heroSource as { alt?: string | null } | null)?.alt ?? undefined;
   const heroImage = heroSource
     ? urlFor(heroSource).width(2400).auto("format").url()
     : undefined;
@@ -135,7 +137,7 @@ export default async function CaseStudyPage({
         summary={project.description}
         color={surface}
         ink={brandInk}
-        image={heroImage ? { src: heroImage } : undefined}
+        image={heroImage ? { src: heroImage, alt: heroAlt } : undefined}
       />
       <BlockRenderer blocks={project.body} />
       <ProjectList projects={projects} currentSlug={slug} />
