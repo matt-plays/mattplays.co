@@ -1520,8 +1520,28 @@ and shows the ring in place, which is the right thing for it to fall back to.
   container-type: inline-size;
 }
 
+/*
+ * --u is what a slot's width is counted in (components/home/ring holds the
+ * widths, in hundredths of the file's 1600 container).
+ *
+ * It is 1.1 and not 1. The ellipse here was made a quarter larger than the
+ * file's, and the places dealt round it went from fifteen to eighteen to
+ * keep up -- 1.2 against the ellipse's 1.25, so the ring was always a little
+ * short. What made that visible is that the places are spaced by equal
+ * ANGLE, and equal angles on an ellipse are not equal distances: round the
+ * two ends of the long axis the neighbours are furthest apart, and that is
+ * where the three narrowest shapes in the set -- 3:4, then the square, then
+ * 4:5 -- opened a hole between them. Measured at 1440 it was 361 between
+ * their middles against 336 of picture, so 25 of nothing, twice round.
+ *
+ * 1.074 is where the narrowest pair in the set just touches at that point;
+ * 1.1 leaves them a little over each other, so no order of shapes can part.
+ * Raising the count instead would have done it too, but there are fifteen
+ * pictures and the places past them are drawn empty -- more places would
+ * have meant more empty ones.
+ */
 .ring-cta__stage {
-  --u: 1cqw;
+  --u: 1.1cqw;
   --rx: 75.156cqw;
   --ry: 52.938cqw;
   --lean: tan(15deg);
@@ -1646,11 +1666,20 @@ and shows the ring in place, which is the right thing for it to fall back to.
 /* Phones: a tall ring instead of a wide one, running off both sides so the
    words have the middle to themselves, and the words stacked. It stands
    upright: leaned, a ring this tall would put its top and bottom off the
-   screen. --u is brought down by what the images have grown by, so they are
-   the size on a phone that they were. */
+   screen.
+
+   --u is larger again here, and for the reason given above rather than in
+   spite of it. This ellipse is the more lopsided of the two -- 98 tall
+   against 62 wide, where the wide one is 75 by 53 -- so equal angles part
+   the places further here than they do there, and they part them all the
+   way round rather than only at two ends. Measured at 375 the eighteen
+   places left 16 of nothing between the nearest pair at every turn of the
+   ring; 1.4 closes it and 1.45 holds it closed. The pictures are bigger on
+   a phone than they were, which on a ring that runs off both sides is the
+   lesser thing to give up. */
 @media screen and (max-width: 767px) {
   .ring-cta__stage {
-    --u: 1.15cqw;
+    --u: 1.45cqw;
     --rx: 62cqw;
     --ry: 98cqw;
     --lean: 0;
