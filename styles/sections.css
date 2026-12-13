@@ -33,9 +33,14 @@ One or two pieces of work, each a two-tone line over an image, set on the
 24-column grid. The layout says which columns each takes and what shape its
 image is; a two-up centres the smaller piece against the larger.
 
-  large-right   9 columns (3:2), then the last 12 (4:5)
-  large-left    the first 11 (4:5), then the last 10 (3:2)
+  large-right   9 columns (4:3), then the last 12 (4:5)
+  large-left    the first 12 (4:5), then the last 9 (4:3)
   20-col        twenty columns, from the third (16:9)
+
+The two-ups are one layout mirrored, so the same pair of widths serves both:
+nine columns for the smaller piece and twelve for the larger, three apart.
+large-left had 11 and 10 here, which is neither the file's measure nor the
+mirror of its own right-hand twin.
 
 It was `full` here, running 4 / -1: twenty-one columns beginning one column
 too late. The file has it on the third column over twenty, which is where it
@@ -66,10 +71,10 @@ sits now, and the name says so.
   color: var(--foreground-primary);
 }
 
-/* radius/sm on the two-up pictures; the full-width one keeps square corners,
-   as the file has them. */
+/* radius/sm on every feature picture. The one across the twenty columns kept
+   square corners until the file gave it the same radius as the rest. */
 .feature-item__image {
-  aspect-ratio: var(--feature-ratio, 3 / 2);
+  aspect-ratio: var(--feature-ratio, 4 / 3);
   overflow: hidden;
   border-radius: var(--radius-sm);
   background-color: var(--surface-subtle);
@@ -206,20 +211,16 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
 }
 
 .feature-row--large-left .feature-item[data-slot="1"] {
-  grid-column: 1 / span 11;
+  grid-column: 1 / span 12;
   --feature-ratio: 4 / 5;
 }
 .feature-row--large-left .feature-item[data-slot="2"] {
-  grid-column: 15 / span 10;
+  grid-column: 16 / span 9;
 }
 
 .feature-row--20-col .feature-item {
   grid-column: 3 / span 20;
   --feature-ratio: 16 / 9;
-}
-
-.feature-row--20-col .feature-item__image {
-  border-radius: 0;
 }
 
 /* The line over the one across is held to fourteen columns, so it is set on

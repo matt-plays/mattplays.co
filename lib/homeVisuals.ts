@@ -34,9 +34,7 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
 const FILLED = {
   "hero-stack": [1, 2, 3, 4, 5, 6],
   carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-  /* 06 and 07 are the wedding and prAna: the rows are wired, the comps are
-     not drawn, so the page gives them the file's empty box. */
-  feature: [1, 2, 3, 4, 5],
+  feature: [1, 2, 3, 4, 5, 6, 7],
   cta: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
 } as const;
 

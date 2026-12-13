@@ -70,7 +70,9 @@ const FEATURES: {
   layout: FeatureRowLayout;
   /* `color` is for a piece with no project to take one from: the colour its
      picture is wiped in by. STAND-IN, both of them. */
-  items: { leadIn: string; statement: string; slug?: string; color?: string }[];
+  /* `alt` is for a piece with no project to take a title from: what its
+     picture shows. The rest are links and take their project's title. */
+  items: { leadIn: string; statement: string; slug?: string; color?: string; alt?: string }[];
 }[] = [
   {
     layout: "large-right",
@@ -121,9 +123,9 @@ const FEATURES: {
    * five above keep the slots their pictures were exported for; moving them
    * up would deal every picture to a different shape.
    *
-   * STAND-IN copy, both of them, waiting on the comps. The wedding takes
-   * project/sarah-and-matt-wedding; there is no colour for prAna yet and no
-   * project behind either, so neither is a link.
+   * STAND-IN copy, both of them. The comps are drawn now, so the pictures
+   * are here; there is no project behind either, so neither is a link and
+   * both carry their own colour and their own alt text.
    */
   {
     layout: "large-right",
@@ -132,12 +134,14 @@ const FEATURES: {
         leadIn: "Making a day our own",
         statement: "with an identity for a wedding in Vermont",
         color: "#EAC5C0",
+        alt: "Letterpress wedding invitations for Sarah Petrokonis and Matt Plays, spread face-up, each one drawn with the arched façade of the venue.",
       },
       {
         leadIn: "Moving with prAna",
         statement: "on brand and product work for a lifestyle label",
         /* project/prana in the file. */
         color: "#BBBFB9",
+        alt: "A prAna block print in dark ink on sage: palm fronds, an eight-point star, a rising sun and a stack of balanced stones.",
       },
     ],
   },
@@ -151,7 +155,7 @@ export default async function Home() {
     // The features stand without their links.
   }
 
-  /* The file's five feature slots, dealt to the rows in order. */
+  /* The file's seven feature slots, dealt to the rows in order. */
   let slot = 0;
   const features = FEATURES.map((row) => ({
     layout: row.layout,
@@ -163,7 +167,7 @@ export default async function Home() {
         statement: item.statement,
         href: project ? `/work/${project.slug}` : undefined,
         color: safeColor(project?.color) ?? item.color,
-        image: src ? { src, video, alt: project?.title ?? "" } : undefined,
+        image: src ? { src, video, alt: project?.title ?? item.alt ?? "" } : undefined,
       };
     }),
   }));

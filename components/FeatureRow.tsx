@@ -16,9 +16,12 @@ import WipeGroup from "@/components/WipeGroup";
  *
  * Three layouts, each set on the 24-column grid:
  *
- *   large-right   a 3:2 over 9 columns, centred against a 4:5 over the last 12
- *   large-left    a 4:5 over the first 11, with a 3:2 over the last 10 centred
+ *   large-right   a 4:3 over 9 columns, centred against a 4:5 over the last 12
+ *   large-left    a 4:5 over the first 12, with a 4:3 over the last 9 centred
  *   20-col        one 16:9 over twenty columns, from the third
+ *
+ * The two-ups are the one layout mirrored: nine columns and twelve, three
+ * apart, whichever side the larger falls on.
 
  * The last was called `full` until the file was corrected: it never did run
  * the full width, and the name hid the fact that the code had it a column
