@@ -531,6 +531,17 @@ third of a phone wide is worth drawing at all.
   text-wrap: balance;
 }
 
+/*
+ * The running copy is muted, as every Site/Body/Small Body layer in the text
+ * row is (TextRow / Content (Share + Nav), 2681:7445; the rule that says so
+ * is in styles/sections.css). Paragraphs and lists only: the headings, the
+ * quotes and the captions each have an ink of their own.
+ */
+.post__p,
+.post__list {
+  color: var(--foreground-muted);
+}
+
 .post__list {
   padding-left: 1.25em;
 }

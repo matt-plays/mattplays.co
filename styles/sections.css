@@ -459,6 +459,22 @@ section gives its label.
   column-gap: var(--gutter);
 }
 
+/*
+ * The body copy of a text row is muted (TextRow, 2785:5721). Every Body
+ * layer set in Site/Body/Small across that component reads foreground/muted
+ * in the file -- the headline row's copy here, the text block's paragraph
+ * (THE TEXT BLOCK below) and a post's running copy (styles/editorial.css) --
+ * while the heading over each keeps the page's own ink. The step between the
+ * two is what tells a statement from the copy under it when both are set on
+ * one white page.
+ *
+ * The about bio is the same block on the info page and takes it with them.
+ */
+.headline-row__body,
+.about-bio__body {
+  color: var(--foreground-muted);
+}
+
 /* The Webflow layer gives every p and list a size and colour of its own;
    here they are the copy they are in. */
 .headline-row__body :is(p, ul, ol, li),
@@ -1502,9 +1518,11 @@ size.
    * than shares of the run because a pause has to be long enough to be read
    * as one, and the same 500 reads the same at every size.
    *
-   * The hold was 300. The copy below the hero is the page's own ink now
-   * rather than a muted grey (see THE TEXT BLOCK), so the colour has less
-   * to make way for and can be kept a good deal longer than it was.
+   * The hold was 300, and was lengthened when the copy below the hero went
+   * to the page's own ink. That copy is muted again (see THE TEXT BLOCK),
+   * so the ground the colour has to make way for is quieter than it was
+   * when 500 was set -- the length is kept, because what it is holding for
+   * is the opening image, and that has not changed.
    *
    * On .cs-hero rather than on .cs-page because the mark is positioned by
    * them as well as the lede being timed by them.
@@ -2440,19 +2458,30 @@ What it used to be was an overline -- Spezia Extended, upper case, tracked
 out a twelfth of an em -- standing over a paragraph in the muted grey the
 export had left on the container. Neither is in the file any more. The
 line is a heading now, set in Site/Title/xs -- the subhead's size held at
-headline leading -- and the paragraph under it is the same ink as the rest
-of the page's prose. It sat in Site/Title/Small first, at 32, which put it nearer the
-weight of a section title than of a line introducing a paragraph; xs is the
-step this block was waiting for. The paragraph is named as well as the block it is in,
-because the export colours `.text.size-lg` wherever it finds it and the
-block is the only place that is being taken back here.
+headline leading. It sat in Site/Title/Small first, at 32, which put it nearer
+the weight of a section title than of a line introducing a paragraph; xs is
+the step this block was waiting for.
+
+The paragraph under it is muted again. It was the page's own ink for a while,
+which was right while the file had it that way; the file sets every Body in
+Site/Body/Small to foreground/muted now (see the text row's body copy above),
+and this paragraph is one of them. Not the grey the Webflow export left on
+the container -- that was a colour nobody chose, on a block that also shouted
+its overline. This is the semantic muted, under a heading in the page's ink.
+
+The paragraph is named as well as the block it is in, because the export
+colours `.text.size-lg` wherever it finds it and the block is the only place
+that is being taken back here.
 
 The heading's own margins go, because the space under it is the block's: the
 spacer the export puts between the two, which is the file's 16.
 */
-.textsection-container,
-.textsection-container .text {
+.textsection-container {
   color: var(--content-primary);
+}
+
+.textsection-container .text {
+  color: var(--foreground-muted);
 }
 
 .textsection-head {
