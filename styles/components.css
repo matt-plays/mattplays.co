@@ -777,39 +777,68 @@ foot of it.
   margin: 0;
 }
 
+/*
+ * Email Catcher / Inline (2772:6404). One pill, not two: the form itself is
+ * the box -- a tint, a hairline and 4 of padding -- and the field and the
+ * Subscribe button sit inside it. It used to be a bordered field with a
+ * button beside it, two pills with a gap between them; the file draws them
+ * as one control, and one control is also what it is.
+ *
+ * The tint is Alpha/Clay/600 (32%), the file's own fill. It is a near-white
+ * laid over whatever the chrome is wearing, so it lifts the control off a
+ * light surface and off a dark one without being told which it is on.
+ */
 .footer__form {
   display: flex;
   align-items: center;
   gap: var(--mpds-space-6);
   margin: 0;
+  padding: var(--mpds-space-4);
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--alpha-clay-600);
 }
 
-/* Input, pill. The same box as the button beside it: 12 and 24 of padding
-   round Text/md. */
+/*
+ * The field carries the padding and the type and nothing else: the box
+ * around it is the form's now. 12 and 24 round Text/md, whose 162.5% is
+ * what makes the field the taller of the two things inside and so sets the
+ * pill's height, as the file has it (51 against the button's 44).
+ */
 .footer__input {
   flex: 1;
   min-width: 0;
   margin: 0;
   padding: var(--mpds-space-12) var(--mpds-space-24);
-  border: var(--stroke-default) solid var(--border-default);
-  border-radius: var(--radius-pill);
-  background-color: var(--surface-control);
+  border: 0;
+  background: none;
   color: var(--foreground-primary);
   font-family: var(--font-text);
   font-size: var(--text-md);
-  line-height: 1.25;
+  line-height: var(--text-leading);
   letter-spacing: var(--text-tracking);
 }
 
+/* Muted, not placeholder: the file sets this one a step stronger than the
+   standalone Input's, which sits on white where this sits on the tint. */
 .footer__input::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--foreground-muted);
   opacity: 1;
 }
 
-.footer__input:focus-visible {
+/*
+ * The ring goes round the whole pill, since the pill is the box the field
+ * is in. :has() rather than :focus-within so that focusing Subscribe rings
+ * the button and not the control it sits in.
+ */
+.footer__form:has(.footer__input:focus-visible) {
   border-color: var(--border-strong);
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+.footer__input:focus-visible {
+  outline: none;
 }
 
 /* border/subdued: border/default at half strength, at the UI's stroke weight.
