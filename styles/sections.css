@@ -786,13 +786,18 @@ the way out to it.
   gap: 2px var(--gutter);
 }
 
-.list-row__role h3,
+/*
+ * The name is one class on both row shapes -- an h3 on an experience row,
+ * a span inside the link on a press row -- so the two are said once here
+ * rather than once through the h3 and once by hand.
+ *
+ * It is Site/Body/Small (18), which is what the file sets both lists'
+ * names in (2811:6226). The Webflow layer holds every h3 to half its
+ * container, which is the max-width.
+ */
+.list-row__name,
 .list-row__meta {
   margin: 0;
-}
-
-/* The Webflow layer holds every h3 to half its container. */
-.list-row__role h3 {
   max-width: none;
 }
 

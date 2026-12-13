@@ -53,15 +53,20 @@ export interface ExperienceRowProps {
 }
 
 /**
- * One line: who it was for, with the job after it in Site/Micro, then when,
- * then where. The years are an outlined tag and the place a quiet one (Tag,
- * 2765:5876).
+ * One line: who it was for in Site/Body/Small, with the job after it in
+ * Site/Micro, then when, then where. The years are an outlined tag and the
+ * place a quiet one (Tag, 2765:5876).
+ *
+ * The name is Site/Body/Small (18) and not Site/Subhead (21), which is what
+ * it was: at 21 the name was a heading with metadata hung off it, and the
+ * row read as a stack of small headlines rather than as a list. The file
+ * sets both lists' names on Body/Small (2811:6226).
  */
 export function ExperienceRow({ years, company, role, location }: ExperienceRowProps) {
   return (
     <div className="list-row">
       <div className="list-row__main list-row__role">
-        <h3 className="site-subhead">{company}</h3>
+        <h3 className="site-body-sm list-row__name">{company}</h3>
         <p className="site-micro list-row__meta">{role}</p>
       </div>
       <div className="list-row__mid">
@@ -102,7 +107,7 @@ export function PressRow({ source, label, note, href, gone }: PressRowProps) {
   const content = (
     <>
       <span className="list-row__main list-row__role">
-        <span className="site-subhead">{label}</span>
+        <span className="site-body-sm list-row__name">{label}</span>
         {note ? <span className="site-micro list-row__meta">{note}</span> : null}
       </span>
       <span className="list-row__mid">
