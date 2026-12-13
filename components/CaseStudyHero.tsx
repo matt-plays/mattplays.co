@@ -90,6 +90,52 @@ export default function CaseStudyHero({ title, summary, color, ink, image }: Cas
     return () => watch.disconnect();
   }, [color]);
 
+  /*
+   * The page is in on-project mode while the colour is up, and this is where
+   * it comes out of it. The mode goes on in the page's own markup, on
+   * main.cs-page, so it is right at the first paint and right in the two
+   * cases where the colour never leaves; the sheet going is the only case
+   * where it has to come off, and the sheet is this component's.
+   *
+   * Off after the fade, not at the start of it: the colour is still on the
+   * screen for the whole of that fade, and type that went to the page's own
+   * greys while it was still there is the exact mismatch the mode exists to
+   * prevent. Back on immediately, because the colour is immediately back
+   * under it.
+   *
+   * Set on the ancestor rather than rendered as a prop, so that the mode and
+   * the sheet run off the one reading of where the page is -- the setSheet
+   * above -- and cannot come to disagree.
+   */
+  const showing = useRef(false);
+  useEffect(() => {
+    const main = markRef.current?.closest("main");
+    if (!main || !color || !sheet.ready) return;
+
+    if (sheet.lit) {
+      main.dataset.mode = "on-project";
+      showing.current = true;
+      return;
+    }
+
+    /*
+     * Wait out the fade, read from the stylesheet that runs it, but only
+     * when there is a fade to wait out. On a page restored part-way down,
+     * the first reading is already past the mark: the band hands the colour
+     * to a sheet that is at nothing, so the colour goes in that same frame
+     * and the mode should go with it.
+     */
+    const time = getComputedStyle(main).getPropertyValue("--cs-hero-wash-time").trim();
+    const fade = time.endsWith("ms") ? parseFloat(time) : parseFloat(time) * 1000;
+    const wait = showing.current ? fade : 0;
+    showing.current = false;
+
+    const off = window.setTimeout(() => {
+      delete main.dataset.mode;
+    }, Number.isFinite(wait) ? wait : 0);
+    return () => window.clearTimeout(off);
+  }, [color, sheet.ready, sheet.lit]);
+
   return (
     <>
       {/* The sheet of colour over the window. Behind everything in <main>,

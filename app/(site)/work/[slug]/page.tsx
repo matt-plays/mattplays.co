@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import BlockRenderer from "@/components/blocks";
 import CaseStudyHero from "@/components/CaseStudyHero";
 import type { ProjectCard, ProjectDetail } from "@/components/blocks/types";
@@ -91,8 +92,36 @@ export default async function CaseStudyPage({
        it makes main a stacking context, so the sheet sits under the page and
        over the page's surface rather than behind both. It also holds the
        name of the timeline the sheet fades on, which is declared inside the
-       hero (styles/sections.css). */
-    <main className="cs-page">
+       hero (styles/sections.css).
+
+       data-mode="on-project" is the whole page reading as a page on the
+       project's colour for as long as the colour is up: the greys are cut
+       from the colour's own ink instead of being the page's own opaque greys,
+       so the text section that arrives under the hero while the sheet is
+       still out has a muted rank that works on a colour (styles/theme.css,
+       On-project mode). It is set here, on the server, rather than when the
+       hero's observer first runs, so that it is already right at the first
+       paint and still right in the two cases where the colour never goes --
+       less motion asked for, and no scroll-driven animations. The hero takes
+       it off again when the sheet has faded, which is the only case where
+       the colour does go.
+
+       Both of the mode's inputs are the pair the hero's own type already
+       wears: the colour, and the ink picked at that colour's luminance. The
+       ink is what makes the mode right on a dark project colour as well as a
+       pale one -- see lib/brandSurface. */
+    <main
+      className="cs-page"
+      data-mode={color ? "on-project" : undefined}
+      style={
+        color
+          ? ({
+              "--project-surface": surface,
+              "--project-ink": brandInk,
+            } as CSSProperties)
+          : undefined
+      }
+    >
       {/* Background images aren't discovered until CSSOM builds; preload the
           above-fold hero so it starts alongside the document. */}
       {heroImage ? (
