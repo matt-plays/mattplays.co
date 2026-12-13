@@ -360,6 +360,126 @@ for the surface, and Dark's own values for everything else.
 
 /*
 ================================================================================
+On-project mode
+================================================================================
+The file's fourth mode in Website / Semantic, and the newest: a surface that
+is one of the project colours rather than a colour this system owns. There
+are sixteen of them, so no variable can name the surface -- which is why the
+file leaves surface/page and surface/default at Light's white in that mode
+and lets the frame be painted with project/<slug> by hand.
+
+CSS can say what Figma cannot, so here the surface is an input:
+--project-surface. Set it on the element wearing the mode and everything
+inside, this block included, resolves against it. Unset, it falls back to the
+page's own surface, so the block is safe to wear before the colour is known.
+
+What the mode actually does is re-cut the greys. Every one of them becomes a
+step of the Alpha ramp -- the near-black slate, or the near-white clay in
+dark mode -- so it darkens or lightens whatever colour is behind it instead
+of laying its own grey over it. An opaque #70777B is a colour; sixty-four per
+cent of slate is a relationship, and a relationship is the only thing that
+survives being put on sixteen different grounds.
+
+Measured against all sixteen project colours, foreground/muted lands between
+3.70:1 and 5.23:1 where it is 4.55:1 on white: the same step down from the
+page's ink, held across the set. project/delight-labs is the one under 4.5,
+being much the most saturated of them.
+
+As with Clay this is a mode on a subtree, not on the page, and the same catch
+applies: an alias declared on :root was resolved there, so every alias that
+reads one of these is declared again below.
+
+The dark half is this codebase's own, as Clay's is. The file has one On
+Project column; the site has two modes to serve, and a near-black alpha on a
+deep project colour would be invisible. The clay ramp answers the dark side,
+at the strengths that hold the same contrast there.
+
+This is the semantic layer for a brand surface. It is not the same thing as
+[data-brand-surface] further down, which picks one ink from the colour's
+luminance and lets the type take it whole; that one is still what the case
+study hero and the work list wear. This mode is for a project surface that
+wants the usual ranks -- a muted line under an ink one, a subtle border, a
+quiet fill -- rather than a single ink.
+*/
+[data-mode="on-project"] {
+  --surface-page: var(--project-surface, var(--neutral-white));
+  --surface-default: var(--surface-page);
+  --surface-subtle: var(--alpha-slate-200);
+  --surface-recessed: var(--alpha-slate-400);
+  /* A field stays white on a colour, as it does on clay. */
+  --surface-control: var(--neutral-white);
+  --surface-track: var(--alpha-slate-500);
+
+  --foreground-muted: var(--alpha-slate-900);
+  --foreground-muted-large: var(--alpha-slate-800);
+  --foreground-placeholder: var(--alpha-slate-700);
+  --foreground-disabled: var(--alpha-slate-600);
+  --foreground-blockquote: var(--neutral-clay-700);
+  --foreground-blockquote-light: var(--neutral-clay-400);
+
+  /* Clay/200 is an opaque warm grey: on a project colour it reads as a band
+     of another colour rather than as a line drawn on this one. */
+  --border-subtle: var(--alpha-slate-300);
+
+  /* The aliases of the above, resolved again in this scope. */
+  --surface-raised: var(--surface-subtle);
+  --surface-sunken: var(--surface-subtle);
+  --surface-inset: var(--surface-recessed);
+  --content-muted: var(--foreground-muted);
+  --focus-ring-offset: var(--surface-page);
+  --button-disabled-fg: var(--foreground-disabled);
+  --clay--200-body: var(--surface-page);
+  --clay--50: var(--surface-raised);
+  --clay--100: var(--surface-raised);
+  --clay--300: var(--surface-sunken);
+  --clay--400: var(--border-subtle);
+  --clay--700: var(--content-muted);
+  --clay--800: var(--content-muted);
+  --slate--200: var(--content-muted);
+  --slate--50: var(--content-muted);
+}
+
+/* The same two selectors as Dark mode, carrying the same declarations. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-mode="on-project"] {
+    --surface-page: var(--project-surface, var(--neutral-slate-1200));
+    --surface-default: var(--surface-page);
+    --surface-subtle: var(--alpha-clay-200);
+    --surface-recessed: var(--alpha-clay-400);
+    --surface-control: var(--neutral-slate-1200);
+    --surface-track: var(--alpha-clay-500);
+
+    --foreground-muted: var(--alpha-clay-900);
+    --foreground-muted-large: var(--alpha-clay-700);
+    --foreground-placeholder: var(--alpha-clay-600);
+    --foreground-disabled: var(--alpha-clay-500);
+    --foreground-blockquote: var(--neutral-clay-600);
+    --foreground-blockquote-light: var(--neutral-clay-300);
+
+    --border-subtle: var(--alpha-clay-300);
+  }
+}
+
+:root[data-theme="dark"] [data-mode="on-project"] {
+  --surface-page: var(--project-surface, var(--neutral-slate-1200));
+  --surface-default: var(--surface-page);
+  --surface-subtle: var(--alpha-clay-200);
+  --surface-recessed: var(--alpha-clay-400);
+  --surface-control: var(--neutral-slate-1200);
+  --surface-track: var(--alpha-clay-500);
+
+  --foreground-muted: var(--alpha-clay-900);
+  --foreground-muted-large: var(--alpha-clay-700);
+  --foreground-placeholder: var(--alpha-clay-600);
+  --foreground-disabled: var(--alpha-clay-500);
+  --foreground-blockquote: var(--neutral-clay-600);
+  --foreground-blockquote-light: var(--neutral-clay-300);
+
+  --border-subtle: var(--alpha-clay-300);
+}
+
+/*
+================================================================================
 Webflow bridge
 ================================================================================
 The ported Webflow stylesheet addresses colour through its own variables. They

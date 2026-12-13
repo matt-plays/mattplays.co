@@ -98,21 +98,35 @@ wrong size; prefer a primitive over arithmetic on a step.
 /*
  * Alpha. The file's Alpha/Slate and Alpha/Clay ramps: the darkest slate and
  * the lightest clay at a fixed strength, where the step names the strength
- * (200 is 8%, 400 is 16%, 500 is 24%, 600 is 32%). Slate is the dark one, for
- * light surfaces; Clay is the light one, for dark surfaces.
+ * (300 is 12%, 400 is 16%, 500 is 24%, 600 is 32%, 700 is 40%, 800 is 48%,
+ * 900 is 64%). Slate is the dark one, for light surfaces; Clay is the light
+ * one, for dark surfaces.
+ *
+ * MPDS labels its Alpha/Slate/900 "(96)" and its 1200 "(96)" as well. The
+ * value behind 900 is 64%, which is what is written here; the label is wrong
+ * at the source and worth fixing there.
  *
  * A see-through colour darkens or lightens whatever is under it, so a border
  * or a quiet fill made of one holds up on any page colour. The opaque greys
- * they replace only looked right on white. Only the steps in use are here.
+ * they replace only looked right on white. Only the steps in use are here --
+ * the upper half of both ramps came in with the on-project mode, where every
+ * grey has to sit on a colour nobody knows in advance (styles/theme.css).
  */
   --alpha-slate-200: color-mix(in srgb, var(--neutral-slate-1200) 8%, transparent);
+  --alpha-slate-300: color-mix(in srgb, var(--neutral-slate-1200) 12%, transparent);
   --alpha-slate-400: color-mix(in srgb, var(--neutral-slate-1200) 16%, transparent);
   --alpha-slate-500: color-mix(in srgb, var(--neutral-slate-1200) 24%, transparent);
   --alpha-slate-600: color-mix(in srgb, var(--neutral-slate-1200) 32%, transparent);
+  --alpha-slate-700: color-mix(in srgb, var(--neutral-slate-1200) 40%, transparent);
+  --alpha-slate-800: color-mix(in srgb, var(--neutral-slate-1200) 48%, transparent);
+  --alpha-slate-900: color-mix(in srgb, var(--neutral-slate-1200) 64%, transparent);
   --alpha-clay-200: color-mix(in srgb, var(--neutral-clay-100) 8%, transparent);
+  --alpha-clay-300: color-mix(in srgb, var(--neutral-clay-100) 12%, transparent);
   --alpha-clay-400: color-mix(in srgb, var(--neutral-clay-100) 16%, transparent);
   --alpha-clay-500: color-mix(in srgb, var(--neutral-clay-100) 24%, transparent);
   --alpha-clay-600: color-mix(in srgb, var(--neutral-clay-100) 32%, transparent);
+  --alpha-clay-700: color-mix(in srgb, var(--neutral-clay-100) 40%, transparent);
+  --alpha-clay-900: color-mix(in srgb, var(--neutral-clay-100) 64%, transparent);
 /* Saturated/Cool Green, for the activity grid on the home page. */
   --color-cool-green-100: #C9F0D4;
   --color-cool-green-200: #ACE8BE;
