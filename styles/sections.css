@@ -492,6 +492,25 @@ section gives its label.
   /* A paragraph stays in one column where it can. */
   break-inside: avoid;
 }
+
+/*
+ * Unless the row is one continuous piece of prose, which the colophon is.
+ * Holding each paragraph whole keeps a row of separate statements from
+ * being cut in half, but with two paragraphs in two columns it is also the
+ * only break the browser has: the columns can then only ever be as even as
+ * the two paragraphs happen to be.
+ *
+ * As the colophon is written today that break IS the balance point -- the
+ * copy comes to fifteen lines and the browser sets seven against eight
+ * either way, so this changes nothing you can see right now. It is here so
+ * that the next edit to the copy rebalances instead of being stuck at
+ * whatever the paragraphs happen to measure. Columns exactly even would
+ * need the copy cut to an even number of lines, which is a thing no rule
+ * can hold.
+ */
+.headline-row--flow .headline-row__body p {
+  break-inside: auto;
+}
 .headline-row__body p:last-child,
 .about-bio__body p:last-child {
   margin-bottom: 0;

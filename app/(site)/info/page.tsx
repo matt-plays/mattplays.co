@@ -234,7 +234,7 @@ export default function InfoPage() {
         the ones in styles/typography.css, and the rest is the stack in
         package.json and where it is hosted.
       */}
-      <HeadlineRow head="Colophon" id="colophon">
+      <HeadlineRow head="Colophon" id="colophon" flow>
         <p>
           This site is typeset in four typefaces.{" "}
           <a href="https://universalsans.com/" target="_blank" rel="noreferrer">
