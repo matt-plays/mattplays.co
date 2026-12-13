@@ -1805,28 +1805,49 @@ on it, nothing is seen to change.
   to { visibility: hidden; }
 }
 
-/* Three orders through the set, each getting heavier, so the letters along a
-   line are not all showing the same tile at once. */
+/*
+ * Three orders through the set, each getting heavier, so the letters along a
+ * line are not all showing the same tile at once.
+ *
+ * They stop short of the heavy end. Every order used to climb to --dense or
+ * --solid, so each letter went very nearly black in the frame before it
+ * dissolved and a whole line of them read as a black bar rather than as
+ * something resolving. Capped at --fine and --bars, the ink a tile carries
+ * over its four frames averages 18% of its cell against the 34% it did --
+ * half the weight, which is what was asked for, and the climb is still a
+ * climb.
+ *
+ * (Coverage is pi * r^2 per cell for a dot grid: sparse 7%, quincunx 11%,
+ * fine 18%, bars 28%, dense 50%, half-solid 54%, solid 100%.)
+ *
+ * This also puts the tiles on the ladder the line-reveal lead-in already
+ * used, which tops out in the same place -- the two were drawing the same
+ * letters at different weights.
+ *
+ * --dense, --half-solid and --solid are left defined: they are the top of
+ * the density ladder above, which is a set worth keeping whole, and no
+ * sequence calls on them now.
+ */
 @keyframes matrix-tile-0 {
   0%   { background: var(--sparse);   opacity: 1; }
   25%  { background: var(--quincunx); opacity: 1; }
   50%  { background: var(--fine);     opacity: 1; }
-  75%  { background: var(--dense);    opacity: 1; }
-  100% { background: var(--dense);    opacity: 0; }
+  75%  { background: var(--fine);     opacity: 1; }
+  100% { background: var(--fine);     opacity: 0; }
 }
 @keyframes matrix-tile-1 {
   0%   { background: var(--quincunx); opacity: 1; }
-  25%  { background: var(--bars);     opacity: 1; }
-  50%  { background: var(--dense);    opacity: 1; }
-  75%  { background: var(--solid);    opacity: 1; }
-  100% { background: var(--solid);    opacity: 0; }
+  25%  { background: var(--fine);     opacity: 1; }
+  50%  { background: var(--bars);     opacity: 1; }
+  75%  { background: var(--bars);     opacity: 1; }
+  100% { background: var(--bars);     opacity: 0; }
 }
 @keyframes matrix-tile-2 {
-  0%   { background: var(--sparse);     opacity: 1; }
-  25%  { background: var(--fine);       opacity: 1; }
-  50%  { background: var(--half-solid); opacity: 1; }
-  75%  { background: var(--dense);      opacity: 1; }
-  100% { background: var(--dense);      opacity: 0; }
+  0%   { background: var(--sparse);   opacity: 1; }
+  25%  { background: var(--fine);     opacity: 1; }
+  50%  { background: var(--bars);     opacity: 1; }
+  75%  { background: var(--bars);     opacity: 1; }
+  100% { background: var(--bars);     opacity: 0; }
 }
 
 /* Less motion: the line is there, and that is all. */
