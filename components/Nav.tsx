@@ -191,6 +191,11 @@ export default function Nav({ socials, projects }: NavProps) {
   const isCurrent = (href: string) =>
     current === normalizePath(href) || current.startsWith(`${normalizePath(href)}/`);
 
+  /* The menu's three pieces of work want the other reading: the row for the
+     page you are standing on, and not every row under /work. isCurrent would
+     light all three on any case study. */
+  const isHere = (href: string) => current === normalizePath(href);
+
   // Close the menu whenever navigation completes.
   useEffect(() => {
     setOpen(false);
@@ -561,11 +566,22 @@ export default function Nav({ socials, projects }: NavProps) {
                     <Link
                       key={project.href}
                       href={project.href}
+                      aria-current={isHere(project.href) ? "page" : undefined}
                       className="nav-panel__project"
                       style={nth(2 + i)}
                       data-rise=""
                       {...surfaceOf(project.color, project.colorDark)}
                     >
+                      {/* The row for the page you are on is set in behind a
+                          tick, the same mark the blog's section nav uses for
+                          the piece being read (styles/editorial.css,
+                          .post-nav__tick). Only that row has one, so only
+                          that row moves; the panel scrolls with its overflow
+                          clipped sideways, so a mark hanging out to the left
+                          of the column would simply not be drawn. */}
+                      {isHere(project.href) ? (
+                        <span className="nav-panel__project-tick" aria-hidden="true" />
+                      ) : null}
                       <span className="nav-panel__project-text">
                         <span className="site-subhead nav-panel__project-title">{project.title}</span>
                         {project.roles ? (

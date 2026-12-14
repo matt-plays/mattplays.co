@@ -1521,6 +1521,50 @@ If the window is too short for it all, the menu scrolls.
   transition: color 200ms ease;
 }
 
+/*
+ * The row for the page you are already on (MP-291). It stays a link and
+ * stays in the list -- the menu is how you get around the site, not a
+ * read-next list, so dropping an item depending on where you stand would
+ * make the menu different on every page. Instead it is marked: aria-current
+ * for anything reading the page, and a tick for anything looking at it.
+ *
+ * The tick is the blog section nav's mark (styles/editorial.css,
+ * .post-nav__tick): a hairline level with the first line of the name, which
+ * sets the name in. Only the current row carries one, so only that row sets
+ * in, and the other two stand where they always did.
+ *
+ * The step is padding on the text, and the tick stands in it rather than
+ * taking part in the row's layout. Two things fall out of that. The picture
+ * keeps its place and its width on every row -- it is sized as a share of
+ * the row, so a flex item or a padding on the row itself would have made
+ * the current row's picture the odd one. And the tick is placed against the
+ * text rather than the row, which is taller than the text and centres it,
+ * so the tick lands on the name's first line even when the name takes two
+ * (Help Scout Brand Evolution does).
+ *
+ * Inside the row rather than hanging to its left because .nav-panel clips
+ * horizontally (overflow: hidden auto): anything outside the column would
+ * never be drawn.
+ *
+ * Not drawn in the project's own colour, which the row already carries as
+ * data-surface. Those run pale and the menu is clay.
+ */
+.nav-panel__project[aria-current] .nav-panel__project-text {
+  position: relative;
+  padding-left: 32px;
+}
+
+.nav-panel__project-tick {
+  position: absolute;
+  left: 0;
+  /* Half a line of the name down, so it sits on the first line's middle.
+     .site-subhead is --site-body-md at 1.25 (styles/typography.css). */
+  top: calc(var(--site-body-md) * 1.25 / 2);
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
 .nav-panel__project-roles {
   color: var(--foreground-muted);
 }
