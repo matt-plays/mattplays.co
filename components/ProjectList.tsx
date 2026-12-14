@@ -5,8 +5,7 @@ import type { ProjectCard } from "@/components/blocks/types";
 
 /**
  * The ordered project list that closes every case study (Webflow's
- * `.collectionlist.is-list`). The live site renders all projects, current one
- * included. Hover reveals were Webflow IX2 interactions ("Project List
+ * `.collectionlist.is-list`). Hover reveals were Webflow IX2 interactions ("Project List
  * Hover", a-12/a-13) replicated with scoped CSS:
  *   - the project-colored triangle at the left is ALWAYS visible (IX2 never
  *     touches its opacity),
@@ -48,13 +47,25 @@ export default function ProjectList({
   projects: ProjectCard[];
   currentSlug?: string;
 }) {
+  /* On a project's own page the list is what to read next, so the page you
+     are already on has no place in it -- the old list carried it with
+     aria-current and a live link back to itself. Elsewhere (the homepage,
+     the Creative South page) no slug is passed and the list is the whole
+     ordered set, unchanged. Filtering here rather than at the call site
+     means the link cannot be rendered at all, so there is nothing to see or
+     tab to. The order of the rest is untouched, and the list is a stack of
+     equal rows with no positional CSS, so one row fewer simply ends sooner
+     at every width. */
+  const shown = currentSlug
+    ? projects.filter((project) => project.slug !== currentSlug)
+    : projects;
   return (
     <div className="section-padding">
       <div className="container-width w-container">
         <style dangerouslySetInnerHTML={{ __html: HOVER_CSS }} />
         <div className="collectionlistwrapper is-list w-dyn-list">
           <div role="list" className="collectionlist is-list w-dyn-items">
-            {projects.map((project) => {
+            {shown.map((project) => {
               /* One value for both modes: light-dark(), resolved in the
                  cascade rather than picked here, since this is rendered on
                  the server where the mode is not known yet. */
@@ -68,7 +79,6 @@ export default function ProjectList({
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  aria-current={project.slug === currentSlug ? "page" : undefined}
                   {...surfaceOf(project.color, project.colorDark)}
                   className="link-block w-inline-block"
                 >
