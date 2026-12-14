@@ -1872,10 +1872,17 @@ animations -- or a visitor who asked for less motion -- gets.
 
     /*
      * The picture: drawn at the size the frame ends at, and held a little
-     * over that to start with. The origin is its top centre, which is the
-     * one point the frame shares with it and never gives up, so settling
-     * draws the picture in towards that edge while the frame opens away
-     * from it and the two hand in the same pixels.
+     * over that to start with.
+     *
+     * It settles from its own centre. The origin was its top centre, which
+     * is the one point the frame shares with it and never gives up -- but
+     * anchoring the scale there means every pixel below that edge creeps
+     * upward through the settle, and a hero whose subject is in the middle
+     * of the frame, which is most of them, visibly drifts while it lands.
+     * From the centre the subject stays where it is and only the edges
+     * move. Both edges overflow the frame for the whole run (1.06 of the
+     * height, half above and half below), so there is no moment where the
+     * frame has nothing to show at its top.
      */
     .cs-hero__shot img {
       position: absolute;
@@ -1886,7 +1893,7 @@ animations -- or a visitor who asked for less motion -- gets.
       max-width: none;
       translate: -50% 0;
       scale: var(--cs-hero-rest-zoom);
-      transform-origin: center top;
+      transform-origin: center center;
       will-change: scale;
       animation: cs-hero-settle var(--cs-hero-ease-open) both;
       animation-timeline: --cs-hero-travel;
