@@ -2538,9 +2538,11 @@ These are the dials, on :root so one edit changes every passage.
 
   --wr-fade    how long one letter takes to take the colour
   --wr-move    how long it takes to come up straight
-  --wr-step    how long after one letter starts the next one does; a small
-               fraction of the fade on purpose, so dozens are part-way at
-               once and what crosses the passage is a soft band
+  --wr-step    how long after one letter takes the colour the next one does;
+               a small fraction of the fade on purpose, so dozens are
+               part-way at once and what crosses the passage is a soft band
+  --wr-lift-step  the same, for the rise: how long after one letter starts
+               coming up the next one does
   --wr-rise    how far below its place a letter waits, in ems
   --wr-tilt    how far it waits tipped, hinged at its left foot
   --wr-delay   before the first letter
@@ -2575,6 +2577,17 @@ setting never shifts.
      it. A full --wr-lift-move, so the words have landed before the first
      letter darkens rather than the two running together. */
   --wr-lead: var(--wr-lift-move);
+
+  /* The letters' own rise and tip belong to the lift, not to the ink. They
+     sweep left to right while the block is coming up and the passage is
+     still the quiet colour, so the arrival is a sweep rather than a slab,
+     and it is over before anything darkens.
+
+     12ms a letter puts the last letter's rise (--wr-move) just inside
+     --wr-lead on the quote this is written for. A much longer passage would
+     still be settling as the ink reached the front of it; raise --wr-lead,
+     or lower this, if one ever is. */
+  --wr-lift-step: 12ms;
 }
 
 /* A word holds its letters together: the line may break beside it, not
@@ -2626,20 +2639,30 @@ setting never shifts.
   transform-origin: 0 100%;
 }
 
-/* Then the colour crosses it. The letters start --wr-lead after the
-   passage did, which is once it has arrived: first the words come up in the
-   quiet colour, and only then does the primary ink run through them. The
-   colour and the letter's own small rise run together, the rise a little
-   longer so a letter is still settling as it finishes darkening. */
+/* Two passes over the same words.
+
+   The rise comes first and belongs to the lift: a letter starts coming up
+   straight --wr-lift-step after the one before it, while the block is still
+   arriving and every letter is the quiet colour. Nothing has darkened yet.
+
+   The ink is the second pass. It waits --wr-lead -- the passage's own
+   arrival -- and then crosses on its own, slower stagger. So the passage
+   lifts in the quiet colour, and the primary ink is written on afterwards,
+   rather than the two being one move.
+
+   Each property carries its own delay: the delays below are in the order
+   the properties are listed above them, colour first. */
 .word-reveal[data-state="play"] .word-reveal__letter {
   color: inherit;
   translate: 0 0;
   rotate: 0deg;
-  transition:
-    color var(--wr-fade) var(--wr-ease),
-    translate var(--wr-move) var(--wr-settle),
-    rotate var(--wr-move) var(--wr-settle);
-  transition-delay: calc(var(--wr-delay) + var(--wr-lead) + var(--n, 0) * var(--wr-step));
+  transition-property: color, translate, rotate;
+  transition-duration: var(--wr-fade), var(--wr-move), var(--wr-move);
+  transition-timing-function: var(--wr-ease), var(--wr-settle), var(--wr-settle);
+  transition-delay:
+    calc(var(--wr-delay) + var(--wr-lead) + var(--n, 0) * var(--wr-step)),
+    calc(var(--wr-delay) + var(--n, 0) * var(--wr-lift-step)),
+    calc(var(--wr-delay) + var(--n, 0) * var(--wr-lift-step));
 }
 
 /* Over: it stays where it landed, and the delays go with the transitions,

@@ -11,23 +11,29 @@ import { ms } from "@/components/cssTime";
  *   before   nothing is there
  *      0ms   the passage comes up and in as one block, in the quiet colour
  *            (--foreground-blockquote-light) -- the headline's move, at the
- *            headline's curve, over --wr-lift-move
- *   +lead    it has landed, and only now does the colour start to cross it:
- *            the first letter comes up straight and takes the full colour
- *   +step    the next one starts --wr-step later. The step is a fraction of
+ *            headline's curve, over --wr-lift-move. Its letters come up
+ *            straight with it, one --wr-lift-step after another, so the
+ *            baseline of an arriving line is an arc -- up at the left, still
+ *            low at the right -- and levels as the line lands
+ *   +lead    the passage has landed, all of it still the quiet colour, and
+ *            only now does the ink start: the first letter takes the full
+ *            colour
+ *   +step    the next one does --wr-step later. The step is a fraction of
  *            the fade, so dozens of letters are part-way at any moment and
- *            what crosses the passage is a soft band, not a row of switches.
- *            While a line is arriving its baseline is an arc, up at the left
- *            and still low at the right, and it levels as the line lands
+ *            what crosses the passage is a soft band, not a row of switches
  *   the end  the passage is straight, in the full colour, and stays there
  *
  * The moves are the headline's (components/LineReveal): the passage takes
  * the headline's rise and curve whole, and the letters' own tip and settle
- * are the same move a fraction of the size. The two phases are the point --
- * the words arrive and are readable in the quiet colour, and the ink comes
- * through them afterwards rather than with them. A passage long enough to
- * want this is readable the whole way through, which is what makes the
- * second phase safe: nothing is withheld, only coloured.
+ * are the same move a fraction of the size.
+ *
+ * The two passes are the point, and they are kept apart on purpose: the
+ * passage lifts in the quiet colour, and the ink is written on afterwards
+ * rather than carried in with the movement. Letters that rise and darken at
+ * once read as one effect; letters that rise, settle, and are then written
+ * over read as type being inked. A passage long enough to want this is
+ * readable the whole way through, which is what makes the second pass safe:
+ * nothing is withheld, only coloured.
  *
  * The letters stay in their spans after the wave has gone by (the state is
  * "done", which only drops the transitions). Splitting a line into spans
@@ -101,11 +107,16 @@ export default function WordReveal({ text, delay = 0, className }: WordRevealPro
     if (!el) return;
     const style = getComputedStyle(el);
     const time = (name: string) => ms(style.getPropertyValue(name));
-    const last = Math.max(time("--wr-fade"), time("--wr-move"));
-    /* The passage comes up first and the colour follows --wr-lead later, so
-       the end is the last letter's, not the lift's. */
-    const total =
-      time("--wr-delay") + time("--wr-lead") + Math.max(letters - 1, 0) * time("--wr-step") + last;
+    const steps = Math.max(letters - 1, 0);
+    /* Three things are running, and the last of them to finish ends it: the
+       block's own arrival, the letters' rise sweeping across it, and the ink
+       sweeping across after --wr-lead. Which one that is depends on the
+       dials and on how long the passage is, so take them all. */
+    const total = Math.max(
+      time("--wr-delay") + time("--wr-lift-move"),
+      time("--wr-delay") + steps * time("--wr-lift-step") + time("--wr-move"),
+      time("--wr-delay") + time("--wr-lead") + steps * time("--wr-step") + time("--wr-fade"),
+    );
     const finished = window.setTimeout(() => setState("done"), total + 80);
     return () => window.clearTimeout(finished);
   }, [state, letters]);
