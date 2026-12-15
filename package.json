@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:drafts": "SANITY_PREVIEW_DRAFTS=1 next dev",
     "build": "next build",
     "start": "next start",
+    "start:drafts": "SANITY_PREVIEW_DRAFTS=1 next start",
     "lint": "eslint",
     "optimize": "node scripts/optimize-images.mjs",
     "graph:snapshot": "node scripts/contribution-snapshot.mjs"

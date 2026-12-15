@@ -69,17 +69,20 @@ if (!token && WRITE) {
   process.exit(1);
 }
 
-/* The token is only handed over when there is something to write. A dry
-   run reads published documents, which the dataset serves to anyone, so it
-   prints the plan whether the token is missing, expired or pointed at the
-   wrong project -- which is the one moment you most want to see the plan. */
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "nexjv4lx",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: "2026-07-15",
-  ...(WRITE ? { token } : {}),
+  ...(token ? { token } : {}),
   useCdn: false,
 });
+
+/* The same client with nothing to prove: published documents are served to
+   anyone. The dry run falls back to this when the token is missing, expired
+   or pointed at the wrong project, so it still prints a plan at the one
+   moment you most want to see one -- with a warning, because a plan that
+   cannot see the unpublished projects is not the whole plan. */
+const anonymous = client.withConfig({ token: undefined });
 
 /* Where the hero exports live: the portfolio's Deliverables folder, named
    the way everything else there is (see the three magic folders). They are
@@ -135,10 +138,63 @@ const PROJECTS = [
 
 const NEW_SLUGS = new Set(PROJECTS.map((p) => p.slug));
 
-const existing = await client.fetch(
-  `*[_type == "project"]{_id, "slug": slug.current, title, order,
-     "hasImage": defined(primaryThumbnail.asset) || defined(heroVisual.asset)}
-   | order(order asc)`,
+/*
+ * Read raw, not published.
+ *
+ * A project that has never been published exists only as `drafts.<id>`, and
+ * the ordinary read does not return it -- help-scout-marketing-site is one.
+ * Renumbering off the published list alone would have walked the twelve
+ * published projects straight through its number and left two projects
+ * sharing an order, which `order(order asc)` then breaks arbitrarily.
+ *
+ * Raw returns every document under its true id, so a slug can come back
+ * twice: once published and once as the draft edits sitting on top of it.
+ * Both are kept and both are patched, because a published project whose
+ * draft still carried the old number would snap back to it the moment
+ * anyone pressed Publish.
+ */
+const PROJECT_QUERY = `*[_type == "project"]{_id, "slug": slug.current, title, order,
+     "hasImage": defined(primaryThumbnail.asset) || defined(heroVisual.asset)}`;
+
+let raw;
+let sawDrafts = true;
+try {
+  raw = await client.withConfig({ perspective: "raw" }).fetch(PROJECT_QUERY);
+} catch (err) {
+  if (WRITE) throw err;
+  sawDrafts = false;
+  console.log(
+    `!  Could not read as an authenticated user (${err.message}).\n` +
+      "   Showing published projects only; any unpublished project is\n" +
+      "   missing from the plan below, and its number will not be moved.\n",
+  );
+  raw = await anonymous.withConfig({ perspective: "raw" }).fetch(PROJECT_QUERY);
+}
+
+/* One row per project, carrying every id that project is stored under. */
+const bySlug = new Map();
+for (const doc of raw) {
+  if (!doc.slug) continue;
+  const row = bySlug.get(doc.slug) ?? {
+    slug: doc.slug,
+    title: doc.title,
+    ids: [],
+    draftOnly: true,
+    order: doc.order,
+    hasImage: false,
+  };
+  row.ids.push(doc._id);
+  if (!doc._id.startsWith("drafts.")) {
+    row.draftOnly = false;
+    /* The published document's own values are the ones the site shows. */
+    row.order = doc.order;
+    row.title = doc.title;
+  }
+  row.hasImage = row.hasImage || doc.hasImage;
+  bySlug.set(doc.slug, row);
+}
+const existing = [...bySlug.values()].sort(
+  (a, b) => (a.order ?? Infinity) - (b.order ?? Infinity),
 );
 
 /*
@@ -152,15 +208,28 @@ const moves = others
   .map((p, i) => ({ ...p, to: PROJECTS.length + i + 1 }))
   .filter((p) => p.order !== p.to);
 
-console.log(`${existing.length} projects in Sanity.\n`);
+const draftOnly = sawDrafts ? existing.filter((p) => p.draftOnly) : [];
+console.log(
+  `${existing.length} projects in Sanity` +
+    (draftOnly.length
+      ? ` (${draftOnly.length} unpublished: ${draftOnly.map((p) => p.slug).join(", ")})`
+      : "") +
+    ".\n",
+);
 for (const p of PROJECTS) {
   const found = existing.find((e) => e.slug === p.slug);
   console.log(
     `${found ? "patch " : "create"} ${p.slug.padEnd(28)} order ${p.order}` +
-      (found ? `  (exists as ${found._id})` : ""),
+      (found ? `  (exists as ${found.ids.join(", ")})` : ""),
   );
 }
-for (const m of moves) console.log(`move   ${m.slug.padEnd(28)} ${m.order} -> ${m.to}`);
+for (const m of moves) {
+  console.log(
+    `move   ${m.slug.padEnd(28)} ${m.order ?? "-"} -> ${m.to}` +
+      (m.draftOnly ? "   (unpublished)" : "") +
+      (m.ids.length > 1 ? `   (${m.ids.length} ids)` : ""),
+  );
+}
 if (!moves.length) console.log("No project needs renumbering.");
 
 for (const p of PROJECTS) {
@@ -216,8 +285,10 @@ for (const p of PROJECTS) {
   };
 
   if (found) {
-    await client.patch(found._id).set(fields).commit();
-    console.log(`patched ${found._id}`);
+    for (const id of found.ids) {
+      await client.patch(id).set(fields).commit();
+      console.log(`patched ${id}`);
+    }
     continue;
   }
 
@@ -228,9 +299,15 @@ for (const p of PROJECTS) {
 
 if (moves.length) {
   let tx = client.transaction();
-  for (const m of moves) tx = tx.patch(m._id, (x) => x.set({ order: m.to }));
+  let patched = 0;
+  for (const m of moves) {
+    for (const id of m.ids) {
+      tx = tx.patch(id, (x) => x.set({ order: m.to }));
+      patched += 1;
+    }
+  }
   await tx.commit();
-  console.log(`\nRenumbered ${moves.length} projects.`);
+  console.log(`\nRenumbered ${moves.length} projects (${patched} documents).`);
 }
 
 console.log("\nDone.");
