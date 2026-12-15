@@ -69,11 +69,15 @@ if (!token && WRITE) {
   process.exit(1);
 }
 
+/* The token is only handed over when there is something to write. A dry
+   run reads published documents, which the dataset serves to anyone, so it
+   prints the plan whether the token is missing, expired or pointed at the
+   wrong project -- which is the one moment you most want to see the plan. */
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "nexjv4lx",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: "2026-07-15",
-  token,
+  ...(WRITE ? { token } : {}),
   useCdn: false,
 });
 
