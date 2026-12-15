@@ -4,11 +4,18 @@ import LineReveal from "@/components/LineReveal";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
- * Case study hero, from the 2026 design (3510:15407).
+ * Case study hero, from the 2026 design (Hero-CaseStudy, 2923:7073).
  *
- * The project's colour, and on it the title with the summary beside it on six
- * columns, then one image on all twenty-four -- 1600 by 899 in the file,
- * which is sixteen by nine of the container.
+ * The project's colour, and on it the title on sixteen of the twenty-four
+ * columns with the summary beside it on the other eight, then one image on
+ * all twenty-four -- 1600 by 899 in the file, which is sixteen by nine of
+ * the container.
+ *
+ * The file's tablet and mobile variants of this hero stack the title and
+ * summary and draw no image at all. The stacking is here; the image is not
+ * dropped, because a case study arriving on a phone with nothing but a
+ * colour and two lines of type reads as a page that failed to load. Worth
+ * settling in the file.
  *
  * The colour is not the band's: it is a sheet fixed over the whole window
  * (.cs-hero__wash), so there is no page under the hero to be seen at any

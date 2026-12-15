@@ -1556,9 +1556,14 @@ size.
 .cs-hero {
   /*
    * n of the twenty-four columns, where a column is (W - 23g) / 24, comes to
-   * (nW - (24 - n)g) / 24: 388 of the file's 1600 container for the summary's
-   * six. Stated as the formula rather than as a percentage so the grid stays
-   * legible and it is six columns at every width.
+   * (nW - (24 - n)g) / 24: 523 of the file's 1600 container for the summary's
+   * eight. Stated as the formula rather than as a percentage so the grid
+   * stays legible and it is eight columns at every width.
+   *
+   * It was six. The file now gives the summary eight and the title the other
+   * sixteen, with one gutter between them -- which is why the two together
+   * come to the container less that gutter, and why the lede's gap is the
+   * gutter and not a space.
    */
   /*
    * The two moments of the hand-over, both distances: how far the page has
@@ -1580,7 +1585,7 @@ size.
   --cs-hero-hold: 500px;
 
   --cs-hero-gutter: 16px;
-  --cs-hero-aside: calc((6 * var(--container-width) - 18 * var(--cs-hero-gutter)) / 24);
+  --cs-hero-aside: calc((8 * var(--container-width) - 16 * var(--cs-hero-gutter)) / 24);
 
   /* All twenty-four columns, sixteen by nine: the file's 1600 by 899. */
   --cs-hero-main-width: var(--container-width);
@@ -1590,12 +1595,20 @@ size.
    * The nav gives back the room it takes on this route (see the route-scoped
    * style on the case study page), so the band starts at the top of the
    * screen and the nav floats over it. This padding is what puts the title
-   * the open section space (208, --space-2xl) below it, as on every page
-   * that opens with a page header.
+   * below it.
+   *
+   * One space, not the open one. A page that opens with a page header stands
+   * its name 208 down, because there is nothing above it but the nav and the
+   * page's own white. Here the whole band is the project's colour from the
+   * top of the screen, and the colour is doing the work that space does
+   * elsewhere -- so the file closes the gap to 128 and the title sits nearer
+   * the top of its own colour. The distance to the image below is the same
+   * 128, which makes the title a band of its own rather than something left
+   * stranded under the nav.
    *
    * --nav-height is the nav's own (styles/components.css, Site nav).
    */
-  padding-top: calc(var(--nav-height) + var(--space-2xl));
+  padding-top: calc(var(--nav-height) + var(--space-xl));
   /*
    * One space under the image, and the smaller one. The file draws 208
    * closing the coloured section and 208 opening the page under it, but
@@ -1686,10 +1699,14 @@ size.
 Title row
 ----------------
 */
+/* Sixteen columns of title and eight of summary, with the one gutter between
+   them that the grid puts there -- not a space. A space here would have made
+   the pair narrower than the container they are measured in, and the summary
+   would no longer have started on a column line. */
 .cs-hero__lede {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-l);
+  gap: var(--cs-hero-gutter);
 }
 
 .cs-hero__title {
@@ -1699,9 +1716,9 @@ Title row
   text-wrap: balance;
 }
 
-/* Site/Subhead, on six columns. The style balances its lines, which draws a
-   short paragraph in from its right edge; here the lines are let run to the
-   full measure, so the copy is seen to have its six columns. */
+/* Site/Subhead, on eight columns. The style balances its lines, which draws
+   a short paragraph in from its right edge; here the lines are let run to
+   the full measure, so the copy is seen to have its eight columns. */
 .cs-hero__summary {
   flex: 0 0 var(--cs-hero-aside);
   margin: 0;
