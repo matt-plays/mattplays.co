@@ -1597,18 +1597,19 @@ size.
    * screen and the nav floats over it. This padding is what puts the title
    * below it.
    *
-   * One space, not the open one. A page that opens with a page header stands
-   * its name 208 down, because there is nothing above it but the nav and the
-   * page's own white. Here the whole band is the project's colour from the
-   * top of the screen, and the colour is doing the work that space does
-   * elsewhere -- so the file closes the gap to 128 and the title sits nearer
-   * the top of its own colour. The distance to the image below is the same
-   * 128, which makes the title a band of its own rather than something left
-   * stranded under the nav.
+   * The open section space, 208, as on every page that opens with a page
+   * header. Every hero on the site stands its name that far below the nav
+   * and this one is no exception -- which is the point of a pattern.
+   *
+   * It was briefly 128: Hero-CaseStudy (2923:7073) draws 128 between the nav
+   * and the container, and I matched the file. The file was the outlier, not
+   * the rule, and Matt has since set the component to 208 as well. If the two
+   * ever disagree again, the pattern wins and the component is what needs
+   * fixing.
    *
    * --nav-height is the nav's own (styles/components.css, Site nav).
    */
-  padding-top: calc(var(--nav-height) + var(--space-xl));
+  padding-top: calc(var(--nav-height) + var(--space-2xl));
   /*
    * One space under the image, and the smaller one. The file draws 208
    * closing the coloured section and 208 opening the page under it, but
