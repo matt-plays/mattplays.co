@@ -79,7 +79,10 @@ The dials, on :root so the tuning panel (?tune) can turn them:
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--c) * (var(--col) + var(--space-xs)) + var(--side) * var(--col));
+  /* --col-24, not --col: these are placed from the comp's own coordinates,
+     which are twenty-fourths. The grid coarsens below 991 (styles/tokens.css)
+     and the composition should not move with it. */
+  left: calc(var(--c) * (var(--col-24) + var(--space-xs)) + var(--side) * var(--col-24));
   width: 0;
   border-left: var(--stroke-default) solid var(--border-subtle);
   /* A column's right-hand line is inside its edge, not past it. */

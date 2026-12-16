@@ -155,16 +155,52 @@ Grid
   --container-width: min(calc(100vw - var(--gridMargin) * 2), var(--container-max));
 
   /*
-   * The 24-column grid the 2026 file is drawn on: the container, in columns
-   * a fixed gutter apart (the file's space-16). --col is one column and the
-   * gutter after it, so n columns across is n of them less one gutter:
+   * The grid the 2026 file is drawn on: the container, in columns a fixed
+   * gutter apart (the file's space-16). --col is one column and the gutter
+   * after it, so n columns across is n of them less one gutter:
    *
    *   width: calc(8 * var(--col) - var(--gutter));
    *
    * which holds at any container width, not only at the file's 1600.
+   *
+   * It steps down with the window: twenty-four columns, twelve at tablet,
+   * six at mobile. The three nest, because each is the one above read two
+   * or four at a time -- a boundary at n of 24 is the same place as n/2 of
+   * 12 and n/4 of 6 -- so a span only has to be restated where its own
+   * count stops landing on a line. The breakpoints are the ones the rest of
+   * the sheet already turns at, 991 and 767.
+   *
+   * A span written in --col is a share of whichever grid is up, so halving
+   * the count at each step keeps the same proportion. Where halving does not
+   * come out whole, the element is not on the page grid at all and belongs
+   * on --col-24 below.
    */
   --gutter: 16px;
-  --col: calc((var(--container-width) + var(--gutter)) / 24);
+  --grid-columns: 24;
+  --col: calc((var(--container-width) + var(--gutter)) / var(--grid-columns));
+
+  /*
+   * The twenty-fourth, whatever the grid is doing.
+   *
+   * For compositions that happen to be measured in columns rather than laid
+   * out on them: the home hero's pieces, which are placed from the comp's
+   * own coordinates, and the one image stack that spans seven columns and so
+   * has no line to land on at twelve. These should not move when the grid
+   * coarsens, because they were never aligned to it.
+   */
+  --col-24: calc((var(--container-width) + var(--gutter)) / 24);
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    --grid-columns: 12;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --grid-columns: 6;
+  }
 }
 ::selection {background: #FFDDCF; color: #292f33;}
 body{

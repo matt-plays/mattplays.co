@@ -1039,7 +1039,9 @@ site has -- except one that runs edge to edge, which has none.
 }
 
 .image-section__stack .image-section__item:last-child {
-  width: calc(7 * var(--col) - var(--gutter));
+  /* Seven of twenty-four has no line to land on at twelve, so it keeps the
+     twenty-fourth rather than being rounded onto one (styles/tokens.css). */
+  width: calc(7 * var(--col-24) - var(--gutter));
   max-width: 100%;
   aspect-ratio: 1 / 1;
 }
@@ -2578,4 +2580,53 @@ written, and sections.css is read after the export.
 .mono.size-sm.creditgrid-list,
 .mono.size-sm.creditgrid-list a {
   color: var(--content-primary);
+}
+
+/*
+================
+The grid at twelve
+================
+Below 991 the grid is twelve columns (styles/tokens.css), so every span
+written in --col is suddenly twice the share it was. These are the ones that
+are still laid out on the grid at this width; each keeps its proportion by
+halving its count. Everything else on the page has already gone to the full
+container by here, which is why this block is as short as it is.
+*/
+@media screen and (max-width: 991px) {
+  .feature-row--20-col .feature-item__headline {
+    max-width: calc(7 * var(--col) - var(--gutter));
+  }
+
+  .changelog-entry__body {
+    max-width: calc(6 * var(--col) - var(--gutter));
+  }
+
+  .site-comp__stack {
+    width: min(100%, calc(8 * var(--col) - var(--gutter)));
+  }
+
+  .image-section--collage .image-section__stage > .image-section__item {
+    flex: 0 0 calc(7 * var(--col) - var(--gutter));
+  }
+}
+
+/*
+================
+The grid at six
+================
+Below 767 it is six columns, and the two spans that are still set here do not
+halve again -- seven of twelve and six of twelve come out at three and a half
+and three. Three of six is the same share as six of twelve, so the changelog
+body keeps its count; the feature headline has no line and takes the whole
+container, which is where a 20-column headline was heading at this width
+anyway.
+*/
+@media screen and (max-width: 767px) {
+  .feature-row--20-col .feature-item__headline {
+    max-width: none;
+  }
+
+  .changelog-entry__body {
+    max-width: calc(3 * var(--col) - var(--gutter));
+  }
 }

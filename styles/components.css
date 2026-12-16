@@ -417,6 +417,20 @@ before the measure lands.
   --rule-4: calc(50% - var(--container-width) / 2 + 4 * var(--col) - var(--gutter));
   --rule-17: calc(50% - var(--container-width) / 2 + 16 * var(--col));
 
+  /* The same two lines once the grid is twelve and then six (tokens.css).
+     Both land on a line at every step -- 4 of 24 is 2 of 12 is 1 of 6, and
+     16 of 24 is 8 of 12 is 4 of 6 -- so the rules stay exactly where they
+     are and the counts follow the grid that is up. */
+  @media screen and (max-width: 991px) {
+    --rule-4: calc(50% - var(--container-width) / 2 + 2 * var(--col) - var(--gutter));
+    --rule-17: calc(50% - var(--container-width) / 2 + 8 * var(--col));
+  }
+
+  @media screen and (max-width: 767px) {
+    --rule-4: calc(50% - var(--container-width) / 2 + 1 * var(--col) - var(--gutter));
+    --rule-17: calc(50% - var(--container-width) / 2 + 4 * var(--col));
+  }
+
   position: relative;
   overflow: hidden;
   width: 100%;
