@@ -62,9 +62,16 @@ const ZIGZAG = {
 
 /*
  * STAND-IN. The lines are the file's (3021:6937, 3021:6960, 3021:6981).
- * `slug` is the project a piece opens; without one the piece is not a link --
- * there is no Watershed project yet, and nothing in Sanity is the home-goods
- * shop. The pictures are the file's Home--Feature slots, in this order.
+ * `slug` is the project a piece opens; without one the piece is not a link.
+ * Nothing in Sanity is the home-goods shop, so that one still isn't.
+ *
+ * A slug that names a project which is only a draft finds nothing here, so
+ * the piece stands as it did and falls back to its own colour and alt --
+ * and becomes a link the moment the project is published. Watershed and
+ * Our Wedding are both in that state now. Nothing has to change here when
+ * they go live.
+ *
+ * The pictures are the file's Home--Feature slots, in this order.
  */
 const FEATURES: {
   layout: FeatureRowLayout;
@@ -87,8 +94,12 @@ const FEATURES: {
       {
         leadIn: "Accelerating the climate economy",
         statement: "by bringing Watershed to life online, at events, and out-of-home",
+        slug: "watershed",
         /* project/watershed in the file. It was the deep teal #0D5560 until
-           the file moved it; this is the one the variable carries. */
+           the file moved it; this is the one the variable carries. Kept as
+           the fallback for as long as the project is a draft -- it is the
+           same colour the project carries, so the piece does not change
+           appearance when it starts resolving. */
         color: "#C1D2FE",
       },
     ],
@@ -132,14 +143,24 @@ const FEATURES: {
     items: [
       {
         leadIn: "Making a day our own",
-        statement: "with an identity for a wedding in Vermont",
+        /* Was "a wedding in Vermont". The piece now opens the wedding case
+           study, which is Lancaster, Pennsylvania on every page of it --
+           the venue is Excelsior, on East King Street. Stand-in copy either
+           way, but not a stand-in fact. */
+        statement: "with an identity for a wedding in Lancaster, PA",
+        slug: "our-wedding",
         color: "#EAC5C0",
         alt: "Letterpress wedding invitations for Sarah Petrokonis and Matt Plays, spread face-up, each one drawn with the arched façade of the venue.",
       },
       {
         leadIn: "Moving with prAna",
         statement: "on brand and product work for a lifestyle label",
-        /* project/prana in the file. */
+        /* The prAna work lives inside the Island of Misfit Work -- there is
+           no prAna project of its own -- so this is where the piece opens.
+           The colour below is project/prana in the file, which is what the
+           picture is wiped in until the project resolves; after that the
+           Island's own colour takes over, and the two are not the same. */
+        slug: "the-island-of-misfit-work",
         color: "#BBBFB9",
         alt: "A prAna block print in dark ink on sage: palm fronds, an eight-point star, a rising sun and a stack of balanced stones.",
       },

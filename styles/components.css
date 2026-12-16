@@ -2565,76 +2565,82 @@ while the word says so.
 ================
 Out link
 ================
-A link that leaves the site carries the icon set's up-and-to-the-right arrow
-(the one components/IconButton draws): point at it and the arrow comes out
-from behind the last letter, up and to the right. It is the Email's idea
-(Copy link, above) with the arrow in place of the copy icon.
+A link that leaves the site carries the icon set's up-and-to-the-right
+arrow, and it works the way the Email's copy icon does (Copy link, above):
+point at the link and the arrow slides out from behind its last letter,
+left to right, and takes nothing of the line until it does.
 
-What is different from the Email is that the arrow is always there. The
-Email is a line of its own in a list, so a box opening beside it pushes
-nothing; most links that leave this site are in running prose -- the
-colophon is nothing but -- and a box opening inside a paragraph would
-re-wrap it under the pointer. Holding the space empty instead fixes the
-wrapping but sets every link with what reads as a double space after it,
-which is worse than no arrow at all. So the space is held and the arrow
-stands in it, quiet, and what the pointer does is bring it up: it takes the
-full ink and lifts a little up and to the right, the way it is pointing.
+The slide is one box and one mask, where the Email needs two elements. The
+box opens from nothing to the arrow's width, and the mask is pinned to the
+box's right edge -- so as the edge travels right the arrow travels with it,
+clipped by the left edge, which stands still against the word. That is the
+same picture as the Email's icon translating out of a box that is opening
+under it, and it is why the mask is given its own size rather than
+`contain`: `contain` would scale the arrow to the box, and the box starts
+at nothing.
 
-Standing there is also the better half of the bargain. The arrow is the one
-thing that says this link leaves the site, and a reader deciding whether to
-follow it has not pointed at it yet.
+The cost is that an external link in running prose grows by about three
+quarters of a letter while it is pointed at, which can re-wrap the
+paragraph under the pointer -- the colophon is nothing but prose links.
+That is the Email's bargain too: it is a line of its own in a list, where a
+box opening beside it pushes nothing. To hold the space instead, so the
+line never moves, give --out-arrow-size to the resting width and the gap to
+the resting margin, and the arrow becomes a mark that is always there.
 
 It is matched on the href, not on target="_blank": a link that leaves the
 site is one that names a host, and that is what the arrow is telling you.
 Three kinds opt out -- the two controls that draw their own icon, and the
 Email, which draws a copy icon instead -- and so does any link wrapped round
-a picture, which has no last letter to come out from behind.
+a picture, which has no last letter to come out from behind. The About
+hero's bio opts out too, in styles/sections.css (MP-270).
 
 The arrow is painted as a mask so it takes the link's own ink and flips with
 the mode. The path is the one in components/IconButton.tsx (ArrowUpRightIcon)
 and has to be changed in both places or neither.
 */
 :root {
-  /* The arrow's size, the space before it, and how long it takes to come
-     out. The size is a little under the cap height on purpose: it is a mark
-     beside the word, not a letter in it. */
+  /* The arrow's size, the space that opens before it, and how long it takes
+     to come out. The size is a little under the cap height on purpose: it
+     is a mark beside the word, not a letter in it. The timing is the
+     Email's --copy-out, because they are the same move. */
   --out-arrow-size: 0.62em;
   --out-arrow-gap: 0.12em;
-  --out-arrow-move: 240ms;
-  /* How far down the quiet arrow sits from the word's full ink. */
-  --out-arrow-rest: 0.45;
+  --out-arrow-out: 320ms;
 }
 
 a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video))::after {
   content: "";
   display: inline-block;
-  width: var(--out-arrow-size);
+  /* Nothing at rest: no width, no margin, so the line is set as though the
+     arrow were not there. */
+  width: 0;
   height: var(--out-arrow-size);
-  margin-left: var(--out-arrow-gap);
+  margin-left: 0;
   vertical-align: baseline;
   background-color: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.375 5C14.72 5.00018 15 5.27993 15 5.625V12.708C15 13.0531 14.72 13.3328 14.375 13.333C14.03 13.3328 13.75 13.0531 13.75 12.708V7.13379L6.06738 14.8164C5.82331 15.0605 5.42669 15.0605 5.18262 14.8164C4.93908 14.5723 4.93887 14.1765 5.18262 13.9326L12.8652 6.25H7.29199C6.94681 6.25 6.66699 5.97018 6.66699 5.625C6.66699 5.27982 6.94681 5 7.29199 5H14.375Z'/%3E%3C/svg%3E")
-    no-repeat center / contain;
-  opacity: var(--out-arrow-rest);
-  translate: 0 0;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.375 5C14.72 5.00018 15 5.27993 15 5.625V12.708C15 13.0531 14.72 13.3328 14.375 13.333C14.03 13.3328 13.75 13.0531 13.75 12.708V7.13379L6.06738 14.8164C5.82331 15.0605 5.42669 15.0605 5.18262 14.8164C4.93908 14.5723 4.93887 14.1765 5.18262 13.9326L12.8652 6.25H7.29199C6.94681 6.25 6.66699 5.97018 6.66699 5.625C6.66699 5.27982 6.94681 5 7.29199 5H14.375Z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  /* Pinned to the right edge, which is the edge that moves. */
+  mask-position: right center;
+  mask-size: var(--out-arrow-size) var(--out-arrow-size);
+  opacity: 0;
   transition:
-    opacity var(--out-arrow-move) ease,
-    translate var(--out-arrow-move) var(--nav-ease);
+    width var(--out-arrow-out) var(--nav-ease),
+    margin-left var(--out-arrow-out) var(--nav-ease),
+    opacity 200ms ease;
 }
 
 a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video)):is(:hover, :focus-visible)::after {
+  width: var(--out-arrow-size);
+  margin-left: var(--out-arrow-gap);
   opacity: 1;
-  /* Up and to the right, a fraction of its own size: enough to read as the
-     arrow setting off, not enough to reach the next word. */
-  translate: calc(var(--out-arrow-size) * 0.18) calc(var(--out-arrow-size) * -0.18);
 }
 
+/* No slide, but still an arrow: it is there the moment the link is pointed
+   at, which is what it is for. The Email does the same (--copy-out). */
 @media (prefers-reduced-motion: reduce) {
-  a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video))::after {
-    transition: none;
-  }
-  a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video)):is(:hover, :focus-visible)::after {
-    translate: none;
+  :root {
+    --out-arrow-out: 0ms;
   }
 }
 
