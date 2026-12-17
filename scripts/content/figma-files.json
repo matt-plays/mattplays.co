@@ -1,0 +1,21 @@
+{
+  "_comment": "Figma case study file keys. Kept by hand because the REST API's only enumeration endpoint (/v1/teams/:id/projects) needs a projects:read scope this account is not offered, and folders:read has no public route. Add a line when a new case study file appears.",
+  "files": [
+    { "key": "gYdk4f6CcYn8L8M5xTdToU", "name": "Case Study / Acadia Type Hike" },
+    { "key": "COgas1OCmuCjhMQpqEknnE", "name": "Case Study / Icon Snowskates" },
+    { "key": "fMKEmeiTEW1vTfJRcOAUTb", "name": "Case Study / Epicurrence" },
+    { "key": "1GHR6X7X3NSCihGDiLFitZ", "name": "Case Study / In the Works" },
+    { "key": "hxaTn7NmvjWPhYO6UdZXQM", "name": "Case Study / Help Scout Brand Evolution (Full)" },
+    { "key": "6EOJfkYMVyhSwAfah1y70G", "name": "Case Study / Help Scout Microbrands" },
+    { "key": "6CakBQWbgXhXQcS1jgb644", "name": "Case Study / The Island of Misfit Work" },
+    { "key": "JEu1MQEbapxSxdBsnhWU5x", "name": "Case Study / Burton Seasonal Identities" },
+    { "key": "PHc7GPwwqJgFvdUpIoDPlO", "name": "Case Study / Burton Web Design" },
+    { "key": "LwN1BX9h3IZ5ldVTdd2E8j", "name": "Case Study / Burton Ads & Campaigns" },
+    { "key": "hH630JSuxcf9DHgcl0ItIM", "name": "Case Study / Rock Dove" },
+    { "key": "qS5qtREr7mcDPpziMcbxWG", "name": "Case Study / Delight Labs" },
+    { "key": "sbHRIYkcBgwjzf6scrouXi", "name": "Case Study / Watershed" },
+    { "key": "ULyAV6KJiWgtP8Ufbtuwx6", "name": "Case Study / Our Wedding" },
+    { "key": "B3bNyINVCjmUQqznwhlBhk", "name": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)" }
+  ],
+  "_missing": ["Case Study / Prana"]
+}

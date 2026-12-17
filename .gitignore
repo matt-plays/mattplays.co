@@ -6,4 +6,5 @@ node_modules/
 scripts/migrate/.assets/
 scripts/migrate/manifest.json
 scripts/visual-diff/out/
+content/*.local.json
 tsconfig.tsbuildinfo
