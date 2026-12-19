@@ -212,6 +212,26 @@ given a home in this set.
   --site-micro:    var(--text-2xs);  /*  10  the smallest credit lines                  */
 }
 
+/*
+ * The one big line keeps growing past the container.
+ *
+ * The ramp used to have a whole second escalation above 1600 -- every step
+ * 1.25x again by 2000 -- and the home page rework took it out, so the display
+ * stops at 72 however wide the window is. On a large screen that leaves the
+ * hero's line small against the picture under it, which is the thing Matt
+ * asked to have back.
+ *
+ * Only this step returns. The rest of the ramp was taken out on purpose and
+ * the body copy does not want to grow with the window; the display is the one
+ * size that is measured against the window rather than against a measure of
+ * text. The numbers are the ramp's own, from before it was removed.
+ */
+@media (min-width: 1600px) {
+  :root {
+    --text-9xl: clamp(72px, calc(72px + (90 - 72) * ((100vw - 1600px) / (2000 - 1600))), 90px);
+  }
+}
+
 html {font-size: var(--text-md);}
 
 /*
