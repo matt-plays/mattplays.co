@@ -73,10 +73,8 @@ export default function CaseStudyHero({ title, summary, year, roles, color, ink,
    * split here, because each field is its own tag in the file rather than one
    * tag holding a list.
    */
-  const meta = [
-    ...(year ? [year.trim()] : []),
-    ...(roles ? roles.split(",").map((r) => r.trim()).filter(Boolean) : []),
-  ];
+  const when = year ? year.trim() : "";
+  const fields = roles ? roles.split(",").map((r) => r.trim()).filter(Boolean) : [];
   const surface = color
     ? ({
         "--cs-hero-surface": color,
@@ -188,18 +186,22 @@ export default function CaseStudyHero({ title, summary, year, roles, color, ink,
             <h1 className="site-display cs-hero__title">
               <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
             </h1>
-            {summary || meta.length ? (
+            {summary || when || fields.length ? (
               <div className="cs-hero__aside">
-                {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
-                {meta.length ? (
+                {when || fields.length ? (
                   <ul className="cs-hero__meta">
-                    {meta.map((item) => (
-                      <li key={item} className="site-caption-sm tag cs-hero__tag">
-                        {item}
+                    {when ? <li className="site-caption-sm tag cs-hero__tag">{when}</li> : null}
+                    {when && fields.length ? (
+                      <li className="cs-hero__meta-rule" aria-hidden="true" />
+                    ) : null}
+                    {fields.map((field) => (
+                      <li key={field} className="site-caption-sm tag cs-hero__tag">
+                        {field}
                       </li>
                     ))}
                   </ul>
                 ) : null}
+                {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
               </div>
             ) : null}
           </div>

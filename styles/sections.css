@@ -1588,6 +1588,12 @@ size.
 
   --cs-hero-gutter: 16px;
   --cs-hero-aside: calc((8 * var(--container-width) - 16 * var(--cs-hero-gutter)) / 24);
+  /* What those eight columns come to at the 1600 container, as a floor. Below
+     it the aside holds its size and the title gives up the room instead, so
+     the year and the fields never crowd onto two lines while the band is
+     still wide enough to be one row. The file sets the same 523 on the
+     lockup (Hero-CaseStudy, 2923:7073). */
+  --cs-hero-aside-min: 523px;
 
   /* All twenty-four columns, sixteen by nine: the file's 1600 by 899. */
   --cs-hero-main-width: var(--container-width);
@@ -1726,6 +1732,7 @@ Title row
  */
 .cs-hero__aside {
   flex: 0 0 var(--cs-hero-aside);
+  min-width: var(--cs-hero-aside-min);
   display: flex;
   flex-direction: column;
   /* The file's 32 between the summary and the tags. A primitive rather than a
@@ -1741,13 +1748,26 @@ Title row
   text-wrap: pretty;
 }
 
+/*
+ * The year at one end, the fields at the other, and a rule across what is
+ * left between them -- the file draws it that way, a row that reads as one
+ * line of credits rather than a heap of tags. It does not wrap: the rule
+ * takes up the slack, and below the aside's floor the title shrinks first.
+ */
 .cs-hero__meta {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.cs-hero__meta-rule {
+  flex: 1 1 var(--mpds-space-24);
+  height: 0;
+  border-top: var(--stroke-default) solid
+    color-mix(in srgb, var(--ink-on-brand, var(--border-default)) 16%, transparent);
 }
 
 /*
