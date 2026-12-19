@@ -2992,7 +2992,11 @@ the halo stays at its resting size and the dot is the file's static dot.
   );
 
   display: flex;
-  align-items: center;
+  /* From the top, with the dot centred on the first line by its own margin
+     below: on one line that is the same as centring the row, and when the
+     sentence wraps on a phone the dot stays with its first line instead of
+     drifting down between the two. */
+  align-items: flex-start;
   /* space/space-8 in the file. */
   gap: 8px;
   margin: 0;
@@ -3004,6 +3008,8 @@ the halo stays at its resting size and the dot is the file's static dot.
   flex: none;
   width: 16px;
   height: 16px;
+  /* Centred on the first line; see align-items above. */
+  margin-top: calc((1lh - 16px) / 2);
 }
 
 /* The solid dot: 8px, centred in the 16px box. */

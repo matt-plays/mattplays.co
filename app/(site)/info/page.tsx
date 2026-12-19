@@ -137,18 +137,15 @@ export default function InfoPage() {
   return (
     <main>
       {/* Hero/About (3109:7564): the page header, then the bio -- a statement
-          over two columns of copy on fourteen columns, standing on the same
-          line as the portrait on the last eight, two columns clear of it. */}
+          over two columns of copy and the status line under them, on fourteen
+          columns, standing on the same line as the portrait on the last
+          eight, two columns clear of it. */}
       <PageHeader title="About" />
 
       <section className="about-bio">
         <div className="container-width w-container">
           <div className="about-bio__grid">
             <div className="about-bio__copy">
-              {/* The live line: the sky over Hopkinton and what is playing. It
-                  renders nothing at all when there is neither, so the hero with
-                  no weather and no music is the hero as it was. */}
-              <StatusLine className="about-bio__status" />
               <div className="about-bio__lede">
                 {/* One sentence, one ink: no lead-in and muted remainder. */}
                 <p className="site-title-lg statement">
@@ -181,6 +178,10 @@ export default function InfoPage() {
                   </p>
                 </div>
               </div>
+              {/* The live line, under the bio: the sky over Hopkinton and what
+                  is playing. It renders nothing at all when there is neither,
+                  and the copy then stands on the portrait's foot alone. */}
+              <StatusLine className="about-bio__status" />
             </div>
             {/* 2:3, as the file draws it, and the photograph is 2:3 too. */}
             <div className="about-bio__portrait">

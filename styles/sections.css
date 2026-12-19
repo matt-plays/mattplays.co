@@ -355,7 +355,9 @@ with it rather than being left behind as a class nothing sets.
 */
 .statement {
   margin: 0;
-  text-wrap: pretty;
+  /* Balanced, as the file sets it: three lines of much the same length
+     rather than two full ones and "chicken parm'" on its own. */
+  text-wrap: balance;
 }
 
 /*
@@ -372,47 +374,42 @@ two columns clear of it, the two standing on the same line.
 
 .about-bio__grid {
   display: flex;
-  /* The copy is as tall as the portrait, so the status line can hang from
-     the portrait's top while the statement stands on its foot. */
+  /* The copy is as tall as the portrait, so what is in it can stand on the
+     portrait's foot. */
   align-items: stretch;
   justify-content: space-between;
   gap: var(--gutter);
 }
 
 /*
- * The status line hangs space-xl under the portrait's top, the statement and
- * its copy stand on the portrait's foot, and what is left over is between
- * the two: 128, 23 for the line, and 201 in the file's 783.
+ * The statement, the copy and then the status line, space-m apart, the
+ * three of them standing on the portrait's foot (3105:14661). The line used
+ * to hang from the portrait's top, on its own; it is now the last thing said
+ * rather than the first.
  *
- * The room over the line is the ::before, which grows to space-xl and no
- * further; whatever is left after that goes to the statement's auto margin.
- * Neither is counted when the column is measured, so where the copy alone
- * is taller than the portrait the room over the line gives way first and
- * the line still keeps space-xl clear of the statement (its own margin).
- *
- * The statement is pushed down by its margin rather than by the line, so it
- * is at the foot whether or not there is a line to show.
+ * With no weather and no music the line is not rendered at all, and the
+ * copy is what stands on the foot.
  */
 .about-bio__copy {
   flex: 0 1 calc(14 * var(--col) - var(--gutter));
   min-width: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-m);
 }
 
-.about-bio__copy::before {
-  content: "";
-  flex: 1 1 0;
-  max-height: var(--space-xl);
-}
-
-/* A remark standing apart from the statement, not its first line. */
-.about-bio__status {
-  margin-bottom: var(--space-xl);
+/* The dot's box is the halo's, 16px, and the dot sits 4px inside it. Left as
+   it falls, the dot would stand 4px in from the statement and the copy over
+   it; the box is pulled out by that much, so it is the dot that keeps the
+   margin and the halo that hangs outside it. The sentence keeps its 8px
+   from the box. Only here: on the home page the line sits under another
+   with a 16px mark of its own, and the two boxes line up as they are. */
+.about-bio__status .status-line__dot {
+  margin-left: -4px;
 }
 
 .about-bio__lede {
-  margin-top: auto;
   display: flex;
   flex-direction: column;
   /* The statement and the copy under it: medium, not large. Large let the
@@ -449,19 +446,8 @@ two columns clear of it, the two standing on the same line.
     gap: var(--space-m);
   }
 
-  /* Stacked, the status line is no longer standing in a column beside a
-     portrait with room to spare, so it comes in to the statement: space-m,
-     the same as everything else on this page once it stacks. */
   .about-bio__copy {
     flex: initial;
-  }
-
-  .about-bio__copy::before {
-    display: none;
-  }
-
-  .about-bio__status {
-    margin-bottom: var(--space-m);
   }
 
   /* Landscape once it spans the page: a 2:3 box that wide would be taller
