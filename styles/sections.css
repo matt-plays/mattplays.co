@@ -1719,13 +1719,49 @@ Title row
   text-wrap: balance;
 }
 
+/*
+ * The column beside the title: the summary, and under it the year and the
+ * fields. It holds the eight columns the summary used to hold on its own, so
+ * that the tags line up with the copy above them rather than with the title.
+ */
+.cs-hero__aside {
+  flex: 0 0 var(--cs-hero-aside);
+  display: flex;
+  flex-direction: column;
+  /* The file's 32 between the summary and the tags. A primitive rather than a
+     named step, as tokens.css asks, because no named step is 32. */
+  gap: var(--mpds-space-32);
+}
+
 /* Site/Subhead, on eight columns. The style balances its lines, which draws
    a short paragraph in from its right edge; here the lines are let run to
    the full measure, so the copy is seen to have its eight columns. */
 .cs-hero__summary {
-  flex: 0 0 var(--cs-hero-aside);
   margin: 0;
   text-wrap: pretty;
+}
+
+.cs-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * Outlined rather than filled. The row sits on the project's colour, and
+ * .tag's own fill is a mode-flipping tint that would lay a dark wash on a
+ * pale colour in dark mode. The border and the ink both come from the
+ * surface's own ink instead, at the 16% the fixed surfaces use for a resting
+ * border (styles/theme.css), so the tag holds on any of the sixteen.
+ */
+.cs-hero__tag {
+  border: var(--stroke-default) solid
+    color-mix(in srgb, var(--ink-on-brand, var(--border-default)) 16%, transparent);
+  background-color: transparent;
+  color: var(--ink-on-brand, var(--foreground-primary));
 }
 
 /*

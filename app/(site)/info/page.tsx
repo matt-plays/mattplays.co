@@ -78,7 +78,7 @@ const values = [
   {
     color: "#9CB1B4",
     title: "Create a safe space",
-    body: "The best work comes from creatively safe work environments. Make it feel okay to be wrong before we’re right. For you and for others.",
+    body: "The best work comes out of rooms where it’s okay to be wrong before you’re right. Build that room—for you and for others.",
   },
   {
     color: "#E6D2A2",
@@ -88,7 +88,7 @@ const values = [
   {
     color: "#BEB0BF",
     title: "Take the scenic route",
-    body: "Tune out. Free yourself up to have epiphanies when you least expect. Take back what you learn and trust that there’s productivity in rest.",
+    body: "You really gotta make room for play. The better ideas show up when you’re holding on loosely enough for a happy accident to happen.",
   },
 ];
 

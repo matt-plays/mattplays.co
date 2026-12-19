@@ -103,6 +103,8 @@ export interface ProjectCard {
   slug?: string | null;
   description?: string | null;
   roles?: string | null;
+  /** When the work was made: one year, or a span the CMS writes out in full. */
+  year?: string | null;
   color?: string | null;
   /** The same colour deepened for dark mode; absent means one colour for both. */
   colorDark?: string | null;

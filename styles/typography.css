@@ -206,6 +206,8 @@ given a home in this set.
   --site-body-md:  var(--text-xl);   /*  21  running copy                               */
   --site-body-sm:  var(--text-lg);   /*  18  supporting copy                            */
   --site-body-xs:  var(--text-md);   /*  16  the smallest copy: notes, fine detail      */
+  --site-caption:  var(--text-sm);   /*  14  captions, status lines, tooltip copy       */
+  --site-caption-sm: var(--text-xs); /*  12  the caption, small: tags, tight meta lines */
   --site-label:    var(--text-xs);   /*  12  tags, metadata, overlines, captions        */
   --site-micro:    var(--text-2xs);  /*  10  the smallest credit lines                  */
 }
@@ -358,6 +360,8 @@ values the roles above use.
   .site-body-md      Site/Body/Medium    text       body-md    162.5%  2%
   .site-body-sm      Site/Body/Small     text       body-sm    162.5%  2%
   .site-body-xs      Site/Body/Extra Small  text    body-xs    162.5%  2%
+  .site-caption      Site/Caption/Large  text       caption    162.5%  2%
+  .site-caption-sm   Site/Caption/Small  text       caption-sm 162.5%  2%
   .site-label        Site/Label/Mono     mono       label      162.5%  0%
   .site-label-caps   Site/Label/Caps     overline   label      112.5%  12%
   .site-micro        Site/Micro          mono       micro      162.5%  0%
@@ -413,6 +417,25 @@ lines; everything else wraps pretty, which only tidies the last line.
 .site-body-md {font-size: var(--site-body-md);}
 .site-body-sm {font-size: var(--site-body-sm);}
 .site-body-xs {font-size: var(--site-body-xs);}
+
+/*
+ * The caption, in the sans. Site/Caption/Large and Small in the file, which
+ * is where the small type went when the monos stopped reading well at size --
+ * the tag, the tooltip, the status line. Same leading and tracking as the
+ * body ramp, because it is the body ramp carried two steps further down,
+ * rather than a face of its own.
+ */
+.site-caption,
+.site-caption-sm {
+  font-family: var(--font-text);
+  font-weight: var(--weight-regular);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+  color: var(--content-primary);
+  text-wrap: pretty;
+}
+.site-caption {font-size: var(--site-caption);}
+.site-caption-sm {font-size: var(--site-caption-sm);}
 
 .site-label,
 .site-micro {

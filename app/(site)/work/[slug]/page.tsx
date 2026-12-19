@@ -164,6 +164,8 @@ export default async function CaseStudyPage({
       <CaseStudyHero
         title={project.title ?? "Work"}
         summary={project.description}
+        year={project.year}
+        roles={project.roles}
         color={surface}
         ink={brandInk}
         image={heroImage ? { src: heroImage, alt: heroAlt } : undefined}

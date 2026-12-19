@@ -54,6 +54,10 @@ export interface HeroShot {
 export interface CaseStudyHeroProps {
   title: string;
   summary?: string | null;
+  /** When the work was made: one year, or a span. */
+  year?: string | null;
+  /** The fields the work covered, as the CMS writes them: "Art Direction, Design". */
+  roles?: string | null;
   /** The project's brand colour. Already sanitised by the page. */
   color?: string;
   /** Ink chosen for that colour's luminance (lib/brandSurface), as a token. */
@@ -61,7 +65,18 @@ export interface CaseStudyHeroProps {
   image?: HeroShot;
 }
 
-export default function CaseStudyHero({ title, summary, color, ink, image }: CaseStudyHeroProps) {
+export default function CaseStudyHero({ title, summary, year, roles, color, ink, image }: CaseStudyHeroProps) {
+  /*
+   * The year and the fields, as one row of tags under the summary -- the file
+   * draws them that way (Hero-CaseStudy, 2923:7073), a row 28 high with 8
+   * between. `roles` arrives as one comma-separated string from Sanity and is
+   * split here, because each field is its own tag in the file rather than one
+   * tag holding a list.
+   */
+  const meta = [
+    ...(year ? [year.trim()] : []),
+    ...(roles ? roles.split(",").map((r) => r.trim()).filter(Boolean) : []),
+  ];
   const surface = color
     ? ({
         "--cs-hero-surface": color,
@@ -173,7 +188,20 @@ export default function CaseStudyHero({ title, summary, color, ink, image }: Cas
             <h1 className="site-display cs-hero__title">
               <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
             </h1>
-            {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
+            {summary || meta.length ? (
+              <div className="cs-hero__aside">
+                {summary ? <p className="site-subhead cs-hero__summary">{summary}</p> : null}
+                {meta.length ? (
+                  <ul className="cs-hero__meta">
+                    {meta.map((item) => (
+                      <li key={item} className="site-caption-sm tag cs-hero__tag">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
 
