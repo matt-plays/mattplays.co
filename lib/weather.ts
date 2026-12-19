@@ -42,6 +42,10 @@ const ENDPOINT =
  * Deliberately coarse. A forecast distinguishes drizzle from freezing rain
  * from rain showers; a 16px dot and half a sentence cannot, and pretending
  * otherwise would mean seven more colours that the design system does not own.
+ *
+ * Each sky has a dot and a halo of its own. They are not here: they are the
+ * file's status/sky-* variables, held as --status-sky-* in styles/theme.css,
+ * and the stylesheet picks the pair from the line's `data-sky`.
  */
 export type Sky =
   | "clear"
@@ -59,74 +63,18 @@ export interface WeatherNow {
 }
 
 /**
- * The palette, one entry per sky.
- *
- * Every colour here is read off a `project/*` variable in Portfolio Core 2026
- * -- the same sixteen a case study hero paints itself with. That is the whole
- * point of the exercise: the weather may change the page's accent seven ways
- * in a day and still not introduce a colour the system does not own.
- *
- * `ring` and `ink` are not two variables. They are the TWO MODES OF ONE
- * variable: Website / Semantic holds each project colour as a Light value and
- * a Dark value, and the pale one is Light while the deep one is Dark.
- *
- *   sky            variable                            Light      Dark
- *   clear          project/burton-campaigns            #F0C756    #70591C
- *   partly-cloudy  project/icon-snowskates             #E6D2A2    #514220
- *   overcast       project/rock-dove                   #C8CCC8    #353835
- *   rain           project/watershed                   #C1D2FE    #13224A
- *   snow           project/the-island-of-misfit-work   #B2D2D7    #2B4246
- *   fog            project/stake-and-heap              #C2B4AC    #453C37
- *   night          project/watershed, and see below    #C1D2FE    #15181C
- *
- * That pair is drawn for a SURFACE -- pale behind dark type on a light page,
- * deep behind light type on a dark one, which is exactly what
- * lib/brandSurface.ts hands a case study hero. A dot wants the opposite, so
- * the stylesheet mixes rather than picking: see WHY THE DOT IS NOT SIMPLY THE
- * RING in styles/components.css.
- *
- * NIGHT is the one row that is not simply a variable's two modes. It borrows
- * watershed's Light value, because a night sky is that blue, but its deep end
- * is #15181C -- the near-black the proposal gave the night hero its surface
- * from. Watershed's own Dark value (#13224A) would make the night dot and the
- * rain dot the same dot; this way a night dot visibly goes dark, which is the
- * one thing a reader should be able to tell at a glance. The pale #FAF7F5 in
- * the proposal's night row is the ink for type ON that surface, and it comes
- * back the day the hero itself takes the weather.
- *
- * `surface` is the third of each proposed row. Nothing paints with it yet --
- * only the dot takes the weather, and the hero sits on the page's own surface
- * -- but it is kept beside the pair it belongs to, so the day the hero does
- * want to sit on the weather it is one `[data-mode]` away and not a second
- * table to go and write.
- *
- * A thunderstorm folds into rain. The eighth row the proposal offered
- * (project/burton-seasonal-identities, #FF8A66 over #662B19) is one entry
- * away if a storm should ever get to look like a storm.
- */
-export const SKY_PALETTE: Record<Sky, { ring: string; ink: string; surface: string }> = {
-  clear: { ring: "#F0C756", ink: "#70591C", surface: "#FBF3DE" },
-  "partly-cloudy": { ring: "#E6D2A2", ink: "#514220", surface: "#F6F1E6" },
-  overcast: { ring: "#C8CCC8", ink: "#353835", surface: "#EFF0EF" },
-  rain: { ring: "#C1D2FE", ink: "#13224A", surface: "#E9EFF9" },
-  snow: { ring: "#B2D2D7", ink: "#2B4246", surface: "#F2F8F9" },
-  fog: { ring: "#C2B4AC", ink: "#453C37", surface: "#F1EEEC" },
-  night: { ring: "#C1D2FE", ink: "#15181C", surface: "#15181C" },
-};
-
-/**
- * What the line says, in Matt's voice and the file's: "It's sunny in
- * Massachusetts". The town is not named -- Massachusetts is friendly, and
- * Hopkinton is an address.
+ * What the line says, in Matt's voice and the file's: "It's sunny outside".
+ * No place is named. The weather is Hopkinton's, but the line is a remark and
+ * not an address, and "outside" is true wherever it is read from.
  */
 const PHRASES: Record<Sky, string> = {
-  clear: "It’s sunny in Massachusetts",
-  "partly-cloudy": "It’s partly cloudy in Massachusetts",
-  overcast: "It’s grey in Massachusetts",
-  rain: "It’s raining in Massachusetts",
-  snow: "It’s snowing in Massachusetts",
-  fog: "It’s foggy in Massachusetts",
-  night: "It’s night in Massachusetts",
+  clear: "It’s sunny outside",
+  "partly-cloudy": "It’s partly cloudy outside",
+  overcast: "It’s grey outside",
+  rain: "It’s raining outside",
+  snow: "It’s snowing outside",
+  fog: "It’s foggy outside",
+  night: "It’s nighttime",
 };
 
 /**

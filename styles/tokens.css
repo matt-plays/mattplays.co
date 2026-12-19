@@ -96,6 +96,19 @@ wrong size; prefer a primitive over arithmetic on a step.
   --neutral-clay-700:  #88817A;
   --neutral-clay-1100: #23211E;
 /*
+ * The colour ramps (Saturated/*, Muted/*), and only the steps the status
+ * line's skies point at -- status/sky-* in the file, --status-sky-* in
+ * theme.css. Same rule as Clay above: add a step when a variable in the file
+ * points at it, with the file's value.
+ */
+  --saturated-yellow-100: #FAE0BC;
+  --saturated-yellow-400: #E8A83C;
+  --saturated-blue-100:  #D0E0FF;
+  --saturated-blue-500:  #669AFF;
+  --saturated-blue-1000: #0D275E;
+  --muted-teal-200: #D6ECEF;
+  --muted-teal-500: #6BBEC7;
+/*
  * Alpha. The file's Alpha/Slate and Alpha/Clay ramps: the darkest slate and
  * the lightest clay at a fixed strength, where the step names the strength
  * (300 is 12%, 400 is 16%, 500 is 24%, 600 is 32%, 700 is 40%, 800 is 48%,

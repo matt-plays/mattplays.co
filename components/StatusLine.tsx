@@ -1,12 +1,12 @@
-import type { CSSProperties, ReactNode } from "react";
-import { SKY_PALETTE, weatherNow } from "@/lib/weather";
+import type { ReactNode } from "react";
+import { weatherNow } from "@/lib/weather";
 import { nowPlaying } from "@/lib/spotify";
 
 /**
  * The live status line (Hero/About > Status Line, 3644:29636): a dot, and one
  * sentence saying what the sky is doing over Hopkinton and what is playing.
  *
- *   ● It’s sunny in Massachusetts, and I’m listening to Truman Sinclair
+ *   ● It’s sunny outside, and I’m listening to Truman Sinclair
  *
  * WHAT MAKES IT A SENTENCE
  *
@@ -14,8 +14,8 @@ import { nowPlaying } from "@/lib/spotify";
  * read like English in all four cases. So the clauses are assembled rather
  * than templated:
  *
- *   both      It’s sunny in Massachusetts, and I’m listening to Truman Sinclair
- *   weather   It’s sunny in Massachusetts
+ *   both      It’s sunny outside, and I’m listening to Truman Sinclair
+ *   weather   It’s sunny outside
  *   music     I’m listening to Truman Sinclair
  *   neither   nothing is rendered at all
  *
@@ -36,33 +36,21 @@ import { nowPlaying } from "@/lib/spotify";
  *
  * THE DOT
  *
- * 8px solid, inside a 16px halo of the same colour at a tenth -- the geometry
- * the file draws (Status Dot: Halo r=8, Dot r=4) and the geometry of the sonar
- * on the timeline of sarahandmatt.wedding, which is where the pulse itself
- * comes from. The halo is what scales away; see `.status-line__halo` in
- * styles/components.css.
+ * 8px solid, inside a 16px halo -- the geometry the file draws (Status Dot:
+ * Halo r=8, Dot r=4) and the geometry of the sonar on the timeline of
+ * sarahandmatt.wedding, which is where the pulse itself comes from. The halo
+ * is what scales away; see `.status-line__halo` in styles/components.css.
  *
- * The colour is the weather's: this hands the stylesheet that sky's ring and
- * its ink, both of them `project/*` variables (SKY_PALETTE in lib/weather.ts),
- * and the stylesheet mixes the dot it needs for the mode it is in -- see WHY
- * THE DOT IS NOT SIMPLY THE RING in styles/components.css. With no weather at
- * all the dot keeps the site's own green, the same one the home page's role
- * line has always used, so the line is never a colourless dot.
+ * The colour is the weather's. This only says which sky it is, as `data-sky`;
+ * the stylesheet picks that sky's dot and halo, which are the file's
+ * status/sky-* variables (styles/theme.css). With no weather at all there is
+ * no `data-sky` and the dot keeps the site's own green, the same one the home
+ * page's role line has always used, so the line is never a colourless dot.
  *
  * It is a server component: both facts are fetched and cached on the server
  * (fifteen minutes for the sky, a minute for the song, five for the rotation), and the pulse is CSS,
  * so this ships no JavaScript at all.
  */
-
-/* The site's own "active" green, from /images/status-active.svg: what the dot
-   is when there is no weather to colour it.
-   Both ends are the same green on purpose. The stylesheet deepens a weather
-   colour by carrying it toward its other mode, and a colour given as its own
-   other mode comes through untouched -- which is what this one wants, because
-   the home page's role dot is this exact green and a live dot a few shades
-   darker directly under it would read as two greens rather than one. */
-const DEFAULT_RING = "#36BE72";
-const DEFAULT_INK = DEFAULT_RING;
 
 export interface StatusLineProps {
   /** Extra class for the block that places it, e.g. the About hero's. */
@@ -85,14 +73,9 @@ export default async function StatusLine({ className }: StatusLineProps) {
   const text = compose(weather?.phrase ?? null, playing?.artist ?? null);
   if (!text) return null;
 
-  const palette = weather ? SKY_PALETTE[weather.sky] : null;
-  const ring = palette?.ring ?? DEFAULT_RING;
-  const ink = palette?.ink ?? DEFAULT_INK;
-
   return (
     <p
       className={["status-line", "site-caption", className].filter(Boolean).join(" ")}
-      style={{ "--status-ring": ring, "--status-ink": ink } as CSSProperties}
       /* The song, for whoever stops on it. Nothing else is hidden here: the
          rest of the line is the line. */
       title={playing?.track ? `${playing.track} — ${playing.artist}` : undefined}

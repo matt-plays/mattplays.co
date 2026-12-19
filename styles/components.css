@@ -2933,50 +2933,37 @@ THE DOT
 
 The file draws it as two circles on a 16px square -- Halo at r=8, Dot at r=4 --
 so the solid dot is 8px and the halo around it is 16px, twice its width. The
-halo here is the same colour as the dot at a tenth rather than the flat tint
-the SVG bakes, because it has to sit on a weather colour that changes and on
-both page surfaces, and a tint computed against white goes muddy on the dark
-one.
+dot is a 16px box so the halo has room to be 16px without the line's leading
+moving when the weather changes.
 
-WHY THE DOT IS NOT SIMPLY THE RING
+THE COLOUR
 
-The component hands over two colours per sky, --status-ring and --status-ink,
-and both are cells from the weather palette in lib/weather.ts -- which is to
-say both are project/* variables in the 2026 file. The dot is mixed from them
-rather than taken from either, and the reason is contrast, measured rather
-than eyeballed.
+Two tokens per sky, and both are the file's: status/sky-<sky> for the dot and
+status/sky-<sky>-halo for the halo (styles/theme.css). The component says
+which sky it is with data-sky and the rules below pick the pair. Nothing is
+mixed here; to change a sky, repoint its two tokens. Partly cloudy and
+overcast are the same pair on purpose.
 
-The two are one variable's two modes -- Website / Semantic keeps each project
-colour pale in Light and deep in Dark -- and that pair is drawn for a SURFACE:
-pale behind dark type, deep behind light type. A dot wants the opposite of a
-surface, so neither end can simply be taken.
+The halo is a colour of its own and not the dot thinned out, because the file
+names each one, and in dark mode night's pair turns over -- a pale dot in a
+deep halo -- which no thinning would give.
 
-Taking the pale end: on the page's white the rings measure 1.49:1 to 2.02:1,
-every one of them fainter than the green the home page's role dot has always
-been (2.40:1), and the palest barely visible at all. Taking the deep end: all
-seven land between 8:1 and 14:1 and all seven look very nearly black, which
-loses the one thing the colour is there to carry.
+The dot is decoration. The sentence beside it says what the weather is in
+words, so nothing here is information carried by colour alone -- which is as
+well, since every dot but night's measures between 2.08:1 and 2.84:1 on the
+page's white.
 
-So in light mode the dot is the ring carried 40% of the way to its ink, which
-lands the seven between 2.65:1 and 3.63:1 -- above that shipped green on every
-one, and past 3:1 on five -- while keeping enough hue to still read as that
-weather rather than as a dark dot. In dark mode no mixing is needed: the pale
-end on the slate page measures 9.71:1 to 13.15:1, so it is used as drawn.
-
-The sentence beside the dot says what the weather is in words, so nothing
-here is information carried by colour alone.
-
-With no weather at all the dot falls back to the site's own green, which is
-what /images/status-active.svg has always been. The dot is a 16px box so the
-halo has room to be 16px without the line's leading moving when the weather
-changes.
+With no weather at all there is no data-sky, and the dot falls back to the
+site's own green, which is what /images/status-active.svg has always been and
+what the home page's role dot is, with a tenth of that green round it.
 
 THE SONAR
 
 Lifted from the timeline on sarahandmatt.wedding, which is where Matt wanted
 it from, and it is the same animation to the frame: the halo scales from its
-own size to three times it -- 16px out to 48px -- while a tenth of opacity
-goes to nothing, over 1.5s, ease-out, forever. The translate(-50%, -50%) is
+own size to three times it -- 16px out to 48px -- while it fades to nothing,
+over 1.5s, ease-out, forever. There it starts from a tenth; here it starts
+from the halo as the file draws it, which is already the pale one. The translate(-50%, -50%) is
 carried through both keyframes because the halo is centred by its own
 transform, and a transform in a keyframe replaces it rather than adding to it.
 
@@ -2985,11 +2972,9 @@ thing, so for a visitor who has asked for less motion it simply does not run:
 the halo stays at its resting size and the dot is the file's static dot.
 */
 .status-line {
-  /* The one colour the dot and its halo are both drawn from. */
-  --status-dot: light-dark(
-    color-mix(in srgb, var(--status-ring, #36BE72) 60%, var(--status-ink, #0B0C0D)),
-    var(--status-ring, #36BE72)
-  );
+  /* No weather: the site's own green, and a tenth of it round it. */
+  --status-dot: #36BE72;
+  --status-halo: color-mix(in srgb, #36BE72 10%, transparent);
 
   display: flex;
   /* From the top, with the dot centred on the first line by its own margin
@@ -3001,6 +2986,42 @@ the halo stays at its resting size and the dot is the file's static dot.
   gap: 8px;
   margin: 0;
   color: var(--foreground-muted);
+}
+
+/* One pair per sky. */
+.status-line[data-sky="clear"] {
+  --status-dot: var(--status-sky-clear);
+  --status-halo: var(--status-sky-clear-halo);
+}
+
+.status-line[data-sky="partly-cloudy"] {
+  --status-dot: var(--status-sky-partly-cloudy);
+  --status-halo: var(--status-sky-partly-cloudy-halo);
+}
+
+.status-line[data-sky="overcast"] {
+  --status-dot: var(--status-sky-overcast);
+  --status-halo: var(--status-sky-overcast-halo);
+}
+
+.status-line[data-sky="rain"] {
+  --status-dot: var(--status-sky-rain);
+  --status-halo: var(--status-sky-rain-halo);
+}
+
+.status-line[data-sky="snow"] {
+  --status-dot: var(--status-sky-snow);
+  --status-halo: var(--status-sky-snow-halo);
+}
+
+.status-line[data-sky="fog"] {
+  --status-dot: var(--status-sky-fog);
+  --status-halo: var(--status-sky-fog-halo);
+}
+
+.status-line[data-sky="night"] {
+  --status-dot: var(--status-sky-night);
+  --status-halo: var(--status-sky-night-halo);
 }
 
 .status-line__dot {
@@ -3029,14 +3050,13 @@ the halo stays at its resting size and the dot is the file's static dot.
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--status-dot);
-  opacity: 0.1;
+  background: var(--status-halo);
   transform: translate(-50%, -50%);
   animation: sonar 1.5s ease-out infinite;
 }
 
 @keyframes sonar {
-  0%   {transform: translate(-50%, -50%) scale(1); opacity: 0.1;}
+  0%   {transform: translate(-50%, -50%) scale(1); opacity: 1;}
   100% {transform: translate(-50%, -50%) scale(3); opacity: 0;}
 }
 

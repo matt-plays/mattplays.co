@@ -131,6 +131,35 @@ white page. Left as they were until that is decided.
 
 /*
 ================
+Status line
+================
+status/sky-* in the file: the live line's dot and the halo round it, one pair
+per sky (Status Dot, and "Status Line / Skies" beside it). Each name points
+at one step of a ramp, here as there, so a sky is changed by repointing its
+two names. Partly cloudy and overcast are the same pair on purpose.
+components.css picks the pair from the line's data-sky.
+
+Night is the one sky with a Dark column of its own: the same pair turned
+over, so the dot is the pale one on a dark page. It is restated in the dark
+blocks below.
+*/
+  --status-sky-clear: var(--saturated-yellow-400);
+  --status-sky-clear-halo: var(--saturated-yellow-100);
+  --status-sky-partly-cloudy: var(--neutral-slate-600);
+  --status-sky-partly-cloudy-halo: var(--neutral-slate-200);
+  --status-sky-overcast: var(--neutral-slate-600);
+  --status-sky-overcast-halo: var(--neutral-slate-200);
+  --status-sky-rain: var(--muted-teal-500);
+  --status-sky-rain-halo: var(--muted-teal-200);
+  --status-sky-snow: var(--saturated-blue-500);
+  --status-sky-snow-halo: var(--saturated-blue-100);
+  --status-sky-fog: var(--neutral-clay-600);
+  --status-sky-fog-halo: var(--neutral-clay-200);
+  --status-sky-night: var(--saturated-blue-1000);
+  --status-sky-night-halo: var(--saturated-blue-100);
+
+/*
+================
 Focus
 ================
 */
@@ -213,6 +242,9 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
     --surface-accent: var(--neutral-slate-1000);
     --highlight: #7A3F28;
 
+    --status-sky-night: var(--saturated-blue-100);
+    --status-sky-night-halo: var(--saturated-blue-1000);
+
     color-scheme: dark;
   }
 }
@@ -256,6 +288,9 @@ and the user hasn't overridden", one for an explicit choice. Keep them in sync.
   --accent-content: var(--neutral-slate-1200);
   --surface-accent: var(--neutral-slate-1000);
   --highlight: #7A3F28;
+
+  --status-sky-night: var(--saturated-blue-100);
+  --status-sky-night-halo: var(--saturated-blue-1000);
 
   color-scheme: dark;
 }
