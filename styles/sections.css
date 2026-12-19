@@ -382,6 +382,15 @@ the two standing on the same line.
   min-width: 0;
   display: flex;
   flex-direction: column;
+  /* The file sets the status line space-xl above the copy (128 in its own
+     numbers: Status Line at y=128, Copy at y=279, and the line is 23 tall).
+     It is a remark standing apart from the statement, not its first line. */
+  gap: var(--space-xl);
+}
+
+.about-bio__lede {
+  display: flex;
+  flex-direction: column;
   /* The statement and the copy under it: medium, not large. Large let the
      two read as separate blocks rather than one thought. */
   gap: var(--space-m);
@@ -413,6 +422,9 @@ the two standing on the same line.
     gap: var(--space-m);
   }
 
+  /* Stacked, the status line is no longer standing in a column beside a
+     portrait with room to spare, so it comes in to the statement: space-m,
+     the same as everything else on this page once it stacks. */
   .about-bio__copy {
     flex: initial;
     gap: var(--space-m);

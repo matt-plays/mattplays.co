@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import HeatMap from "@/components/home/HeatMap";
+import StatusLine from "@/components/StatusLine";
 import { contributionWeeks } from "@/lib/githubContributions";
 
 /**
@@ -8,6 +9,17 @@ import { contributionWeeks } from "@/lib/githubContributions";
  * graph and its tooltips are components/home/HeatMap; its weeks come from
  * GitHub once a day (lib/githubContributions.ts), or from a snapshot when
  * they cannot.
+ *
+ * Two status lines, not one. The first is the standing fact -- where Matt
+ * works and what he is building -- and it does not change from one month to
+ * the next. The second is the About hero's live line, the sky over Hopkinton
+ * and what is playing, and it changes every few minutes. They are the same
+ * shape deliberately: a dot and a sentence, one green and fixed, one weather-
+ * coloured and pulsing, so the pair reads as a little status block rather than
+ * as two unrelated remarks.
+ *
+ * The live one renders nothing when there is neither weather nor music, and
+ * then this section is exactly the section it was before.
  */
 export default async function HomeIntro() {
   const weeks = await contributionWeeks();
@@ -29,6 +41,7 @@ export default async function HomeIntro() {
               Currently principal brand designer at Watershed. Building Stake &amp; Heap on the
               side.
             </p>
+            <StatusLine className="home-intro__live" />
           </div>
         </div>
       </div>

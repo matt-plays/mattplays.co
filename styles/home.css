@@ -877,6 +877,27 @@ Intro  (TextRow, 2813:10422)
   height: 16px;
 }
 
+/*
+ * The live line under the role line (components/StatusLine).
+ *
+ * The component is set in Site/Caption/Large, which is what the file gives
+ * it on the About hero. Here it stands directly under a line set in the mono
+ * label, and two sentences one above the other in two faces at two sizes read
+ * as a mistake rather than as two kinds of statement -- so on this page only,
+ * the live line takes the voice of the line it is stacked with.
+ *
+ * This is a local override and not the start of the migration: the site's
+ * tags, dates and credits are all still mono, and moving them onto the
+ * caption styles is a pass of its own. When that pass happens, the line above
+ * becomes a caption too and this rule goes away.
+ */
+.home-intro__live {
+  font-family: var(--font-mono);
+  font-size: var(--site-label);
+  line-height: var(--mono-leading);
+  letter-spacing: var(--mono-tracking);
+}
+
 @media screen and (max-width: 991px) {
   .home-intro__inner {
     flex-direction: column;

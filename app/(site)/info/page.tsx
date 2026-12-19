@@ -8,6 +8,7 @@ import InfoPhotoStrip from "@/components/InfoPhotoStrip";
 import PageHeader from "@/components/PageHeader";
 import PreFooter from "@/components/PreFooter";
 import ListSection, { ExperienceRow, PressRow } from "@/components/ListSection";
+import StatusLine from "@/components/StatusLine";
 
 /**
  * The About page, from the 2026 design (2661:5357).
@@ -136,35 +137,41 @@ export default function InfoPage() {
         <div className="container-width w-container">
           <div className="about-bio__grid">
             <div className="about-bio__copy">
-              {/* One sentence, one ink: no lead-in and muted remainder. */}
-              <p className="site-title-lg statement">
-                New England-based designer with a thing for skateboarding, rock climbing,
-                and chicken parm&rsquo;
-              </p>
-              <div className="site-body-sm about-bio__body">
-                <p>
-                  I&rsquo;m Matt Plays, a creative director and designer, currently working at{" "}
-                  <a href="https://watershed.com" target="_blank" rel="noreferrer">
-                    Watershed
-                  </a>
-                  .
+              {/* The live line: the sky over Hopkinton and what is playing. It
+                  renders nothing at all when there is neither, so the hero with
+                  no weather and no Spotify keys is the hero as it was. */}
+              <StatusLine className="about-bio__status" />
+              <div className="about-bio__lede">
+                {/* One sentence, one ink: no lead-in and muted remainder. */}
+                <p className="site-title-lg statement">
+                  New England-based designer with a thing for skateboarding, rock climbing,
+                  and chicken parm&rsquo;
                 </p>
-                <p>
-                  From dialing-in components to setting the tone with a new direction doc, my
-                  goal is to craft brands that look the part and live up to their missions. It
-                  helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
-                </p>
-                <p>
-                  I&rsquo;ve been lucky to get in on{" "}
-                  <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
-                  <a href="/work/icon-snowskates">ship products worldwide</a>, and{" "}
-                  <a href="/work/acadia-type-hike">protect public lands</a>.
-                </p>
-                <p>
-                  Most days you can find me outside, tinkering on a project, or being comfy at
-                  home. Hopefully basking in the sun to good tunes. See you out there{" "}
-                  <span aria-hidden="true">☼</span>
-                </p>
+                <div className="site-body-sm about-bio__body">
+                  <p>
+                    I&rsquo;m Matt Plays, a creative director and designer, currently working at{" "}
+                    <a href="https://watershed.com" target="_blank" rel="noreferrer">
+                      Watershed
+                    </a>
+                    .
+                  </p>
+                  <p>
+                    From dialing-in components to setting the tone with a new direction doc, my
+                    goal is to craft brands that look the part and live up to their missions. It
+                    helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
+                  </p>
+                  <p>
+                    I&rsquo;ve been lucky to get in on{" "}
+                    <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
+                    <a href="/work/icon-snowskates">ship products worldwide</a>, and{" "}
+                    <a href="/work/acadia-type-hike">protect public lands</a>.
+                  </p>
+                  <p>
+                    Most days you can find me outside, tinkering on a project, or being comfy at
+                    home. Hopefully basking in the sun to good tunes. See you out there{" "}
+                    <span aria-hidden="true">☼</span>
+                  </p>
+                </div>
               </div>
             </div>
             {/* 2:3, as the file draws it, and the photograph is 2:3 too. */}
