@@ -1,13 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import Accordion from "@/components/Accordion";
 import HeadlineRow from "@/components/HeadlineRow";
 import LogoRow from "@/components/home/LogoRow";
 import ImageSection from "@/components/ImageSection";
 import InfoPhotoStrip from "@/components/InfoPhotoStrip";
 import PageHeader from "@/components/PageHeader";
 import PreFooter from "@/components/PreFooter";
-import ListSection, { ExperienceRow, PressRow } from "@/components/ListSection";
+import ListSection, { ExperienceRow, PressRow, ValueGrid, ValueItem } from "@/components/ListSection";
 import StatusLine from "@/components/StatusLine";
 
 /* The status line turns over every five minutes (lib/onRotation.ts), and a
@@ -23,12 +22,15 @@ export const revalidate = 300;
  * two columns of copy, beside a portrait. After that the file stacks content and
  * photography alternately -- strip, values, collage, experience, photo,
  * press, photo, colophon, photo -- and three of those content sections are
- * the same ListSection with different things in it: the values as an
- * accordion, the experience and the press as one-line rows. It closes with
- * the ring.
+ * the same ListSection with different things in it: the values set out two
+ * across, the experience and the press as one-line rows. It closes with the
+ * ring.
  *
- * The bio is the file's copy. The experience list is the site's, not the
- * file's: the draft has no Watershed row and one placeholder date on every
+ * Every section closes on space-2xl, which is how the file punctuates this
+ * page; the last photograph closes on space-3xl, as the pre-footer does.
+ *
+ * The bio is the file's copy. The values are the site's wording where the two
+ * differ. The experience list is the site's, not the file's: the draft has no Watershed row and one placeholder date on every
  * line. Where the two disagree the real copy wins.
  *
  * The page is "About" in the nav and lives at /info.
@@ -135,8 +137,8 @@ export default function InfoPage() {
   return (
     <main>
       {/* Hero/About (3109:7564): the page header, then the bio -- a statement
-          over two columns of copy on seventeen columns, standing on the same
-          line as the portrait on the last five. */}
+          over two columns of copy on fourteen columns, standing on the same
+          line as the portrait on the last eight, two columns clear of it. */}
       <PageHeader title="About" />
 
       <section className="about-bio">
@@ -145,7 +147,7 @@ export default function InfoPage() {
             <div className="about-bio__copy">
               {/* The live line: the sky over Hopkinton and what is playing. It
                   renders nothing at all when there is neither, so the hero with
-                  no weather and no Spotify keys is the hero as it was. */}
+                  no weather and no music is the hero as it was. */}
               <StatusLine className="about-bio__status" />
               <div className="about-bio__lede">
                 {/* One sentence, one ink: no lead-in and muted remainder. */}
@@ -187,7 +189,7 @@ export default function InfoPage() {
                 srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
                 width={1600}
                 height={2400}
-                sizes="(max-width: 991px) 100vw, 20vw"
+                sizes="(max-width: 991px) 100vw, 33vw"
                 loading="eager"
                 decoding="async"
                 alt="Matt Plays"
@@ -199,10 +201,15 @@ export default function InfoPage() {
 
       <InfoPhotoStrip />
 
-      {/* About-Values (2811:6197): the six as an accordion, with the second
-          open, as the file shows it. */}
+      {/* About-Values (2811:6197): all six at once, two across. Each has a
+          marker in a project's colour that is only seen under the pointer,
+          when the other five step back. */}
       <ListSection label="Values">
-        <Accordion items={values} defaultOpen={1} />
+        <ValueGrid>
+          {values.map((value) => (
+            <ValueItem key={value.title} {...value} />
+          ))}
+        </ValueGrid>
       </ListSection>
 
       <ImageSection
@@ -299,6 +306,7 @@ export default function InfoPage() {
       </HeadlineRow>
 
       <ImageSection
+        closing
         images={[{ src: "/images/Info-Photo-03.webp", width: 2000, height: 1125 }]}
       />
 

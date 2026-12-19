@@ -7,11 +7,9 @@ import { useEffect, useRef } from "react";
  * component rather than an ImageSection layout because it pans horizontally
  * as the page scrolls and has to measure itself to do it.
  *
- * In the file the strip is 4244 wide inside a 1920 frame, so it overflows on
- * both sides; the six images sit on a uniform 72 gap and are all centred on
- * the same horizontal axis, which is why this is an ordinary centred row and
- * not a set of placements. Widths are percentages of the strip so the whole
- * arrangement holds at any viewport.
+ * In the file the six stand on one line, a gutter apart: they are different
+ * heights and it is their feet that are level (the frame is bottom-aligned).
+ * Widths are in columns so the whole arrangement holds at any viewport.
  *
  * The strip is wider than the viewport and centred, so it overflows equally
  * on both sides; this component measures that total overflow into

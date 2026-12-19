@@ -33,6 +33,11 @@ export interface ImageSectionProps {
    * for `single` and `bleed`.
    */
   ratio?: string;
+  /**
+   * The last section before the pre-footer: it closes on the larger space
+   * (space-3xl) the file gives the end of a page.
+   */
+  closing?: boolean;
 }
 
 function Img({ image, sizes }: { image: ImageSpec; sizes: string }) {
@@ -49,13 +54,19 @@ function Img({ image, sizes }: { image: ImageSpec; sizes: string }) {
   );
 }
 
-export default function ImageSection({ layout = "single", images, ratio }: ImageSectionProps) {
+export default function ImageSection({
+  layout = "single",
+  images,
+  ratio,
+  closing,
+}: ImageSectionProps) {
+  const end = closing ? " image-section--closing" : "";
   if (layout === "collage") {
     /* 2-up Asymm: one image beside a stack of two (styles/sections.css). */
     const [lead, ...stack] = images.slice(0, 3);
     if (!lead) return null;
     return (
-      <section className="image-section image-section--collage">
+      <section className={`image-section image-section--collage${end}`}>
         <div className="container-width w-container">
           <div className="image-section__stage">
             <div className="image-section__item">
@@ -81,7 +92,7 @@ export default function ImageSection({ layout = "single", images, ratio }: Image
 
   if (layout === "bleed") {
     return (
-      <section className="image-section image-section--bleed">
+      <section className={`image-section image-section--bleed${end}`}>
         <div
           className="image-section__frame"
           style={ratio ? { aspectRatio: ratio } : undefined}
@@ -93,7 +104,7 @@ export default function ImageSection({ layout = "single", images, ratio }: Image
   }
 
   return (
-    <section className="image-section image-section--single">
+    <section className={`image-section image-section--single${end}`}>
       <div className="container-width w-container">
         <div
           className="image-section__frame"

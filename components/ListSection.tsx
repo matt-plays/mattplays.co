@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRightIcon, BrokenLinkIcon } from "@/components/IconButton";
 
 /**
@@ -40,6 +40,57 @@ export default function ListSection({ label, id, children, footer, followed }: L
         {footer ? <div className="list-section__footer">{footer}</div> : null}
       </div>
     </section>
+  );
+}
+
+/* ---------------------------------------------------------------- Values */
+
+export interface ValueItemProps {
+  title: string;
+  body: string;
+  /** The marker's colour: a project's, as the file binds each one. */
+  color?: string;
+}
+
+/**
+ * The Values (ListSection, Type=Values, 3617:5679): all of them set out at
+ * once, two across, rather than folded into an accordion.
+ */
+export function ValueGrid({ children }: { children: ReactNode }) {
+  return <div className="value-grid">{children}</div>;
+}
+
+/**
+ * One value (ValueItem, 3628:2858): its name in Site/Title/xs over a few
+ * lines in Site/Body/Small. The marker is the file's Arrow container, an 11
+ * by 19 box hung 27 to the left of the name, outside the text; it is there
+ * all the time and only seen under the pointer (styles/sections.css).
+ */
+export function ValueItem({ title, body, color }: ValueItemProps) {
+  return (
+    <div
+      className="value-item"
+      style={color ? ({ "--value-marker": color } as CSSProperties) : undefined}
+    >
+      <h3 className="site-title-xs value-item__title">
+        <svg
+          className="value-item__marker"
+          width="11"
+          height="19"
+          viewBox="0 0 11 19"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M10.6071 10.7901C11.131 11.1056 11.131 11.8944 10.6071 12.2099L1.17857 17.889C0.654762 18.2045 -2.64385e-08 17.8101 0 17.1791L4.75897e-07 5.82093C5.02336e-07 5.18992 0.654763 4.79554 1.17857 5.11104L10.6071 10.7901Z"
+            fill="currentColor"
+          />
+        </svg>
+        {title}
+      </h3>
+      <p className="site-body-sm value-item__body">{body}</p>
+    </div>
   );
 }
 
