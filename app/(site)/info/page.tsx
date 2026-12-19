@@ -10,6 +10,12 @@ import PreFooter from "@/components/PreFooter";
 import ListSection, { ExperienceRow, PressRow } from "@/components/ListSection";
 import StatusLine from "@/components/StatusLine";
 
+/* The status line turns over every five minutes (lib/onRotation.ts), and a
+   static page only finds that out by being made again. This is what makes
+   the About page worth making again; it has to be a literal, so it cannot be imported.
+   Keep it equal to ROTATION_SECONDS. */
+export const revalidate = 300;
+
 /**
  * The About page, from the 2026 design (2661:5357).
  *

@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { onRotation } from "./onRotation";
 
 /**
  * What Matt is listening to, for the second half of the status line.
@@ -20,12 +21,13 @@ import { unstable_cache } from "next/cache";
  *
  * WITHOUT THEM
  *
- * Nothing breaks. `nowPlaying()` answers null the moment any one of the three
- * is missing, before it makes a single call, and the status line simply does
- * not mention music. That is also what happens when nothing is playing, when
- * Spotify is down, and when the token is finally revoked -- one answer, one
- * path through the component, and no way for a missing key to take a page with
- * it.
+ * Nothing breaks, and the line still names someone. Until the three exist
+ * (MP-294), `nowPlaying()` makes no call at all and answers with an artist
+ * from Matt's own list, held for five minutes at a time -- see
+ * lib/onRotation.ts. That stand-in is for the missing keys only. Once the
+ * keys are there Spotify is the one answering, and nothing playing, Spotify
+ * down, or a revoked token all mean null: the status line simply does not
+ * mention music, and no failure can take a page with it.
  *
  * WHY A MINUTE
  *
@@ -41,8 +43,9 @@ const NOW_PLAYING_URL = "https://api.spotify.com/v1/me/player/currently-playing"
 export interface NowPlaying {
   /** The artist, which is what the line names: "listening to Truman Sinclair". */
   artist: string;
-  /** The song, which the line carries as its title rather than its text. */
-  track: string;
+  /** The song, which the line carries as its title rather than its text.
+      Absent when the artist came off the rotation, which names no song. */
+  track?: string;
   /** Where the song is on Spotify, for whoever wants it. */
   href?: string;
 }
@@ -133,11 +136,12 @@ const cachedNowPlaying = unstable_cache(fetchNowPlaying, ["spotify-now-playing"]
 });
 
 /**
- * What is playing, or null -- for no credentials, nothing playing, a podcast,
- * a pause, or any failure at all. The caller has one case to handle.
+ * What is playing. Without credentials, an artist off the rotation; with them,
+ * Spotify's answer, or null -- for nothing playing, a podcast, a pause, or any
+ * failure at all. Either way the caller has one case to handle.
  */
 export async function nowPlaying(): Promise<NowPlaying | null> {
-  if (!credentials()) return null;
+  if (!credentials()) return { artist: onRotation() };
   try {
     return await cachedNowPlaying();
   } catch (error) {

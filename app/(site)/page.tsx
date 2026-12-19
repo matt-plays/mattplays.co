@@ -12,6 +12,12 @@ import { HOME_CAROUSEL, HOME_FEATURES, HOME_STACK, homeRing } from "@/lib/homeVi
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { allProjectsQuery } from "@/sanity/lib/queries";
 
+/* The status line turns over every five minutes (lib/onRotation.ts), and a
+   static page only finds that out by being made again. This is what makes
+   the home page worth making again; it has to be a literal, so it cannot be
+   imported. Keep it equal to ROTATION_SECONDS. */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Design for Brands by Matt Plays",
   description: "System-minded design and art direction for purpose-driven brands.",

@@ -19,10 +19,14 @@ import { nowPlaying } from "@/lib/spotify";
  *   music     I’m listening to Truman Sinclair
  *   neither   nothing is rendered at all
  *
- * The last case is the one that matters: with no Spotify credentials and a
- * failed weather call this component returns null, and the page above it is
- * the page as it was before any of this existed. A missing key cannot leave a
- * half-sentence or an empty dot on the About hero.
+ * The last case is the one that matters: with nothing playing and a failed
+ * weather call this component returns null, and the page above it is the page
+ * as it was before any of this existed. Nothing can leave a half-sentence or
+ * an empty dot on the About hero.
+ *
+ * Until Spotify is connected (MP-294) the artist comes off a list of Matt's
+ * own, one name held for five minutes at a time -- lib/onRotation.ts -- so
+ * for now the music clause is always there and names no song.
  *
  * The song is named in the line's `title`, not in the line. The file sets one
  * name after "listening to", which reads as the artist, and "Song by Artist"
@@ -46,7 +50,7 @@ import { nowPlaying } from "@/lib/spotify";
  * line has always used, so the line is never a colourless dot.
  *
  * It is a server component: both facts are fetched and cached on the server
- * (fifteen minutes for the sky, a minute for the song), and the pulse is CSS,
+ * (fifteen minutes for the sky, a minute for the song, five for the rotation), and the pulse is CSS,
  * so this ships no JavaScript at all.
  */
 
@@ -91,7 +95,7 @@ export default async function StatusLine({ className }: StatusLineProps) {
       style={{ "--status-ring": ring, "--status-ink": ink } as CSSProperties}
       /* The song, for whoever stops on it. Nothing else is hidden here: the
          rest of the line is the line. */
-      title={playing ? `${playing.track} — ${playing.artist}` : undefined}
+      title={playing?.track ? `${playing.track} — ${playing.artist}` : undefined}
       data-sky={weather?.sky}
     >
       {/* Decoration. Everything the dot says, the sentence beside it says in

@@ -33,6 +33,14 @@ export const client = createClient({
  *     on mattplays.co, which is the one thing drafts exist to prevent.
  *     Vercel sets VERCEL_ENV itself, so this cannot be faked by the flag.
  *
+ * The flag has to be there at build time as well as at run time. A build
+ * without it prerenders every page from published content and `next start`
+ * serves those files whatever the flag says afterwards: the pages that exist
+ * stay frozen at the build, and the ones only a draft has -- a new case
+ * study -- fail outright, static turned dynamic. So `npm run start:drafts`
+ * builds first, with the flag, rather than trusting whatever build is lying
+ * in .next.
+ *
  * The CDN is off because it serves published content only, and caching is
  * off at the call site (sanity/lib/fetch.ts) because a preview that shows
  * yesterday's draft is worse than no preview.
