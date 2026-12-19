@@ -18,6 +18,7 @@ export const mediaGrid = defineType({
           { title: "Single / stacked (3x3 grid)", value: "grid" },
           { title: "Two-up", value: "twoUp" },
           { title: "Full viewport", value: "fullViewport" },
+          { title: "Two-up, asymmetric (one large beside two)", value: "asymm" },
         ],
         layout: "radio",
       },

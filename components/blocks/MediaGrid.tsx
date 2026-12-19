@@ -14,6 +14,16 @@ import type { MediaGridBlock, MediaGridItem, SanityImageValue } from "./types";
  * Trailing spacers follow the export rhythm: grids end with .spacer-m, plus
  * .spacer-l when the next block is not another grid (nextIsGrid); the cell
  * grids and full-viewport sections end with .spacer-xl.
+ *
+ * Two things here are the 2026 file's and not the export's:
+ *   layout "asymm" → ImageSection's 2-up Asymm (2509:9248): one picture on
+ *     fourteen columns beside a column of two. It is the About page's collage
+ *     (components/ImageSection, styles/sections.css) fed from Sanity, and it
+ *     is the shapes that are fixed there, so a picture of any proportion is
+ *     cut to its place.
+ *   An image with no picture yet is drawn as its empty place, the way the
+ *     file draws a slot nobody has filled: the page keeps its rhythm while
+ *     it is being put together, and what is missing can be seen.
  */
 
 /** Build a 2-step srcset (half width for small screens, full for desktop). */
@@ -29,19 +39,48 @@ function GridImage({
   cellClass,
   width = 2000,
   sizes = "(max-width: 767px) 100vw, 1280px",
+  shape = "full",
 }: {
   item: SanityImageValue;
   cellClass?: string;
   width?: number;
   sizes?: string;
+  /** The place it stands in, which is the shape it is drawn as while empty. */
+  shape?: "full" | "half" | "cell";
 }) {
-  if (!item.asset) return null;
   const rounded = item.rounded !== false;
   const cls = ["image-wrapper", rounded ? "img-border-radius" : null, cellClass]
     .filter(Boolean)
     .join(" ");
+  if (!item.asset) return <div className={cls} data-empty={shape} aria-hidden="true" />;
   return (
     <div className={cls}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={urlFor(item.asset).width(width).auto("format").url()}
+        srcSet={gridSrcSet(item.asset, width)}
+        sizes={sizes}
+        loading="lazy"
+        decoding="async"
+        alt={item.alt ?? ""}
+      />
+    </div>
+  );
+}
+
+/** One place in the 2-up Asymm. The place has the shape; the picture fills it. */
+function AsymmImage({
+  item,
+  sizes,
+  width,
+}: {
+  item: SanityImageValue;
+  sizes: string;
+  width: number;
+}) {
+  if (!item.asset) return <div className="image-section__item" data-empty="" aria-hidden="true" />;
+  return (
+    <div className="image-section__item">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={urlFor(item.asset).width(width).auto("format").url()}
@@ -62,6 +101,7 @@ function GridCell({ item, half = false }: { item: MediaGridItem; half?: boolean 
         item={item}
         width={half ? 1400 : 2000}
         sizes={half ? "(max-width: 767px) 100vw, 50vw" : undefined}
+        shape={half ? "half" : "full"}
       />
     );
   if (item._type === "videoLoop") {
@@ -116,7 +156,14 @@ export default function MediaGrid({
     return (
       <div className="image-fullviewport">
         {items.map((item) =>
-          item._type === "image" && item.asset ? (
+          item._type === "image" && !item.asset ? (
+            <div
+              key={item._key}
+              className="image-fullviewport-container"
+              data-empty="bleed"
+              aria-hidden="true"
+            />
+          ) : item._type === "image" && item.asset ? (
             <div key={item._key} className="image-fullviewport-container">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -135,6 +182,33 @@ export default function MediaGrid({
         )}
         <div className="spacer-xl"></div>
       </div>
+    );
+  }
+
+  if (block.layout === "asymm") {
+    const pictures = items.filter((i): i is SanityImageValue => i._type === "image");
+    const [lead, ...stack] = pictures.slice(0, 3);
+    if (!lead) return null;
+    return (
+      <section className="image-section image-section--collage image-section--study">
+        <div className="container-width w-container">
+          <div className="image-section__stage">
+            <AsymmImage item={lead} sizes="(max-width: 767px) 100vw, 60vw" width={1900} />
+            {stack.length ? (
+              <div className="image-section__stack">
+                {stack.map((item) => (
+                  <AsymmImage
+                    key={item._key}
+                    item={item}
+                    sizes="(max-width: 767px) 100vw, 40vw"
+                    width={1400}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
     );
   }
 
@@ -157,6 +231,7 @@ export default function MediaGrid({
                     cellClass="projectgrid-image-33"
                     width={1200}
                     sizes="(max-width: 767px) 100vw, 50vw"
+                    shape="cell"
                   />
                 ) : null
               )}

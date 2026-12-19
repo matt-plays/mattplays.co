@@ -30,6 +30,12 @@ import type { SanityImageValue, SiteCompSectionBlock } from "./types";
  * This used to be the Webflow export's own markup, positioned by its w-node
  * ids, with the fade as a class on each image. The compositions are the
  * same ones; they are just said in the file's terms now.
+ *
+ * A LIVE SITE
+ * A section can also show the site itself rather than a picture of it
+ * (`liveUrl`): the page as it is today, laid out 1920 wide and scaled down
+ * into a Desktop slot, top to bottom. It is a print of the page, not a way
+ * into it -- see LiveSlot. It comes first, and any pictures follow it.
  */
 
 /** Which end of a slot fades out, if either. */
@@ -106,6 +112,65 @@ function Slot({
   );
 }
 
+/* The width a live site is laid out at. Its slot is 1058 in the file, so it
+   is drawn at a little over half size on a wide screen and smaller below. */
+const LIVE_WIDTH = 1920;
+/* A page of a common length, for a section that names a site and no height. */
+const LIVE_HEIGHT = 4800;
+
+/** A site that can be framed: https, and nothing else. */
+function liveSource(url?: string | null) {
+  if (!url) return undefined;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The site itself, in a slot.
+ *
+ * The frame is the whole page -- 1920 wide and as tall as the page is at that
+ * width -- so nothing in it scrolls, and it is scaled to the slot's width in
+ * the stylesheet (styles/sections.css, A live site). What moves on its own in
+ * the page still moves; that is the point of it being live.
+ *
+ * Nothing in it can be reached. The pointer passes through it, it is inert
+ * and out of the tab order, and to a screen reader the slot is one image with
+ * a description. The sandbox lets the page run and load its own things, and
+ * leaves out everything that would let it act on this one: no navigating the
+ * window, no popups, no forms. It is asked for only when the reader is near.
+ *
+ * A page in another site's frame cannot say how tall it is, which is why the
+ * height is a number kept beside the address.
+ */
+function LiveSlot({ src, height, label }: { src: URL; height: number; label: string }) {
+  return (
+    <div
+      className="site-comp__slot site-comp__live"
+      role="img"
+      aria-label={label}
+      style={{ "--live-width": LIVE_WIDTH, "--live-height": height } as CSSProperties}
+    >
+      <iframe
+        src={src.href}
+        title={label}
+        width={LIVE_WIDTH}
+        height={height}
+        loading="lazy"
+        scrolling="no"
+        sandbox="allow-scripts allow-same-origin"
+        referrerPolicy="no-referrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        inert
+      />
+    </div>
+  );
+}
+
 /** Only allow safe CSS colour values into the inline custom property. */
 function sanitizeColor(color?: string | null) {
   if (!color) return undefined;
@@ -115,7 +180,8 @@ function sanitizeColor(color?: string | null) {
 
 export default function SiteCompSection({ block }: { block: SiteCompSectionBlock }) {
   const media = block.media ?? [];
-  if (!media.length) return null;
+  const live = liveSource(block.liveUrl);
+  if (!media.length && !live) return null;
   const variant = block.variant ?? "";
   const layouts: Layout[] = VARIANTS[variant] ?? [];
 
@@ -170,7 +236,16 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
       style={override ? ({ "--comp-surface": override } as CSSProperties) : undefined}
     >
       <div className="container-width w-container">
-        <div className="site-comp__stack">{rows}</div>
+        <div className="site-comp__stack">
+          {live ? (
+            <LiveSlot
+              src={live}
+              height={Math.round(block.liveHeight ?? LIVE_HEIGHT)}
+              label={block.liveLabel ?? `The site at ${live.hostname}, shown in full`}
+            />
+          ) : null}
+          {rows}
+        </div>
       </div>
     </section>
   );

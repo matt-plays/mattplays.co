@@ -1110,6 +1110,37 @@ page, before the pre-footer, closes on space-3xl, as the pre-footer does.
   padding-bottom: var(--space-3xl);
 }
 
+/* In a case study (MediaGrid's "asymm"), where the sections under the hero
+   are a section's space apart rather than two. */
+.image-section--study {
+  padding-bottom: var(--space-xl);
+}
+
+/*
+An empty place. A case study's picture that has not been chosen yet is drawn
+as the shape it will be, in the recessed surface, which is how the file draws
+an unfilled slot. The grid's places have no shape of their own -- a picture
+there is as tall as it is -- so an empty one takes the shape the file gives
+that place: 3:2 across the container or the window, 3:4 in a pair, 4:3 in a
+wall. The 2-up Asymm's places already have theirs.
+*/
+[data-empty] {
+  background-color: var(--surface-recessed);
+}
+
+.image-wrapper[data-empty="full"],
+.image-fullviewport-container[data-empty] {
+  aspect-ratio: 3 / 2;
+}
+
+.image-wrapper[data-empty="half"] {
+  aspect-ratio: 3 / 4;
+}
+
+.image-wrapper[data-empty="cell"] {
+  aspect-ratio: 4 / 3;
+}
+
 .image-section__frame,
 .image-section__item {
   overflow: hidden;
@@ -1393,6 +1424,7 @@ heroes get.
 .sitecompsection-hsbe        { --comp-surface: #ffbcad; }
 .sitecompsection-rockdove    { --comp-surface: #2f313d; }
 .sitecompsection-delightlabs { --comp-surface: #e5784d; }
+.sitecompsection-wedding     { --comp-surface: #eac5c0; }
 
 /*
  * Painted from the property, so Sanity's per-section override -- which the
@@ -1505,6 +1537,43 @@ is that height too, and its picture is laid over it and cut from the top.
 
 .site-comp__slot[data-fade="top"] {
   --site-comp-fade-to: to top;
+}
+
+/*
+A live site  (LiveSlot in components/blocks/SiteCompSection)
+
+The slot is the page's own shape: as wide as the column, and as tall as the
+page is for that width. The frame inside it is the page at full size -- 1920
+across, every pixel of its length -- laid over the slot from its top left
+corner and scaled down to the slot's width.
+
+The scale is the slot's width over the frame's, and a length over a length is
+not something calc() will divide everywhere yet. atan2() takes two lengths
+and gives the angle between them; tan() of that angle is their ratio, as a
+plain number. 100cqw is the slot's width because the slot is the container.
+
+The pointer goes through the frame, so the page under it scrolls as if it
+were a picture. The tint is what shows until the site has arrived.
+*/
+.site-comp__live {
+  container-type: inline-size;
+  aspect-ratio: var(--live-width) / var(--live-height);
+  background-color: color-mix(in srgb, var(--comp-surface, #edeceb) 80%, #fff);
+}
+
+.site-comp__live iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(var(--live-width) * 1px);
+  max-width: none;
+  height: calc(var(--live-height) * 1px);
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, calc(var(--live-width) * 1px))));
+  pointer-events: none;
+  user-select: none;
 }
 
 .site-comp__pair {

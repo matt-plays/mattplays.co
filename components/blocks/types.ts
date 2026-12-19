@@ -45,7 +45,7 @@ export type MediaGridItem = SanityImageValue | VideoLoopValue | VideoEmbedValue;
 export interface MediaGridBlock {
   _type: "mediaGrid";
   _key: string;
-  layout?: "grid" | "twoUp" | "fullViewport" | null;
+  layout?: "grid" | "twoUp" | "fullViewport" | "asymm" | null;
   items?: MediaGridItem[] | null;
 }
 
@@ -55,6 +55,12 @@ export interface SiteCompSectionBlock {
   variant?: string | null;
   background?: string | null;
   media?: SanityImageValue[] | null;
+  /** A site shown live, in full, in a Desktop slot of its own. */
+  liveUrl?: string | null;
+  /** How tall that site's page is when it is 1920 wide, in px. */
+  liveHeight?: number | null;
+  /** What the live site is, for someone who cannot see it. */
+  liveLabel?: string | null;
 }
 
 export interface Credit {
