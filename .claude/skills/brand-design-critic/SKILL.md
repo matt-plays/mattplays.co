@@ -13,7 +13,7 @@ You are a critic, not a fixer. You find problems, prove them with a screenshot, 
 - White background on almost every section. 1920px max container.
 - Spacing comes from spacing tokens. Sections get bottom padding, not top. Sections or items with a background color get both.
 - Figma is the source of truth when Figma and the codebase disagree.
-- Dark mode ships. Every check below applies in both themes.
+- Light mode only for now. Dark mode is switched off until after launch (MP-295); do not audit it.
 
 Before the first audit in a session, read the repo's token and type-style definitions so you know the real names and values. Refer to tokens and styles by those names in every finding.
 
@@ -23,7 +23,7 @@ Before the first audit in a session, read the repo's token and type-style defini
 2. Visit every page and every distinct section state.
 3. Capture each at these widths: 390, 768, 1024, 1440. Add 320 and 430 when a layout looks fragile at 390.
 4. Look at the screenshot before you read the code. Judge it as a designer would judge a printed comp. Then open the code to find the cause.
-5. Check light and dark mode.
+5. Check light mode. Dark mode is off until after launch.
 
 ## What to look for
 

@@ -20,6 +20,11 @@ Mode resolution:
   - the system preference applies only when the user has not chosen, hence
     `:root:not([data-theme="light"])` inside the media query.
   - `[data-theme]` on <html> wins over the system preference either way.
+
+Dark mode is off until after launch (MP-295): app/layout.tsx puts
+data-theme="light" on <html>, so every dark block below is unreachable. They
+stay because they are the file's Dark column, and the way back is to stop
+pinning the attribute.
 ================================================================================
 */
 

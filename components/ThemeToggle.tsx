@@ -58,7 +58,7 @@ function SunHighIcon() {
   );
 }
 
-/** Matches the key read by the no-flash script in app/layout.tsx. */
+/** The key the no-flash script in app/layout.tsx reads when dark mode is on. */
 const STORAGE_KEY = "mp-theme";
 
 function resolved(): Theme {
@@ -75,6 +75,9 @@ function resolved(): Theme {
 
 /**
  * Light/dark switch: the Icon Button in the nav's button group.
+ *
+ * Not mounted anywhere at the moment: dark mode is off until after launch
+ * (MP-295, see app/layout.tsx).
  *
  * Renders nothing until mounted: the server has no way to know which mode the
  * browser will resolve to, so rendering a label before then guarantees a

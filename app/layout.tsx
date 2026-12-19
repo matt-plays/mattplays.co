@@ -26,19 +26,24 @@ const preloadFonts = [
 ];
 
 /*
- * Applies the stored theme before first paint, so a dark-mode visitor never
- * sees a white flash. No stored choice means no attribute, which leaves the
- * prefers-color-scheme media query in theme.css in charge.
+ * Dark mode is switched off until after launch (MP-295): <html> carries
+ * data-theme="light", which outranks the system preference in theme.css and
+ * in Glisse, so the site is light for everyone. The dark values are still in
+ * theme.css and the switch is still in components/ThemeToggle.tsx; neither is
+ * reachable. To bring it back, drop the attribute, put the toggle back in
+ * components/Nav.tsx, and have this script apply the stored choice
+ * (localStorage 'mp-theme') before first paint again.
  *
  * data-theme-ready is set on the next frame: theme.css only transitions
  * colours once it is present, which keeps the transition from firing during
  * the initial render.
  *
- * It also holds the first load (data-load="wait"), which components/Nav.tsx
- * lets go once the nav is ready to be seen; see components/arrival.ts. If
- * the page never runs it lets itself go after two seconds.
+ * The script also holds the first load (data-load="wait"), which
+ * components/Nav.tsx lets go once the nav is ready to be seen; see
+ * components/arrival.ts. If the page never runs it lets itself go after two
+ * seconds.
  */
-const themeScript = `(function(){try{var t=localStorage.getItem('mp-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}var h=document.documentElement;h.setAttribute('data-load','wait');setTimeout(function(){if(h.getAttribute('data-load')==='wait'){h.setAttribute('data-load','go');window.dispatchEvent(new Event('site:arrived'))}},2000);requestAnimationFrame(function(){h.setAttribute('data-theme-ready','')})})()`;
+const loadScript = `(function(){var h=document.documentElement;h.setAttribute('data-load','wait');setTimeout(function(){if(h.getAttribute('data-load')==='wait'){h.setAttribute('data-load','go');window.dispatchEvent(new Event('site:arrived'))}},2000);requestAnimationFrame(function(){h.setAttribute('data-theme-ready','')})})()`;
 
 export default function RootLayout({
   children,
@@ -46,9 +51,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: loadScript }} />
         {preloadFonts.map((href) => (
           <link
             key={href}

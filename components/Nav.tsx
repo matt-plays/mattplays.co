@@ -9,7 +9,6 @@ import HoverTag from "@/components/HoverTag";
 import IconButton from "@/components/IconButton";
 import Mark, { MARK_FILE } from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
-import ThemeToggle from "@/components/ThemeToggle";
 import { surfaceOf } from "@/lib/brandSurface";
 import type { SocialLink } from "@/sanity/lib/types";
 
@@ -496,13 +495,11 @@ export default function Nav({ socials, projects }: NavProps) {
                 })}
               </nav>
 
-              {/* Button Group (3003:10638): the mode switch and the menu
-                  button. Both outlined: the file draws the pair the same
-                  way, and a filled menu button beside an outlined mode
-                  switch read as two controls of different weight rather
-                  than as one group. */}
+              {/* Button Group (3003:10638): the menu button. The file
+                  draws a mode switch beside it; dark mode is off until
+                  after launch (MP-295, see app/layout.tsx), so the switch
+                  is not here. Outlined, as the pair is drawn. */}
               <div className="nav-actions">
-                <ThemeToggle />
                 <IconButton
                   variant="outline"
                   className="nav-toggle"

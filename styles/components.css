@@ -341,8 +341,8 @@ when the page loads, so exactly one frame is showing from the first paint.
 ================
 Nav actions  (Button Group, 3003:10638)
 ================
-The mode switch and the menu button, --button-group-space apart, at the far
-end of the bar at every width.
+The menu button, at the far end of the bar at every width. The mode switch
+stands beside it, --button-group-space apart, when dark mode is back (MP-295).
 */
 .nav-actions {
   display: inline-flex;
