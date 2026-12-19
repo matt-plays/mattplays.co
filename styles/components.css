@@ -2946,19 +2946,22 @@ say both are project/* variables in the 2026 file. The dot is mixed from them
 rather than taken from either, and the reason is contrast, measured rather
 than eyeballed.
 
-The palette was drawn as a trio: a pale ring on that weather's own pale
-surface, with the ink doing the reading. Against its own surface a ring sits
-between 1.31:1 and 1.75:1, which is right for a large ring shape and useless
-for an 8px dot. Dropped on the page's white, the rings measure 1.49:1 to
-2.02:1 -- every one of them fainter than the green the home page's role dot
-has always been (2.40:1), and the palest of them barely visible at all.
+The two are one variable's two modes -- Website / Semantic keeps each project
+colour pale in Light and deep in Dark -- and that pair is drawn for a SURFACE:
+pale behind dark type, deep behind light type. A dot wants the opposite of a
+surface, so neither end can simply be taken.
 
-So in light mode the dot is the ring carried 40% of the way to its own ink,
-which lands every sky between 2.65:1 and 3.63:1 -- above that shipped green
-on all seven, and above 3:1 on five -- while keeping enough of the ring to
-still read as that weather's colour rather than as a dark dot. In dark mode
-no mixing is needed: a pale ring on the slate page measures 9.71:1 to
-13.15:1, so the ring is used as it was drawn.
+Taking the pale end: on the page's white the rings measure 1.49:1 to 2.02:1,
+every one of them fainter than the green the home page's role dot has always
+been (2.40:1), and the palest barely visible at all. Taking the deep end: all
+seven land between 8:1 and 14:1 and all seven look very nearly black, which
+loses the one thing the colour is there to carry.
+
+So in light mode the dot is the ring carried 40% of the way to its ink, which
+lands the seven between 2.65:1 and 3.63:1 -- above that shipped green on every
+one, and past 3:1 on five -- while keeping enough hue to still read as that
+weather rather than as a dark dot. In dark mode no mixing is needed: the pale
+end on the slate page measures 9.71:1 to 13.15:1, so it is used as drawn.
 
 The sentence beside the dot says what the weather is in words, so nothing
 here is information carried by colour alone.

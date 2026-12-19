@@ -51,10 +51,14 @@ import { nowPlaying } from "@/lib/spotify";
  */
 
 /* The site's own "active" green, from /images/status-active.svg: what the dot
-   is when there is no weather to colour it. The ink beside it is the page's
-   own, so the green deepens in light mode exactly as a weather colour does. */
+   is when there is no weather to colour it.
+   Both ends are the same green on purpose. The stylesheet deepens a weather
+   colour by carrying it toward its other mode, and a colour given as its own
+   other mode comes through untouched -- which is what this one wants, because
+   the home page's role dot is this exact green and a live dot a few shades
+   darker directly under it would read as two greens rather than one. */
 const DEFAULT_RING = "#36BE72";
-const DEFAULT_INK = "#0B0C0D";
+const DEFAULT_INK = DEFAULT_RING;
 
 export interface StatusLineProps {
   /** Extra class for the block that places it, e.g. the About hero's. */
