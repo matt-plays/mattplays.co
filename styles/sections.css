@@ -2018,6 +2018,18 @@ Stacked
   .cs-hero__summary {
     flex: 0 0 auto;
   }
+
+  /*
+   * The floor goes with the column. Stacked, the aside is the whole measure
+   * and there is no title beside it to give up room, so 523 is simply wider
+   * than the band -- and on a phone, wider than the window. Its only job is
+   * to stop the credits breaking in two while the row still shares the line
+   * with the title, and once it does not, it has no job.
+   */
+  .cs-hero__aside {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
 }
 
 /*
