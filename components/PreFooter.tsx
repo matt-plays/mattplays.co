@@ -14,20 +14,25 @@ import LineReveal from "@/components/LineReveal";
  * The ring of work (components/home/RingCta) is the home page's own ending
  * and is not here. What is here are the file's other three, and which one a
  * page closes with is not fixed: a page shuffles on arrival, and never opens
- * on the one the page before it closed with. Three endings over a visit read
- * as somebody still talking; one, repeated at the foot of every page, reads
- * as a footer.
+ * on the one the page before it closed with. More than one ending over a
+ * visit reads as somebody still talking; one, repeated at the foot of every
+ * page, reads as a footer.
  *
  *   next        "What's next?"
  *   beginning   "This feels more like a beginning"
  *   rebus       the sentence with the pictures set into it
  *
  * Each sends you on in the same two ways: more work, or a word with him.
+ *
+ * The rebus is out of the shuffle until after launch (MP-296): its pictures
+ * are still placeholders. Everything it needs is still here and in the
+ * stylesheet, so putting "rebus" back in SHAPES is all it takes. With two
+ * left, "never the one before" means the pages simply take turns.
  */
 
 type Shape = "next" | "beginning" | "rebus";
 
-const SHAPES: Shape[] = ["next", "beginning", "rebus"];
+const SHAPES: Shape[] = ["next", "beginning"];
 
 const SAYS: Record<"next" | "beginning", string> = {
   next: "What’s next?",
@@ -140,7 +145,7 @@ export default function PreFooter({ contactHref = "/contact" }: { contactHref?: 
    * The page is built once and served to everybody, so a choice made where
    * it is rendered would be the same choice until the next build. It is
    * made here instead, on arrival, which also covers moving between pages
-   * without a reload. The page is sent with the first of the three and
+   * without a reload. The page is sent with the first of them and
    * settles on its own before anybody has scrolled this far down.
    */
   const [shape, setShape] = useState<Shape>(SHAPES[0]);
