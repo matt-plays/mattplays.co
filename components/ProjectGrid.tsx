@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { surfaceOf } from "@/lib/brandSurface";
+import { brandSurface, inkOnBrandSurface, surfaceOf } from "@/lib/brandSurface";
 import IconButton from "@/components/IconButton";
 import type { ProjectCard } from "@/components/blocks/types";
 import { urlFor } from "@/sanity/lib/image";
@@ -21,19 +22,38 @@ import { urlFor } from "@/sanity/lib/image";
  * page. On live, Webflow IX2 sets an inline transform on this node, which
  * creates the containing block; the scoped CSS reproduces that.
  * Hover-in: opacity 500ms outQuad, scale to 1.05 over 3s outQuad, arrow
- * button inverts instantly. Hover-out is instant (IX2 uses duration 0).
+ * button inverts instantly -- the file's own timings, kept.
+ *
+ * Hover-out was instant, because IX2 gave it duration 0 and the transitions
+ * were declared inside the :hover rule, where they go away with the hover
+ * and have nothing left to run on. It read as a cut: the second picture and
+ * the inverted button both vanished on the frame the pointer left. The way
+ * out is now its own 100ms on the base rule -- short enough to still feel
+ * like leaving rather than like a second animation, long enough that the
+ * card settles instead of snapping.
  */
 const HOVER_CSS = `
-.projectgrid-item .image-wrapper.img-border-radius.projectgrid-image.is-secondary { transform: scale3d(1, 1, 1); }
+.projectgrid-item .image-wrapper.img-border-radius.projectgrid-image.is-secondary {
+  transform: scale3d(1, 1, 1);
+  transition: opacity 100ms ease-out, transform 100ms ease-out;
+}
 .projectgrid-item:hover .image-wrapper.img-border-radius.projectgrid-image.is-secondary {
   opacity: 1;
   transform: scale3d(1.05, 1.05, 1);
   transition: opacity .5s cubic-bezier(.25, .46, .45, .94), transform 3s cubic-bezier(.25, .46, .45, .94);
 }
+.projectgrid-item .icon-button--outline {
+  transition: color 100ms ease-out, border-color 100ms ease-out, background-color 100ms ease-out;
+}
 .projectgrid-item:hover .icon-button--outline {
   color: var(--button-solid-fg);
   border-color: var(--button-solid-bg-hover);
   background-color: var(--button-solid-bg-hover);
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectgrid-item .image-wrapper.img-border-radius.projectgrid-image.is-secondary,
+  .projectgrid-item .icon-button--outline { transition: none; }
 }
 `;
 
@@ -57,6 +77,17 @@ export default function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
                 href={`/work/${project.slug}`}
                 className="projectgrid-item w-inline-block"
                 {...surfaceOf(project.color, project.colorDark)}
+                /* The card's own highlight: see SELECTION ON ANYTHING THAT
+                   BELONGS TO A PROJECT in styles/sections.css. A grid is many
+                   projects at once, so the pair has to be on the card. */
+                style={
+                  project.color
+                    ? ({
+                        "--card-surface": brandSurface(project.color, project.colorDark),
+                        "--card-ink": inkOnBrandSurface(project.color, project.colorDark),
+                      } as CSSProperties)
+                    : undefined
+                }
               >
                 <div className="projectgrid-item-image">
                   <div
