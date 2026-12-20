@@ -62,7 +62,7 @@ import sharp from "sharp";
 
 const ROOT = process.cwd();
 
-/* Where the exports live: the portfolio\'s Deliverables folder, named the
+/* Where the exports live: the portfolio's Deliverables folder, named the
    way everything else there is. They are not in the repo -- no project
    picture is, and no project video either. */
 const DELIVERABLES =
@@ -109,7 +109,7 @@ const CASES = {
     alt: "watershed-case-study-alt.json",
     /*
      * No `live` here, unlike the wedding. watershed.com answers with
-     * `frame-ancestors \'self\' https://watershed.com https://*.sanity.io ...`,
+     * `frame-ancestors 'self' https://watershed.com https://*.sanity.io ...`,
      * which does not include this site, so a frame of it would come up
      * blank. The comp is a picture of the page out of the file instead,
      * which is how every project but the wedding does it anyway.
@@ -118,7 +118,7 @@ const CASES = {
     /*
      * Sections the file draws as a still but the page should play. Figma
      * will not hand over a video, so the mp4 is exported by hand and named
-     * here by the section it belongs to; the file\'s own render becomes the
+     * here by the section it belongs to; the file's own render becomes the
      * poster, so the section still looks right before the first frame.
      *
      * Filenames are in Deliverables with every other export, not in the
@@ -506,7 +506,7 @@ for (const step of plan) {
       })),
     });
   } else if (step.type === "images" && VIDEOS[step.section.id]) {
-    /* The file\'s render of the first place is the poster; the mp4 plays
+    /* The file's render of the first place is the poster; the mp4 plays
        over it. A section whose export is missing never reaches here -- it
        was dropped from VIDEOS above and renders as the still it was. */
     const abs = VIDEOS[step.section.id];
@@ -539,7 +539,7 @@ for (const step of plan) {
       const media = [];
       for (const [i, place] of step.places.entries()) {
         const item = await imageItem(place, step, i);
-        /* The block\'s media is plain images: no width, which is the grid\'s
+        /* The block's media is plain images: no width, which is the grid's
            word and means nothing to a comp slot. */
         delete item.width;
         media.push(item);
