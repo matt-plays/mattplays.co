@@ -125,10 +125,12 @@ const CASES = {
      * repo, the same as the pictures.
      */
     videos: {
-      /* The Wrapper the file calls "Watershed · Grid loop". */
-      "51:27342": "personal--portfolio-work-watershed-grid-loop.mp4",
-      /* The Full Viewport 16:9, which is the shape the summit reel is in. */
-      "38:28445": "personal--portfolio-work-watershed-summit.mp4",
+      /* The social grid: the Scope 3 cover, the Burton card, the
+         Thanksgiving card. The export is named for the frame in the file
+         next door, but its frames are these three. */
+      "53:29179": "personal--portfolio-work-watershed-grid-loop.mp4",
+      /* The Wrapper that draws the Summit identity, tiled. */
+      "1:4219": "personal--portfolio-work-watershed-summit.mp4",
     },
   },
 };
