@@ -28,6 +28,9 @@ const YEARS = {
   "icon-snowskates": "2016 – 21",
   "the-island-of-misfit-work": "2016 – 26",
   "our-wedding": "2026",
+  watershed: "2026",
+  "help-scout-marketing-site": "2019 – 22",
+  "in-the-works": "2020 – 24",
 };
 
 const write = process.argv.includes("--write");
