@@ -10,19 +10,6 @@ export interface FooterProps {
 }
 
 /*
- * The grid is always drawn as twenty-four and the stylesheet puts away the
- * ones that are not there: twelve below 991, six below 767 (styles/tokens.css,
- * --grid-columns). The columns that remain are flex items that grow, so the
- * twelve left at tablet land exactly on the twelve-column lines -- the three
- * grids nest, so this is the same geometry read coarser, not a second grid
- * drawn over the first.
- *
- * One number here and in components/FooterBanner, which draws the same
- * twenty-four over its picture.
- */
-const GRID_COLUMNS = 24;
-
-/*
  * Footer/Default (2509:9493). The large links are the nav's, in the nav's
  * order: Work / About / Blog / Shop. Like the nav's they are part of the
  * design and live in the code (components/SiteLinks, which also has the
@@ -44,17 +31,10 @@ export default function Footer({ socials }: FooterProps) {
     <footer className="footer" data-mode="clay">
       <FooterBanner />
 
-      {/* The grid, exposed. The footer is where the page admits how it is
-          built, so the columns everything else is set on are drawn here
-          rather than implied. Behind the content and out of the accessibility
-          tree: it is the page's construction lines, not information. */}
-      <div className="footer__grid" aria-hidden="true">
-        <div className="footer__grid-track">
-          {Array.from({ length: GRID_COLUMNS }, (_, i) => (
-            <span key={i} className="footer__column" />
-          ))}
-        </div>
-      </div>
+      {/* No drawn grid over the clay. The columns are exposed on the
+          picture above and nowhere else: over the banner they are an accent
+          on a photograph, and over a flat clay panel of links they were a
+          texture behind the words. components/FooterBanner draws them. */}
 
       {/* The footer's own content. RevealFooter measures this to know how
           much of the window is left for the banner over it.

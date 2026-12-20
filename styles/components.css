@@ -421,14 +421,24 @@ before the measure lands.
      Both land on a line at every step -- 4 of 24 is 2 of 12 is 1 of 6, and
      16 of 24 is 8 of 12 is 4 of 6 -- so the rules stay exactly where they
      are and the counts follow the grid that is up. */
+  /*
+  --rule-4 is the same line read coarser -- 4 of 24 is 2 of 12 is 1 of 6 --
+  so the dark quarter stops exactly where it did.
+
+  --rule-17 is not. The file gives the panel a third of the page below
+  desktop rather than the third-from-the-right it has up there: eight columns
+  in of twenty-four, which is four of twelve at tablet and two of six on a
+  phone. Held at sixteen the panel kept shrinking with the page until the
+  line had nothing to run across.
+  */
   @media screen and (max-width: 991px) {
     --rule-4: calc(50% - var(--container-width) / 2 + 2 * var(--col) - var(--gutter));
-    --rule-17: calc(50% - var(--container-width) / 2 + 8 * var(--col));
+    --rule-17: calc(50% - var(--container-width) / 2 + 4 * var(--col));
   }
 
   @media screen and (max-width: 767px) {
     --rule-4: calc(50% - var(--container-width) / 2 + 1 * var(--col) - var(--gutter));
-    --rule-17: calc(50% - var(--container-width) / 2 + 4 * var(--col));
+    --rule-17: calc(50% - var(--container-width) / 2 + 2 * var(--col));
   }
 
   position: relative;
@@ -624,7 +634,15 @@ foot of it.
 */
 @media screen and (max-width: 767px) {
   .footer-banner {
-    --stage: 240px;
+    /*
+    Three to two, the shape the file draws the band in at tablet and the one
+    it now draws it in down here as well, so the same composition carries all
+    the way down rather than becoming a strip. It was a flat 240, which on a
+    wide phone was shallower than the picture wanted and on a narrow one was
+    deeper. As a share of the width it is the file's 320 in its 480 at every
+    size, and the reveal still only ever shows what the window has spare.
+    */
+    --stage: calc(100vw / 1.5);
   }
 
   /* Nothing is cropped off the top down here: the band is short enough
@@ -632,11 +650,6 @@ foot of it.
      being a crop of a crop. */
   .footer-banner__stage {
     height: 100%;
-  }
-
-  .footer-banner__grid,
-  .footer-banner__plate {
-    display: none;
   }
 
   .footer-banner__ridge {
@@ -664,10 +677,6 @@ foot of it.
 .footer {
   /* Eight of the 24 columns. */
   --footer-aside: calc((100% + var(--space-xs)) / 3 - var(--space-xs));
-  /* What the drawn columns are worth. A hairline at the weight every other
-     rule on the site is drawn at, held well back: the grid is meant to be
-     noticed on purpose, not read through. */
-  --footer-grid-ink: color-mix(in srgb, var(--border-default) 45%, transparent);
   position: relative;
   margin-top: auto;
   padding: 0;
@@ -676,68 +685,28 @@ foot of it.
 }
 
 /*
-The grid, drawn. Twenty-four columns down the whole height of the footer,
-stepping to twelve and then six with the rest of the site (styles/tokens.css).
-
-It is laid under the content rather than over it -- these are the lines the
-footer is built on, and a column edge crossing a word would be a texture
-instead. The track is .container-width, so the columns start and stop exactly
-where every other row on the page does.
-*/
-.footer__grid {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-/* The width is set rather than inherited from .container-width: as a flex
-   item that class shrink-wraps to its contents, which for twenty-four
-   hairlines and their gutters is 392px in the middle of the page. The banner's
-   grid sets its own width for the same reason. */
-.footer__grid-track {
-  flex: none;
-  display: flex;
-  gap: var(--gutter);
-  width: var(--container-width);
-  height: 100%;
-}
-
-.footer__column {
-  flex: 1 0 0;
-  min-width: 1px;
-  /* A line either side, so the gutters read as the pairs they are -- the
-     same way the banner draws them over its picture. */
-  border-right: var(--stroke-default) solid var(--footer-grid-ink);
-  border-left: var(--stroke-default) solid var(--footer-grid-ink);
-}
-
-/*
 The columns that are not there at this width are put away, and the ones left
 grow into their places. Twenty-four, twelve, six: the same lines read coarser,
 which is why hiding the odd ones out lands the rest exactly on the twelve- and
 six-column boundaries rather than somewhere between them.
 
-The banner over the footer draws the same grid and steps with it.
+Only the banner draws them. The clay footer had the same grid over it for a
+while, on the thought that the footer is where the page admits how it is
+built; over a photograph the lines are an accent, and over a flat panel of
+links they were a texture behind the words, so they come off the clay.
 */
 @media screen and (max-width: 991px) {
-  .footer__column:nth-child(n + 13),
   .footer-banner__column:nth-child(n + 13) {
     display: none;
   }
 }
 
 @media screen and (max-width: 767px) {
-  .footer__column:nth-child(n + 7),
   .footer-banner__column:nth-child(n + 7) {
     display: none;
   }
 }
 
-/* Over the lines. Only the body needs lifting; the grid is the only thing
-   under it. */
 .footer__container {
   position: relative;
   z-index: 1;
@@ -1023,22 +992,34 @@ The banner over the footer draws the same grid and steps with it.
   }
 }
 
+/*
+The phone, from Footer/Viewport=Mobile. The steps are the file's, and they
+are the tablet's read smaller: 64 over the mark, 32 between the rows, 64
+again over the four sections, 48 between them and the newsletter, 48 between
+the small lists and the sign-off.
+
+Everything that used to be stacked down here is back in a row. That was
+honest when the type was bigger: the four sections wrapped three and one, and
+the field left the placeholder cut mid word. At the size the file now sets
+them -- the sections at 28, the whole control inside a 416 page -- they fit
+across, and across is what the file draws.
+*/
 @media screen and (max-width: 767px) {
   .footer__container {
-    padding-top: var(--space-l);
+    gap: var(--mpds-space-32);
+    padding-top: var(--mpds-space-64);
+    padding-bottom: var(--mpds-space-32);
   }
-  /*
-   * The four sections go down the page rather than across it. At this width
-   * they wrapped three and one -- Work About Blog, then Shop on a line of
-   * its own -- which reads as a list that ran out of room rather than one
-   * that was set. Stacked, each is its own line at the size the file draws
-   * them, and the column they start on is visible behind them.
-   */
+  .footer__lead {
+    gap: var(--mpds-space-48);
+    padding-top: var(--mpds-space-64);
+    padding-bottom: var(--mpds-space-32);
+  }
   .footer__nav {
-    flex-direction: column;
-    align-items: flex-start;
-    flex-wrap: nowrap;
-    gap: var(--space-xs);
+    gap: var(--mpds-space-32);
+  }
+  .footer__base {
+    gap: var(--mpds-space-48);
   }
   .footer__lists {
     flex-wrap: wrap;
@@ -1047,23 +1028,6 @@ The banner over the footer draws the same grid and steps with it.
   .footer__list {
     width: calc((100% - 2 * var(--space-xs)) / 3);
     min-width: 96px;
-  }
-  /*
-   * The field takes the row and the button drops under it. Side by side at
-   * this width the field is about 200 wide and the placeholder is cut mid
-   * word -- "Drop your email address her" -- which reads as a broken input
-   * rather than a short one. The pill keeps its shape around both.
-   */
-  .footer__form {
-    flex-wrap: wrap;
-    gap: var(--mpds-space-6);
-    border-radius: var(--radius-md);
-  }
-  .footer__input {
-    flex: 1 0 100%;
-  }
-  .footer__form > button {
-    flex: 1 0 100%;
   }
 }
 
