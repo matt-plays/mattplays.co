@@ -1196,12 +1196,12 @@
     "project": "Help Scout Brand Evolution",
     "projectDescription": "A bold, product-driven revamp of Help Scout’s brand foundation, messaging, and visual identity.",
     "path": "body[_key==\"99bd1a8bee46\"].items[_key==\"222363e6880d\"].alt",
-    "url": "https://cdn.sanity.io/images/nexjv4lx/production/91e059bcec489a2406a0243a291010c2c5d9abe5-3200x1800.jpg",
+    "url": "https://cdn.sanity.io/images/nexjv4lx/production/e644b44c56d1e431412426ea40facc9918520e0f-3200x1800.jpg",
     "currentAlt": null,
     "context": "Sensing the need for change — While brand is always evolving at Help Scout, it became clear we’d outgrown our current look & feel. The way we thought about ourselves, and framed our product, became disconnected from how ",
     "block": "mediaGrid",
     "layout": "grid",
-    "draftAlt": "Two Help Scout marketing pages overlapping: an older one headed \"A better way to talk with your customers\" and the newer \"Simple Powerful Personal\", with product screenshots and \"Every customer conversation, one unified platform\"."
+    "draftAlt": "Two Help Scout homepages side by side with handwritten notes over them: the old one, marked \"overly earnest\" and \"where’s the product?\" in orange, beside the new \"The new recipe for delightful support\" marked \"opinionated messaging\", \"reinforce craft-driven product\" and \"hi-fi screen\" in blue."
   },
   {
     "id": "help-scout-brand-evolution#2",

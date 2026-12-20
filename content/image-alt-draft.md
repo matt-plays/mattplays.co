@@ -369,9 +369,9 @@ Two are flagged **needs attention** below.
 
 ## Help Scout Brand Evolution
 
-**086** — Two Help Scout marketing pages overlapping: an older one headed "A better way to talk with your customers" and the newer "Simple Powerful Personal", with product screenshots and "Every customer conversation, one unified platform".
+**086** — Two Help Scout homepages side by side with handwritten notes over them: the old one, marked "overly earnest" and "where’s the product?" in orange, beside the new "The new recipe for delightful support" marked "opinionated messaging", "reinforce craft-driven product" and "hi-fi screen" in blue.
 
-<img src="https://cdn.sanity.io/images/nexjv4lx/production/91e059bcec489a2406a0243a291010c2c5d9abe5-3200x1800.jpg?w=420&fit=max&auto=format" width="420" alt="Two Help Scout marketing pages overlapping: an older one headed &quot;A better way to talk with your customers&quot; and the newer &quot;Simple Powerful Personal&quot;, with product screenshots and &quot;Every customer conversation, one unified platform&quot;.">
+<img src="https://cdn.sanity.io/images/nexjv4lx/production/e644b44c56d1e431412426ea40facc9918520e0f-3200x1800.jpg?w=420&fit=max&auto=format" width="420" alt="Two Help Scout homepages side by side with handwritten notes over them: the old one, marked &quot;overly earnest&quot; and &quot;where’s the product?&quot; in orange, beside the new &quot;The new recipe for delightful support&quot; marked &quot;opinionated messaging&quot;, &quot;reinforce craft-driven product&quot; and &quot;hi-fi screen&quot; in blue.">
 
 **087** — The cover of the Help Scout brand guidelines, the wordmark and double-slash mark in blue and white on near-black, with "Brand Guidelines / 2023" set small at the right.
 
