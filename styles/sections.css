@@ -1522,6 +1522,39 @@ is that height too, and its picture is laid over it and cut from the top.
   height: auto;
 }
 
+/*
+Film over a comp (FILM OVER A COMP in components/blocks/SiteCompSection).
+
+The still underneath is the poster: the video carries none of its own, so
+until it plays there is simply nothing here and the comp's own pixels show
+through. Which is also what a visitor who has asked for less motion sees,
+for good.
+
+Placed in percent of the slot, so it holds at every width -- the slot is as
+wide as the column gives it and as tall as its picture's ratio makes it, and
+a share of that is a share of that. `object-fit: fill` rather than cover: the
+rect IS the recording's shape, worked out from it, so there is nothing to
+crop and stretching it is how a hairline out at the edges would show.
+
+The slot clips, so a film that reaches the picture's edge is cut by the same
+corner radius as the picture, and a slot that fades takes the film with it.
+*/
+.site-comp__film {
+  position: absolute;
+  left: var(--film-left);
+  top: var(--film-top);
+  width: var(--film-width);
+  height: var(--film-height);
+  pointer-events: none;
+}
+
+.site-comp__film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
 .site-comp__slot[data-fade] {
   --site-comp-fade-to: to bottom;
   -webkit-mask-image: linear-gradient(

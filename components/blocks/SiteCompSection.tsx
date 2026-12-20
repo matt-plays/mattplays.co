@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import SlotFilm from "@/components/home/SlotFilm";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageValue, SiteCompSectionBlock } from "./types";
 
@@ -72,6 +73,86 @@ const VARIANTS: Record<string, Layout[]> = {
    twice that. */
 const WIDTH = { desktop: 1058, tablet: 696, mobile: 314 };
 
+/*
+================
+FILM OVER A COMP
+================
+A comp is a still of a page, and some of those pages move. Where there is a
+recording of the very screen the still shows, it is laid over the still in
+the place that screen occupies, so the comp plays rather than sitting there.
+
+The placement is a share of the slot, never a number of pixels: the slot is
+as wide as the column allows and as tall as its picture's own ratio makes
+it, so a rect written in percent holds at every width without a second set
+of numbers for the phone.
+
+Where the numbers come from, for the Help Scout homepage (4828:55046):
+
+  the comp           1058 x 2074, which is the Visual frame in the file
+  the hero film      3352 x 2160, and it is the whole hero, edge to edge --
+                     so it is the slot's full width and 1058 / (3352/2160)
+                     = 682 tall, which is 32.883% of 2074
+  the inbox film     2880 x 1920 of the Reply-in-seconds panel. That panel
+                     is drawn in the comp from x 104 to 952 and from y 929,
+                     so 848 wide -- 9.830% in, 80.151% across -- and at 3:2
+                     that is 565 tall, 44.793% down and 27.242% of the way
+
+Measured off the file's own render rather than taken from a layer, because
+the comp is one flat bitmap: the hero's edges are the picture's edges, and
+the panel's left edge and top bar are found by reading the pixels.
+
+Keyed by variant and then by which picture of the section it belongs to, in
+the order Sanity holds them -- the homepage comp is the first.
+
+Every rect is true of one comp and no other, so each set says which comp it
+was measured on and the slot checks its picture against it. Put a different
+screenshot in that place -- a longer page, a crop -- and the films stay away
+rather than landing in the wrong part of it; put the one they were measured
+on back and they return on their own.
+*/
+interface Film {
+  src: string;
+  /** Its place on the picture, in percent of the slot. */
+  rect: { left: number; top: number; width: number; height: number };
+  /** What it shows, where that is worth saying out loud. */
+  label?: string;
+}
+
+interface Reel {
+  /** The comp these were measured on, as the file draws it. */
+  comp: { width: number; height: number };
+  films: Film[];
+}
+
+const FILM: Record<string, Record<number, Reel>> = {
+  hsbe: {
+    0: {
+      comp: { width: 1058, height: 2074 },
+      films: [
+        {
+          src: "/videos/help-scout-brand-evolution--homepage-hero.mp4",
+          rect: { left: 0, top: 0, width: 100, height: 32.883 },
+          label: "The homepage hero, its gradient drifting behind the headline",
+        },
+        {
+          src: "/videos/help-scout-brand-evolution--inbox-reply.mp4",
+          rect: { left: 9.83, top: 44.793, width: 80.151, height: 27.242 },
+          label: "The inbox answering a billing question in a few strokes",
+        },
+      ],
+    },
+  },
+};
+
+/* The picture in the slot is the one the rects were measured on when it is
+   the same shape -- the export can be any size, so it is the ratio that is
+   compared, within a pixel or so of the comp's own. */
+function fits(size: { width: number; height: number } | null, comp: Reel["comp"]) {
+  if (!size?.height) return false;
+  const want = comp.width / comp.height;
+  return Math.abs(size.width / size.height - want) < 0.005;
+}
+
 /** A Sanity asset's own size, which is written in its reference
     (image-<id>-<width>x<height>-<format>). */
 function sizeOf(image: SanityImageValue) {
@@ -86,14 +167,18 @@ function Slot({
   width,
   fade,
   sizes,
+  film,
 }: {
   image?: SanityImageValue;
   width: number;
   fade?: Fade;
   sizes: string;
+  /** Recordings laid over the picture; see FILM OVER A COMP. */
+  film?: Reel;
 }) {
   if (!image?.asset) return null;
   const size = sizeOf(image);
+  const films = film && fits(size, film.comp) ? film.films : undefined;
   return (
     <div className="site-comp__slot" data-fade={fade ?? undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -110,6 +195,22 @@ function Slot({
           .auto("format")
           .url()} ${width * 2}w`}
       />
+      {films?.map((one) => (
+        <div
+          key={one.src}
+          className="site-comp__film"
+          style={
+            {
+              "--film-left": `${one.rect.left}%`,
+              "--film-top": `${one.rect.top}%`,
+              "--film-width": `${one.rect.width}%`,
+              "--film-height": `${one.rect.height}%`,
+            } as CSSProperties
+          }
+        >
+          <SlotFilm src={one.src} label={one.label} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -200,13 +301,15 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
         </div>
       );
     }
+    const at = cursor++;
     return (
       <Slot
         key={i}
-        image={media[cursor++]}
+        image={media[at]}
         width={WIDTH.desktop}
         fade={row.fade}
         sizes="(max-width: 1024px) 100vw, 46vw"
+        film={FILM[variant]?.[at]}
       />
     );
   });
