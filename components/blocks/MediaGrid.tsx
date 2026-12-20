@@ -114,7 +114,12 @@ function GridCell({ item, half = false }: { item: MediaGridItem; half?: boolean 
     );
   if (item._type === "videoLoop") {
     return (
-      <div className="image-wrapper img-border-radius">
+      <div
+        className={
+          "image-wrapper img-border-radius" +
+          (item.bordered ? " image-wrapper--bordered" : "")
+        }
+      >
         <BackgroundVideo loop={item} inGrid />
       </div>
     );

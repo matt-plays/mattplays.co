@@ -50,7 +50,12 @@ export default function VideoLoop({ block }: { block: VideoLoopValue }) {
     <div className="video-wrapperwidth">
       <div className="section-padding">
         <div className="container-width w-container">
-          <div className="image-wrapper img-border-radius">
+          <div
+            className={
+              "image-wrapper img-border-radius" +
+              (block.bordered ? " image-wrapper--bordered" : "")
+            }
+          >
             <BackgroundVideo loop={block} />
           </div>
         </div>

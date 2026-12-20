@@ -35,6 +35,7 @@ export interface VideoLoopValue {
   videoFile?: string | null;
   posterUrl?: string | null;
   posterAspect?: number | null;
+  bordered?: boolean | null;
   spaceAfter?: SpaceAfter | null;
 }
 
