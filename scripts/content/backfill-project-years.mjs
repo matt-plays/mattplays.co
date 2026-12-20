@@ -27,6 +27,7 @@ const YEARS = {
   "burton-campaigns": "2017 – 19",
   "icon-snowskates": "2016 – 21",
   "the-island-of-misfit-work": "2016 – 26",
+  "our-wedding": "2026",
 };
 
 const write = process.argv.includes("--write");
