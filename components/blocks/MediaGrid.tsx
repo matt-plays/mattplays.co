@@ -1,5 +1,6 @@
 import { urlFor } from "@/sanity/lib/image";
 import { EmbedFrame } from "./VideoEmbed";
+import { ClosingSpacer } from "./ClosingSpacer";
 import { BackgroundVideo } from "./VideoLoop";
 import type { MediaGridBlock, MediaGridItem, SanityImageValue } from "./types";
 
@@ -13,7 +14,9 @@ import type { MediaGridBlock, MediaGridItem, SanityImageValue } from "./types";
  *     - 6+ full images           → .grid-3x3 (cells use .projectgrid-image-33)
  * Trailing spacers follow the export rhythm: grids end with .spacer-m, plus
  * .spacer-l when the next block is not another grid (nextIsGrid); the cell
- * grids and full-viewport sections end with .spacer-xl.
+ * grids and full-viewport sections end with .spacer-xl. Each of those is now
+ * the fallback rather than the rule -- a block with "Space after" set in
+ * Sanity closes on that instead, nextIsGrid included. See ClosingSpacer.
  *
  * Two things here are the 2026 file's and not the export's:
  *   layout "asymm" → ImageSection's 2-up Asymm (2509:9248): one picture on
@@ -180,7 +183,7 @@ export default function MediaGrid({
             </div>
           ) : null
         )}
-        <div className="spacer-xl"></div>
+        <ClosingSpacer space={block.spaceAfter} />
       </div>
     );
   }
@@ -238,7 +241,7 @@ export default function MediaGrid({
             </div>
           </div>
         </div>
-        <div className="spacer-xl"></div>
+        <ClosingSpacer space={block.spaceAfter} />
       </div>
     );
   }
@@ -262,7 +265,13 @@ export default function MediaGrid({
         </div>
       </div>
       <div className="spacer-m"></div>
-      {nextIsGrid ? null : <div className="spacer-l"></div>}
+      {/* The grid's own rhythm: m, and l again unless another grid follows.
+          An explicit Space after overrules both the step and the suppression. */}
+      {block.spaceAfter ? (
+        <ClosingSpacer space={block.spaceAfter} />
+      ) : nextIsGrid ? null : (
+        <ClosingSpacer fallback="l" />
+      )}
     </div>
   );
 }

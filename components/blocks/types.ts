@@ -1,6 +1,8 @@
 import type { PortableTextBlock } from "@portabletext/types";
 import type { SanityImageSource } from "@sanity/image-url";
 
+import type { SpaceAfter } from "@/sanity/schemaTypes/blocks/spaceAfter";
+
 /**
  * Shapes returned by `projectBySlugQuery` / `allProjectsQuery` for the work
  * section. Asset references inside body blocks arrive dereferenced (asset->)
@@ -21,6 +23,7 @@ export interface TextSectionBlock {
   _key: string;
   overline?: string | null;
   body?: PortableTextBlock[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoLoopValue {
@@ -31,6 +34,7 @@ export interface VideoLoopValue {
   videoFile?: string | null;
   posterUrl?: string | null;
   posterAspect?: number | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoEmbedValue {
@@ -38,6 +42,7 @@ export interface VideoEmbedValue {
   _key?: string;
   url?: string | null;
   aspectRatio?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export type MediaGridItem = SanityImageValue | VideoLoopValue | VideoEmbedValue;
@@ -47,6 +52,7 @@ export interface MediaGridBlock {
   _key: string;
   layout?: "grid" | "twoUp" | "fullViewport" | "asymm" | null;
   items?: MediaGridItem[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface SiteCompSectionBlock {
@@ -61,6 +67,7 @@ export interface SiteCompSectionBlock {
   liveHeight?: number | null;
   /** What the live site is, for someone who cannot see it. */
   liveLabel?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface Credit {
@@ -76,6 +83,7 @@ export interface CreditGridBlock {
   overline?: string | null;
   intro?: PortableTextBlock[] | null;
   credits?: Credit[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface QuoteBlock {
@@ -84,6 +92,7 @@ export interface QuoteBlock {
   text?: string | null;
   attribution?: string | null;
   role?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoEmbedBlock extends VideoEmbedValue {

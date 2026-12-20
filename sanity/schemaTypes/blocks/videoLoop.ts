@@ -1,5 +1,7 @@
 import { defineType } from "sanity";
 
+import { spaceAfterField } from "./spaceAfter";
+
 /**
  * Self-hosted looping background video (Webflow's background-video and
  * `video-wrapperwidth` sections). Video files live as Sanity file assets.
@@ -18,6 +20,7 @@ export const videoLoop = defineType({
       options: { list: ["full", "half"] },
       initialValue: "full",
     },
+    spaceAfterField,
   ],
   preview: {
     select: { media: "poster" },

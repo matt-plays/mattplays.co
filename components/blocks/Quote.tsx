@@ -1,4 +1,5 @@
 import type { QuoteBlock } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
  * Pull quote. No case study currently uses this block, so the markup borrows
@@ -32,7 +33,7 @@ export default function Quote({ block }: { block: QuoteBlock }) {
               ) : null}
             </div>
           </div>
-          <div className="spacer-xl"></div>
+          <ClosingSpacer space={block.spaceAfter} />
         </div>
       </div>
     </div>

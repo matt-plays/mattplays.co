@@ -1,4 +1,5 @@
 import RichText from "@/components/RichText";
+import { ClosingSpacer } from "./ClosingSpacer";
 import { withCapitalFirstLetter } from "@/lib/headline";
 import type { TextSectionBlock } from "./types";
 
@@ -39,7 +40,7 @@ export default function TextSection({ block }: { block: TextSectionBlock }) {
               </div>
             </div>
           </div>
-          <div className="spacer-xl"></div>
+          <ClosingSpacer space={block.spaceAfter} />
         </div>
       </div>
     </div>

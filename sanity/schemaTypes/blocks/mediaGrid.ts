@@ -1,5 +1,7 @@
 import { defineArrayMember, defineType } from "sanity";
 
+import { spaceAfterField } from "./spaceAfter";
+
 /**
  * Mirrors Webflow's image grids: `image-grid-3x3` (flexible spans),
  * `image-grid-2-upgrid`, and `image-fullviewport-container`.
@@ -48,6 +50,7 @@ export const mediaGrid = defineType({
         defineArrayMember({ type: "videoLoop" }),
       ],
     },
+    spaceAfterField,
   ],
   preview: {
     select: { layout: "layout", items: "items" },

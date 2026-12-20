@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import RichText from "@/components/RichText";
 import { withCapitalFirstLetter } from "@/lib/headline";
 import type { CreditGridBlock } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
  * Closing credits section (Webflow's `.creditgrid` with `.iscreditgrid`).
@@ -94,7 +95,7 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
               })}
             </div>
           ) : null}
-          <div className="spacer-xl"></div>
+          <ClosingSpacer space={block.spaceAfter} />
         </div>
       </div>
     </div>

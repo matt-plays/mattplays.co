@@ -1,5 +1,7 @@
 import { defineArrayMember, defineType } from "sanity";
 
+import { spaceAfterField } from "./spaceAfter";
+
 /**
  * Mirrors Webflow's bespoke `sitecompsection-*` compositions — a set of
  * screenshots/devices arranged on a colored background. The variant key maps
@@ -53,6 +55,7 @@ export const siteCompSection = defineType({
         }),
       ],
     },
+    spaceAfterField,
   ],
   preview: {
     select: { variant: "variant", media: "media", liveUrl: "liveUrl" },
