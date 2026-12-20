@@ -1882,6 +1882,33 @@ size.
 }
 
 /*
+================
+THE HERO'S SELECTION
+================
+On the hero the highlight turns itself inside out: the band's ink becomes
+the ground, and the project's own colour becomes the type. Drag across the
+title and the line reads as a negative of itself.
+
+--ink-on-brand is this surface's text primary -- the colour the title, the
+credits and the summary are already wearing, picked from the colour's own
+luminance (lib/brandSurface) -- so the pair swaps whichever way round the
+project is: a dark ink on a pale colour gives a near-black highlight with
+the colour showing through the letters, and a pale ink on a deep colour
+gives the reverse, with no second rule and nothing to keep in step.
+
+The fallback is the page's own ink, for a project that carries no colour at
+all; that hero is the plain page and inverts to the plain page's ink.
+
+Both pseudo-elements: the descendant one is what nearly every selection
+lands on, and the element one covers text sitting directly in the band.
+*/
+.cs-hero::selection,
+.cs-hero ::selection {
+  background: var(--ink-on-brand, var(--foreground-primary));
+  color: var(--cs-hero-surface, var(--surface-page));
+}
+
+/*
  * The sheet of colour over the window, and the mark in the band that says
  * when to take it away. See THE COLOUR TAKES ITS OWN TIME.
  *
