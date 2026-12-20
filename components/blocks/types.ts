@@ -15,6 +15,7 @@ export interface SanityImageValue {
   asset?: SanityImageSource | null;
   alt?: string | null;
   rounded?: boolean | null;
+  bordered?: boolean | null;
   width?: "full" | "half" | null;
 }
 

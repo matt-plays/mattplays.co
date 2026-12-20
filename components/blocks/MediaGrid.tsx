@@ -52,7 +52,12 @@ function GridImage({
   shape?: "full" | "half" | "cell";
 }) {
   const rounded = item.rounded !== false;
-  const cls = ["image-wrapper", rounded ? "img-border-radius" : null, cellClass]
+  const cls = [
+    "image-wrapper",
+    rounded ? "img-border-radius" : null,
+    item.bordered ? "image-wrapper--bordered" : null,
+    cellClass,
+  ]
     .filter(Boolean)
     .join(" ");
   if (!item.asset) return <div className={cls} data-empty={shape} aria-hidden="true" />;
@@ -167,7 +172,13 @@ export default function MediaGrid({
               aria-hidden="true"
             />
           ) : item._type === "image" && item.asset ? (
-            <div key={item._key} className="image-fullviewport-container">
+            <div
+              key={item._key}
+              className={
+                "image-fullviewport-container" +
+                (item.bordered ? " image-fullviewport-container--bordered" : "")
+              }
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={urlFor(item.asset).width(2560).auto("format").url()}

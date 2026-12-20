@@ -1539,6 +1539,33 @@ crop and stretching it is how a hairline out at the edges would show.
 The slot clips, so a film that reaches the picture's edge is cut by the same
 corner radius as the picture, and a slot that fades takes the film with it.
 */
+/*
+----------------
+A picture that needs an edge
+----------------
+*/
+/*
+ * Off unless a picture asks for it (the Border switch on an image in Sanity).
+ * Most pictures hold their own edge; a screenshot of a near-white interface,
+ * or anything that fades out before it reaches the frame, does not, and
+ * without a line it dissolves into the page.
+ *
+ * The line is the file's: border/default at stroke/default, drawn inside the
+ * frame so it cannot change the picture's size or push a grid out of true.
+ * An inset shadow rather than a border for exactly that reason -- a border
+ * would be added to the box, and these boxes are measured in columns.
+ */
+.image-wrapper--bordered,
+.image-fullviewport-container--bordered {
+  box-shadow: inset 0 0 0 var(--stroke-default) var(--border-default);
+}
+
+/* The radius belongs to the wrapper, and the shadow follows it; a square
+   picture takes the small radius the file gives a bordered image. */
+.image-wrapper--bordered:not(.img-border-radius) {
+  border-radius: var(--radius-sm);
+}
+
 .site-comp__film {
   position: absolute;
   left: var(--film-left);
