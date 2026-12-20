@@ -87,6 +87,19 @@ export interface CreditGridBlock {
   spaceAfter?: SpaceAfter | null;
 }
 
+export interface ProofStat {
+  _key: string;
+  value?: string | null;
+  label?: string | null;
+}
+
+export interface SocialProofBlock {
+  _type: "socialProof";
+  _key: string;
+  stats?: ProofStat[] | null;
+  spaceAfter?: SpaceAfter | null;
+}
+
 export interface QuoteBlock {
   _type: "quote";
   _key: string;
@@ -110,6 +123,7 @@ export type ProjectBodyBlock =
   | SiteCompSectionBlock
   | CreditGridBlock
   | QuoteBlock
+  | SocialProofBlock
   | VideoEmbedBlock
   | VideoLoopBlock;
 

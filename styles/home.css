@@ -1394,13 +1394,15 @@ Proof  (2896:7910)
   color: var(--foreground-muted);
 }
 
-.home-proof__stats {
+.home-proof__stats,
+.proof-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-block: 0;
 }
 
-.home-proof__stat {
+.home-proof__stat,
+.proof-stats__stat {
   display: flex;
   flex-direction: column;
   gap: var(--mpds-space-16);
@@ -1409,20 +1411,34 @@ Proof  (2896:7910)
 
 /* Site/Title/Large over Site/Subhead; both balance their own lines. */
 .home-proof__stat dt,
-.home-proof__stat dd {
+.home-proof__stat dd,
+.proof-stats__stat dt,
+.proof-stats__stat dd {
   margin: 0;
 }
 
 @media screen and (max-width: 1024px) {
-  .home-proof__stats {
+  .home-proof__stats,
+  .proof-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 560px) {
-  .home-proof__stats {
+  .home-proof__stats,
+  .proof-stats {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The row again, on a case study (components/blocks/SocialProof). The grid
+   and the cells are the home page's, shared above; only the wrapper differs,
+   because here it is a block in a body and takes the section padding every
+   other block takes rather than a band of its own. */
+.proof-stats {
+  /* The home page's band sets its own edges; in a body the row is measured
+     in the container like everything around it. */
+  margin-inline: auto;
 }
 
 /*

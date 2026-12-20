@@ -9,6 +9,7 @@ import { imageGroup } from "./blocks/imageGroup";
 import { creditGrid } from "./blocks/creditGrid";
 import { siteCompSection } from "./blocks/siteCompSection";
 import { quote } from "./blocks/quote";
+import { socialProof } from "./blocks/socialProof";
 import { project } from "./project";
 import { changelogEntry } from "./changelogEntry";
 import { blogPost } from "./blogPost";
@@ -26,6 +27,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   creditGrid,
   siteCompSection,
   quote,
+  socialProof,
   // documents
   project,
   changelogEntry,

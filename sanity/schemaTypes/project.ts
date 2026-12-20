@@ -98,6 +98,7 @@ export const project = defineType({
         defineArrayMember({ type: "textSection" }),
         defineArrayMember({ type: "mediaGrid" }),
         defineArrayMember({ type: "siteCompSection" }),
+        defineArrayMember({ type: "socialProof" }),
         defineArrayMember({ type: "creditGrid" }),
         defineArrayMember({ type: "quote" }),
         defineArrayMember({ type: "videoEmbed" }),

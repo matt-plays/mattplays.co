@@ -2,6 +2,7 @@ import CreditGrid from "./CreditGrid";
 import MediaGrid from "./MediaGrid";
 import Quote from "./Quote";
 import SiteCompSection from "./SiteCompSection";
+import SocialProof from "./SocialProof";
 import TextSection from "./TextSection";
 import VideoEmbed from "./VideoEmbed";
 import VideoLoop from "./VideoLoop";
@@ -28,6 +29,8 @@ function Block({ block, next }: { block: ProjectBodyBlock; next?: ProjectBodyBlo
       return <CreditGrid block={block} />;
     case "quote":
       return <Quote block={block} />;
+    case "socialProof":
+      return <SocialProof block={block} />;
     case "videoEmbed":
       return <VideoEmbed block={block} />;
     case "videoLoop":
