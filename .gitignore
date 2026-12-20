@@ -6,3 +6,6 @@ node_modules/
 scripts/migrate/.assets/
 scripts/migrate/manifest.json
 scripts/visual-diff/out/
+
+# Skills installed from skills-lock.json -- vendored, like node_modules.
+.agents/
