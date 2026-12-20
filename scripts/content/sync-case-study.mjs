@@ -124,6 +124,14 @@ const CASES = {
      * Filenames are in Deliverables with every other export, not in the
      * repo, the same as the pictures.
      */
+    /*
+     * Sections whose slot holds a frame of several pictures arranged by
+     * hand -- product screens drifting past each other, the cover generator
+     * over its mountain. The page wants one picture of the whole
+     * arrangement, so Figma renders that frame, rather than this fetching
+     * each bitmap inside it and laying none of them out.
+     */
+    composed: ["51:27342", "53:28871"],
     videos: {
       /* The social grid: the Scope 3 cover, the Burton card, the
          Thanksgiving card. The export is named for the frame in the file
@@ -156,11 +164,14 @@ const NAME = CASE.name;
 const LIVE = CASE.live ?? null;
 /* A site comp that is pictures rather than a frame of the real site. */
 const COMP = CASE.comp ?? null;
+/* Sections drawn as one picture of a frame, rather than picture by picture. */
+const COMPOSED = new Set(CASE.composed ?? []);
+
 /*
  * Sections that play rather than sit still, by section id, resolved against
- * the repository root. One whose mp4 is not on disk is dropped here rather
- * than failing later: the section then renders as the still it already was,
- * and the plan says the export is missing.
+ * Deliverables. One whose mp4 is not on disk is dropped here rather than
+ * failing later: the section then renders as the still it already was, and
+ * the plan says the export is missing.
  */
 const VIDEOS = {};
 const videosWanted = Object.entries(CASE.videos ?? {});
@@ -229,8 +240,35 @@ function topFill(node) {
   return fills.length ? fills[fills.length - 1] : null;
 }
 
-/** The places in an image section, in the file's order. */
+/**
+ * The places in an image section, in the file's order.
+ *
+ * A section listed in the case's `composed` is one place: the frame its
+ * slot holds, rendered whole. Everything else is walked for its pictures.
+ */
 function placesIn(section) {
+  if (COMPOSED.has(section.id)) {
+    let found = null;
+    walk(section, (node) => {
+      if (found) return false;
+      if (node !== section && node.type === "FRAME" && (node.children || []).length > 1) {
+        found = node;
+        return false;
+      }
+      return true;
+    });
+    if (found) {
+      const box = found.absoluteBoundingBox;
+      return [
+        {
+          id: found.id,
+          kind: "composed",
+          size: box ? { width: box.width, height: box.height } : null,
+        },
+      ];
+    }
+    console.log(`!  ${section.id}: listed as composed, but no frame of parts in it.`);
+  }
   const places = [];
   walk(section, (node) => {
     if (node === section) return true;
@@ -569,12 +607,24 @@ for (const step of plan) {
     const words = step.paragraphs.join(" ").split(/\s+/).length;
     console.log(`${id} text      "${step.overline ?? ""}" + ${step.paragraphs.length} paragraph(s), ${words} words`);
   } else if (step.type === "images") {
-    console.log(`${id} images    ${step.layout}`);
+    const plays = VIDEOS[step.section.id];
+    console.log(
+      plays
+        ? `${id} video     ${step.layout}, playing ${path.basename(plays)}`
+        : `${id} images    ${step.layout}`,
+    );
     for (const place of step.places) {
-      console.log(`           ${place.kind === "empty" ? "-- empty place" : place.report}`);
+      console.log(`           ${place.kind === "empty" ? "-- empty place" : (place.report ?? "")}`);
     }
   } else if (step.type === "sitecomp") {
-    console.log(`${id} site comp live: ${LIVE.liveUrl} at ${LIVE.liveHeight} tall`);
+    if (LIVE) {
+      console.log(`${id} site comp live: ${LIVE.liveUrl} at ${LIVE.liveHeight} tall`);
+    } else {
+      console.log(`${id} site comp ${COMP?.variant ?? "?"}, ${step.places.length} screen(s)`);
+      for (const place of step.places) {
+        console.log(`           ${place.kind === "empty" ? "-- empty place" : (place.report ?? "")}`);
+      }
+    }
   } else if (step.type === "credits") {
     console.log(`${id} credits   ${step.credits.map((c) => c.label).join(" / ")}`);
   }
