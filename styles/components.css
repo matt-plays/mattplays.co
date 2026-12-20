@@ -2961,12 +2961,19 @@ and that line is this component without a sky.
 THE SONAR
 
 Lifted from the timeline on sarahandmatt.wedding, which is where Matt wanted
-it from, and it is the same animation to the frame: the halo scales from its
-own size to three times it -- 16px out to 48px -- while it fades to nothing,
-over 1.5s, ease-out, forever. There it starts from a tenth; here it starts
-from the halo as the file draws it, which is already the pale one. The translate(-50%, -50%) is
-carried through both keyframes because the halo is centred by its own
+it from: the halo scales out from its own size while it fades to nothing,
+ease-out, forever. There it starts from a tenth; here it starts from the halo
+as the file draws it, which is already the pale one. The translate(-50%, -50%)
+is carried through both keyframes because the halo is centred by its own
 transform, and a transform in a keyframe replaces it rather than adding to it.
+
+The wedding site's dial is 16px out to 48px every 1.5s, and on a page that
+quiet it carries. Here it sat beside the copy and read loud, so the ring
+travels half as far -- 16px out to 32px, scale(2) rather than scale(3) -- and
+takes longer to come round, 2.4s rather than 1.5s. The cycle has no pause in
+it: the halo is the pale ring you see at rest as well as the thing that
+expands, so holding it at nothing between pulses would blink the dot's ring
+out rather than calm it.
 
 It runs on a dot nobody has to look at, beside a sentence that says the same
 thing, so for a visitor who has asked for less motion it simply does not run:
@@ -3053,12 +3060,12 @@ the halo stays at its resting size and the dot is the file's static dot.
   border-radius: 50%;
   background: var(--status-halo);
   transform: translate(-50%, -50%);
-  animation: sonar 1.5s ease-out infinite;
+  animation: sonar 2.4s ease-out infinite;
 }
 
 @keyframes sonar {
   0%   {transform: translate(-50%, -50%) scale(1); opacity: 1;}
-  100% {transform: translate(-50%, -50%) scale(3); opacity: 0;}
+  100% {transform: translate(-50%, -50%) scale(2); opacity: 0;}
 }
 
 @media (prefers-reduced-motion: reduce) {
