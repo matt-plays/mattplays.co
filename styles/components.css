@@ -975,8 +975,23 @@ links they were a texture behind the words, so they come off the clay.
   height: auto;
 }
 
+/*
+Tablet, from Footer/Viewport=Tablet. The aside drops under what it sat
+beside, at the width of the page -- and once it has, the file stops grouping
+anything: the mark, the four sections, the newsletter, the rule, the lists
+and the sign-off are all one step apart down the column.
+
+So the lead and the base keep no padding or step of their own here. Their
+gap is the container's, which makes their children read as the container's
+children, which is how the file draws them.
+
+The one thing that is not that step is the air over the four sections: the
+file gives the nav its own 96 on top, so the sections stand away from the
+mark rather than following it. The phone does not have it -- down there the
+mark is one step from the sections like everything else -- so it is taken
+off again below.
+*/
 @media screen and (max-width: 1024px) {
-  /* The aside drops under what it sat beside, at the width of the page. */
   .footer__lead,
   .footer__base {
     flex-direction: column;
@@ -988,45 +1003,72 @@ links they were a texture behind the words, so they come off the clay.
     flex: none;
   }
   .footer__lead {
-    padding-top: var(--space-m);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .footer__container {
+    padding-bottom: var(--space-s);
+  }
+  .footer__nav {
+    padding-top: var(--mpds-space-96);
   }
 }
 
 /*
-The phone, from Footer/Viewport=Mobile. The steps are the file's, and they
-are the tablet's read smaller: 64 over the mark, 32 between the rows, 64
-again over the four sections, 48 between them and the newsletter, 48 between
-the small lists and the sign-off.
+The phone, from Footer/Viewport=Mobile.
 
-Everything that used to be stacked down here is back in a row. That was
-honest when the type was bigger: the four sections wrapped three and one, and
-the field left the placeholder cut mid word. At the size the file now sets
-them -- the sections at 28, the whole control inside a 416 page -- they fit
-across, and across is what the file draws.
+The file flattens it. Everything in the column -- the mark, the four
+sections, the newsletter, the rule, the lists and the sign-off -- is one
+step apart, and that step is space-l, which is 53 down here. So the lead
+carries no padding of its own at this width: the container's gap is the
+whole rhythm, and the two things inside the lead sit the same 53 apart as
+everything around them. 64 over the mark and 21 under the sign-off are the
+only numbers that are not it.
+
+The tokens are picked by what they come to HERE, not by what they are
+called: the site's steps are fluid, so mpds-space-96 is the 64 the file
+asks for at 480 and mpds-space-64 would be 43. Likewise space-m for the 32
+between the sections and space-s for the 21 at the foot.
+
+The four sections go down the page rather than across it, which is where
+they were before I put them in a row and Matt put them back. At 28 they do
+fit across -- that part was true -- but stacked, each is its own line at the
+size the file sets them, and the column they start on is visible behind
+them.
+
+The field keeps the row. Side by side at this width it was once about 200
+wide with the placeholder cut mid word; inside a 416 page with Subscribe
+hugging its label it has about 300, which is enough for the whole sentence.
 */
 @media screen and (max-width: 767px) {
   .footer__container {
-    gap: var(--mpds-space-32);
-    padding-top: var(--mpds-space-64);
-    padding-bottom: var(--mpds-space-32);
+    gap: var(--space-l);
+    padding-top: var(--mpds-space-96);
   }
   .footer__lead {
-    gap: var(--mpds-space-48);
-    padding-top: var(--mpds-space-64);
-    padding-bottom: var(--mpds-space-32);
+    gap: var(--space-l);
   }
   .footer__nav {
-    gap: var(--mpds-space-32);
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: var(--space-m);
+    /* The sections follow the mark down here; the air the tablet puts over
+       them is the tablet's. */
+    padding-top: 0;
   }
   .footer__base {
-    gap: var(--mpds-space-48);
+    /* The file's 48, and the only step down here that no token lands on:
+       space-m comes to 32 at this width and space-l to 53. Written out,
+       rather than reaching for the nearest one and being 5 or 16 off. */
+    gap: 48px;
   }
   .footer__lists {
     flex-wrap: wrap;
-    gap: var(--space-s) var(--space-xs);
+    gap: var(--space-s) var(--gutter);
   }
   .footer__list {
-    width: calc((100% - 2 * var(--space-xs)) / 3);
+    width: calc((100% - 2 * var(--gutter)) / 3);
     min-width: 96px;
   }
 }
