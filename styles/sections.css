@@ -1860,6 +1860,8 @@ size.
   --cs-hero-hold: 500px;
 
   --cs-hero-gutter: 16px;
+  /* Headline (2923:7090) is FILL with a max width of 926 on the 1600 container. */
+  --cs-hero-title-max: 926px;
   --cs-hero-aside: calc((8 * var(--container-width) - 16 * var(--cs-hero-gutter)) / 24);
   /* What those eight columns come to at the 1600 container, as a floor. Below
      it the aside holds its size and the title gives up the room instead, so
@@ -2064,11 +2066,31 @@ Title row
   display: flex;
   align-items: flex-end;
   gap: var(--cs-hero-gutter);
+  /* The file's Frame 1171279989 is SPACE_BETWEEN. It matters now that the
+     title is capped: the slack the cap leaves goes between the two columns
+     rather than after the aside, so the aside stays on its column line. */
+  justify-content: space-between;
 }
 
+/*
+ * The title's measure, not the space it is given.
+ *
+ * It used to take every column the aside did not, which on a wide screen is
+ * about 1061 -- wide enough that "Help Scout Brand Evolution" fits on one
+ * line at one width and breaks at three words at another, and text-wrap:
+ * balance then has to guess where. Capping the measure at the file's 926
+ * (Headline, 2923:7090) makes the break a property of the title rather than
+ * of the viewport: the same words break in the same place.
+ *
+ * The 16 of padding is the file's too, and it is padding rather than a
+ * narrower cap because it keeps a descender off the aside when a long title
+ * does run the full measure.
+ */
 .cs-hero__title {
   flex: 1;
   min-width: 0;
+  max-width: var(--cs-hero-title-max);
+  padding-right: var(--cs-hero-gutter);
   margin: 0;
   text-wrap: balance;
 }
