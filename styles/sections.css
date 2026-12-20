@@ -375,8 +375,20 @@ same line.
 
 .about-bio__grid {
   display: flex;
-  /* The copy is as tall as the other side, so it can stand on its foot. */
-  align-items: stretch;
+  /*
+   * The two sides meet on a line of type, not on a box edge. Bottom-aligning
+   * the boxes put the last line of copy about ten pixels above the status
+   * line, because an 18px line and a 14px one carry different half-leading
+   * under their last baseline -- the copy ends on the foot of its line box,
+   * and that foot sits further below the letters than the caption's does.
+   *
+   * `last baseline` measures from the baseline itself, so the two read as one
+   * row however either size is set afterwards. flex-end stays above it for
+   * anything that cannot take the second declaration (Safari before 16):
+   * those get the bottom-aligned boxes we had, not no alignment at all.
+   */
+  align-items: flex-end;
+  align-items: last baseline;
   justify-content: space-between;
   gap: var(--gutter);
 }
@@ -415,7 +427,9 @@ same line.
 .about-bio__aside {
   flex: 0 0 calc(8 * var(--col) - var(--gutter));
   min-width: 0;
+  /* Its own height, on the row's baseline; see the grid above for the pair. */
   align-self: flex-end;
+  align-self: last baseline;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
