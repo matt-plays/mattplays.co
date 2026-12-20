@@ -16,6 +16,12 @@
       "sourceType": "github",
       "skillPath": "skills/glisse/SKILL.md",
       "computedHash": "50bec207dfd7405243a86f033b4a053a77134e3d12e0cc5d5186f80daf9a7236"
+    },
+    "stageshow": {
+      "source": "benjitaylor/skills",
+      "sourceType": "github",
+      "skillPath": "stageshow/SKILL.md",
+      "computedHash": "92725a1d58ce8fbc9b80bd117b4a78feefa230e0feb24865b70c9ed1cfdb581b"
     }
   }
 }

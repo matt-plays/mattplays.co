@@ -1,0 +1,52 @@
+/* Demo staging only. Reads the same tokens as the kit. */
+
+/*
+ * The kit loads no fonts. The demo, standing in for a host, uses the copy of
+ * Universal Sans installed on this machine. No font files live in the repo
+ * (it is public); a deployed host would serve its own licensed files instead.
+ */
+@font-face {
+  font-family: "Universal Sans Display";
+  src: local("Universal Sans Display 400"), local("UniversalSansDisplay-400");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Universal Sans Display";
+  src: local("Universal Sans Display 540"), local("UniversalSansDisplay-540");
+  font-weight: 500 540;
+  font-style: normal;
+}
+
+.tp-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+.tp-demo-stage {
+  display: flex;
+  flex: 1 1 448px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px;
+  background: var(--tp-surface-subtle);
+}
+
+.tp-demo-status {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  margin: 0;
+  max-width: 320px;
+  padding: 8px 12px;
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-text-xs-size);
+  line-height: var(--tp-text-leading);
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-subtle);
+  border: 1px solid var(--tp-border-default);
+  border-radius: var(--tp-radius-sm);
+}
