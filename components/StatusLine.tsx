@@ -45,7 +45,7 @@ import { nowPlaying } from "@/lib/spotify";
  * the stylesheet picks that sky's dot and halo, which are the file's
  * status/sky-* variables (styles/theme.css). With no weather at all there is
  * no `data-sky` and the dot keeps the site's own green, the same one the home
- * page's role line has always used, so the line is never a colourless dot.
+ * page's role line is set behind, so the line is never a colourless dot.
  *
  * It is a server component: both facts are fetched and cached on the server
  * (fifteen minutes for the sky, a minute for the song, five for the rotation), and the pulse is CSS,
@@ -55,6 +55,13 @@ import { nowPlaying } from "@/lib/spotify";
 export interface StatusLineProps {
   /** Extra class for the block that places it, e.g. the About hero's. */
   className?: string;
+  /**
+   * A sentence of the page's own, in place of the live one: the home page's
+   * line about the job (TextRow, Slot > Status Line, 2911:9123). It is the
+   * same line -- the dot, the halo, the caption -- with nothing fetched and
+   * no sky, so the dot is the site's green.
+   */
+  children?: ReactNode;
 }
 
 /** The line's text, as the four cases above. Null when there is nothing to say. */
@@ -65,12 +72,15 @@ function compose(weather: string | null, artist: string | null): ReactNode | nul
   return null;
 }
 
-export default async function StatusLine({ className }: StatusLineProps) {
+export default async function StatusLine({ className, children }: StatusLineProps) {
   /* Both at once: neither waits on the other, and both are cached, so the
-     common case costs nothing. */
-  const [weather, playing] = await Promise.all([weatherNow(), nowPlaying()]);
+     common case costs nothing. A line with a sentence of its own asks for
+     neither. */
+  const [weather, playing] = children
+    ? [null, null]
+    : await Promise.all([weatherNow(), nowPlaying()]);
 
-  const text = compose(weather?.phrase ?? null, playing?.artist ?? null);
+  const text = children ?? compose(weather?.phrase ?? null, playing?.artist ?? null);
   if (!text) return null;
 
   return (

@@ -1,25 +1,20 @@
-/* eslint-disable @next/next/no-img-element */
 import HeatMap from "@/components/home/HeatMap";
 import StatusLine from "@/components/StatusLine";
 import { contributionWeeks } from "@/lib/githubContributions";
 
 /**
  * The statement under the logos (TextRow, Slot: 2848:6428), with the activity
- * graph the file sets beside it and a line about what Matt is up to now. The
- * graph and its tooltips are components/home/HeatMap; its weeks come from
- * GitHub once a day (lib/githubContributions.ts), or from a snapshot when
- * they cannot.
+ * graph the file sets beside it and one status line under that. The graph and
+ * its tooltips are components/home/HeatMap; its weeks come from GitHub once a
+ * day (lib/githubContributions.ts), or from a snapshot when they cannot.
  *
- * Two status lines, not one. The first is the standing fact -- where Matt
- * works and what he is building -- and it does not change from one month to
- * the next. The second is the About hero's live line, the sky over Hopkinton
- * and what is playing, and it changes every few minutes. They are the same
- * shape deliberately: a dot and a sentence, one green and fixed, one weather-
- * coloured and pulsing, so the pair reads as a little status block rather than
- * as two unrelated remarks.
- *
- * The live one renders nothing when there is neither weather nor music, and
- * then this section is exactly the section it was before.
+ * One status line, as the file draws it: the standing fact, where Matt works
+ * and what he is building, in Site/Caption/Large behind a green dot. It is
+ * components/StatusLine, the same component as the About hero's live line,
+ * handed a sentence of its own. For a while there were two lines here -- this
+ * one built by hand in the mono label, with the live one stacked under it and
+ * dressed in mono to match -- which was one component twice over in a face it
+ * does not have. The sky and the song are the About hero's.
  */
 export default async function HomeIntro() {
   const weeks = await contributionWeeks();
@@ -36,12 +31,18 @@ export default async function HomeIntro() {
           </h2>
           <div className="home-intro__aside">
             <HeatMap weeks={weeks ?? undefined} />
-            <p className="site-label home-intro__status">
-              <img src="/images/status-active.svg" width={16} height={16} alt="" />
-              Currently principal brand designer at Watershed. Building Stake &amp; Heap on the
-              side.
-            </p>
-            <StatusLine className="home-intro__live" />
+            <StatusLine>
+              {/* A sentence to a line when the two do not fit on one, so the
+                  line turns at the full stop and not three words from the end. */}
+              <span>
+                <span className="home-intro__sentence">
+                  Working as head of brand design at&nbsp;Watershed.
+                </span>{" "}
+                <span className="home-intro__sentence">
+                  Building Stake&nbsp;&amp;&nbsp;Heap on the&nbsp;side.
+                </span>
+              </span>
+            </StatusLine>
           </div>
         </div>
       </div>

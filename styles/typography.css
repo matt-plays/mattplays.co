@@ -181,7 +181,7 @@ than how big it is.
 This is the same chain the 2026 file has, name for name:
 
   font-size/font-size-10xl  ->  site/display  ->  Site/Display
-  --text-9xl                ->  --site-display ->  .site-display
+  --text-10xl               ->  --site-display ->  .site-display
 
 A size is the reference; a style (the .site-* classes further down) is the
 application. Re-point a size here and every style built on it follows, at
@@ -197,7 +197,7 @@ given a home in this set.
 
                               step   px    what it is for
 */
-  --site-display:  var(--text-9xl);  /*  72  the one big line: hero, ring, large quote  */
+  --site-display:  var(--text-10xl); /*  96  the one big line: page titles and heroes   */
   --site-title-lg: var(--text-7xl);  /*  48  section statements and page titles         */
   --site-title-md: var(--text-6xl);  /*  42  smaller section titles, small quote        */
   --site-title-sm: var(--text-4xl);  /*  32  names, card titles, small headings         */
@@ -213,24 +213,18 @@ given a home in this set.
 }
 
 /*
- * The one big line keeps growing past the container.
+ * The display stands on 10xl: 96 at the 1600 container, 70 on a tablet, 44 on
+ * a phone -- the three sizes Site/Display has in the file, where the style is
+ * bound to font-size-10xl.
  *
- * The ramp used to have a whole second escalation above 1600 -- every step
- * 1.25x again by 2000 -- and the home page rework took it out, so the display
- * stops at 72 however wide the window is. On a large screen that leaves the
- * hero's line small against the picture under it, which is the thing Matt
- * asked to have back.
- *
- * Only this step returns. The rest of the ramp was taken out on purpose and
- * the body copy does not want to grow with the window; the display is the one
- * size that is measured against the window rather than against a measure of
- * text. The numbers are the ramp's own, from before it was removed.
+ * It stood on 9xl, 72, with a ramp above 1600 that took that one step on to
+ * 90 by a 2000 window so the line would not look small on a large screen.
+ * The file settled it the other way: the size itself went up to 96, and at
+ * 96 it stops (Hero-CaseStudy 2923:7073 and the home hero are both drawn
+ * 2400 wide at 96). The ramp is gone with the step it was written for --
+ * left in, it would only have grown the large quote, which is 72 in the file
+ * at every width.
  */
-@media (min-width: 1600px) {
-  :root {
-    --text-9xl: clamp(72px, calc(72px + (90 - 72) * ((100vw - 1600px) / (2000 - 1600))), 90px);
-  }
-}
 
 html {font-size: var(--text-md);}
 

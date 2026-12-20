@@ -64,6 +64,8 @@ const VARIANTS: Record<string, Layout[]> = {
   icon: [desktop("bottom")],
   itw: [desktop("bottom"), desktop(), pair(null, "bottom"), desktop("bottom"), desktop()],
   iomw: [desktop()],
+  wedding: [desktop("bottom"), pair(), desktop()],
+  watershed: [desktop("bottom")],
 };
 
 /* The widths the file draws the three slots at; pictures are asked for at

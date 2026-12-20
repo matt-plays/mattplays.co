@@ -239,7 +239,7 @@ export default function CursorTag() {
   return (
     <span
       ref={ref}
-      className="site-label work-tag cursor-tag cursor-tag--hangs"
+      className="site-caption work-tag cursor-tag cursor-tag--hangs"
       data-on={state.up ? "" : undefined}
       aria-hidden="true"
     >

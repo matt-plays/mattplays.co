@@ -11,11 +11,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
  * all twenty-four -- 1600 by 899 in the file, which is sixteen by nine of
  * the container.
  *
- * The file's tablet and mobile variants of this hero stack the title and
- * summary and draw no image at all. The stacking is here; the image is not
- * dropped, because a case study arriving on a phone with nothing but a
- * colour and two lines of type reads as a page that failed to load. Worth
- * settling in the file.
+ * The file's tablet and mobile variants stack them: the title, the credits
+ * and the summary, 32 apart, over the same sixteen-by-nine image.
  *
  * The colour is not the band's: it is a sheet fixed over the whole window
  * (.cs-hero__wash), so there is no page under the hero to be seen at any
@@ -67,9 +64,10 @@ export interface CaseStudyHeroProps {
 
 export default function CaseStudyHero({ title, summary, year, roles, color, ink, image }: CaseStudyHeroProps) {
   /*
-   * The year and the fields, as one row of tags under the summary -- the file
-   * draws them that way (Hero-CaseStudy, 2923:7073), a row 28 high with 8
-   * between. `roles` arrives as one comma-separated string from Sanity and is
+   * The year and the fields, as one row of credits over the summary -- the
+   * file draws them that way (Hero-CaseStudy, 2923:7073): the year in a
+   * square tag at the head of the row, a rule across the middle, the fields
+   * as pills at the end, 8 between. `roles` arrives as one comma-separated string from Sanity and is
    * split here, because each field is its own tag in the file rather than one
    * tag holding a list.
    */
@@ -190,7 +188,9 @@ export default function CaseStudyHero({ title, summary, year, roles, color, ink,
               <div className="cs-hero__aside">
                 {when || fields.length ? (
                   <ul className="cs-hero__meta">
-                    {when ? <li className="site-caption-sm tag cs-hero__tag">{when}</li> : null}
+                    {when ? (
+                      <li className="site-caption-sm tag cs-hero__tag cs-hero__tag--year">{when}</li>
+                    ) : null}
                     {when && fields.length ? (
                       <li className="cs-hero__meta-rule" aria-hidden="true" />
                     ) : null}

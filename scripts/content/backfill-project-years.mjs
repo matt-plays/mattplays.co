@@ -16,9 +16,12 @@ import { getCliClient } from "sanity/cli";
 
 /** slug -> the year, as it should read in the case study hero. */
 const YEARS = {
+  watershed: "2026 – 2027",
+  "our-wedding": "2026",
   "rock-dove": "2025",
   "delight-labs": "2025",
   "help-scout-brand-evolution": "2022 – 2025",
+  "in-the-works": "2021 – 2024",
   "help-scout-microbrands": "2021 – 2023",
   epicurrence: "2019",
   "acadia-type-hike": "2016",
@@ -27,6 +30,7 @@ const YEARS = {
   "burton-campaigns": "2017 – 2019",
   "icon-snowskates": "2016 – 2021",
   "the-island-of-misfit-work": "2016 – 2026",
+  "help-scout-marketing-site": "2019 – 2021",
 };
 
 const write = process.argv.includes("--write");

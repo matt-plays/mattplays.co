@@ -1,7 +1,12 @@
 /**
- * The wedding case study, read out of its Figma file and written to Sanity.
+ * A case study, read out of its Figma file and written to Sanity.
  *
- *   Case Study — Sarah & Matt Wedding    ULyAV6KJiWgtP8Ufbtuwx6, frame 1:7989
+ *   wedding     Case Study — Sarah & Matt Wedding   ULyAV6KJiWgtP8Ufbtuwx6, frame 1:7989
+ *   watershed   Case Study — Watershed              sbHRIYkcBgwjzf6scrouXi, frame 1:4053
+ *
+ * Which one is the first word after the script's name; what is known about
+ * each is PROJECTS, below. A new case study drawn the same way is one more
+ * entry there and an alt file beside this one.
  *
  * The frame is the source of truth for the page under the hero: which
  * sections there are, in what order, what each one says and which picture
@@ -15,7 +20,8 @@
  *     Grid 2-Up …      -> mediaGrid "grid", a pair
  *     Full Viewport …  -> mediaGrid "fullViewport"
  *     2-up Asymm       -> mediaGrid "asymm"
- *   SiteCompSection    -> siteCompSection, showing the live site (LIVE below)
+ *   SiteCompSection    -> siteCompSection; a run of them is one section, and
+ *                         each slot is one of its screens
  *   CreditGrid         -> creditGrid
  *
  * The hero, the project list, the pre-footer and the footer are the page's
@@ -36,17 +42,53 @@
  *   a composition     (a place holding a frame of several pictures) is
  *                     rendered by Figma as one picture;
  *   a video           cannot be fetched from the file, so its place gets a
- *                     still of it, and says so in the plan.
+ *                     still of it -- unless the video itself is named
+ *                     (below), and then the place gets the video, looping,
+ *                     with that still as its poster.
  *
- * Alt text cannot be read out of a picture, so it is kept here, by the
- * picture's hash (ALT). A picture with none is listed at the end of the plan
- * and goes up with an empty alt.
+ * VIDEOS
+ * Figma will not hand a video back, and over this API it does not even say
+ * that a place holds one: the fill arrives as an image, the video's first
+ * frame. So a video is named by its place, in
+ * content/<project>-case-study.local.json -- which is not in the repo,
+ * because the path is somebody's own disk:
+ *
+ *   { "videos": { "<the place's node id>": "/absolute/path/to/the.mp4" } }
+ *
+ * The id is the place's own (select it in Figma; it is the node-id in the
+ * link, with the instance path in front). A name that matches no place stops
+ * the run rather than being passed over.
+ *
+ * SITE COMPS
+ * A slot (a layer named Visual: one in Desktop, two in Tablet + Mobile) holds
+ * a picture of a comp, and how the slot cuts it is part of the design -- a
+ * fill, a fit over the slot's own colour, a crop, sometimes several pictures
+ * laid over each other. So a slot is not cut here: Figma draws it, at twice
+ * its size, and that drawing is the screen. It is a PNG because the slot has
+ * round corners, and outside them there should be nothing.
+ *
+ * Which slots fade is the page's own list, by the section's variant
+ * (components/blocks/SiteCompSection). The plan says what the frame's Comp
+ * Fade is on each, so the two can be read against each other.
+ *
+ * THE CARD
+ * The project's own three pictures -- the hero, and the two thumbnails the
+ * work grid swaps between -- are the two sixteen-by-nine frames at the top of
+ * the file's Images frame (the project's `card`), drawn 2400 across. The hero and the primary
+ * thumbnail are one picture: the case study's hero is drawn from the primary
+ * thumbnail, and the list, the grid and the menu read nothing else.
+ *
+ * Alt text cannot be read out of a picture, so it is kept beside this script
+ * (<project>-case-study-alt.json), by the picture's hash, or by the node's id
+ * for anything Figma draws. A
+ * picture with none is listed at the end of the plan and goes up with an
+ * empty alt.
  *
  * It writes the DRAFT of the project and nothing else: the published page,
  * if there is one, does not change until someone presses Publish.
  *
- *   node scripts/content/sync-wedding-case-study.mjs            # the plan
- *   node scripts/content/sync-wedding-case-study.mjs --write    # apply it
+ *   node scripts/content/sync-case-study.mjs watershed            # the plan
+ *   node scripts/content/sync-case-study.mjs watershed --write    # apply it
  *   … --out <dir>     where fetched and cut pictures are kept between runs
  *
  * Needs FIGMA_ACCESS_TOKEN (file content, read-only) for both, and
@@ -68,30 +110,59 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const FILE = "ULyAV6KJiWgtP8Ufbtuwx6";
-const FRAME = "1:7989";
-const SLUG = "our-wedding";
-const NAME = "personal--portfolio-work-our-wedding";
-
 /*
- * The site comp shows the site itself. A page in another site's frame cannot
- * say how tall it is, so the height is measured by hand: open the site 1920
- * wide and read document.documentElement.scrollHeight. Measure it again when
- * the site gets longer or shorter.
+ * What is known about each case study.
+ *
+ *   file, frame   the Figma file, and the frame in it that is the page
+ *   slug          the project in Sanity
+ *   name          what its pictures are called once they are uploaded
+ *   compVariant   the site comp section's variant: its colour, and which of
+ *                 its slots fade (styles/sections.css,
+ *                 components/blocks/SiteCompSection)
+ *   card          the hero and the two thumbnails: the sixteen-by-nine frames
+ *                 at the top of the file's Images frame, drawn this wide
  */
-const LIVE = {
-  variant: "wedding",
-  liveUrl: "https://www.sarahandmatt.wedding/",
-  liveHeight: 10074,
-  liveLabel:
-    "The wedding website for Sarah and Matt, shown in full: the invitation over a field, their story, the day's schedule, travel, RSVP and registry",
+const PROJECTS = {
+  wedding: {
+    file: "ULyAV6KJiWgtP8Ufbtuwx6",
+    frame: "1:7989",
+    slug: "our-wedding",
+    name: "personal--portfolio-work-our-wedding",
+    compVariant: "wedding",
+    card: { primary: "10:9287", secondary: "17:6570", width: 2400 },
+  },
+  watershed: {
+    file: "sbHRIYkcBgwjzf6scrouXi",
+    frame: "1:4053",
+    slug: "watershed",
+    name: "personal--portfolio-work-watershed",
+    compVariant: "watershed",
+    card: { primary: "34:22634", secondary: "9:12785", width: 2400 },
+  },
 };
+
+const PROJECT = process.argv[2];
+if (!PROJECTS[PROJECT]) {
+  console.error(`Which case study? One of: ${Object.keys(PROJECTS).join(", ")}.`);
+  process.exit(1);
+}
+const {
+  file: FILE,
+  frame: FRAME,
+  slug: SLUG,
+  name: NAME,
+  compVariant: COMP_VARIANT,
+  card: CARD,
+} = PROJECTS[PROJECT];
 
 /* Alt text, by the hash of the picture it describes (or, for a place Figma
    renders, by that place's node id). */
-const ALT = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "wedding-case-study-alt.json"), "utf8"),
-);
+const ALT_FILE = `${PROJECT}-case-study-alt.json`;
+const ALT = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, ALT_FILE), "utf8"));
+
+/* Where the videos the file shows are on this machine, by place. See VIDEOS. */
+const LOCAL = path.join(ROOT, "content", `${PROJECT}-case-study.local.json`);
+const VIDEOS = fs.existsSync(LOCAL) ? (JSON.parse(fs.readFileSync(LOCAL, "utf8")).videos ?? {}) : {};
 
 const WRITE = process.argv.includes("--write");
 const argValue = (flag) => {
@@ -186,8 +257,11 @@ function textsIn(node) {
 
 /* ------------------------------------------------------------- pictures */
 
-async function download(url, file) {
-  if (fs.existsSync(file)) return fs.readFileSync(file);
+/* A placed bitmap is kept between runs: its name is its hash, so the file on
+   disk cannot be out of date. Anything Figma draws is fetched afresh, since
+   the layers behind it can have changed. */
+async function download(url, file, fresh = false) {
+  if (!fresh && fs.existsSync(file)) return fs.readFileSync(file);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not fetch a picture (${res.status})`);
   const buf = Buffer.from(await res.arrayBuffer());
@@ -263,6 +337,39 @@ async function assetFor(bytes, filename) {
   return { id: asset._id, how: "upload" };
 }
 
+/** The same, for a file that is not a picture. */
+async function fileFor(bytes, filename, contentType) {
+  const hash = sha1(bytes);
+  const existing = await sanity.fetch(
+    `*[_type == "sanity.fileAsset" && sha1hash == $hash][0]._id`,
+    { hash },
+  );
+  if (existing) return { id: existing, how: "reuse" };
+  if (!WRITE) return { id: null, how: "upload" };
+  const asset = await sanity.assets.upload("file", bytes, { filename, contentType });
+  return { id: asset._id, how: "upload" };
+}
+
+/** A node as Figma draws it: one picture, uploaded or reused like any other. */
+async function drawn(id, { scale, format, filename }) {
+  const res = await figma(
+    `/images/${FILE}?ids=${encodeURIComponent(id)}&format=${format}&scale=${Number(scale).toFixed(3)}`,
+  );
+  const url = res.images?.[id];
+  if (!url) throw new Error(`Figma would not draw ${id}.`);
+  const bytes = await download(url, path.join(OUT, filename), true);
+  const meta = await sharp(bytes).metadata();
+  const asset = await assetFor(bytes, filename);
+  return { asset, dims: `${meta.width}x${meta.height}` };
+}
+
+const imageOf = (asset, alt, extra = {}) => ({
+  _type: "image",
+  ...extra,
+  alt,
+  ...(asset.id ? { asset: { _type: "reference", _ref: asset.id } } : {}),
+});
+
 /* ------------------------------------------------------------------ read */
 
 const got = await figma(`/files/${FILE}/nodes?ids=${encodeURIComponent(FRAME)}`);
@@ -299,7 +406,20 @@ for (const section of sections) {
     }
     plan.push({ section, type: "images", layout, shape, places: placesIn(section) });
   } else if (section.name === "SiteCompSection") {
-    plan.push({ section, type: "sitecomp" });
+    /* A run of these is one section on the page, in one band of colour. Its
+       screens are the slots, in the file's order. */
+    const fade =
+      Object.entries(section.componentProperties || {}).find(([name]) => /^Comp Fade/i.test(name))?.[1]
+        ?.value === true;
+    const slots = [];
+    walk(section, (node) => {
+      if (node === section || node.name !== "Visual") return true;
+      slots.push({ id: node.id, layout, fade });
+      return false;
+    });
+    const last = plan[plan.length - 1];
+    if (last?.type === "sitecomp") last.slots.push(...slots);
+    else plan.push({ section, type: "sitecomp", slots });
   } else if (section.name === "CreditGrid") {
     const credits = [];
     walk(section, (node) => {
@@ -377,13 +497,13 @@ async function imageItem(place, step, i, width) {
     altKey = place.id;
     if (!place.renderUrl) throw new Error(`Figma would not render ${place.id}.`);
     const file = path.join(OUT, `render-${place.id.replace(/[^a-z0-9]+/gi, "_")}.jpg`);
-    bytes = await download(place.renderUrl, file);
+    bytes = await download(place.renderUrl, file, true);
     const meta = await sharp(bytes).metadata();
     ext = "jpg";
     dims = `${meta.width}x${meta.height}`;
     how = place.kind === "video" ? "still of a video" : "rendered";
-    if (place.kind === "video") notes.push(`${no}: a video in the file; this is a still of it`);
   }
+  place.no = no;
   const filename = `${NAME}-${no}.${ext}`;
   fs.writeFileSync(path.join(OUT, filename), bytes);
   const asset = await assetFor(bytes, filename);
@@ -394,6 +514,35 @@ async function imageItem(place, step, i, width) {
     ...base,
     alt,
     ...(asset.id ? { asset: { _type: "reference", _ref: asset.id } } : {}),
+  };
+}
+
+/**
+ * A video place: the video, looping, over the still Figma drew of it -- or
+ * just that still, when nobody has said where the video is.
+ */
+const placed = new Set();
+async function loopItem(place, still) {
+  const file = VIDEOS[place.id];
+  placed.add(place.id);
+  if (!file) {
+    notes.push(
+      `${place.no}: a video in the file; this is a still of it. Name the video for ${place.id} in content/${path.basename(LOCAL)} to have it play`,
+    );
+    return still;
+  }
+  if (!fs.existsSync(file)) throw new Error(`The video named for ${place.id} is not there: ${path.basename(file)}`);
+  const bytes = fs.readFileSync(file);
+  const ext = path.extname(file).slice(1).toLowerCase() || "mp4";
+  const asset = await fileFor(bytes, `${NAME}-${place.no}.${ext}`, `video/${ext === "mov" ? "quicktime" : ext}`);
+  place.report += `, the poster of ${path.basename(file)} (${(bytes.length / 1e6).toFixed(1)} MB, ${asset.how})`;
+  const ref = (id) => ({ asset: { _type: "reference", _ref: id } });
+  return {
+    _type: "videoLoop",
+    _key: still._key,
+    ...(still.width ? { width: still.width } : {}),
+    ...(asset.id ? { video: { _type: "file", ...ref(asset.id) } } : {}),
+    ...(still.asset ? { poster: { _type: "image", asset: still.asset } } : {}),
   };
 }
 
@@ -415,7 +564,8 @@ for (const step of plan) {
   } else if (step.type === "images") {
     const items = [];
     for (const [i, place] of step.places.entries()) {
-      items.push(await imageItem(place, step, i, step.shape === "pair" ? "half" : step.shape === "full" ? "full" : undefined));
+      const item = await imageItem(place, step, i, step.shape === "pair" ? "half" : step.shape === "full" ? "full" : undefined);
+      items.push(place.kind === "video" || VIDEOS[place.id] ? await loopItem(place, item) : item);
     }
     body.push({
       _type: "mediaGrid",
@@ -424,7 +574,16 @@ for (const step of plan) {
       items,
     });
   } else if (step.type === "sitecomp") {
-    body.push({ _type: "siteCompSection", _key, ...LIVE });
+    const media = [];
+    for (const [i, slot] of step.slots.entries()) {
+      const no = String(i + 1).padStart(2, "0");
+      const pic = await drawn(slot.id, { scale: 2, format: "png", filename: `${NAME}-comp-${no}.png` });
+      const alt = ALT[slot.id] ?? "";
+      if (!alt) missingAlt.push(`comp ${no}  ${slot.id}`);
+      slot.report = `comp ${no} ${slot.layout}, ${slot.fade ? "Comp Fade on" : "no fade"}: drawn ${pic.dims} ${pic.asset.how}`;
+      media.push(imageOf(pic.asset, alt, { _key: keyOf(slot.id) }));
+    }
+    body.push({ _type: "siteCompSection", _key, variant: COMP_VARIANT, media });
   } else if (step.type === "credits") {
     body.push({
       _type: "creditGrid",
@@ -438,6 +597,35 @@ for (const step of plan) {
     });
   }
 }
+
+const unplaced = Object.keys(VIDEOS).filter((id) => !placed.has(id));
+if (unplaced.length) {
+  throw new Error(`content/${path.basename(LOCAL)} names a video for a place that is not in the frame: ${unplaced.join(", ")}`);
+}
+
+/* The card: the hero and the two thumbnails. */
+const cardFrames = await figma(
+  `/files/${FILE}/nodes?ids=${encodeURIComponent(`${CARD.primary},${CARD.secondary}`)}&depth=1`,
+);
+const card = {};
+for (const slot of ["primary", "secondary"]) {
+  const id = CARD[slot];
+  const box = cardFrames.nodes[id]?.document?.absoluteBoundingBox;
+  if (!box) throw new Error(`The ${slot} thumbnail's frame (${id}) is not in the file.`);
+  const pic = await drawn(id, {
+    scale: CARD.width / box.width,
+    format: "jpg",
+    filename: `${NAME}-thumb-${slot}.jpg`,
+  });
+  const alt = ALT[id] ?? "";
+  if (!alt) missingAlt.push(`${slot} thumbnail  ${id}`);
+  card[slot] = { image: imageOf(pic.asset, alt), report: `drawn ${pic.dims} ${pic.asset.how}` };
+}
+const cardFields = {
+  heroVisual: card.primary.image,
+  primaryThumbnail: card.primary.image,
+  secondaryThumbnail: card.secondary.image,
+};
 
 /* ------------------------------------------------------------------ plan */
 
@@ -453,13 +641,16 @@ for (const step of plan) {
       console.log(`           ${place.kind === "empty" ? "-- empty place" : place.report}`);
     }
   } else if (step.type === "sitecomp") {
-    console.log(`${id} site comp live: ${LIVE.liveUrl} at ${LIVE.liveHeight} tall`);
+    console.log(`${id} site comp "${COMP_VARIANT}"`);
+    for (const slot of step.slots) console.log(`           ${slot.report}`);
   } else if (step.type === "credits") {
     console.log(`${id} credits   ${step.credits.map((c) => c.label).join(" / ")}`);
   }
 }
+console.log(`\ncard     hero + primary thumbnail   ${card.primary.report}`);
+console.log(`         secondary thumbnail        ${card.secondary.report}`);
 if (notes.length) console.log(`\nWorth knowing:\n  ${notes.join("\n  ")}`);
-if (missingAlt.length) console.log(`\nNo alt text yet (wedding-case-study-alt.json):\n  ${missingAlt.join("\n  ")}`);
+if (missingAlt.length) console.log(`\nNo alt text yet (${ALT_FILE}):\n  ${missingAlt.join("\n  ")}`);
 console.log(`\nPictures are in ${OUT}`);
 
 if (!WRITE) {
@@ -475,13 +666,13 @@ const docs = await sanity
 if (!docs.length) throw new Error(`No project with the slug "${SLUG}".`);
 const draft = docs.find((d) => d._id.startsWith("drafts."));
 if (draft) {
-  await sanity.patch(draft._id).set({ body }).commit();
-  console.log(`\nWrote the body of ${draft._id}.`);
+  await sanity.patch(draft._id).set({ body, ...cardFields }).commit();
+  console.log(`\nWrote the body, the hero and the thumbnails of ${draft._id}.`);
 } else {
   /* Published and no draft: make the draft the Studio would have made, so
      the published page stays as it is until Publish is pressed. */
   const published = docs[0];
   const { _rev, _updatedAt, _createdAt, ...rest } = published;
-  await sanity.createOrReplace({ ...rest, _id: `drafts.${published._id}`, body });
-  console.log(`\nMade drafts.${published._id} with the new body. The published page is unchanged.`);
+  await sanity.createOrReplace({ ...rest, _id: `drafts.${published._id}`, body, ...cardFields });
+  console.log(`\nMade drafts.${published._id} with the new body and card. The published page is unchanged.`);
 }
