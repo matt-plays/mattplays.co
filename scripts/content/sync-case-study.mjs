@@ -61,6 +61,12 @@ import { createClient } from "@sanity/client";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
+
+/* Where the exports live: the portfolio\'s Deliverables folder, named the
+   way everything else there is. They are not in the repo -- no project
+   picture is, and no project video either. */
+const DELIVERABLES =
+  "/Users/mattplays/Library/CloudStorage/Dropbox/Personal/2026/Portfolio/Deliverables";
 const envFile = path.join(ROOT, ".env.local");
 if (fs.existsSync(envFile)) {
   for (const line of fs.readFileSync(envFile, "utf8").split("\n")) {
@@ -115,11 +121,14 @@ const CASES = {
      * here by the section it belongs to; the file\'s own render becomes the
      * poster, so the section still looks right before the first frame.
      *
-     * Paths are relative to the repository root.
+     * Filenames are in Deliverables with every other export, not in the
+     * repo, the same as the pictures.
      */
     videos: {
-      // "51:27342": "content/video/watershed-social-grid.mp4",
-      // "44:34434": "content/video/watershed-summit.mp4",
+      /* The Wrapper the file calls "Watershed · Grid loop". */
+      "51:27342": "personal--portfolio-work-watershed-grid-loop.mp4",
+      /* The Full Viewport 16:9, which is the shape the summit reel is in. */
+      "38:28445": "personal--portfolio-work-watershed-summit.mp4",
     },
   },
 };
@@ -154,7 +163,7 @@ const COMP = CASE.comp ?? null;
 const VIDEOS = {};
 const videosWanted = Object.entries(CASE.videos ?? {});
 for (const [id, rel] of videosWanted) {
-  const abs = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
+  const abs = path.isAbsolute(rel) ? rel : path.join(DELIVERABLES, rel);
   if (fs.existsSync(abs)) VIDEOS[id] = abs;
   else console.log(`!  ${id}: no ${rel} yet; the section stays a still.`);
 }
