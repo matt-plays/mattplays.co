@@ -92,14 +92,16 @@ Where the numbers come from, for the Help Scout homepage (4828:55046):
   the hero film      3352 x 2160, and it is the whole hero, edge to edge --
                      so it is the slot's full width and 1058 / (3352/2160)
                      = 682 tall, which is 32.883% of 2074
-  the inbox film     2880 x 1920 of the Reply-in-seconds panel. That panel
-                     is drawn in the comp from x 104 to 952 and from y 929,
-                     so 848 wide -- 9.830% in, 80.151% across -- and at 3:2
-                     that is 565 tall, 44.793% down and 27.242% of the way
+  the inbox film     2880 x 1920 of the inbox panel. That panel is drawn in
+                     the comp from x 103 to 954 and from y 929, so 852 wide
+                     -- 9.735% in, 80.529% across -- and at 3:2 that is 568
+                     tall, 44.793% down and 27.386% of the way
 
 Measured off the file's own render rather than taken from a layer, because
 the comp is one flat bitmap: the hero's edges are the picture's edges, and
-the panel's left edge and top bar are found by reading the pixels.
+the panel is found by reading for its navy top bar. The panel's own edges
+are read twenty rows into that bar, past the corner radius, which is a
+pixel wider than reading the first row of it.
 
 Keyed by variant and then by which picture of the section it belongs to, in
 the order Sanity holds them -- the homepage comp is the first.
@@ -135,9 +137,9 @@ const FILM: Record<string, Record<number, Reel>> = {
           label: "The homepage hero, its gradient drifting behind the headline",
         },
         {
-          src: "/videos/help-scout-brand-evolution--inbox-reply.mp4",
-          rect: { left: 9.83, top: 44.793, width: 80.151, height: 27.242 },
-          label: "The inbox answering a billing question in a few strokes",
+          src: "/videos/help-scout-brand-evolution--inbox-personal.mp4",
+          rect: { left: 9.735, top: 44.793, width: 80.529, height: 27.386 },
+          label: "The inbox making a reply personal, the saved reply dropped in and edited",
         },
       ],
     },
