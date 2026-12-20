@@ -275,13 +275,20 @@ export default function MediaGrid({
           )}
         </div>
       </div>
-      <div className="spacer-m"></div>
-      {/* The grid's own rhythm: m, and l again unless another grid follows.
-          An explicit Space after overrules both the step and the suppression. */}
+      {/*
+       * The grid's own rhythm is m, and l again unless another grid follows
+       * -- 48 + 80, which is 128, which is exactly xl. So an explicit Space
+       * after replaces the pair rather than stacking on the m: otherwise
+       * asking for xl would render 176, and asking for the step the block
+       * already had would make it bigger.
+       */}
       {block.spaceAfter ? (
         <ClosingSpacer space={block.spaceAfter} />
-      ) : nextIsGrid ? null : (
-        <ClosingSpacer fallback="l" />
+      ) : (
+        <>
+          <div className="spacer-m"></div>
+          {nextIsGrid ? null : <ClosingSpacer fallback="l" />}
+        </>
       )}
     </div>
   );
