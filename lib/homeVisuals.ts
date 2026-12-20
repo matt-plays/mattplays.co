@@ -35,10 +35,7 @@ const FILLED = {
   "hero-stack": [1, 2, 3, 4, 5, 6],
   carousel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
   feature: [1, 2, 3, 4, 5, 6, 7],
-  /* 16 and 18 are drawn in the file but still empty, so the ring shows their
-     places as the file does: an empty box. 17 is the only one of the three
-     that has art. */
-  cta: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17],
+  cta: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
 } as const;
 
 /* The slots that are videos in the file. Each is also in FILLED: its still
