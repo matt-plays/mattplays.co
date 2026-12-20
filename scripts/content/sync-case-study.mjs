@@ -131,17 +131,17 @@ const CASES = {
      * arrangement, so Figma renders that frame, rather than this fetching
      * each bitmap inside it and laying none of them out.
      */
-    composed: ["51:27342"],
+    composed: ["51:27342", "53:28871"],
     /*
      * Sections whose picture is an export rather than anything Figma can
-     * render -- here the cover generator, which is a real screen of a real
-     * tool and was given to me as a file. The export stands in for the
-     * whole section, cut to nothing and uploaded as it is, only brought
-     * down to MAX_WIDTH if it is larger.
+     * render. There are none here now: the cover generator was one, handed
+     * over as a flat file because it was a screen of a real tool, and it is
+     * built in the file itself today -- the panel out of the Tool/ set, the
+     * cover it makes, the three thumbnails under it, all on the sky. So it
+     * is composed, like the product screens above it, and the export it used
+     * to be is no longer the one on the page.
      */
-    stills: {
-      "53:28871": "portfolio--watershed--guide-cover-generator.png",
-    },
+    stills: {},
     videos: {
       /* The social grid: the Scope 3 cover, the Burton card, the
          Thanksgiving card. The export is named for the frame in the file
