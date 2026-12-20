@@ -1121,15 +1121,17 @@ are on the grid and a gutter apart, with the small radius every image on the
 site has -- except one that runs edge to edge, which has none.
 
 A photograph closes on space-2xl, the same as the sections it stands between:
-that is the space the file punctuates a page with. The one that ends the
-page, before the pre-footer, closes on space-3xl, as the pre-footer does.
+that is the space the file punctuates a page with. `--closing` once gave the
+last one before the pre-footer a space-3xl to match it; both are space-2xl
+now, and the rule that spaces whatever precedes the pre-footer (THE AIR ABOVE
+THE LAST LINE) outranks this one wherever it applies.
 */
 .image-section {
   padding-bottom: var(--space-2xl);
 }
 
 .image-section--closing {
-  padding-bottom: var(--space-3xl);
+  padding-bottom: var(--space-2xl);
 }
 
 /* In a case study (MediaGrid's "asymm"), where the sections under the hero
@@ -2658,7 +2660,11 @@ big line, and they should be the same size as each other wherever the page is
 read.
 */
 .prefooter-cta {
-  padding-bottom: var(--space-3xl);
+  /* space-2xl, the step every other section on the site closes on. It stood
+     on space-3xl because it is the last thing before the footer and that
+     seemed to want more air; it only left the page's foot reading as a hole,
+     with the headline stranded a long way above the footer's band. */
+  padding-bottom: var(--space-2xl);
 }
 
 /*
