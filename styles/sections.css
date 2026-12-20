@@ -1425,6 +1425,7 @@ heroes get.
 .sitecompsection-rockdove    { --comp-surface: #2f313d; }
 .sitecompsection-delightlabs { --comp-surface: #e5784d; }
 .sitecompsection-wedding     { --comp-surface: #eac5c0; }
+.sitecompsection-watershed   { --comp-surface: #d8dee9; }
 
 /*
  * Painted from the property, so Sanity's per-section override -- which the

@@ -28,6 +28,16 @@ function normalizePath(path: string) {
 }
 
 /**
+ * A case study is the one place the banner contradicts itself.
+ *
+ * It says the site is out of date and a new one is coming -- which is true
+ * of the site around it, and not of the page it is sitting on top of: these
+ * pages are the new one. The work index keeps the banner, since that is a
+ * list of old pages and new ones together.
+ */
+const CASE_STUDY = /^\/work\/[^/]+$/;
+
+/**
  * Split the message at its first comma, keeping the comma with the lede.
  * Returns null when there is nothing to split on, in which case the message
  * renders as one run and never picks up the two-tone treatment.
@@ -82,6 +92,7 @@ export default function PromoBar({ settings }: PromoBarProps) {
   const wrapped = useIsWrapped(textRef, text);
 
   if (base.enabled === false || !text) return null;
+  if (CASE_STUDY.test(current)) return null;
 
   const parts = splitLede(text);
 
