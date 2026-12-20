@@ -215,7 +215,71 @@ Grid
     --grid-columns: 6;
   }
 }
-::selection {background: #FFDDCF; color: #292f33;}
+/*
+================
+The pointer, and what it leaves behind
+================
+The arrow everywhere, the I-beam only where you can type.
+
+A browser's `cursor: auto` reads the box under the pointer and shows the
+I-beam over anything selectable, which is most of a page like this one: the
+headlines, the credits, the nav. It is the right default for a document and
+the wrong one for this, where the type is set as artwork and the I-beam over
+a display line reads as an invitation to edit it.
+
+So the arrow is declared once on <html> and inherits down. Two things are
+left out of it on purpose, and both are left out by the browser rather than
+by a rule here: `a:any-link` carries `cursor: pointer` in the UA stylesheet,
+and a declaration that lands on the element itself beats an inherited one, so
+every link keeps its hand without being named. The site's own buttons set
+pointer themselves.
+
+Only a field you can put a caret in takes the I-beam back. The input types
+that are really buttons or swatches are named out again, because `input` as
+a selector cannot tell them apart.
+*/
+html {
+  cursor: default;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+input:is(
+  [type="button"],
+  [type="checkbox"],
+  [type="color"],
+  [type="file"],
+  [type="image"],
+  [type="radio"],
+  [type="range"],
+  [type="reset"],
+  [type="submit"]
+),
+select {
+  cursor: pointer;
+}
+
+/*
+================
+Selection
+================
+The highlight the file names (--highlight, styles/theme.css) under the
+page's own ink. Both were literals here -- #FFDDCF and #292f33 -- and the
+ink had gone stale: foreground/primary is #0B0C0D, not the softer #292f33
+the export left behind.
+
+The case study hero turns this over; see THE HERO'S SELECTION in
+styles/sections.css.
+*/
+::selection {
+  background: var(--highlight);
+  color: var(--foreground-primary);
+}
+
 body{
 -webkit-font-smoothing: antialiased; 
 font-variant-numeric: lining-nums proportional-nums;
