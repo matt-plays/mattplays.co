@@ -7,8 +7,8 @@ import type { CarouselImage } from "@/components/home/WorkCarousel";
  * visuals in situ", 3238:6347).
  *
  * The file has a named slot for every picture on the page: Home--Hero-Stack-01
- * to 06, Home--Carousel-01 to 15, Home--Feature-01 to 07 and Home--CTA-01 to
- * 15. A slot that has been mocked up is exported from the file, under its own
+ * to 06, Home--Carousel-01 to 17, Home--Feature-01 to 07 and Home--CTA-01 to
+ * 18. A slot that has been mocked up is exported from the file, under its own
  * export settings, and kept as
  *
  *   public/images/home/personal--portfolio-home-<slot>.webp
@@ -107,8 +107,8 @@ const CAROUSEL: [slot: number | null, ratio: string][] = [
   [10, "1 / 1"],
   [14, "1 / 1"],
   [15, "3 / 2"],
-  [null, "1 / 1"],
-  [null, "3 / 2"],
+  [16, "1 / 1"],
+  [17, "3 / 2"],
   [7, "1 / 1"],
   [6, "3 / 2"],
 ];
@@ -132,13 +132,15 @@ export const HOME_FEATURES = [1, 2, 3, 4, 5, 6, 7].map((slot) => ({
 }));
 
 /*
- * The ring. The file draws fifteen places round it; the ring on the site is
- * dealt `count` (components/home/ring), so the ones past fifteen are empty
- * too.
+ * The ring, dealt `count` places (components/home/ring). It used to stop
+ * looking for a picture after fifteen, which is all the file had; the three
+ * places past that drew as empty boxes on a white page rather than as
+ * anything. The file has eighteen slots now, so this asks for all of them
+ * and FILLED is the only thing that says how far the mock-ups have got.
  */
 export function homeRing(count: number): RingImage[] {
   return Array.from({ length: count }, (_, i) => ({
     id: `cta-${two(i + 1)}`,
-    src: i < 15 ? picture("cta", i + 1) : undefined,
+    src: picture("cta", i + 1),
   }));
 }
