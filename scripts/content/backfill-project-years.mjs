@@ -18,15 +18,15 @@ import { getCliClient } from "sanity/cli";
 const YEARS = {
   "rock-dove": "2025",
   "delight-labs": "2025",
-  "help-scout-brand-evolution": "2022 – 2025",
-  "help-scout-microbrands": "2021 – 2023",
+  "help-scout-brand-evolution": "2022 – 25",
+  "help-scout-microbrands": "2021 – 23",
   epicurrence: "2019",
   "acadia-type-hike": "2016",
-  "burton-seasonal-identities": "2017 – 2019",
-  "burton-web-design": "2016 – 2019",
-  "burton-campaigns": "2017 – 2019",
-  "icon-snowskates": "2016 – 2021",
-  "the-island-of-misfit-work": "2016 – 2026",
+  "burton-seasonal-identities": "2017 – 19",
+  "burton-web-design": "2016 – 19",
+  "burton-campaigns": "2017 – 19",
+  "icon-snowskates": "2016 – 21",
+  "the-island-of-misfit-work": "2016 – 26",
 };
 
 const write = process.argv.includes("--write");

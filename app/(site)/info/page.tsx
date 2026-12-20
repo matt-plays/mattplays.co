@@ -54,12 +54,12 @@ export const metadata: Metadata = {
 
 const experience = [
   { years: "2026 – Present", company: "Watershed", role: "Principal Brand Designer", location: "Remote" },
-  { years: "2022 – 2025", company: "Help Scout", role: "Creative Director", location: "Remote" },
+  { years: "2022 – 25", company: "Help Scout", role: "Creative Director", location: "Remote" },
   { years: "2022", company: "Thrive Global", role: "Staff Designer → Creative Director", location: "Remote" },
-  { years: "2019 – 2021", company: "Help Scout", role: "Senior Brand Designer → Lead Brand Designer", location: "Remote" },
-  { years: "2015 – 2019", company: "Burton Snowboards", role: "Digital Designer → Lead Designer", location: "Burlington, VT" },
-  { years: "2012 – 2015", company: "HubSpot", role: "Design & Video Associate", location: "Cambridge, MA" },
-  { years: "2008 – 2020", company: "Icon Snowskates", role: "Co-founder & Creative Lead", location: "New England" },
+  { years: "2019 – 21", company: "Help Scout", role: "Senior Brand Designer → Lead Brand Designer", location: "Remote" },
+  { years: "2015 – 19", company: "Burton Snowboards", role: "Digital Designer → Lead Designer", location: "Burlington, VT" },
+  { years: "2012 – 15", company: "HubSpot", role: "Design & Video Associate", location: "Cambridge, MA" },
+  { years: "2008 – 20", company: "Icon Snowskates", role: "Co-founder & Creative Lead", location: "New England" },
   { years: "2006 – Present", company: "Freelance & self-directed work", role: "Designer & Art Director", location: "New England" },
 ];
 

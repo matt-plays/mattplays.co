@@ -36,7 +36,7 @@ export const project = defineType({
       type: "string",
       title: "Year",
       description:
-        'When the work was made. One year ("2024") or a span ("2019 – 2021") -- it is ' +
+        'When the work was made. One year ("2024") or a span ("2019 – 21") -- it is ' +
         "set beside the fields in the case study hero, so write it as it should read.",
       group: "card",
     }),
