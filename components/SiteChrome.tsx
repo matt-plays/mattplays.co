@@ -73,7 +73,18 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
       {/* Everything above the footer is one opaque sheet, so it can scroll
           away over the footer and reveal it (see RevealFooter). */}
       <div className="site-body">
-        <PromoBar settings={settings?.promoBar} />
+        {/*
+          The banner is off while the rebuild is what people are looking at.
+          It says the site is out of date and a new one is coming, which was
+          true of the Webflow site and is not true of this one.
+
+          Not deleted and not switched off in Sanity -- the settings, the
+          copy and the per-path overrides all still stand, and the component
+          still honours `enabled` and its own case-study rule. Taking the
+          line out of the chrome is the smallest way to say "not now", and
+          putting it back is putting the line back.
+        */}
+        {false && <PromoBar settings={settings?.promoBar} />}
         <Nav socials={settings?.socials} projects={menuProjects} />
         {children}
         {/* Over the page and under the nav: see PageTransition. */}

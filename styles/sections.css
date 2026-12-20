@@ -2030,7 +2030,10 @@ Title row
  * would leave the year as dark as they are.
  */
 .cs-hero__meta .cs-hero__tag.cs-hero__tag--year {
-  border: 0;
+  /* Transparent rather than none: a border of 0 made the year a pixel
+     shorter than the fields beside it, so it sat half a pixel low in a row
+     that is centred on its tallest box. It keeps the width, loses the line. */
+  border-color: transparent;
   border-radius: 0;
   background-color: color-mix(in srgb, var(--ink-on-brand, var(--foreground-primary)) 8%, transparent);
   color: color-mix(in srgb, var(--ink-on-brand, var(--foreground-primary)) 64%, transparent);
