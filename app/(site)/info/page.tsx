@@ -70,7 +70,7 @@ const experience = [
  */
 const values = [
   {
-    color: "#D7BAF5",
+    color: "#D9CAE5",
     title: "Work wherever",
     body: "Good work happens anywhere. With the right remote environment, people can find focus, foster real connection, and do their best work.",
   },
