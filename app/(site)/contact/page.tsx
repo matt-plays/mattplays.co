@@ -35,11 +35,11 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     title: "Brand identity",
-    body: "Logos, type, color, and the system that ties them together. Built to look the part on day one — and hold up for years after.",
+    body: "Logos, type, color, and the\u00a0system that ties them together. Built to look the\u00a0part on day one\u00a0— and hold up for years after.",
   },
   {
     title: "Art direction",
-    body: "Setting the tone for a campaign, a launch, or a shoot. Then sweating the delivery, right down to production cuts.",
+    body: "Setting the\u00a0tone for a\u00a0campaign, a\u00a0launch, or a\u00a0shoot. Then sweating the\u00a0delivery, right down to production\u00a0cuts.",
   },
   {
     title: "Web design",
@@ -54,15 +54,15 @@ const SERVICES = [
 const APPROACH = [
   {
     title: "A point of view",
-    body: "I’ll bring opinions, ask the obvious questions, and stay curious about what you bring to the table. Projects are better when woven.",
+    body: "I’ll bring opinions, ask the obvious questions, and stay curious about what you bring to the table. Projects are better when\u00a0woven.",
   },
   {
     title: "Systems underneath",
-    body: "The fun part up top, the sturdy part below. Every project leaves with the tools to keep it going — with or without me.",
+    body: "The fun part up top, the\u00a0sturdy part below. Every project leaves with the\u00a0tools to keep it going\u00a0— with or without\u00a0me.",
   },
   {
     title: "Start to finish",
-    body: "From the first direction doc to the last export. It matters most wherever the work comes to life, so that’s where I stay.",
+    body: "From the\u00a0first direction doc to the\u00a0last export. It matters most wherever the\u00a0work comes to life, so that’s where I\u00a0stay.",
   },
 ];
 

@@ -57,9 +57,9 @@ export default function CarouselHeader({
 
       <div className="work-carousel__details">
         <ul className="work-carousel__tags">
-          {year ? <li className="site-label work-tag work-tag--square">{year}</li> : null}
+          {year ? <li className="site-caption work-tag work-tag--square">{year}</li> : null}
           {tags.map((tag) => (
-            <li key={tag} className="site-label work-tag">
+            <li key={tag} className="site-caption work-tag">
               {tag}
             </li>
           ))}

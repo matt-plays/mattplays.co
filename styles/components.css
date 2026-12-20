@@ -2954,8 +2954,9 @@ well, since every dot but night's measures between 2.08:1 and 2.84:1 on the
 page's white.
 
 With no weather at all there is no data-sky, and the dot falls back to the
-site's own green, which is what /images/status-active.svg has always been and
-what the home page's role dot is, with a tenth of that green round it.
+site's own green: Cool Green/500 in a halo of Cool Green/100, which is the
+pair the file gives the home page's role line (TextRow, Slot > Status Dot),
+and that line is this component without a sky.
 
 THE SONAR
 
@@ -2972,9 +2973,9 @@ thing, so for a visitor who has asked for less motion it simply does not run:
 the halo stays at its resting size and the dot is the file's static dot.
 */
 .status-line {
-  /* No weather: the site's own green, and a tenth of it round it. */
-  --status-dot: #36BE72;
-  --status-halo: color-mix(in srgb, #36BE72 10%, transparent);
+  /* No weather: the site's own green, Cool Green/500 in Cool Green/100. */
+  --status-dot: var(--color-cool-green-500);
+  --status-halo: var(--color-cool-green-100);
 
   display: flex;
   /* From the top, with the dot centred on the first line by its own margin

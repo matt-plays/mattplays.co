@@ -131,7 +131,7 @@ export default function LogoRow() {
       {/* Keeps its last words while it fades, so it does not empty first. */}
       <span
         ref={tag}
-        className="site-label work-tag logo-row__tag"
+        className="site-caption work-tag logo-row__tag"
         data-on={note ? "" : undefined}
         aria-hidden="true"
       >

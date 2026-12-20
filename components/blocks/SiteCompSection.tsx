@@ -64,6 +64,7 @@ const VARIANTS: Record<string, Layout[]> = {
   icon: [desktop("bottom")],
   itw: [desktop("bottom"), desktop(), pair(null, "bottom"), desktop("bottom"), desktop()],
   iomw: [desktop()],
+  wedding: [desktop("bottom"), pair(), desktop()],
   watershed: [desktop("bottom")],
 };
 

@@ -365,8 +365,9 @@ with it rather than being left behind as a class nothing sets.
 About hero  (Hero/About, 3109:7564)
 ================
 Under the page header: the bio. A statement over two columns of copy on
-fourteen of the twenty-four columns, and a 2:3 portrait on the last eight,
-two columns clear of it, the two standing on the same line.
+fourteen of the twenty-four columns; on the last eight, two columns clear of
+it, a 2:3 portrait with the status line under it. The two sides stand on the
+same line.
 */
 .about-bio {
   padding-bottom: var(--space-2xl);
@@ -374,21 +375,20 @@ two columns clear of it, the two standing on the same line.
 
 .about-bio__grid {
   display: flex;
-  /* The copy is as tall as the portrait, so what is in it can stand on the
-     portrait's foot. */
+  /* The copy is as tall as the other side, so it can stand on its foot. */
   align-items: stretch;
   justify-content: space-between;
   gap: var(--gutter);
 }
 
 /*
- * The statement, the copy and then the status line, space-m apart, the
- * three of them standing on the portrait's foot (3105:14661). The line used
- * to hang from the portrait's top, on its own; it is now the last thing said
- * rather than the first.
+ * The statement and the copy under it, space-m apart, standing on the foot of
+ * the row (3644:29629). That foot is the status line's when there is one, so
+ * the last line of copy and the status line are level, and the portrait's
+ * when there is not.
  *
- * With no weather and no music the line is not rendered at all, and the
- * copy is what stands on the foot.
+ * Medium between the two, not large: large let them read as separate blocks
+ * rather than one thought.
  */
 .about-bio__copy {
   flex: 0 1 calc(14 * var(--col) - var(--gutter));
@@ -399,34 +399,39 @@ two columns clear of it, the two standing on the same line.
   gap: var(--space-m);
 }
 
-/* The dot's box is the halo's, 16px, and the dot sits 4px inside it. Left as
-   it falls, the dot would stand 4px in from the statement and the copy over
-   it; the box is pulled out by that much, so it is the dot that keeps the
-   margin and the halo that hangs outside it. The sentence keeps its 8px
-   from the box. Only here: on the home page the line sits under another
-   with a 16px mark of its own, and the two boxes line up as they are. */
-.about-bio__status .status-line__dot {
-  margin-left: -4px;
-}
-
-.about-bio__lede {
-  display: flex;
-  flex-direction: column;
-  /* The statement and the copy under it: medium, not large. Large let the
-     two read as separate blocks rather than one thought. */
-  gap: var(--space-m);
-}
-
 .about-bio__body {
   column-count: 2;
   column-gap: var(--space-s);
 }
 
-.about-bio__portrait {
+/*
+ * The portrait and the status line under it, space-xs apart (3664:3244). The
+ * line has moved twice: it hung from the portrait's top, then closed the copy,
+ * and is now the portrait's caption.
+ *
+ * Its own height, on the foot of the row: when the copy is the taller of the
+ * two this side is not stretched to match.
+ */
+.about-bio__aside {
   flex: 0 0 calc(8 * var(--col) - var(--gutter));
-  /* Its own height, on the foot of the row: when the copy is the taller of
-     the two it is not stretched to match. */
+  min-width: 0;
   align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* The dot's box is the halo's, 16px, and the dot sits 4px inside it. Left as
+   it falls, the dot would stand 4px in from the portrait's edge; the box is
+   pulled out by that much, so it is the dot that keeps the edge and the halo
+   that hangs outside it (3670:3221). The sentence keeps its 8px from the box.
+   Only here: on the home page the file sets the dot's 16px box on the
+   graph's left edge, and it stays there. */
+.about-bio__status .status-line__dot {
+  margin-left: -4px;
+}
+
+.about-bio__portrait {
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border-radius: var(--radius-sm);
@@ -450,11 +455,14 @@ two columns clear of it, the two standing on the same line.
     flex: initial;
   }
 
+  .about-bio__aside {
+    flex: initial;
+    align-self: auto;
+  }
+
   /* Landscape once it spans the page: a 2:3 box that wide would be taller
      than the screen. */
   .about-bio__portrait {
-    flex: initial;
-    align-self: auto;
     aspect-ratio: 3 / 2;
   }
 }
@@ -1424,7 +1432,9 @@ heroes get.
 .sitecompsection-hsbe        { --comp-surface: #ffbcad; }
 .sitecompsection-rockdove    { --comp-surface: #2f313d; }
 .sitecompsection-delightlabs { --comp-surface: #e5784d; }
-.sitecompsection-wedding     { --comp-surface: #eac5c0; }
+/* Blush --, the darker of the wedding's two blushes (Brand, in the file). */
+.sitecompsection-wedding     { --comp-surface: #d1b0ab; }
+/* The Section's own fill in the Watershed file (1:4227). */
 .sitecompsection-watershed   { --comp-surface: #d8dee9; }
 
 /*
@@ -1484,7 +1494,9 @@ is that height too, and its picture is laid over it and cut from the top.
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-md, 8px);
+  /* radius/sm, which is what every slot of SiteCompSection is bound to in the
+     file. It was the medium, 8. */
+  border-radius: var(--radius-sm);
 }
 
 .site-comp__slot img {
@@ -1938,9 +1950,10 @@ Title row
 }
 
 /*
- * The column beside the title: the summary, and under it the year and the
- * fields. It holds the eight columns the summary used to hold on its own, so
- * that the tags line up with the copy above them rather than with the title.
+ * The column beside the title: the year and the fields, and under them the
+ * summary. It holds the eight columns the summary used to hold on its own, so
+ * that the credits line up with the copy below them rather than with the
+ * title.
  */
 .cs-hero__aside {
   flex: 0 0 var(--cs-hero-aside);
@@ -1978,22 +1991,49 @@ Title row
 .cs-hero__meta-rule {
   flex: 1 1 var(--mpds-space-24);
   height: 0;
+  /* Every li carries 10 under it from the Webflow sheet. On a rule that is
+     nothing but its top border, that is a box ten tall with the line at its
+     top -- five above the middle of the row it is meant to run through. */
+  padding: 0;
   border-top: var(--stroke-default) solid
     color-mix(in srgb, var(--ink-on-brand, var(--border-default)) 16%, transparent);
 }
 
 /*
- * Outlined rather than filled. The row sits on the project's colour, and
- * .tag's own fill is a mode-flipping tint that would lay a dark wash on a
- * pale colour in dark mode. The border and the ink both come from the
- * surface's own ink instead, at the 16% the fixed surfaces use for a resting
- * border (styles/theme.css), so the tag holds on any of the sixteen.
+ * The fields: Tag, Action, Pill. Outlined rather than filled. The row sits on
+ * the project's colour, and .tag's own fill is a mode-flipping tint that
+ * would lay a dark wash on a pale colour in dark mode. The border and the ink
+ * both come from the surface's own ink instead, at the 16% the fixed surfaces
+ * use for a resting border (styles/theme.css), so the tag holds on any of the
+ * sixteen.
+ *
+ * The padding is the file's 4 and 10, stated: .tag's own is in ems, which at
+ * this size comes to 3 and 10.5 and a row a pixel short of the file's.
  */
 .cs-hero__tag {
+  padding: 4px 10px;
   border: var(--stroke-default) solid
     color-mix(in srgb, var(--ink-on-brand, var(--border-default)) 16%, transparent);
   background-color: transparent;
   color: var(--ink-on-brand, var(--foreground-primary));
+}
+
+/*
+ * The year: Tag, Subtle, Square. The one filled tag in the row and the one
+ * with corners, so it reads as a date stamped at the head of the line and not
+ * as one more field. surface/tint and foreground/muted in the file, which are
+ * 8% and 64% of the ink; cut here from the surface's own ink, for the reason
+ * above.
+ *
+ * Three classes deep on purpose. A brand surface sets every li on it to its
+ * full ink at two (styles/theme.css), which is right for the fields and
+ * would leave the year as dark as they are.
+ */
+.cs-hero__meta .cs-hero__tag.cs-hero__tag--year {
+  border: 0;
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--ink-on-brand, var(--foreground-primary)) 8%, transparent);
+  color: color-mix(in srgb, var(--ink-on-brand, var(--foreground-primary)) 64%, transparent);
 }
 
 /*
@@ -2220,7 +2260,14 @@ animations -- or a visitor who asked for less motion -- gets.
 Stacked
 ----------------
 */
-@media screen and (max-width: 991px) {
+/*
+ * Stacked from 1024 down, which is the width the file draws its tablet
+ * variant at (Hero-CaseStudy, 3346:160): the title, the credits across the
+ * whole measure, the summary. It was 991, the Webflow tablet line, which left
+ * an iPad on its side with the desktop row -- and a title at the display size
+ * in the 400 or so that row had left for it.
+ */
+@media screen and (max-width: 1024px) {
   .cs-hero__lede {
     flex-direction: column;
     align-items: stretch;
@@ -2241,6 +2288,14 @@ Stacked
   .cs-hero__aside {
     flex: 0 0 auto;
     min-width: 0;
+  }
+}
+
+/* The file holds the tablet's summary to 388 of its 972 rather than letting
+   two lines run the width of the band. A phone gives it the whole measure. */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .cs-hero__summary {
+    max-width: 388px;
   }
 }
 
@@ -2301,7 +2356,7 @@ everything else on the page. Asked for less motion, the page is simply there.
     .page-header + .section-padding .collectionitem.isgrid,
     /* About: the bio, the portrait, the strip of photos. */
     .about-bio__copy,
-    .about-bio__portrait,
+    .about-bio__aside,
     .infostrip-section,
     /* Blog: each post. */
     .post-grid .post-card,
@@ -2326,7 +2381,7 @@ everything else on the page. Asked for less motion, the page is simply there.
   }
 
   /* The order they come in. */
-  :is(.about-bio__portrait, .post-hero__media, .cs-hero__stage) {
+  :is(.about-bio__aside, .post-hero__media, .cs-hero__stage) {
     --enter-i: 1;
   }
 

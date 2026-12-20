@@ -77,7 +77,7 @@ const values = [
   {
     color: "#C4A25F",
     title: "Sweat the delivery",
-    body: "Follow through on craft, from creative direction right down to production cuts. It matters most wherever work comes to life.",
+    body: "Follow through on craft, from creative direction right down to production cuts. It matters most wherever work comes\u00a0to\u00a0life.",
   },
   {
     color: "#FF957A",
@@ -87,7 +87,7 @@ const values = [
   {
     color: "#9CB1B4",
     title: "Create a safe space",
-    body: "The best work comes out of rooms where it’s okay to be wrong before you’re right. Build that room—for you and for others.",
+    body: "The best work comes out of rooms where it’s okay to be wrong before you’re right. Build that room—for you and for\u00a0others.",
   },
   {
     color: "#E6D2A2",
@@ -97,7 +97,7 @@ const values = [
   {
     color: "#BEB0BF",
     title: "Take the scenic route",
-    body: "You really gotta make room for play. The better ideas show up when you’re holding on loosely enough for a happy accident to happen.",
+    body: "You really gotta make room for play. The\u00a0better ideas show up when you’re holding on loosely enough for a\u00a0happy accident to happen.",
   },
 ];
 
@@ -137,64 +137,72 @@ export default function InfoPage() {
   return (
     <main>
       {/* Hero/About (3109:7564): the page header, then the bio -- a statement
-          over two columns of copy and the status line under them, on fourteen
-          columns, standing on the same line as the portrait on the last
-          eight, two columns clear of it. */}
+          over two columns of copy on fourteen columns, standing on the same
+          line as what is on the last eight: the portrait, and the status
+          line under it as its caption. */}
       <PageHeader title="About" />
 
       <section className="about-bio">
         <div className="container-width w-container">
           <div className="about-bio__grid">
             <div className="about-bio__copy">
-              <div className="about-bio__lede">
-                {/* One sentence, one ink: no lead-in and muted remainder. */}
-                <p className="site-title-lg statement">
-                  New England-based designer with a thing for skateboarding, rock climbing,
-                  and chicken parm&rsquo;
+              {/* One sentence, one ink: no lead-in and muted remainder. */}
+              <p className="site-title-lg statement">
+                New England-based designer with a thing for skateboarding, rock climbing,
+                and chicken parm&rsquo;
+              </p>
+              {/* PLACEHOLDER, as the file has it: "Some more words.", "One more
+                  sentence to balance this out and a few more words.", "And a
+                  few more thangs here." and "and hope you're doing well." are
+                  there to fill the two columns out evenly while the copy is
+                  being finished. They are not for launch. */}
+              <div className="site-body-sm about-bio__body">
+                <p>
+                  I&rsquo;m Matt Plays, a designer and creative director, currently working at{" "}
+                  <a href="https://watershed.com" target="_blank" rel="noreferrer">
+                    Watershed
+                  </a>
+                  . Some more words.
                 </p>
-                <div className="site-body-sm about-bio__body">
-                  <p>
-                    I&rsquo;m Matt Plays, a creative director and designer, currently working at{" "}
-                    <a href="https://watershed.com" target="_blank" rel="noreferrer">
-                      Watershed
-                    </a>
-                    .
-                  </p>
-                  <p>
-                    From dialing-in components to setting the tone with a new direction doc, my
-                    goal is to craft brands that look the part and live up to their missions. It
-                    helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
-                  </p>
-                  <p>
-                    I&rsquo;ve been lucky to get in on{" "}
-                    <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
-                    <a href="/work/icon-snowskates">ship products worldwide</a>, and{" "}
-                    <a href="/work/acadia-type-hike">protect public lands</a>.
-                  </p>
-                  <p>
-                    Most days you can find me outside, tinkering on a project, or being comfy at
-                    home. Hopefully basking in the sun to good tunes. See you out there{" "}
-                    <span aria-hidden="true">☼</span>
-                  </p>
-                </div>
+                <p>
+                  From dialing-in components to setting the tone with a new direction doc, my
+                  goal is to craft brands that look the part and live up to their missions. It
+                  helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
+                  One more sentence to balance this out and a few more words.
+                </p>
+                <p>
+                  I&rsquo;ve been lucky to get in on{" "}
+                  <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
+                  <a href="/work/icon-snowskates">ship products worldwide</a>, and{" "}
+                  <a href="/work/acadia-type-hike">protect public lands</a>. And a few more thangs
+                  here.
+                </p>
+                <p>
+                  Most days you can find me outside, tinkering on a project, or being comfy at
+                  home with my wife and two cats. Hopefully basking in the sun to good tunes. See
+                  you out there and hope you&rsquo;re doing well.
+                  <span aria-hidden="true">☼</span>
+                </p>
               </div>
-              {/* The live line, under the bio: the sky over Hopkinton and what
-                  is playing. It renders nothing at all when there is neither,
-                  and the copy then stands on the portrait's foot alone. */}
-              <StatusLine className="about-bio__status" />
             </div>
-            {/* 2:3, as the file draws it, and the photograph is 2:3 too. */}
-            <div className="about-bio__portrait">
-              <img
-                src="/images/About-Portrait.webp"
-                srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
-                width={1600}
-                height={2400}
-                sizes="(max-width: 991px) 100vw, 33vw"
-                loading="eager"
-                decoding="async"
-                alt="Matt Plays"
-              />
+            <div className="about-bio__aside">
+              {/* 2:3, as the file draws it, and the photograph is 2:3 too. */}
+              <div className="about-bio__portrait">
+                <img
+                  src="/images/About-Portrait.webp"
+                  srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
+                  width={1600}
+                  height={2400}
+                  sizes="(max-width: 991px) 100vw, 33vw"
+                  loading="eager"
+                  decoding="async"
+                  alt="Matt Plays"
+                />
+              </div>
+              {/* The live line, under the portrait: the sky over Hopkinton and
+                  what is playing. It renders nothing at all when there is
+                  neither, and the portrait then stands on the row's foot. */}
+              <StatusLine className="about-bio__status" />
             </div>
           </div>
         </div>

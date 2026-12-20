@@ -230,7 +230,7 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
         role="status"
         data-visible={at ? "" : undefined}
       >
-        <span className="site-micro heat-tip__body">{at ? lineFor(WEEKS, at.week, at.day) : ""}</span>
+        <span className="site-caption heat-tip__body">{at ? lineFor(WEEKS, at.week, at.day) : ""}</span>
         <span className="heat-tip__nib" aria-hidden="true" />
       </div>
     </div>

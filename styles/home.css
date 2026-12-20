@@ -794,7 +794,8 @@ Intro  (TextRow, 2813:10422)
 }
 
 /*
- * Tooltip, Nib=South (2891:6863). A dark chip in Site/Micro with a 12 x 6 nib
+ * Tooltip, Nib=South (2891:6863). A dark chip in Site/Caption/Large -- the
+ * file's Tooltip is Universal Sans at 14, not the mono micro -- with a 12 x 6 nib
  * under it; the nib's tip rests on the top edge of the day. The nib starts a
  * pixel up inside the chip, so the two are one shape at any zoom and never
  * two shapes with a hairline between them. Where it sits
@@ -836,7 +837,8 @@ Intro  (TextRow, 2813:10422)
     top 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.heat-tip__body {
+/* Two classes, so the chip's own ink beats the caption style's. */
+.heat-tip .heat-tip__body {
   padding: 4px 8px;
   border-radius: 2px;
   background-color: var(--action-primary-default);
@@ -863,39 +865,13 @@ Intro  (TextRow, 2813:10422)
   }
 }
 
-/* Doubled up for the same reason as the logo row's label. */
-.home-intro .home-intro__status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-}
-
-.home-intro__status img {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-/*
- * The live line under the role line (components/StatusLine).
- *
- * The component is set in Site/Caption/Large, which is what the file gives
- * it on the About hero. Here it stands directly under a line set in the mono
- * label, and two sentences one above the other in two faces at two sizes read
- * as a mistake rather than as two kinds of statement -- so on this page only,
- * the live line takes the voice of the line it is stacked with.
- *
- * This is a local override and not the start of the migration: the site's
- * tags, dates and credits are all still mono, and moving them onto the
- * caption styles is a pass of its own. When that pass happens, the line above
- * becomes a caption too and this rule goes away.
- */
-.home-intro__live {
-  font-family: var(--font-mono);
-  font-size: var(--site-label);
-  line-height: var(--mono-leading);
-  letter-spacing: var(--mono-tracking);
+/* The two sentences of the status line, each a box of its own. Where they
+   run past one line, left to wrap as they fall they leave "the side." alone
+   on a second. As boxes, the second sentence goes down whole. Where a
+   sentence is itself wider than the column it wraps inside its box, evenly. */
+.home-intro__sentence {
+  display: inline-block;
+  text-wrap: balance;
 }
 
 @media screen and (max-width: 991px) {
@@ -906,9 +882,6 @@ Intro  (TextRow, 2813:10422)
   }
   .home-intro__headline {
     flex: none;
-  }
-  .home-intro .home-intro__status {
-    align-items: flex-start;
   }
 }
 
