@@ -585,7 +585,7 @@ textarea.w-select {
 .w-hidden-main {
   display: none !important;
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .w-container {
     max-width: 728px;
   }
@@ -1684,7 +1684,7 @@ textarea.w-select {
  * NOTE: These rules are overridden in site-designer.less to use container queries instead of media queries
  * when the navbar is inside a Frame on the Open Canvas.
  */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .w-nav[data-collapse='medium'] .w-nav-menu {
     display: none;
   }

@@ -65,7 +65,7 @@ export default async function ChangelogPage() {
                           decoding="async"
                           src={urlFor(entry.image).width(2130).auto("format").url()}
                           srcSet={`${urlFor(entry.image).width(800).auto("format").url()} 800w, ${urlFor(entry.image).width(1280).auto("format").url()} 1280w, ${urlFor(entry.image).width(2130).auto("format").url()} 2130w`}
-                          sizes="(max-width: 991px) 100vw, 66vw"
+                          sizes="(max-width: 1024px) 100vw, 66vw"
                           className="changelog-entry__image"
                         />
                       ) : null}

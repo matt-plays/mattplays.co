@@ -206,7 +206,7 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
         image={media[cursor++]}
         width={WIDTH.desktop}
         fade={row.fade}
-        sizes="(max-width: 991px) 100vw, 46vw"
+        sizes="(max-width: 1024px) 100vw, 46vw"
       />
     );
   });
@@ -217,7 +217,7 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
         key={`extra-${cursor}`}
         image={media[cursor++]}
         width={WIDTH.desktop}
-        sizes="(max-width: 991px) 100vw, 46vw"
+        sizes="(max-width: 1024px) 100vw, 46vw"
       />,
     );
   }

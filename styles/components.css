@@ -431,7 +431,7 @@ before the measure lands.
   phone. Held at sixteen the panel kept shrinking with the page until the
   line had nothing to run across.
   */
-  @media screen and (max-width: 991px) {
+  @media screen and (max-width: 1024px) {
     --rule-4: calc(50% - var(--container-width) / 2 + 2 * var(--col) - var(--gutter));
     --rule-17: calc(50% - var(--container-width) / 2 + 4 * var(--col));
   }
@@ -695,7 +695,7 @@ while, on the thought that the footer is where the page admits how it is
 built; over a photograph the lines are an accent, and over a flat panel of
 links they were a texture behind the words, so they come off the clay.
 */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .footer-banner__column:nth-child(n + 13) {
     display: none;
   }
@@ -975,7 +975,7 @@ links they were a texture behind the words, so they come off the clay.
   height: auto;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   /* The aside drops under what it sat beside, at the width of the page. */
   .footer__lead,
   .footer__base {
@@ -1142,7 +1142,7 @@ arrive; tune them at /?tune (components/MotionTuner, Nav).
   --nav-fade-out: 150ms;   /* the contents leaving, ahead of the surface   */
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   :root {
     /* No links in the bar to make room for. */
     --nav-pill: min(100%, 22rem);
@@ -1712,7 +1712,7 @@ If the window is too short for it all, the menu scrolls.
   transition: scale var(--nav-open) var(--nav-ease) var(--nav-lead), opacity 0s linear var(--nav-lead);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   /* One column: the sections, the work, the lists, the newsletter, read
      down from the bar and standing at the bottom of the window. */
   .nav-panel__container {

@@ -181,7 +181,14 @@ Grid
    * or four at a time -- a boundary at n of 24 is the same place as n/2 of
    * 12 and n/4 of 6 -- so a span only has to be restated where its own
    * count stops landing on a line. The breakpoints are the ones the rest of
-   * the sheet already turns at, 991 and 767.
+   * the sheet turns at, 1024 and 767.
+   *
+   * The first of those was 991, the Webflow tablet line, and it is 1024
+   * because that is the width the file draws its tablet variants at -- the
+   * footer, the case study hero, all of them. At 991 an iPad on its side got
+   * the desktop grid and the desktop layout with it, which is a comp nobody
+   * ever drew. The case study hero had already been moved on its own for
+   * exactly that reason; this is the rest of the sheet catching up.
    *
    * A span written in --col is a share of whichever grid is up, so halving
    * the count at each step keeps the same proportion. Where halving does not
@@ -204,7 +211,7 @@ Grid
   --col-24: calc((var(--container-width) + var(--gutter)) / 24);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   :root {
     --grid-columns: 12;
   }

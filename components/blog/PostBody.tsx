@@ -131,7 +131,7 @@ const components = (ids: Record<string, string>): PortableTextComponents => ({
               .filter((w, i, all) => w <= across && all.indexOf(w) === i)
               .map((w) => `${urlFor(value).width(w).auto("format").url()} ${w}w`)
               .join(", ")}
-            sizes="(max-width: 991px) 100vw, 75vw"
+            sizes="(max-width: 1024px) 100vw, 75vw"
             width={size?.width}
             height={size?.height}
             alt={value.alt ?? ""}

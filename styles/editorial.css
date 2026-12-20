@@ -40,7 +40,7 @@ each column.
   gap: var(--space-l) var(--gutter);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   /* Two across still reads at tablet width; one across wastes the row. */
   .post-grid__rows {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,7 +213,7 @@ excerpt to about the picture's lower third.
   overflow: hidden;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   /* Stacked, the picture is the full width and the padding that held the
      stack off it is only distance. */
   .post-card--lead {
@@ -506,7 +506,7 @@ third of a phone wide is worth drawing at all.
   border-radius: var(--radius-sm);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .post__group-items,
   .post__group-stack {
     display: flex;
@@ -566,7 +566,7 @@ third of a phone wide is worth drawing at all.
 }
 
 /* No room for columns: everything is the width of the page. */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .post__body {
     display: block;
   }

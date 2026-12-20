@@ -328,7 +328,7 @@ last six columns, both standing on the same line.
   text-wrap: pretty;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .page-header__row {
     flex-direction: column;
     align-items: stretch;
@@ -458,7 +458,7 @@ same line.
   object-fit: cover;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .about-bio__grid {
     flex-direction: column;
     align-items: stretch;
@@ -1251,7 +1251,7 @@ wall. The 2-up Asymm's places already have theirs.
 Stacked
 ----------------
 */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .list-section__grid,
   .headline-row__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1410,7 +1410,7 @@ open section space instead.
   border-radius: var(--radius-sm);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .changelog-entry__grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-s);
@@ -2357,9 +2357,12 @@ Stacked
 /*
  * Stacked from 1024 down, which is the width the file draws its tablet
  * variant at (Hero-CaseStudy, 3346:160): the title, the credits across the
- * whole measure, the summary. It was 991, the Webflow tablet line, which left
- * an iPad on its side with the desktop row -- and a title at the display size
- * in the 400 or so that row had left for it.
+ * whole measure, the summary. This was the first thing moved off 991, the
+ * Webflow tablet line, which left an iPad on its side with the desktop row --
+ * and a title at the display size in the 400 or so that row had left for it.
+ * The whole sheet turns at 1024 now (styles/tokens.css), so this query is no
+ * longer the exception it was; it is kept because the rule is the file's own
+ * and reads better next to what it does.
  */
 @media screen and (max-width: 1024px) {
   .cs-hero__lede {
@@ -3019,13 +3022,13 @@ written, and sections.css is read after the export.
 ================
 The grid at twelve
 ================
-Below 991 the grid is twelve columns (styles/tokens.css), so every span
+Below 1024 the grid is twelve columns (styles/tokens.css), so every span
 written in --col is suddenly twice the share it was. These are the ones that
 are still laid out on the grid at this width; each keeps its proportion by
 halving its count. Everything else on the page has already gone to the full
 container by here, which is why this block is as short as it is.
 */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .feature-row--20-col .feature-item__headline {
     max-width: calc(7 * var(--col) - var(--gutter));
   }

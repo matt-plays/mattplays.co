@@ -193,7 +193,7 @@ export default function InfoPage() {
                   srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
                   width={1600}
                   height={2400}
-                  sizes="(max-width: 991px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                   loading="eager"
                   decoding="async"
                   alt="Matt Plays"

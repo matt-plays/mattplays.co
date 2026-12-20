@@ -2989,7 +2989,7 @@ figure {
   }
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   body {
     font-size: 10px;
   }
@@ -4847,7 +4847,7 @@ figure {
   }
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   #w-node-_01244f23-948f-cf4b-3175-4f700749232a-119d1161 {
     grid-area: 1 / 2 / 2 / 8;
   }

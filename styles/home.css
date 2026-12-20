@@ -80,7 +80,7 @@ The dials, on :root so the tuning panel (?tune) can turn them:
   top: 0;
   bottom: 0;
   /* --col-24, not --col: these are placed from the comp's own coordinates,
-     which are twenty-fourths. The grid coarsens below 991 (styles/tokens.css)
+     which are twenty-fourths. The grid coarsens below 1024 (styles/tokens.css)
      and the composition should not move with it. */
   left: calc(var(--c) * (var(--col-24) + var(--space-xs)) + var(--side) * var(--col-24));
   width: 0;
@@ -874,7 +874,7 @@ Intro  (TextRow, 2813:10422)
   text-wrap: balance;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .home-intro__inner {
     flex-direction: column;
     align-items: stretch;
@@ -1012,7 +1012,7 @@ The file draws four across. This is three, as a trial -- set --across back to
   object-fit: cover;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .work-carousel__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1219,7 +1219,7 @@ size: the scroll is the motion.
   }
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   /* The header drops to two columns here; the stage keeps its four. */
   .work-carousel--zigzag {
     --across: 2;
@@ -1413,7 +1413,7 @@ Proof  (2896:7910)
   margin: 0;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
   .home-proof__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
