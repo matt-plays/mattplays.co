@@ -131,7 +131,17 @@ const CASES = {
      * arrangement, so Figma renders that frame, rather than this fetching
      * each bitmap inside it and laying none of them out.
      */
-    composed: ["51:27342", "53:28871"],
+    composed: ["51:27342"],
+    /*
+     * Sections whose picture is an export rather than anything Figma can
+     * render -- here the cover generator, which is a real screen of a real
+     * tool and was given to me as a file. The export stands in for the
+     * whole section, cut to nothing and uploaded as it is, only brought
+     * down to MAX_WIDTH if it is larger.
+     */
+    stills: {
+      "53:28871": "portfolio--watershed--guide-cover-generator.png",
+    },
     videos: {
       /* The social grid: the Scope 3 cover, the Burton card, the
          Thanksgiving card. The export is named for the frame in the file
@@ -166,6 +176,14 @@ const LIVE = CASE.live ?? null;
 const COMP = CASE.comp ?? null;
 /* Sections drawn as one picture of a frame, rather than picture by picture. */
 const COMPOSED = new Set(CASE.composed ?? []);
+
+/* Sections whose picture comes from a file rather than from the frame. */
+const STILLS = {};
+for (const [id, rel] of Object.entries(CASE.stills ?? {})) {
+  const abs = path.isAbsolute(rel) ? rel : path.join(DELIVERABLES, rel);
+  if (fs.existsSync(abs)) STILLS[id] = abs;
+  else console.log(`!  ${id}: no ${rel} yet; the section is read from the file.`);
+}
 
 /*
  * Sections that play rather than sit still, by section id, resolved against
@@ -247,6 +265,7 @@ function topFill(node) {
  * slot holds, rendered whole. Everything else is walked for its pictures.
  */
 function placesIn(section) {
+  if (STILLS[section.id]) return [{ id: section.id, kind: "file", size: null }];
   if (COMPOSED.has(section.id)) {
     let found = null;
     walk(section, (node) => {
@@ -483,7 +502,26 @@ async function imageItem(place, step, i, width) {
   pictureNo += 1;
   const no = String(pictureNo).padStart(2, "0");
   let bytes, ext, dims, altKey, how;
-  if (place.kind === "image") {
+  if (place.kind === "file") {
+    /* An export standing in for the section. It is already the picture the
+       page should show, so it is not cut to anything -- only brought down
+       if it is wider than the most the page ever asks for. */
+    const original = fs.readFileSync(STILLS[place.id]);
+    const meta = await sharp(original).metadata();
+    ext = meta.format === "png" ? "png" : "jpg";
+    if (meta.width > MAX_WIDTH) {
+      const made = sharp(original).resize({ width: MAX_WIDTH });
+      bytes = await (ext === "png" ? made.png() : made.jpeg({ quality: 88 })).toBuffer();
+      const after = await sharp(bytes).metadata();
+      dims = `${after.width}x${after.height}`;
+      how = `from ${path.basename(STILLS[place.id])}, down from ${meta.width}`;
+    } else {
+      bytes = original;
+      dims = `${meta.width}x${meta.height}`;
+      how = `from ${path.basename(STILLS[place.id])}`;
+    }
+    altKey = sha1(bytes);
+  } else if (place.kind === "image") {
     const ref = place.fill.imageRef;
     altKey = ref;
     if (!fills[ref]) throw new Error(`Figma has no bitmap for ${ref} (${place.id}).`);
