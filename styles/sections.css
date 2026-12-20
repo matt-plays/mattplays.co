@@ -1883,6 +1883,50 @@ size.
 
 /*
 ================
+SELECTION ON ANYTHING THAT BELONGS TO A PROJECT
+================
+A project's colour is its highlight. Drag across a case study below the
+hero, or across a card in the work list or grid, and the selection comes up
+in that project's own colour rather than the site's peach.
+
+The pair is always the colour and the ink picked at that colour's luminance
+(lib/brandSurface), so it reads in both modes without a second rule: in
+light the colour is the pale half and the ink is near-black, in dark the
+colour is the deep half and the ink is near-white. Both halves travel as one
+light-dark() value, which is why there is nothing here to flip.
+
+--project-surface and --project-ink are inline on <main> for the whole case
+study page (app/(site)/work/[slug]/page.tsx). They are set for the colour,
+not for the mode, so they outlive data-mode="on-project" -- the page keeps
+its highlight after the sheet of colour has faded, which is where most of
+the reading happens.
+
+The cards carry the same pair as --card-surface / --card-ink, set on the
+link itself (components/ProjectGrid, components/ProjectList), because a
+list is many projects at once and each row has to answer for its own.
+
+The fallbacks are the site's own pair, so a project with no colour set
+highlights like every other page rather than disappearing.
+
+THE HERO'S SELECTION below is the one exception, and it comes after this on
+purpose: equal specificity, so the later rule wins inside the hero.
+*/
+.cs-page::selection,
+.cs-page ::selection {
+  background: var(--project-surface, var(--highlight));
+  color: var(--project-ink, var(--foreground-primary));
+}
+
+.projectgrid-item::selection,
+.projectgrid-item ::selection,
+.collectionlist.is-list .link-block::selection,
+.collectionlist.is-list .link-block ::selection {
+  background: var(--card-surface, var(--highlight));
+  color: var(--card-ink, var(--foreground-primary));
+}
+
+/*
+================
 THE HERO'S SELECTION
 ================
 On the hero the highlight turns itself inside out: the band's ink becomes

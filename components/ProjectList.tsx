@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { brandSurface, surfaceOf } from "@/lib/brandSurface";
+import { brandSurface, inkOnBrandSurface, surfaceOf } from "@/lib/brandSurface";
 import { urlFor } from "@/sanity/lib/image";
 import type { ProjectCard } from "@/components/blocks/types";
 
@@ -81,6 +82,16 @@ export default function ProjectList({
                   href={`/work/${project.slug}`}
                   {...surfaceOf(project.color, project.colorDark)}
                   className="link-block w-inline-block"
+                  /* The row's own highlight: see SELECTION ON ANYTHING THAT
+                     BELONGS TO A PROJECT in styles/sections.css. */
+                  style={
+                    surface
+                      ? ({
+                          "--card-surface": surface,
+                          "--card-ink": inkOnBrandSurface(project.color, project.colorDark),
+                        } as CSSProperties)
+                      : undefined
+                  }
                 >
                   <div className="projectlist-item">
                     <div className="grid-globalgrid isprojectlist">
