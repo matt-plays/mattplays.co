@@ -9,7 +9,7 @@ import HoverTag from "@/components/HoverTag";
 import IconButton from "@/components/IconButton";
 import Mark, { MARK_FILE } from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
-import { surfaceOf } from "@/lib/brandSurface";
+import { brandSurface, inkOnBrandSurface, surfaceOf } from "@/lib/brandSurface";
 import type { SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -565,7 +565,21 @@ export default function Nav({ socials, projects }: NavProps) {
                       href={project.href}
                       aria-current={isHere(project.href) ? "page" : undefined}
                       className="nav-panel__project"
-                      style={nth(2 + i)}
+                      /* --i for the rise, and the row's own highlight beside
+                         it: see SELECTION ON ANYTHING THAT BELONGS TO A
+                         PROJECT in styles/sections.css. The menu stays clay
+                         -- this colours what you drag across, not the row. */
+                      style={
+                        {
+                          ...nth(2 + i),
+                          ...(project.color
+                            ? {
+                                "--card-surface": brandSurface(project.color, project.colorDark),
+                                "--card-ink": inkOnBrandSurface(project.color, project.colorDark),
+                              }
+                            : {}),
+                        } as CSSProperties
+                      }
                       data-rise=""
                       {...surfaceOf(project.color, project.colorDark)}
                     >

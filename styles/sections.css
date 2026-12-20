@@ -1902,8 +1902,10 @@ its highlight after the sheet of colour has faded, which is where most of
 the reading happens.
 
 The cards carry the same pair as --card-surface / --card-ink, set on the
-link itself (components/ProjectGrid, components/ProjectList), because a
-list is many projects at once and each row has to answer for its own.
+link itself (components/ProjectGrid, components/ProjectList, and the menu's
+work rows in components/Nav), because a list is many projects at once and
+each row has to answer for its own. The menu itself stays clay, as it always
+has -- this colours what you drag across, not the row.
 
 The fallbacks are the site's own pair, so a project with no colour set
 highlights like every other page rather than disappearing.
@@ -1920,7 +1922,9 @@ purpose: equal specificity, so the later rule wins inside the hero.
 .projectgrid-item::selection,
 .projectgrid-item ::selection,
 .collectionlist.is-list .link-block::selection,
-.collectionlist.is-list .link-block ::selection {
+.collectionlist.is-list .link-block ::selection,
+.nav-panel__project::selection,
+.nav-panel__project ::selection {
   background: var(--card-surface, var(--highlight));
   color: var(--card-ink, var(--foreground-primary));
 }
