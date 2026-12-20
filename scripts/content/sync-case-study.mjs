@@ -1,7 +1,8 @@
 /**
- * The wedding case study, read out of its Figma file and written to Sanity.
+ * A case study, read out of its Figma file and written to Sanity.
  *
- *   Case Study — Sarah & Matt Wedding    ULyAV6KJiWgtP8Ufbtuwx6, frame 1:7989
+ * Which one is CASES below, chosen with --case. Each is a file and a frame
+ * drawn from the same set of sections, so one walk serves them all.
  *
  * The frame is the source of truth for the page under the hero: which
  * sections there are, in what order, what each one says and which picture
@@ -45,8 +46,8 @@
  * It writes the DRAFT of the project and nothing else: the published page,
  * if there is one, does not change until someone presses Publish.
  *
- *   node scripts/content/sync-wedding-case-study.mjs            # the plan
- *   node scripts/content/sync-wedding-case-study.mjs --write    # apply it
+ *   node scripts/content/sync-case-study.mjs --case watershed           # the plan
+ *   node scripts/content/sync-case-study.mjs --case watershed --write   # apply it
  *   … --out <dir>     where fetched and cut pictures are kept between runs
  *
  * Needs FIGMA_ACCESS_TOKEN (file content, read-only) for both, and
@@ -68,36 +69,101 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const FILE = "ULyAV6KJiWgtP8Ufbtuwx6";
-const FRAME = "1:7989";
-const SLUG = "our-wedding";
-const NAME = "personal--portfolio-work-our-wedding";
-
 /*
- * The site comp shows the site itself. A page in another site's frame cannot
- * say how tall it is, so the height is measured by hand: open the site 1920
- * wide and read document.documentElement.scrollHeight. Measure it again when
- * the site gets longer or shorter.
+ * One entry per case study. `file` and `frame` say where the page is drawn,
+ * `slug` which project it is written to, and `name` prefixes the pictures it
+ * uploads so they can be told apart in the asset library.
+ *
+ * `live`, where a project has a SiteCompSection showing a real site, is that
+ * block's own fields. A page in another site's frame cannot say how tall it
+ * is, so the height is measured by hand: open the site 1920 wide and read
+ * document.documentElement.scrollHeight. Measure it again when the site gets
+ * longer or shorter.
+ *
+ * `alt` names the file beside this one that holds the alt text.
  */
-const LIVE = {
-  variant: "wedding",
-  liveUrl: "https://www.sarahandmatt.wedding/",
-  liveHeight: 10074,
-  liveLabel:
-    "The wedding website for Sarah and Matt, shown in full: the invitation over a field, their story, the day's schedule, travel, RSVP and registry",
+const CASES = {
+  "our-wedding": {
+    file: "ULyAV6KJiWgtP8Ufbtuwx6",
+    frame: "1:7989",
+    name: "personal--portfolio-work-our-wedding",
+    alt: "wedding-case-study-alt.json",
+    live: {
+      variant: "wedding",
+      liveUrl: "https://www.sarahandmatt.wedding/",
+      liveHeight: 10074,
+      liveLabel:
+        "The wedding website for Sarah and Matt, shown in full: the invitation over a field, their story, the day's schedule, travel, RSVP and registry",
+    },
+  },
+  watershed: {
+    file: "sbHRIYkcBgwjzf6scrouXi",
+    frame: "1:4053",
+    name: "personal--portfolio-work-watershed",
+    alt: "watershed-case-study-alt.json",
+    /*
+     * No `live` here, unlike the wedding. watershed.com answers with
+     * `frame-ancestors \'self\' https://watershed.com https://*.sanity.io ...`,
+     * which does not include this site, so a frame of it would come up
+     * blank. The comp is a picture of the page out of the file instead,
+     * which is how every project but the wedding does it anyway.
+     */
+    comp: { variant: "watershed" },
+    /*
+     * Sections the file draws as a still but the page should play. Figma
+     * will not hand over a video, so the mp4 is exported by hand and named
+     * here by the section it belongs to; the file\'s own render becomes the
+     * poster, so the section still looks right before the first frame.
+     *
+     * Paths are relative to the repository root.
+     */
+    videos: {
+      // "51:27342": "content/video/watershed-social-grid.mp4",
+      // "44:34434": "content/video/watershed-summit.mp4",
+    },
+  },
 };
-
-/* Alt text, by the hash of the picture it describes (or, for a place Figma
-   renders, by that place's node id). */
-const ALT = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "wedding-case-study-alt.json"), "utf8"),
-);
 
 const WRITE = process.argv.includes("--write");
 const argValue = (flag) => {
   const i = process.argv.indexOf(flag);
   return i === -1 ? null : process.argv[i + 1];
 };
+
+const SLUG = argValue("--case");
+if (!SLUG || !CASES[SLUG]) {
+  console.error(
+    `Which case study? --case <slug>, one of: ${Object.keys(CASES).join(", ")}\n` +
+      "  node scripts/content/sync-case-study.mjs --case watershed",
+  );
+  process.exit(1);
+}
+const CASE = CASES[SLUG];
+const FILE = CASE.file;
+const FRAME = CASE.frame;
+const NAME = CASE.name;
+const LIVE = CASE.live ?? null;
+/* A site comp that is pictures rather than a frame of the real site. */
+const COMP = CASE.comp ?? null;
+/*
+ * Sections that play rather than sit still, by section id, resolved against
+ * the repository root. One whose mp4 is not on disk is dropped here rather
+ * than failing later: the section then renders as the still it already was,
+ * and the plan says the export is missing.
+ */
+const VIDEOS = {};
+const videosWanted = Object.entries(CASE.videos ?? {});
+for (const [id, rel] of videosWanted) {
+  const abs = path.isAbsolute(rel) ? rel : path.join(ROOT, rel);
+  if (fs.existsSync(abs)) VIDEOS[id] = abs;
+  else console.log(`!  ${id}: no ${rel} yet; the section stays a still.`);
+}
+
+/* Alt text, by the hash of the picture it describes (or, for a place Figma
+   renders, by that place's node id). */
+const ALT_FILE = path.join(import.meta.dirname, CASE.alt);
+const ALT = fs.existsSync(ALT_FILE) ? JSON.parse(fs.readFileSync(ALT_FILE, "utf8")) : {};
+
 const OUT = argValue("--out") || path.join(os.tmpdir(), "case-study-sync", SLUG);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -263,6 +329,20 @@ async function assetFor(bytes, filename) {
   return { id: asset._id, how: "upload" };
 }
 
+/** An mp4 from disk, uploaded once and found by its hash on later runs. */
+async function fileAssetFor(file) {
+  const bytes = fs.readFileSync(file);
+  const hash = sha1(bytes);
+  const found = await sanity.fetch(
+    `*[_type == "sanity.fileAsset" && sha1hash == $hash][0]._id`,
+    { hash },
+  );
+  if (found) return { id: found, how: "already up" };
+  if (!WRITE) return { id: null, how: "upload" };
+  const asset = await sanity.assets.upload("file", bytes, { filename: path.basename(file) });
+  return { id: asset._id, how: "upload" };
+}
+
 /* ------------------------------------------------------------------ read */
 
 const got = await figma(`/files/${FILE}/nodes?ids=${encodeURIComponent(FRAME)}`);
@@ -299,7 +379,9 @@ for (const section of sections) {
     }
     plan.push({ section, type: "images", layout, shape, places: placesIn(section) });
   } else if (section.name === "SiteCompSection") {
-    plan.push({ section, type: "sitecomp" });
+    /* A live comp needs nothing from the file; a picture one is walked for
+       its screens exactly as an image section is. */
+    plan.push({ section, type: "sitecomp", places: LIVE ? [] : placesIn(section) });
   } else if (section.name === "CreditGrid") {
     const credits = [];
     walk(section, (node) => {
@@ -412,6 +494,22 @@ for (const step of plan) {
         children: [{ _type: "span", _key: keyOf(step.section.id, "s", i), text, marks: [] }],
       })),
     });
+  } else if (step.type === "images" && VIDEOS[step.section.id]) {
+    /* The file\'s render of the first place is the poster; the mp4 plays
+       over it. A section whose export is missing never reaches here -- it
+       was dropped from VIDEOS above and renders as the still it was. */
+    const abs = VIDEOS[step.section.id];
+    const poster = await imageItem(step.places[0], step, 0);
+    delete poster.width;
+    const video = await fileAssetFor(abs);
+    notes.push(`${step.section.id}: plays ${path.basename(abs)} (${video.how})`);
+    body.push({
+      _type: "videoLoop",
+      _key,
+      width: "full",
+      poster,
+      ...(video.id ? { video: { _type: "file", asset: { _type: "reference", _ref: video.id } } } : {}),
+    });
   } else if (step.type === "images") {
     const items = [];
     for (const [i, place] of step.places.entries()) {
@@ -424,7 +522,19 @@ for (const step of plan) {
       items,
     });
   } else if (step.type === "sitecomp") {
-    body.push({ _type: "siteCompSection", _key, ...LIVE });
+    if (LIVE) {
+      body.push({ _type: "siteCompSection", _key, ...LIVE });
+    } else {
+      const media = [];
+      for (const [i, place] of step.places.entries()) {
+        const item = await imageItem(place, step, i);
+        /* The block\'s media is plain images: no width, which is the grid\'s
+           word and means nothing to a comp slot. */
+        delete item.width;
+        media.push(item);
+      }
+      body.push({ _type: "siteCompSection", _key, ...COMP, media });
+    }
   } else if (step.type === "credits") {
     body.push({
       _type: "creditGrid",
@@ -459,7 +569,7 @@ for (const step of plan) {
   }
 }
 if (notes.length) console.log(`\nWorth knowing:\n  ${notes.join("\n  ")}`);
-if (missingAlt.length) console.log(`\nNo alt text yet (wedding-case-study-alt.json):\n  ${missingAlt.join("\n  ")}`);
+if (missingAlt.length) console.log(`\nNo alt text yet (${CASE.alt}):\n  ${missingAlt.join("\n  ")}`);
 console.log(`\nPictures are in ${OUT}`);
 
 if (!WRITE) {
