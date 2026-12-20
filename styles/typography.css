@@ -118,11 +118,11 @@ set so one can be retuned without disturbing the others.
   --headline-tracking-display: 0em;   /* 0% — 7xl and up      */
 
   /* Text */
-  --text-leading: 1.625;              /* 162.5% */
+  --text-leading: 1.6;                /* 160% */
   --text-tracking: 0.02em;            /* 2%     */
 
   /* Mono */
-  --mono-leading: 1.625;              /* 162.5% */
+  --mono-leading: 1.6;                /* 160% */
   --mono-tracking: 0em;               /* 0%     */
 
   /* Overline */
