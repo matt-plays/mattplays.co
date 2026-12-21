@@ -35,6 +35,14 @@ export interface LensConfig {
    */
   reachX: number;
   reachY: number;
+  /**
+   * How far outside the grid the pointer is felt, in the same cell pitches.
+   * The lens does not wait for the pointer to arrive: it comes up as the
+   * pointer closes on the grid and is already there when it crosses the
+   * edge, which is the difference between a thing that greets you and a
+   * thing that switches on. 0 turns that off.
+   */
+  approach: number;
   /** What a day at the very centre of the lens grows to. */
   swell: number;
   /** Per second, how fast the lens centre chases the pointer. */
@@ -47,6 +55,7 @@ export interface LensConfig {
 export const LENS: LensConfig = {
   reachX: 4.2,
   reachY: 2.2,
+  approach: 3.5,
   swell: 1.45,
   follow: 20,
   fadeIn: 14,
@@ -61,6 +70,7 @@ export const LENS: LensConfig = {
 const PROPS: Record<keyof LensConfig, string> = {
   reachX: "--heat-reach-x",
   reachY: "--heat-reach-y",
+  approach: "--heat-approach",
   swell: "--heat-swell-scale",
   follow: "--heat-follow",
   fadeIn: "--heat-fade-in",
@@ -82,6 +92,8 @@ function readConfig(el: Element): LensConfig {
 interface Rest {
   left: number;
   top: number;
+  width: number;
+  height: number;
   cell: number;
   gap: number;
   pitch: number;
@@ -161,6 +173,8 @@ export function useHeatLens({
       return {
         left: outer.left,
         top: outer.top,
+        width: outer.width,
+        height: outer.height,
         cell,
         gap,
         pitch: cell + gap,
@@ -311,32 +325,50 @@ export function useHeatLens({
 
     const active = () => fine.matches && !still.matches;
 
-    const onEnter = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !active()) return;
-      const m = measure();
-      if (!m) return;
-      rest = m;
-      cfg = readConfig(sheet);
-      buildCells();
-      p.x = event.clientX - rest.left;
-      p.y = event.clientY - rest.top;
-      /* Put the lens where the pointer is rather than let it fly in from
-         wherever it was left. */
-      s.x = p.x;
-      s.y = p.y;
-      inside = true;
-      want = 1;
-      box.setAttribute("data-lens", "");
-      run();
+    /*
+     * How much lens the pointer is asking for, from how far outside the grid
+     * it is. Inside, all of it. Outside, it falls away over `approach` cell
+     * pitches on the same smoothstep the lens itself uses, so there is no
+     * edge to cross: by the time the pointer reaches the grid the lens is
+     * already up, and what it does on arrival is carry on rather than begin.
+     */
+    const asked = () => {
+      if (!rest) return 0;
+      const over = Math.max(0, -p.x, p.x - rest.width);
+      const under = Math.max(0, -p.y, p.y - rest.height);
+      if (!over && !under) return 1;
+      const reachOut = cfg.approach * rest.pitch;
+      if (reachOut <= 0) return 0;
+      const away = Math.hypot(over, under) / reachOut;
+      if (away >= 1) return 0;
+      const t = 1 - away;
+      return t * t * (3 - 2 * t);
     };
 
+    /* The pointer is followed on the window, not on the grid: the lens has
+       to know the pointer is coming before it gets here. */
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !active() || !rest) return;
+      if (event.pointerType !== "mouse" || !active()) return;
+      if (!rest) {
+        const m = measure();
+        if (!m) return;
+        rest = m;
+        cfg = readConfig(sheet);
+        buildCells();
+      }
+      const was = want;
       p.x = event.clientX - rest.left;
       p.y = event.clientY - rest.top;
-      inside = true;
-      want = 1;
-      run();
+      want = asked();
+      /* Coming in from nothing: put the lens where the pointer is rather
+         than let it fly in from wherever it was left. */
+      if (was <= 0 && want > 0 && amp <= 0.001) {
+        s.x = p.x;
+        s.y = p.y;
+      }
+      inside = want > 0;
+      if (inside) box.setAttribute("data-lens", "");
+      if (want > 0 || amp > 0.001) run();
     };
 
     const onLeave = (event: PointerEvent) => {
@@ -352,6 +384,23 @@ export function useHeatLens({
       cfg = readConfig(sheet);
     };
 
+    /* Scrolling moves the grid under a pointer that has not moved, so where
+       the pointer is relative to the grid changes without a pointer event. */
+    const onScroll = () => {
+      if (!rest) return;
+      const m = measure();
+      if (m) {
+        p.x += rest.left - m.left;
+        p.y += rest.top - m.top;
+        s.x += rest.left - m.left;
+        s.y += rest.top - m.top;
+        rest = m;
+      }
+      want = asked();
+      inside = want > 0;
+      if (want > 0 || amp > 0.001) run();
+    };
+
     /* The panel has turned a dial. Read them again now rather than wait for
        the pointer to leave and come back. */
     const onRetune = () => {
@@ -359,17 +408,19 @@ export function useHeatLens({
       if (inside) run();
     };
 
-    sheet.addEventListener("pointerenter", onEnter);
-    sheet.addEventListener("pointermove", onMove);
-    sheet.addEventListener("pointerleave", onLeave);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    /* The pointer leaving the document entirely; inside it, distance alone
+       decides and there is nothing to leave. */
+    document.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener(HEAT_RETUNE, onRetune);
 
     return () => {
-      sheet.removeEventListener("pointerenter", onEnter);
-      sheet.removeEventListener("pointermove", onMove);
-      sheet.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener(HEAT_RETUNE, onRetune);
       if (frame) cancelAnimationFrame(frame);
       clearAll();

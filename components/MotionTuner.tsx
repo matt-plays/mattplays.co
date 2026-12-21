@@ -415,13 +415,18 @@ const GROUPS: Group[] = [
     id: "graph",
     tab: "Graph",
     replay: [HEAT_RETUNE],
+    /* Reach, approach: cell pitches. Swell: a multiple. Follow, come up, go
+       away: rates, not times -- how much of what is left is closed each
+       second, so about 3/rate seconds to arrive. 8 is a fifth of a second;
+       30 is as near instant as the slider goes. */
     dials: [
-      { key: "reachX", label: "Reach across", unit: " cells", min: 0.5, max: 10, step: 0.1, css: "--heat-reach-x" },
-      { key: "reachY", label: "Reach down", unit: " cells", min: 0.5, max: 7, step: 0.1, css: "--heat-reach-y" },
-      { key: "swell", label: "Swell", unit: "x", min: 1, max: 2.2, step: 0.05, css: "--heat-swell-scale" },
-      { key: "follow", label: "Follow", unit: "/s", min: 4, max: 40, step: 1, css: "--heat-follow" },
-      { key: "fadeIn", label: "Fade in", unit: "/s", min: 2, max: 30, step: 1, css: "--heat-fade-in" },
-      { key: "fadeOut", label: "Fade out", unit: "/s", min: 2, max: 30, step: 1, css: "--heat-fade-out" },
+      { key: "reachX", label: "Reach across", unit: "", min: 0.5, max: 12, step: 0.1, css: "--heat-reach-x" },
+      { key: "reachY", label: "Reach down", unit: "", min: 0.5, max: 7, step: 0.1, css: "--heat-reach-y" },
+      { key: "approach", label: "Approach", unit: "", min: 0, max: 12, step: 0.25, css: "--heat-approach" },
+      { key: "swell", label: "Swell", unit: "", min: 1, max: 2.2, step: 0.05, css: "--heat-swell-scale" },
+      { key: "follow", label: "Follow", unit: "", min: 4, max: 40, step: 1, css: "--heat-follow" },
+      { key: "fadeIn", label: "Come up", unit: "", min: 2, max: 30, step: 1, css: "--heat-fade-in" },
+      { key: "fadeOut", label: "Go away", unit: "", min: 2, max: 30, step: 1, css: "--heat-fade-out" },
     ],
     choices: [
       {
@@ -437,27 +442,32 @@ const GROUPS: Group[] = [
       {
         name: "Current",
         note: "What the site plays. Wide across, shallow down, so the line below barely stirs.",
-        values: { reachX: 4.2, reachY: 2.2, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
+        values: { reachX: 4.2, reachY: 2.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
       },
       {
         name: "Round",
         note: "The first cut: the same reach every way out, which lifts the whole graph and shoves the line down.",
-        values: { reachX: 4.2, reachY: 4.2, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
+        values: { reachX: 4.2, reachY: 4.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
       },
       {
         name: "Held in",
         note: "A tight lens: a few days either side and almost nothing above or below.",
-        values: { reachX: 2.6, reachY: 1.4, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, text: "still" },
+        values: { reachX: 2.6, reachY: 1.4, approach: 2, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, text: "still" },
       },
       {
         name: "Slow swell",
         note: "Further out and softer, taking its time to come and go.",
-        values: { reachX: 6.5, reachY: 2.6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, text: "moves" },
+        values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, text: "moves" },
+      },
+      {
+        name: "Wide",
+        note: "Matt's: the whole grid in the lens, gentler, felt from a long way off and the line below held still.",
+        values: { reachX: 10, reachY: 7, approach: 8, swell: 1.25, follow: 32, fadeIn: 8, fadeOut: 6, text: "still" },
       },
       {
         name: "Off",
         note: "No lens at all: the day under the pointer and nothing else.",
-        values: { reachX: 0.5, reachY: 0.5, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, text: "still" },
+        values: { reachX: 0.5, reachY: 0.5, approach: 0, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, text: "still" },
       },
     ],
   },
