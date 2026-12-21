@@ -525,9 +525,19 @@ section gives its label.
  *
  * The about bio is the same block on the info page and takes it with them.
  */
-.headline-row__body,
-.about-bio__body {
+.headline-row__body {
   color: var(--foreground-muted);
+}
+
+/*
+ * The About bio is the exception (MP-271): the file sets the whole block in
+ * primary, statement and running copy alike, so the page reads as one voice
+ * rather than a headline with its explanation behind it. Everywhere else the
+ * headline row keeps the muted body, which is what makes the About page feel
+ * like it is talking to you and the others feel like they are labelled.
+ */
+.about-bio__body {
+  color: var(--foreground-primary);
 }
 
 /* The Webflow layer gives every p and list a size and colour of its own;
