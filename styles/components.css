@@ -2693,20 +2693,24 @@ under it, and it is why the mask is given its own size rather than
 `contain`: `contain` would scale the arrow to the box, and the box starts
 at nothing.
 
-The cost is that an external link in running prose grows by about three
-quarters of a letter while it is pointed at, which can re-wrap the
-paragraph under the pointer -- the colophon is nothing but prose links.
-That is the Email's bargain too: it is a line of its own in a list, where a
-box opening beside it pushes nothing. To hold the space instead, so the
-line never moves, give --out-arrow-size to the resting width and the gap to
-the resting margin, and the arrow becomes a mark that is always there.
+It is the footer's, and only the footer's. The footer is a list of
+destinations, where saying that one leaves the site is useful and a box
+opening beside a line on its own pushes nothing. Everywhere else the links
+are in running prose, and there the arrow costs about three quarters of a
+letter while the link is pointed at -- enough to re-wrap the paragraph under
+the pointer -- and it lands mid-sentence, where it reads as punctuation that
+isn't there. The underline already says the word is a link.
+
+To put it back somewhere else, add that place to the selector. To hold the
+space instead, so a line never moves, give --out-arrow-size to the resting
+width and the gap to the resting margin, and the arrow becomes a mark that
+is always there.
 
 It is matched on the href, not on target="_blank": a link that leaves the
 site is one that names a host, and that is what the arrow is telling you.
 Three kinds opt out -- the two controls that draw their own icon, and the
 Email, which draws a copy icon instead -- and so does any link wrapped round
-a picture, which has no last letter to come out from behind. The About
-hero's bio opts out too, in styles/sections.css (MP-270).
+a picture, which has no last letter to come out from behind.
 
 The arrow is painted as a mask so it takes the link's own ink and flips with
 the mode. The path is the one in components/IconButton.tsx (ArrowUpRightIcon)
@@ -2722,7 +2726,7 @@ and has to be changed in both places or neither.
   --out-arrow-out: 320ms;
 }
 
-a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video))::after {
+.footer a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video))::after {
   content: "";
   display: inline-block;
   /* Nothing at rest: no width, no margin, so the line is set as though the
@@ -2744,7 +2748,7 @@ a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, pictur
     opacity 200ms ease;
 }
 
-a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video)):is(:hover, :focus-visible)::after {
+.footer a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video)):is(:hover, :focus-visible)::after {
   width: var(--out-arrow-size);
   margin-left: var(--out-arrow-gap);
   opacity: 1;

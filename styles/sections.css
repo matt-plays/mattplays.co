@@ -596,31 +596,6 @@ section gives its label.
 }
 
 /*
- * MP-270. The About hero's bio keeps its links plain: no out-arrow on the
- * one that leaves the site (Watershed).
- *
- * The site-wide rule that puts an arrow after an external link lives in
- * styles/components.css (Out link). It is right nearly everywhere -- a link
- * in a list or a footer is a destination, and saying it leaves is useful.
- * This paragraph is not a list of destinations: it is a sentence about where
- * Matt works, and the arrow lands mid-sentence, before the full stop, where
- * it reads as punctuation that isn't there. The underline already says the
- * word is a link, and the four links around it are internal and bare, so the
- * one marked link is the odd one in its own paragraph.
- *
- * The section class is named twice on purpose. The rule being overridden
- * carries two :not()s, which puts it at (0,2,3); the obvious selector here
- * is (0,2,2) and quietly loses, which is how this was first written and why
- * the arrow was still there. Repeating .about-bio takes it to (0,3,2), so it
- * wins outright rather than on which file happens to be imported last.
- *
- * To put the arrow back, delete this rule.
- */
-.about-bio .about-bio__body a[href^="http"]::after {
-  content: none;
-}
-
-/*
 ================
 About page  (2661:5357)
 ================
