@@ -1567,10 +1567,28 @@ A picture that needs an edge
  * frame so it cannot change the picture's size or push a grid out of true.
  * An inset shadow rather than a border for exactly that reason -- a border
  * would be added to the box, and these boxes are measured in columns.
+ *
+ * On a layer of its own, over the picture, and this is the whole point: an
+ * inset shadow is painted beneath its element's own content, and the picture
+ * fills the frame to the pixel. Put the shadow on the frame itself and the
+ * picture covers every bit of it -- which it did, silently, for as long as
+ * the switch has existed. Nothing was wrong with the switch.
  */
 .image-wrapper--bordered,
 .image-fullviewport-container--bordered {
+  position: relative;
+}
+
+.image-wrapper--bordered::after,
+.image-fullviewport-container--bordered::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* The frame's own radius, whichever it has: 8 on a rounded picture, the
+     small one on a square, none on a full-viewport bleed. */
+  border-radius: inherit;
   box-shadow: inset 0 0 0 var(--stroke-default) var(--border-default);
+  pointer-events: none;
 }
 
 /* The radius belongs to the wrapper, and the shadow follows it; a square
