@@ -966,10 +966,11 @@ the way out to it.
   color: var(--foreground-muted);
 }
 
-/* Tag, in Site/Micro. Action (outlined) is what both lists use -- the years
-   on an experience row and the source on a press row -- so the subtle fill
-   the base Tag carries is overridden wherever a row sets the modifier. 4 and
-   10 round the label, as the file has it. */
+/* Tag, in Site/Micro. Action (outlined) is what every tag in both lists uses
+   now -- the years and the place on an experience row, the source on a press
+   row -- so the base here is only the box: the modifier under it draws all of
+   them. 4 and 10 round the label, as the file has it. The muted colour is the
+   fallback for a tag that sets no modifier, which today is none of them. */
 .list-row__tag {
   flex: none;
   padding: 4px 10px;

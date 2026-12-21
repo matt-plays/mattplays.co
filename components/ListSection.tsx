@@ -105,8 +105,13 @@ export interface ExperienceRowProps {
 
 /**
  * One line: who it was for in Site/Body/Small, with the job after it in
- * Site/Micro, then when, then where. The years are an outlined tag and the
- * place a quiet one (Tag, 2765:5876).
+ * Site/Micro, then when, then where. Both the years and the place are
+ * outlined tags -- Tag's Action emphasis (2765:5876).
+ *
+ * The place used to be Subtle, a quiet fill behind muted text, which made
+ * the two tags on a row read as a fact and a footnote. They are the same
+ * kind of fact: when, and where from. Matching them lets the row be scanned
+ * down either column, which is the whole use of a list like this one.
  *
  * The name is Site/Body/Small (18) and not Site/Subhead (21), which is what
  * it was: at 21 the name was a heading with metadata hung off it, and the
@@ -123,7 +128,7 @@ export function ExperienceRow({ years, company, role, location }: ExperienceRowP
       <div className="list-row__mid">
         <span className="site-micro tag list-row__tag list-row__tag--outline">{years}</span>
       </div>
-      <span className="site-micro tag list-row__tag">{location}</span>
+      <span className="site-micro tag list-row__tag list-row__tag--outline">{location}</span>
     </div>
   );
 }
