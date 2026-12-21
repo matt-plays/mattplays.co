@@ -138,8 +138,18 @@ const MORPH_SETS: Record<string, readonly ReturnType<typeof words>[]> = Object.f
   Object.entries(MORPHS).map(([k, make]) => [k, make()]),
 );
 
-const MORPH_ORDER = Object.keys(MORPHS);
+/* "off" last, so the numbers the panel writes for the others do not move.
+   It is not a morph: it is the plain span the chip had before torph, for
+   seeing what the morph is worth. */
+const MORPH_ORDER = [...Object.keys(MORPHS), "off"];
 const MORPH_EASE = { stiffness: 260, damping: 30 };
+
+/** Hover or click, for trying which the chip wants (the Graph tab). */
+function triggerFromPage() {
+  if (typeof window === "undefined") return "hover";
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--heat-tip-click").trim();
+  return raw === "1" ? "click" : "hover";
+}
 
 /** Which of them the page is set to; the panel writes a number. */
 function morphFromPage() {
@@ -166,10 +176,15 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
   const tipId = useId();
   const [at, setAt] = useState<Day | null>(null);
   const [morph, setMorph] = useState("words");
+  const [trigger, setTrigger] = useState("hover");
 
-  /* The panel can change which morph is used; nothing else does. */
+  /* The panel can change how the chip is asked for and how its line
+     changes; nothing else does. */
   useEffect(() => {
-    const read = () => setMorph(morphFromPage());
+    const read = () => {
+      setMorph(morphFromPage());
+      setTrigger(triggerFromPage());
+    };
     read();
     window.addEventListener(HEAT_RETUNE, read);
     return () => window.removeEventListener(HEAT_RETUNE, read);
@@ -318,6 +333,20 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
     if (next.week !== at?.week || next.day !== at?.day) setAt(next);
   };
 
+  /* Asked for by clicking: the same day again puts the chip away, which is
+     the only way to dismiss it when it does not follow the pointer. */
+  const tap = (event: PointerEvent) => {
+    const next = dayAt(event);
+    if (!next) return;
+    if (next.week === at?.week && next.day === at?.day) {
+      target.current = null;
+      setAt(null);
+      return;
+    }
+    target.current = next;
+    setAt(next);
+  };
+
   const walk = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
       setAt(null);
@@ -347,7 +376,9 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
       role="group"
       aria-label="A year of activity. Each day has something to say for itself."
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") {
+        /* Clicked for, the chip stays until it is clicked away or the graph
+           loses focus; it is not following the pointer out. */
+        if (event.pointerType === "mouse" && trigger === "hover") {
           target.current = null;
           setAt(null);
         }
@@ -358,8 +389,8 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
         className="heat-map"
         tabIndex={0}
         aria-describedby={tipId}
-        onPointerMove={point}
-        onPointerDown={point}
+        onPointerMove={trigger === "hover" ? point : undefined}
+        onPointerDown={trigger === "hover" ? point : tap}
         onKeyDown={walk}
         onFocus={(event) => {
           /* Tabbed to, not clicked: start on the most recent day. */
@@ -406,16 +437,22 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
           * sliding from day to day under it, and a spring settles with that
           * instead of against it.
           */}
-        <TextMorph
-          as="span"
-          className="site-caption heat-tip__body"
-          key={morph}
-          plugins={MORPH_SETS[morph]}
-          ease={MORPH_EASE}
-          onAnimationComplete={() => place.current()}
-        >
-          {at ? lineFor(WEEKS, at.week, at.day) : ""}
-        </TextMorph>
+        {morph === "off" ? (
+          <span className="site-caption heat-tip__body">
+            {at ? lineFor(WEEKS, at.week, at.day) : ""}
+          </span>
+        ) : (
+          <TextMorph
+            as="span"
+            className="site-caption heat-tip__body"
+            key={morph}
+            plugins={MORPH_SETS[morph]}
+            ease={MORPH_EASE}
+            onAnimationComplete={() => place.current()}
+          >
+            {at ? lineFor(WEEKS, at.week, at.day) : ""}
+          </TextMorph>
+        )}
         <span className="heat-tip__nib" aria-hidden="true" />
       </div>
     </div>
