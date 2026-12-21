@@ -85,15 +85,19 @@ border-radius: 0px 10px 10px 0px;
 }
 
 /*
- * Each photo is a third of the wrapper, less its share of the two gutters
- * that stand between the three of them -- 522.67 at the file's 1600, which
- * is the eight columns it draws them on. A third rather than eight columns
- * because the grid coarsens on the way down and eight of twelve is not
- * eight of twenty-four; see WIDTH in components/InfoPhotoStrip.
+ * Eight columns each, which on the redesign's twenty-four is a third of the
+ * wrapper -- 522.67 at the file's 1600, three of them with a gutter between.
+ *
+ * --col-24 and not --col: --col follows the grid as it coarsens to twelve at
+ * tablet and six at mobile, so eight of it would mean two thirds of the page
+ * at tablet and the whole of it below that, and the row would swell as the
+ * window shrank. --col-24 is the twenty-fourth whatever the grid is doing
+ * (styles/tokens.css), which is what this row wants: it was drawn on the
+ * twenty-four and it is a third at every width.
  */
 .infostrip-photo {
   position: relative;
-  width: calc((100% - 2 * var(--gutter)) / 3);
+  width: calc(8 * var(--col-24) - var(--gutter));
 }
 
 /*

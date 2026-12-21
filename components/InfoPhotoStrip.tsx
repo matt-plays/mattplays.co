@@ -17,14 +17,12 @@ import { useEffect, useRef } from "react";
  * static centred row. See `.infostrip-*` in styles/custom-embeds.css.
  *
  * WIDTH
- * Every photo is a third of the wrapper, less the two gutters between the
- * three of them -- which at the file's 1600 container is 522.67, exactly the
- * eight columns the file draws them on. Said as a third rather than as eight
- * columns on purpose: the grid coarsens to twelve columns at tablet and six
- * at mobile, so "eight columns" means two thirds of the page down there and
- * half of it further down still, and the row would swell as the window got
- * smaller. A third is a third at every width. Two of these used to be ten
- * columns across and stood a head above the rest; the file has levelled them.
+ * Every photo is eight columns, which on the redesign's twenty-four is a
+ * third of the wrapper -- 522.67 at the file's 1600 container. Two of these
+ * used to be ten columns across and stood a head above the rest; the file
+ * has levelled them. The width is set off --col-24 rather than --col, since
+ * the grid itself coarsens on the way down and this row should not follow
+ * it; see .infostrip-photo in styles/custom-embeds.css.
  *
  * TWO SETS
  * The file holds two versions of the strip (2807:5952 and 3747:27515): the
