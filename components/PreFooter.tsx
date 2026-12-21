@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
+import { EMAIL } from "@/components/SiteLinks";
 
 /**
  * PreFooterCTA (3105:14948) for every page but the home page: a last line
@@ -140,7 +141,21 @@ function Pic({ ratio, cuts, nth, live }: PicProps) {
   );
 }
 
-export default function PreFooter({ contactHref = "/contact" }: { contactHref?: string }) {
+/*
+ * Where "Get in touch" goes. The contact page is marked coming soon until it
+ * has been designed (MP-298), so the button opens a message instead: the
+ * address is the way through in the meantime, and a CTA that landed on a page
+ * wearing a "coming soon" label would be the site contradicting itself.
+ *
+ * The contact page passes its own `#form` and keeps it -- the page is still
+ * there and still works, it is only unlisted, and on it the button should go
+ * back up to the thing it is asking you to use.
+ */
+export default function PreFooter({
+  contactHref = `mailto:${EMAIL}`,
+}: {
+  contactHref?: string;
+}) {
   /*
    * The page is built once and served to everybody, so a choice made where
    * it is rendered would be the same choice until the next build. It is

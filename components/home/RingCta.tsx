@@ -5,6 +5,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
+import { EMAIL } from "@/components/SiteLinks";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
 
 /**
@@ -55,11 +56,16 @@ export interface RingImage {
 export interface RingCtaProps {
   /** Dealt round the ring in order; the page crops each to its slot's shape. */
   images: RingImage[];
-  /** Where "Get in touch" goes: the contact page, unless this is it. */
+  /**
+   * Where "Get in touch" goes. It opens a message rather than the contact
+   * page: that page is marked coming soon until it has been designed
+   * (MP-298), and a CTA that landed on a page wearing that label would be the
+   * site contradicting itself. The address is the way through meanwhile.
+   */
   contactHref?: string;
 }
 
-export default function RingCta({ images, contactHref = "/contact" }: RingCtaProps) {
+export default function RingCta({ images, contactHref = `mailto:${EMAIL}` }: RingCtaProps) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
