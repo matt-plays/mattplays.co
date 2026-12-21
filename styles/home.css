@@ -863,10 +863,12 @@ Intro  (TextRow, 2813:10422)
  */
 .heat-tip {
   position: absolute;
-  /* --tip-x / --tip-y put it on the day as the grid rests; --tip-shift and
-     --tip-lift are what the lens has since done to that day, written each
-     frame (components/home/HeatMap). */
-  left: calc(var(--tip-x, 0px) + var(--tip-shift, 0px));
+  /* --tip-mid is the middle of the day as the grid rests, --tip-y its top
+     edge; --tip-shift and --tip-lift are what the lens has since done to
+     that day, written each frame (components/home/HeatMap). The chip is
+     centred on that middle by its own transform, so a line that changes
+     length stays centred without anything being measured. */
+  left: calc(var(--tip-mid, 0px) + var(--tip-shift, 0px));
   top: calc(var(--tip-y, 0px) + var(--tip-lift, 0px));
   z-index: 3;
   display: flex;
@@ -879,7 +881,7 @@ Intro  (TextRow, 2813:10422)
      so the chip is let go of rather than switched off. --tip-out is the one
      number for it (the Graph tab). */
   --tip-out: 260ms;
-  translate: 0 calc(-100% + 10px);
+  translate: calc(-50% + var(--tip-clamp, 0px)) calc(-100% + 10px);
   transition:
     opacity var(--tip-out) cubic-bezier(0.4, 0, 0.6, 1),
     translate var(--tip-out) cubic-bezier(0.4, 0, 0.6, 1),
@@ -887,7 +889,7 @@ Intro  (TextRow, 2813:10422)
 }
 
 .heat-tip[data-visible] {
-  translate: 0 -100%;
+  translate: calc(-50% + var(--tip-clamp, 0px)) -100%;
   opacity: 1;
   visibility: visible;
   transition:
@@ -916,7 +918,9 @@ Intro  (TextRow, 2813:10422)
   width: 12px;
   height: 7px;
   margin-top: -1px;
-  margin-left: var(--tip-nib, 50%);
+  /* The middle of the chip, less however far the chip was pushed in at the
+     ends of the graph -- so the nib keeps pointing at the day. */
+  margin-left: calc(50% - var(--tip-clamp, 0px));
   translate: -50% 0;
   background-color: var(--action-primary-default);
   clip-path: polygon(0 0, 100% 0, 100% 1px, 50% 100%, 0 1px);

@@ -150,9 +150,8 @@ function morphFromPage() {
 }
 
 /* How far the tooltip may hang past either end of the graph before it is
-   pushed back in, and how far its nib must stay from its own corners. */
+   pushed back in. */
 const OVERHANG = 24;
-const NIB_INSET = 10;
 
 /* How much the day being pointed at grows: `scale` on .heat-map__day[data-active]
    in styles/home.css. The nib rests on the top of the day at that size. */
@@ -252,23 +251,37 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
     const scale = box.hasAttribute("data-lens") ? 1 : ACTIVE_SCALE;
     const centre = inner.top - outer.top + gap / 2 + at.day * pitch + size / 2;
     const top = centre - (size * scale) / 2;
+    /*
+     * The chip is centred on its day by transform, not by a left edge worked
+     * out from its width -- so when the line changes length the chip stays
+     * centred through every frame of it, instead of being placed for the
+     * width it had and corrected to the width it got. That correction was
+     * the jump.
+     *
+     * Width is still needed for one thing: at the ends of the graph the chip
+     * would hang off, so it is pushed back in. That push is zero except
+     * within half a chip of either end, which is the only place anything is
+     * measured at all.
+     */
     const width = bubble.offsetWidth;
-    const left = Math.max(-OVERHANG, Math.min(middle - width / 2, outer.width + OVERHANG - width));
-    const nib = Math.max(NIB_INSET, Math.min(middle - left, width - NIB_INSET));
+    const half = width / 2;
+    const clamp =
+      Math.max(-OVERHANG + half, Math.min(middle, outer.width + OVERHANG - half)) - middle;
     /* Slide only from one day to the next; a tooltip that was hidden has no
        business travelling in from wherever it last was. */
     bubble.toggleAttribute("data-sliding", shown.current);
-    bubble.style.setProperty("--tip-x", `${left}px`);
+    bubble.style.setProperty("--tip-mid", `${middle}px`);
     bubble.style.setProperty("--tip-y", `${top}px`);
-    bubble.style.setProperty("--tip-nib", `${nib}px`);
+    bubble.style.setProperty("--tip-clamp", `${clamp}px`);
     shown.current = true;
 
-    /* The same sum again, for when the line has finished changing width. */
+    /* The push-in again once the line has settled, since it is the one part
+       of this that depends on how wide the chip ended up. In the middle of
+       the graph both are zero and nothing moves. */
     place.current = () => {
-      const w = bubble.offsetWidth;
-      const l = Math.max(-OVERHANG, Math.min(middle - w / 2, outer.width + OVERHANG - w));
-      bubble.style.setProperty("--tip-x", `${l}px`);
-      bubble.style.setProperty("--tip-nib", `${Math.max(NIB_INSET, Math.min(middle - l, w - NIB_INSET))}px`);
+      const w = bubble.offsetWidth / 2;
+      const c = Math.max(-OVERHANG + w, Math.min(middle, outer.width + OVERHANG - w)) - middle;
+      bubble.style.setProperty("--tip-clamp", `${c}px`);
     };
   }, [at]);
 
