@@ -21,23 +21,15 @@ export default function TextSection({ block }: { block: TextSectionBlock }) {
     <div className="creditgrid">
       <div className="section-padding">
         <div className="container-width w-container">
-          <div className="w-layout-grid grid-globalgrid">
-            <div
-              id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded166-e8ded162"
-              className="textsection-container"
-            >
-              {block.overline ? (
-                <h2 className="site-title-xs textsection-head">
-                  {withCapitalFirstLetter(block.overline)}
-                </h2>
-              ) : null}
-              <div
-                id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded169-e8ded162"
-                className="spacer-xs"
-              ></div>
-              <div className="text size-lg">
-                {block.body ? <RichText value={block.body} plain /> : null}
-              </div>
+          <div className="textsection-container textsection-container--measure">
+            {block.overline ? (
+              <h2 className="site-title-xs textsection-head">
+                {withCapitalFirstLetter(block.overline)}
+              </h2>
+            ) : null}
+            <div className="spacer-xs"></div>
+            <div className="text size-lg">
+              {block.body ? <RichText value={block.body} plain /> : null}
             </div>
           </div>
           <ClosingSpacer space={block.spaceAfter} />
