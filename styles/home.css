@@ -785,7 +785,9 @@ Intro  (TextRow, 2813:10422)
  * it is already smooth, because the lens that produced it is.
  */
 .home-intro__aside .status-line {
-  transform: translateY(var(--heat-swell, 0px));
+  /* --heat-text is the switch: 1 and the line rides down on the swell, 0 and
+     it sits still (the Graph tab in components/MotionTuner). */
+  transform: translateY(calc(var(--heat-swell, 0px) * var(--heat-text, 1)));
 }
 
 @media (prefers-reduced-motion: reduce) {

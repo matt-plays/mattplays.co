@@ -23,8 +23,18 @@ import { useEffect, useRef } from "react";
  */
 
 export interface LensConfig {
-  /** Lens radius, in cell pitches (pitch = cell + gap). */
-  reach: number;
+  /**
+   * The lens's two radii, in cell pitches (pitch = cell + gap).
+   *
+   * Two rather than one because the grid is 53 across and 7 down: a round
+   * lens wide enough to be worth having reaches past the top and bottom of
+   * the grid, and every row it touches grows, which is what pushes the whole
+   * thing down. Narrowing the vertical radius takes rows out of it, so there
+   * is less to push -- and it does that without touching the packing, so the
+   * gaps stay exactly what they were.
+   */
+  reachX: number;
+  reachY: number;
   /** What a day at the very centre of the lens grows to. */
   swell: number;
   /** Per second, how fast the lens centre chases the pointer. */
@@ -35,12 +45,38 @@ export interface LensConfig {
 }
 
 export const LENS: LensConfig = {
-  reach: 4.2,
+  reachX: 4.2,
+  reachY: 2.2,
   swell: 1.45,
   follow: 20,
   fadeIn: 14,
   fadeOut: 8,
 };
+
+/*
+ * The same numbers as custom properties, so the panel can turn them on the
+ * page (components/MotionTuner, the Graph tab). Unset, each falls back to
+ * the value above, which is what the site plays.
+ */
+const PROPS: Record<keyof LensConfig, string> = {
+  reachX: "--heat-reach-x",
+  reachY: "--heat-reach-y",
+  swell: "--heat-swell-scale",
+  follow: "--heat-follow",
+  fadeIn: "--heat-fade-in",
+  fadeOut: "--heat-fade-out",
+};
+
+function readConfig(el: Element): LensConfig {
+  const style = getComputedStyle(el);
+  const out = { ...LENS };
+  for (const key of Object.keys(PROPS) as (keyof LensConfig)[]) {
+    const raw = style.getPropertyValue(PROPS[key]).trim();
+    const n = raw ? Number.parseFloat(raw) : NaN;
+    if (Number.isFinite(n)) out[key] = n;
+  }
+  return out;
+}
 
 /** The grid as it rests: what the maths is done against. */
 interface Rest {
@@ -61,6 +97,9 @@ export interface LensAt {
   /** How much bigger it is, in px. */
   delta: number;
 }
+
+/** Dispatch on window when the numbers above have been changed on the page. */
+export const HEAT_RETUNE = "heat-lens:retune";
 
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 
@@ -95,6 +134,7 @@ export function useHeatLens({
 
     const cells: (HTMLElement | null)[][] = [];
     let rest: Rest | null = null;
+    let cfg: LensConfig = { ...LENS };
 
     /* Where the pointer is, where the lens is, and how much of it there is. */
     const p = { x: 0, y: 0 };
@@ -155,15 +195,16 @@ export function useHeatLens({
       const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
       last = now;
 
-      const chase = 1 - Math.exp(-dt * LENS.follow);
+      const chase = 1 - Math.exp(-dt * cfg.follow);
       s.x += (p.x - s.x) * chase;
       s.y += (p.y - s.y) * chase;
-      const fade = 1 - Math.exp(-dt * (want > amp ? LENS.fadeIn : LENS.fadeOut));
+      const fade = 1 - Math.exp(-dt * (want > amp ? cfg.fadeIn : cfg.fadeOut));
       amp += (want - amp) * fade;
 
       const { cell, gap, pitch, cols, rows } = rest;
-      const R = LENS.reach * pitch;
-      const grow = cell * (LENS.swell - 1);
+      const Rx = Math.max(cfg.reachX * pitch, 0.0001);
+      const Ry = Math.max(cfg.reachY * pitch, 0.0001);
+      const grow = cell * (cfg.swell - 1);
 
       /* How much each day has grown. Indexed [col][row], as the DOM is. */
       const delta: number[][] = [];
@@ -172,12 +213,14 @@ export function useHeatLens({
         const cx = gap / 2 + c * pitch + cell / 2;
         for (let r = 0; r < rows; r++) {
           const cy = gap / 2 + r * pitch + cell / 2;
-          const d = Math.hypot(cx - s.x, cy - s.y);
-          if (d >= R || amp <= 0.0001) {
+          /* The distance in lens radii rather than in pixels, so the lens
+             can be an ellipse: 1 is its edge whichever way out you go. */
+          const d = Math.hypot((cx - s.x) / Rx, (cy - s.y) / Ry);
+          if (d >= 1 || amp <= 0.0001) {
             col.push(0);
             continue;
           }
-          const t = 1 - d / R;
+          const t = 1 - d;
           col.push(grow * (t * t * (3 - 2 * t)) * amp);
         }
         delta.push(col);
@@ -273,6 +316,7 @@ export function useHeatLens({
       const m = measure();
       if (!m) return;
       rest = m;
+      cfg = readConfig(sheet);
       buildCells();
       p.x = event.clientX - rest.left;
       p.y = event.clientY - rest.top;
@@ -305,18 +349,28 @@ export function useHeatLens({
     const onResize = () => {
       const m = measure();
       if (m) rest = m;
+      cfg = readConfig(sheet);
+    };
+
+    /* The panel has turned a dial. Read them again now rather than wait for
+       the pointer to leave and come back. */
+    const onRetune = () => {
+      cfg = readConfig(sheet);
+      if (inside) run();
     };
 
     sheet.addEventListener("pointerenter", onEnter);
     sheet.addEventListener("pointermove", onMove);
     sheet.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", onResize);
+    window.addEventListener(HEAT_RETUNE, onRetune);
 
     return () => {
       sheet.removeEventListener("pointerenter", onEnter);
       sheet.removeEventListener("pointermove", onMove);
       sheet.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener(HEAT_RETUNE, onRetune);
       if (frame) cancelAnimationFrame(frame);
       clearAll();
     };

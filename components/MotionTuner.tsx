@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_GRID_REPLAY } from "@/components/home/HeroGrid";
 import { RING_REPLAY } from "@/components/home/RingCta";
+import { HEAT_RETUNE } from "@/components/home/useHeatLens";
 import { LINE_REVEAL_REPLAY } from "@/components/LineReveal";
 import { NAV_REPLAY } from "@/components/Nav";
 import { WIPE_REPLAY } from "@/components/WipeGroup";
@@ -407,6 +408,56 @@ const GROUPS: Group[] = [
         name: "Cascade",
         note: "A long stagger: each piece of the menu clearly after the last.",
         values: { open: 700, close: 450, lead: 200, stagger: 160, rise: 1, riseTime: 1000, fade: 500, icon: 400, shift: 600, drop: 600, lift: 350, ease: "out expo" },
+      },
+    ],
+  },
+  {
+    id: "graph",
+    tab: "Graph",
+    replay: [HEAT_RETUNE],
+    dials: [
+      { key: "reachX", label: "Reach across", unit: " cells", min: 0.5, max: 10, step: 0.1, css: "--heat-reach-x" },
+      { key: "reachY", label: "Reach down", unit: " cells", min: 0.5, max: 7, step: 0.1, css: "--heat-reach-y" },
+      { key: "swell", label: "Swell", unit: "x", min: 1, max: 2.2, step: 0.05, css: "--heat-swell-scale" },
+      { key: "follow", label: "Follow", unit: "/s", min: 4, max: 40, step: 1, css: "--heat-follow" },
+      { key: "fadeIn", label: "Fade in", unit: "/s", min: 2, max: 30, step: 1, css: "--heat-fade-in" },
+      { key: "fadeOut", label: "Fade out", unit: "/s", min: 2, max: 30, step: 1, css: "--heat-fade-out" },
+    ],
+    choices: [
+      {
+        key: "text",
+        label: "Line below",
+        options: {
+          moves: { "--heat-text": "1" },
+          still: { "--heat-text": "0" },
+        },
+      },
+    ],
+    presets: [
+      {
+        name: "Current",
+        note: "What the site plays. Wide across, shallow down, so the line below barely stirs.",
+        values: { reachX: 4.2, reachY: 2.2, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
+      },
+      {
+        name: "Round",
+        note: "The first cut: the same reach every way out, which lifts the whole graph and shoves the line down.",
+        values: { reachX: 4.2, reachY: 4.2, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
+      },
+      {
+        name: "Held in",
+        note: "A tight lens: a few days either side and almost nothing above or below.",
+        values: { reachX: 2.6, reachY: 1.4, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, text: "still" },
+      },
+      {
+        name: "Slow swell",
+        note: "Further out and softer, taking its time to come and go.",
+        values: { reachX: 6.5, reachY: 2.6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, text: "moves" },
+      },
+      {
+        name: "Off",
+        note: "No lens at all: the day under the pointer and nothing else.",
+        values: { reachX: 0.5, reachY: 0.5, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, text: "still" },
       },
     ],
   },
