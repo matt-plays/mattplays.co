@@ -3088,14 +3088,15 @@ spacer the export puts between the two, which is the file's 16.
 }
 
 /*
- * The text block's own measure (TextRow, 2796:9277): 792 at most, centred in
+ * The text block's own measure (TextRow, 2796:9277): 725 at most, centred in
  * the container. It used to span columns four to ten of twelve, which is a
  * different width at every viewport and sits left of centre at all of them.
  * The quote and the credits intro are still on the grid; this is the block
- * the file gives a measure to.
+ * the file gives a measure to. It was 792 to begin with and has been pulled
+ * in: a measure is set by how long a line reads well, not by a column count.
  */
 .textsection-container--measure {
-  max-width: 792px;
+  max-width: 725px;
   margin-inline: auto;
 }
 
