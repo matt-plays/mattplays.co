@@ -282,7 +282,7 @@ function Slot({
       {films?.map((one) => (
         <div
           key={one.src}
-          className="site-comp__film"
+          className="film-over"
           style={
             {
               "--film-left": `${one.rect.left}%`,
@@ -419,30 +419,39 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
   const override = sanitizeColor(block.background);
 
   return (
-    <section
-      className={
-        `site-comp ${variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}` +
-        /* The section closes on its own margin, not a spacer div, so an
-           explicit Space after has to take that margin away or the two
-           would add up. */
-        (block.spaceAfter ? " site-comp--spaced" : "")
-      }
-      data-comp-surface=""
-      style={override ? ({ "--comp-surface": override } as CSSProperties) : undefined}
-    >
-      <div className="container-width w-container">
-        <div className="site-comp__stack">
-          {live ? (
-            <LiveSlot
-              src={live}
-              height={Math.round(block.liveHeight ?? LIVE_HEIGHT)}
-              label={block.liveLabel ?? `The site at ${live.hostname}, shown in full`}
-            />
-          ) : null}
-          {rows}
+    <>
+      <section
+        className={
+          `site-comp ${variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}` +
+          /* The section closes on its own margin, not a spacer div, so an
+             explicit Space after has to take that margin away or the two
+             would add up. */
+          (block.spaceAfter ? " site-comp--spaced" : "")
+        }
+        data-comp-surface=""
+        style={override ? ({ "--comp-surface": override } as CSSProperties) : undefined}
+      >
+        <div className="container-width w-container">
+          <div className="site-comp__stack">
+            {live ? (
+              <LiveSlot
+                src={live}
+                height={Math.round(block.liveHeight ?? LIVE_HEIGHT)}
+                label={block.liveLabel ?? `The site at ${live.hostname}, shown in full`}
+              />
+            ) : null}
+            {rows}
+          </div>
         </div>
-      </div>
+      </section>
+      {/*
+       * Outside the section, because the section is painted. The band's own
+       * padding is its inset -- colour under the screens, which is the point
+       * of a band -- but the gap to whatever comes next belongs to the page,
+       * and a spacer inside is painted too: the colour ran on for the whole
+       * of it and the band stood there with a long empty foot.
+       */}
       {block.spaceAfter ? <ClosingSpacer space={block.spaceAfter} /> : null}
-    </section>
+    </>
   );
 }

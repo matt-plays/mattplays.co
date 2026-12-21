@@ -1127,6 +1127,19 @@ THE LAST LINE) outranks this one wherever it applies.
 }
 
 /*
+A block whose author named its own Space after in Sanity. The spacer under it
+is then the whole of the gap, so the section gives up the padding it would
+otherwise close on -- the same bargain .site-comp--spaced strikes further
+down, except there the padding is the band's inset and it is the margin that
+goes. Dropping --study alone was not enough: what it fell back to was the
+rule above it, which is 2xl, so a case study asking for an xl gap got 128 of
+spacer under 208 of padding. 336, where the file says 128.
+*/
+.image-section--spaced {
+  padding-bottom: 0;
+}
+
+/*
 An empty place. A case study's picture that has not been chosen yet is drawn
 as the shape it will be, in the recessed surface, which is how the file draws
 an unfilled slot. The grid's places have no shape of their own -- a picture
@@ -1514,7 +1527,8 @@ is that height too, and its picture is laid over it and cut from the top.
 }
 
 /*
-Film over a comp (FILM OVER A COMP in components/blocks/SiteCompSection).
+Film over a comp (FILM OVER A COMP in components/blocks/SiteCompSection, and
+the same table in components/blocks/MediaGrid for a full-viewport still).
 
 The still underneath is the poster: the video carries none of its own, so
 until it plays there is simply nothing here and the comp's own pixels show
@@ -1529,7 +1543,15 @@ crop and stretching it is how a hairline out at the edges would show.
 
 The slot clips, so a film that reaches the picture's edge is cut by the same
 corner radius as the picture, and a slot that fades takes the film with it.
+
+A full-viewport still is not a slot and has nothing positioned about it, so
+one carrying a film says so and becomes the frame the percentages are read
+against. Only that one: every other full-viewport picture is left alone.
 */
+.image-fullviewport-container--filmed {
+  position: relative;
+}
+
 /*
 ----------------
 A picture that needs an edge
@@ -1557,7 +1579,7 @@ A picture that needs an edge
   border-radius: var(--radius-sm);
 }
 
-.site-comp__film {
+.film-over {
   position: absolute;
   left: var(--film-left);
   top: var(--film-top);
@@ -1566,7 +1588,7 @@ A picture that needs an edge
   pointer-events: none;
 }
 
-.site-comp__film video {
+.film-over video {
   display: block;
   width: 100%;
   height: 100%;
