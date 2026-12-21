@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { SNAPSHOT } from "@/components/home/contributions";
+import { useHeatLens, type LensAt } from "@/components/home/useHeatLens";
 
 /**
  * The contribution graph beside the home statement (2848:6434), and the
@@ -114,6 +115,32 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
   const tipId = useId();
   const [at, setAt] = useState<Day | null>(null);
 
+  /*
+   * The lens (components/home/useHeatLens). It moves the days under the
+   * pointer about; the tooltip has to follow the day it is pointing at, so
+   * each frame it is told where that day has got to and shifts by the same
+   * amount. Two more variables rather than a second source of truth: the
+   * tooltip's own place is still worked out from the grid at rest, below.
+   */
+  const { target } = useHeatLens({
+    wrap,
+    grid,
+    weeks: WEEKS,
+    onFrame: (lens: LensAt | null) => {
+      const bubble = tip.current;
+      if (!bubble) return;
+      if (!lens) {
+        bubble.style.removeProperty("--tip-lift");
+        bubble.style.removeProperty("--tip-shift");
+        return;
+      }
+      /* The nib sits on the day's top edge, and the day grows about its
+         centre: half of what it has grown is above where it was. */
+      bubble.style.setProperty("--tip-lift", `${(lens.dy - lens.delta / 2).toFixed(2)}px`);
+      bubble.style.setProperty("--tip-shift", `${lens.dx.toFixed(2)}px`);
+    },
+  });
+
   /* Put the tooltip on the day: its nib on the middle of the day's top edge
      (as the day stands once it has stepped forward), its body centred on that
      unless an end of the graph is in the way. */
@@ -125,16 +152,35 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
       shown.current = false;
       return;
     }
-    const cell = grid.current?.children[at.week]?.children[at.day] as HTMLElement | undefined;
-    if (!cell) return;
+    const sheet = grid.current;
+    const column = sheet?.children[at.week] as HTMLElement | undefined;
+    if (!sheet || !column) return;
     const outer = box.getBoundingClientRect();
-    const inner = cell.getBoundingClientRect();
-    const middle = inner.left + inner.width / 2 - outer.left;
-    /* The day may be read anywhere in its step forward, so its top edge is
-       worked out rather than measured: it grows about its centre, which stays
-       put, and its week's column is as wide as it is when at rest. */
-    const size = cell.parentElement?.getBoundingClientRect().width ?? inner.width;
-    const top = inner.top + inner.height / 2 - (size * ACTIVE_SCALE) / 2 - outer.top;
+    const inner = sheet.getBoundingClientRect();
+    /*
+     * Where the day rests, not where it is. With the lens running the day has
+     * been moved and grown, and measuring it there would put that movement
+     * into the tooltip's own place -- which the lens then adds again through
+     * --tip-shift and --tip-lift, so the tooltip would travel twice as far as
+     * the day it is pointing at. The resting grid is arithmetic: a column's
+     * width is the day's size, and the gap is the step between two columns.
+     */
+    const size = column.getBoundingClientRect().width;
+    const next = sheet.children[at.week + 1] as HTMLElement | undefined;
+    const prev = sheet.children[at.week - 1] as HTMLElement | undefined;
+    const col = column.getBoundingClientRect();
+    const gap = next
+      ? next.getBoundingClientRect().left - col.right
+      : prev
+        ? col.left - prev.getBoundingClientRect().right
+        : size * 0.1;
+    const pitch = size + gap;
+    const middle = inner.left - outer.left + gap / 2 + at.week * pitch + size / 2;
+    /* Its top edge at the size it is drawn at: the lens owns that size while
+       it is running, and the step forward owns it otherwise. */
+    const scale = box.hasAttribute("data-lens") ? 1 : ACTIVE_SCALE;
+    const centre = inner.top - outer.top + gap / 2 + at.day * pitch + size / 2;
+    const top = centre - (size * scale) / 2;
     const width = bubble.offsetWidth;
     const left = Math.max(-OVERHANG, Math.min(middle - width / 2, outer.width + OVERHANG - width));
     const nib = Math.max(NIB_INSET, Math.min(middle - left, width - NIB_INSET));
@@ -147,16 +193,37 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
     shown.current = true;
   }, [at]);
 
-  const dayOf = (target: EventTarget | null): Day | null => {
-    const cell = (target as Element | null)?.closest<HTMLElement>("[data-day]");
-    if (!cell) return null;
-    return { week: Number(cell.dataset.week), day: Number(cell.dataset.day) };
+  /*
+   * Which day the pointer is on, worked out from where the grid rests rather
+   * than from what is under the cursor. Once the lens is running the days
+   * have moved, and asking the document what is under the pointer makes the
+   * tooltip flicker between neighbours as they slide past it. The resting
+   * grid is a plain division.
+   */
+  const dayAt = (event: PointerEvent): Day | null => {
+    const sheet = grid.current;
+    if (!sheet) return null;
+    const outer = sheet.getBoundingClientRect();
+    const column = sheet.children[0] as HTMLElement | undefined;
+    const next = sheet.children[1] as HTMLElement | undefined;
+    if (!column) return null;
+    const col = column.getBoundingClientRect();
+    const cell = col.width;
+    const gap = next ? next.getBoundingClientRect().left - col.right : cell * 0.1;
+    const pitch = cell + gap;
+    const week = Math.floor((event.clientX - outer.left + gap / 2) / pitch);
+    const day = Math.floor((event.clientY - outer.top + gap / 2) / pitch);
+    if (week < 0 || week >= WEEKS.length) return null;
+    if (day < 0 || day >= WEEKS[week].length) return null;
+    return { week, day };
   };
 
   const point = (event: PointerEvent) => {
     /* Between two days there is a gap; hold the last day rather than blink. */
-    const next = dayOf(event.target);
-    if (next && (next.week !== at?.week || next.day !== at?.day)) setAt(next);
+    const next = dayAt(event);
+    if (!next) return;
+    target.current = next;
+    if (next.week !== at?.week || next.day !== at?.day) setAt(next);
   };
 
   const walk = (event: KeyboardEvent) => {
@@ -177,6 +244,7 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
     const week = Math.max(0, Math.min(from.week + move[0], WEEKS.length - 1));
     /* The last week is a short one. */
     const day = Math.max(0, Math.min(from.day + move[1], WEEKS[week].length - 1));
+    target.current = { week, day };
     setAt({ week, day });
   };
 
@@ -187,7 +255,10 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
       role="group"
       aria-label="A year of activity. Each day has something to say for itself."
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") setAt(null);
+        if (event.pointerType === "mouse") {
+          target.current = null;
+          setAt(null);
+        }
       }}
     >
       <div

@@ -770,6 +770,28 @@ Intro  (TextRow, 2813:10422)
  */
 .heat-map-wrap {
   position: relative;
+  /* A day at the edge of the grid swells past it by about half its own
+     growth. Nothing may clip that, and it must not push the column about
+     either, so the room is taken as negative margin against equal padding. */
+  padding: var(--heat-room);
+  margin: calc(var(--heat-room) * -1);
+  --heat-room: 16px;
+}
+
+/*
+ * What the bottom row has done to the foot of the graph, handed down so the
+ * line under it gets out of the way rather than being grown into. The same
+ * displacement the days themselves get, which is why it is not eased here:
+ * it is already smooth, because the lens that produced it is.
+ */
+.home-intro__aside .status-line {
+  transform: translateY(var(--heat-swell, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-intro__aside .status-line {
+    transform: none;
+  }
 }
 
 .heat-map {
@@ -794,6 +816,18 @@ Intro  (TextRow, 2813:10422)
 }
 
 /*
+ * With the lens running the day under the pointer is already the biggest
+ * thing on the grid, and this step forward would be on top of that -- which
+ * is both too much and, because the lens packs the days by how big it has
+ * made them, the one thing that can close a gap. The outline stays: it is
+ * what says which day is being answered for. Without the lens -- reduced
+ * motion, or a touch -- the step forward is all there is, so it stays.
+ */
+.heat-map-wrap[data-lens] .heat-map__day[data-active] {
+  scale: 1;
+}
+
+/*
  * Tooltip, Nib=South (2891:6863). A dark chip in Site/Caption/Large -- the
  * file's Tooltip is Universal Sans at 14, not the mono micro -- with a 12 x 6 nib
  * under it; the nib's tip rests on the top edge of the day. The nib starts a
@@ -805,8 +839,11 @@ Intro  (TextRow, 2813:10422)
  */
 .heat-tip {
   position: absolute;
-  left: var(--tip-x, 0);
-  top: var(--tip-y, 0);
+  /* --tip-x / --tip-y put it on the day as the grid rests; --tip-shift and
+     --tip-lift are what the lens has since done to that day, written each
+     frame (components/home/HeatMap). */
+  left: calc(var(--tip-x, 0px) + var(--tip-shift, 0px));
+  top: calc(var(--tip-y, 0px) + var(--tip-lift, 0px));
   z-index: 3;
   display: flex;
   flex-direction: column;
