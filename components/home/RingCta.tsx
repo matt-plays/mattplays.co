@@ -6,7 +6,6 @@ import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
-import SlotFilm from "./SlotFilm";
 
 /**
  * PreFooterCTA (2889:7743) -- "Keep a good thing going", inside a slow ring
@@ -51,8 +50,6 @@ export interface RingImage {
   id: string;
   /** Omitted, the place is drawn empty: the file's Image Placeholder. */
   src?: string;
-  /** A place that is a film in the file; its picture is the poster. */
-  video?: string;
 }
 
 export interface RingCtaProps {
@@ -154,9 +151,7 @@ export default function RingCta({ images, contactHref = "/contact" }: RingCtaPro
                     } as CSSProperties
                   }
                 >
-                  {image.video ? (
-                    <SlotFilm src={image.video} poster={image.src} />
-                  ) : image.src ? (
+                  {image.src ? (
                     <img src={image.src} loading="lazy" decoding="async" draggable={false} alt="" />
                   ) : null}
                 </div>

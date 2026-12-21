@@ -1635,10 +1635,7 @@ and shows the ring in place, which is the right thing for it to fall back to.
   --ring-p: 1;
 }
 
-/* A place that is a film takes the picture's styles: same crop, same radius,
-   so the ring does not know the difference. */
-.ring-cta__tile img,
-.ring-cta__tile video {
+.ring-cta__tile img {
   display: block;
   width: 100%;
   height: 100%;
