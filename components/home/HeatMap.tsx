@@ -178,6 +178,19 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
   const [morph, setMorph] = useState("words");
   const [trigger, setTrigger] = useState("hover");
 
+  /*
+   * The line the chip is showing. On the way out it keeps the last one
+   * rather than being emptied: asked for "" the morph animates every letter
+   * away, so the chip shrinks to its padding and fades as a nib with a
+   * sliver of box behind it. The chip is one thing leaving, so it keeps its
+   * words and its width and only its opacity goes.
+   */
+  const held = useRef("");
+  const line = at ? lineFor(WEEKS, at.week, at.day) : held.current;
+  useEffect(() => {
+    if (at) held.current = line;
+  }, [at, line]);
+
   /* The panel can change how the chip is asked for and how its line
      changes; nothing else does. */
   useEffect(() => {
@@ -439,7 +452,7 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
           */}
         {morph === "off" ? (
           <span className="site-caption heat-tip__body">
-            {at ? lineFor(WEEKS, at.week, at.day) : ""}
+            {line}
           </span>
         ) : (
           <TextMorph
@@ -450,7 +463,7 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
             ease={MORPH_EASE}
             onAnimationComplete={() => place.current()}
           >
-            {at ? lineFor(WEEKS, at.week, at.day) : ""}
+            {line}
           </TextMorph>
         )}
         <span className="heat-tip__nib" aria-hidden="true" />
