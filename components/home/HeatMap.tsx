@@ -1,10 +1,18 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { classic, fade, scale } from "torph";
 import { TextMorph } from "torph/react";
+import { blur } from "torph/plugins/blur";
+import { dissolve } from "torph/plugins/dissolve";
+import { mask } from "torph/plugins/mask";
+import { roll } from "torph/plugins/roll";
+import { scramble } from "torph/plugins/scramble";
+import { smoke } from "torph/plugins/smoke";
+import { typewriter } from "torph/plugins/typewriter";
 import { words } from "torph/plugins/words";
 import { SNAPSHOT } from "@/components/home/contributions";
-import { useHeatLens, type LensAt } from "@/components/home/useHeatLens";
+import { HEAT_RETUNE, useHeatLens, type LensAt } from "@/components/home/useHeatLens";
 
 /**
  * The contribution graph beside the home statement (2848:6434), and the
@@ -100,12 +108,46 @@ interface Day {
 }
 
 /*
- * Made once, not per render. Both of these are read by identity: built
- * again each time, the morph tears its boxes down and puts the new line up
- * whole, which is the jump this was meant to replace.
+ * The ways the line can change, for trying in the panel (the Graph tab's
+ * Morph). Each is made once, not per render: the morph reads its plugins by
+ * identity, and built again each time it tears its boxes down and puts the
+ * new line up whole -- the jump the morph is there to replace.
+ *
+ * `words` is the one the site plays. The lines are whole sentences, and two
+ * of them rarely share much beyond a short word; by word, what they do share
+ * slides to its new place and the rest fades where it stands. The
+ * letter-level ones are here because a short line can carry them -- and
+ * because what reads as craft at one length reads as a gimmick at another,
+ * which is a thing to see rather than to argue about.
  */
-const MORPH_PLUGINS = [words()];
+const MORPHS: Record<string, () => readonly ReturnType<typeof words>[]> = {
+  words: () => [words()],
+  letters: () => [classic()],
+  blur: () => [blur()],
+  scramble: () => [scramble()],
+  dissolve: () => [dissolve()],
+  mask: () => [mask()],
+  roll: () => [roll()],
+  smoke: () => [smoke()],
+  type: () => [typewriter()],
+  fade: () => [fade()],
+  scale: () => [scale()],
+};
+
+const MORPH_SETS: Record<string, readonly ReturnType<typeof words>[]> = Object.fromEntries(
+  Object.entries(MORPHS).map(([k, make]) => [k, make()]),
+);
+
+const MORPH_ORDER = Object.keys(MORPHS);
 const MORPH_EASE = { stiffness: 260, damping: 30 };
+
+/** Which of them the page is set to; the panel writes a number. */
+function morphFromPage() {
+  if (typeof window === "undefined") return "words";
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--heat-morph").trim();
+  const n = Number.parseInt(raw, 10);
+  return Number.isFinite(n) && MORPH_ORDER[n] ? MORPH_ORDER[n] : "words";
+}
 
 /* How far the tooltip may hang past either end of the graph before it is
    pushed back in, and how far its nib must stay from its own corners. */
@@ -124,6 +166,15 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
   const shown = useRef(false);
   const tipId = useId();
   const [at, setAt] = useState<Day | null>(null);
+  const [morph, setMorph] = useState("words");
+
+  /* The panel can change which morph is used; nothing else does. */
+  useEffect(() => {
+    const read = () => setMorph(morphFromPage());
+    read();
+    window.addEventListener(HEAT_RETUNE, read);
+    return () => window.removeEventListener(HEAT_RETUNE, read);
+  }, []);
 
   /*
    * The lens (components/home/useHeatLens). It moves the days under the
@@ -154,12 +205,22 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
   /* Put the tooltip on the day: its nib on the middle of the day's top edge
      (as the day stands once it has stepped forward), its body centred on that
      unless an end of the graph is in the way. */
+  /*
+   * Where the chip goes. Called when the day changes and again when the
+   * morph has settled: the chip is as wide as its line, and the new line's
+   * width does not exist yet at the moment the day changes -- so the first
+   * call places it for the width it had, and the second for the width it
+   * has. Without the second the chip trails its own text by a word.
+   */
+  const place = useRef<() => void>(() => {});
+
   useLayoutEffect(() => {
     const box = wrap.current;
     const bubble = tip.current;
     if (!box || !bubble) return;
     if (!at) {
       shown.current = false;
+      place.current = () => {};
       return;
     }
     const sheet = grid.current;
@@ -201,6 +262,14 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
     bubble.style.setProperty("--tip-y", `${top}px`);
     bubble.style.setProperty("--tip-nib", `${nib}px`);
     shown.current = true;
+
+    /* The same sum again, for when the line has finished changing width. */
+    place.current = () => {
+      const w = bubble.offsetWidth;
+      const l = Math.max(-OVERHANG, Math.min(middle - w / 2, outer.width + OVERHANG - w));
+      bubble.style.setProperty("--tip-x", `${l}px`);
+      bubble.style.setProperty("--tip-nib", `${Math.max(NIB_INSET, Math.min(middle - l, w - NIB_INSET))}px`);
+    };
   }, [at]);
 
   /*
@@ -327,8 +396,10 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
         <TextMorph
           as="span"
           className="site-caption heat-tip__body"
-          plugins={MORPH_PLUGINS}
+          key={morph}
+          plugins={MORPH_SETS[morph]}
           ease={MORPH_EASE}
+          onAnimationComplete={() => place.current()}
         >
           {at ? lineFor(WEEKS, at.week, at.day) : ""}
         </TextMorph>
