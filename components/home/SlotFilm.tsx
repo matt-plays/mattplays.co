@@ -35,16 +35,37 @@ export default function SlotFilm({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { threshold: 0.05 },
-    );
+    /*
+     * An observer alone is not enough for a slot that arrives rather than
+     * scrolls into view. The ring deals its places only once the numbers
+     * above have run (components/home/RingCta), and a place that was never
+     * geometrically on screen before that can leave the observer with
+     * nothing to report -- it watches where a thing is, not whether it has
+     * become worth looking at. So the rect is checked as well: on scroll, on
+     * resize, and once a frame after the ring has had its say.
+     */
+    const onScreen = () => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight && box.width > 0;
+    };
+    const settle = () => {
+      if (onScreen()) el.play().catch(() => {});
+      else el.pause();
+    };
+
+    const watch = new IntersectionObserver(settle, { threshold: 0.05 });
     watch.observe(el);
+    window.addEventListener("scroll", settle, { passive: true });
+    window.addEventListener("resize", settle);
+    /* The ring fades its places in over about a second; look again after. */
+    const late = window.setTimeout(settle, 1500);
+    settle();
+
     return () => {
       watch.disconnect();
+      window.removeEventListener("scroll", settle);
+      window.removeEventListener("resize", settle);
+      window.clearTimeout(late);
       el.pause();
     };
   }, []);

@@ -41,9 +41,11 @@ const FILLED = {
 /* The slots that are videos in the file. Each is also in FILLED: its still
    is its poster. */
 const VIDEOS: Partial<Record<keyof typeof FILLED, readonly number[]>> = {
-  "hero-stack": [3],
+  /* Hero stack 03 was the Watershed film; it is the still of it now, which is
+     what the file draws. */
   carousel: [1, 4, 10],
   feature: [1],
+  cta: [1],
 };
 
 type Group = keyof typeof FILLED;
@@ -142,5 +144,6 @@ export function homeRing(count: number): RingImage[] {
   return Array.from({ length: count }, (_, i) => ({
     id: `cta-${two(i + 1)}`,
     src: picture("cta", i + 1),
+    video: video("cta", i + 1),
   }));
 }
