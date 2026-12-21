@@ -446,58 +446,37 @@ const GROUPS: Group[] = [
           click: { "--heat-tip-click": "1" },
         },
       },
-      {
-        /* The order is MORPH_ORDER in components/home/HeatMap; the number is
-           the index, which is what the component reads. Change one and
-           change the other. */
-        key: "morph",
-        label: "Morph",
-        options: {
-          words: { "--heat-morph": "0" },
-          letters: { "--heat-morph": "1" },
-          blur: { "--heat-morph": "2" },
-          scramble: { "--heat-morph": "3" },
-          dissolve: { "--heat-morph": "4" },
-          mask: { "--heat-morph": "5" },
-          roll: { "--heat-morph": "6" },
-          smoke: { "--heat-morph": "7" },
-          type: { "--heat-morph": "8" },
-          fade: { "--heat-morph": "9" },
-          scale: { "--heat-morph": "10" },
-          off: { "--heat-morph": "11" },
-        },
-      },
     ],
     presets: [
       {
         name: "Current",
         note: "What the site plays. A wide, shallow lens that keeps up with the pointer, felt six cells out, and the line below held still.",
-        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.25, follow: 32, fadeIn: 10, fadeOut: 8, tipOut: 260, text: "still", morph: "words", tip: "hover" },
+        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.25, follow: 32, fadeIn: 10, fadeOut: 8, tipOut: 260, text: "still", tip: "hover" },
       },
       {
         name: "Round",
         note: "The first cut: the same reach every way out, which lifts the whole graph and shoves the line down.",
-        values: { reachX: 4.2, reachY: 4.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 260, text: "moves", morph: "words", tip: "hover" },
+        values: { reachX: 4.2, reachY: 4.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 260, text: "moves", tip: "hover" },
       },
       {
         name: "Held in",
         note: "A tight lens: a few days either side and almost nothing above or below.",
-        values: { reachX: 2.6, reachY: 1.4, approach: 2, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, tipOut: 180, text: "still", morph: "letters", tip: "hover" },
+        values: { reachX: 2.6, reachY: 1.4, approach: 2, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, tipOut: 180, text: "still", tip: "hover" },
       },
       {
         name: "Slow swell",
         note: "Further out and softer, taking its time to come and go.",
-        values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, tipOut: 420, text: "moves", morph: "blur", tip: "hover" },
+        values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, tipOut: 420, text: "moves", tip: "hover" },
       },
       {
         name: "Tight",
         note: "How it was before: a small, strong lens that starts at the grid's edge and lifts the line below.",
-        values: { reachX: 4.2, reachY: 2.2, approach: 0, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 180, text: "moves", morph: "letters", tip: "hover" },
+        values: { reachX: 4.2, reachY: 2.2, approach: 0, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 180, text: "moves", tip: "hover" },
       },
       {
         name: "Off",
         note: "No lens at all: the day under the pointer and nothing else.",
-        values: { reachX: 0.5, reachY: 0.5, approach: 0, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 160, text: "still", morph: "words", tip: "hover" },
+        values: { reachX: 0.5, reachY: 0.5, approach: 0, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 160, text: "still", tip: "hover" },
       },
     ],
   },
