@@ -75,6 +75,87 @@ const VARIANTS: Record<string, Layout[]> = {
 const WIDTH = { desktop: 1058, tablet: 696, mobile: 314 };
 
 /*
+==========================
+ASKING FOR THE RIGHT WIDTH
+==========================
+`sizes` is the slot's width told to the browser before any layout has
+happened, so that it can choose from srcSet while the HTML is still arriving.
+It is the one number in a responsive image that nothing downstream checks: the
+browser believes it, picks a file, and there is no second chance once the
+wrong one is on the wire.
+
+A Desktop slot used to say 46vw, which was never true of this layout. The
+stack is sixteen of twenty-four columns, so it is nearer two thirds of the
+CONTAINER than half of the WINDOW -- at a 1613 window the slot measures 1006
+and 46vw asked for 742, a third short. Nothing looked soft, because each
+srcSet here holds only its two candidates and both clear the slot at every
+density; it was a false statement rather than a visible fault. But it was one
+candidate away from becoming a visible fault, so the widths below are derived
+from the tokens the layout is built out of (styles/tokens.css) instead of
+being read off a screen:
+
+  gridMargin  clamp(32, 24 + 1.6667vw, 48)   -- 32 to 480, then 48 from 1440
+  container   min(100vw - 2 * gridMargin, 1600)
+  col         (container + gutter) / columns, gutter 16
+  columns     24, 12 under 1024, 6 under 768
+
+.site-comp__stack is sixteen columns of twenty-four and eight of twelve under
+1024 -- the same fraction, so the step at 1024 changes nothing and one
+expression covers both:
+
+  stack = 2/3 * (container + 16) - 16
+
+What that leaves is three bands above 768, because the container has three:
+
+  from 1696   container capped at 1600, so the stack is a flat 1061
+  1440-1695   container = 100vw - 96      ->  66.67vw - 69
+  768-1439    gridMargin is still growing, container = 96.67vw - 48,
+              so the stack is 64.44vw - 37 -- wider than the band above it
+              would predict, which is why it gets its own clause rather than
+              being folded into that one
+
+Under 768 the grid is six columns and eight of them overflow it, so `min(100%)`
+wins and the stack is just the container: 80 to 90vw depending on the margin.
+100vw stays the answer there, the one band where asking too much costs nothing,
+since the small candidate is what a phone takes either way.
+
+A pair divides the stack between its two slots by flex-grow, 696 to 314 of
+1010, after the gap between them comes out (space-m, space-s under 768). Each
+is therefore a fixed share of `stack - gap`, and the tablet and mobile rows
+are that share carried through the same bands.
+
+Check these by measuring the rendered boxes, never by re-reading this comment.
+What they came out at, slot / tablet / phone, asked against measured:
+
+  1760   1061 1061    698 698    315 315
+  1613   1006 1006    660 660    298 298
+  1280    788  788    512 511    231 231
+  1024    623  623    401 401    181 181
+   768    458  458    290 290    131 131
+   390    390  326    213 210     96  95
+
+all of it to the pixel bar the rounding in the last two rows, and bar the
+phone's Desktop slot, which is the 100vw above.
+*/
+const SIZES = {
+  desktop:
+    "(max-width: 767px) 100vw," +
+    " (max-width: 1439px) calc(64.44vw - 37px)," +
+    " (max-width: 1695px) calc(66.67vw - 69px)," +
+    " 1061px",
+  tablet:
+    "(max-width: 767px) calc(65.83vw - 44px)," +
+    " (max-width: 1439px) calc(43.26vw - 42px)," +
+    " (max-width: 1695px) calc(45.94vw - 81px)," +
+    " 698px",
+  mobile:
+    "(max-width: 767px) calc(29.7vw - 20px)," +
+    " (max-width: 1439px) calc(19.52vw - 19px)," +
+    " (max-width: 1695px) calc(20.73vw - 36px)," +
+    " 315px",
+};
+
+/*
 ================
 FILM OVER A COMP
 ================
@@ -299,8 +380,8 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
       if (!tablet?.asset && !mobile?.asset) return null;
       return (
         <div key={i} className="site-comp__pair">
-          <Slot image={tablet} width={WIDTH.tablet} fade={row.fade?.[0]} sizes="(max-width: 767px) 62vw, 30vw" />
-          <Slot image={mobile} width={WIDTH.mobile} fade={row.fade?.[1]} sizes="(max-width: 767px) 28vw, 14vw" />
+          <Slot image={tablet} width={WIDTH.tablet} fade={row.fade?.[0]} sizes={SIZES.tablet} />
+          <Slot image={mobile} width={WIDTH.mobile} fade={row.fade?.[1]} sizes={SIZES.mobile} />
         </div>
       );
     }
@@ -311,7 +392,7 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
         image={media[at]}
         width={WIDTH.desktop}
         fade={row.fade}
-        sizes="(max-width: 1024px) 100vw, 46vw"
+        sizes={SIZES.desktop}
         film={FILM[variant]?.[at]}
       />
     );
@@ -323,7 +404,7 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
         key={`extra-${cursor}`}
         image={media[cursor++]}
         width={WIDTH.desktop}
-        sizes="(max-width: 1024px) 100vw, 46vw"
+        sizes={SIZES.desktop}
       />,
     );
   }
