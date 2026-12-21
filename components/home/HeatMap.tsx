@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { TextMorph } from "torph/react";
+import { words } from "torph/plugins/words";
 import { SNAPSHOT } from "@/components/home/contributions";
 import { useHeatLens, type LensAt } from "@/components/home/useHeatLens";
 
@@ -96,6 +98,14 @@ interface Day {
   week: number;
   day: number;
 }
+
+/*
+ * Made once, not per render. Both of these are read by identity: built
+ * again each time, the morph tears its boxes down and puts the new line up
+ * whole, which is the jump this was meant to replace.
+ */
+const MORPH_PLUGINS = [words()];
+const MORPH_EASE = { stiffness: 260, damping: 30 };
 
 /* How far the tooltip may hang past either end of the graph before it is
    pushed back in, and how far its nib must stay from its own corners. */
@@ -301,7 +311,27 @@ export default function HeatMap({ weeks = SNAPSHOT.weeks }: { weeks?: string[] }
         role="status"
         data-visible={at ? "" : undefined}
       >
-        <span className="site-caption heat-tip__body">{at ? lineFor(WEEKS, at.week, at.day) : ""}</span>
+        {/*
+          * The line changes as the pointer walks the grid, and it changes
+          * from one sentence to a different one rather than from a word to
+          * its neighbour -- so it is morphed by word, not by letter: the
+          * words two lines share slide to their new places and the rest
+          * fade where they stand. Letter by letter on two unrelated
+          * sentences is a scramble, which reads as an effect; by word it
+          * reads as the line being rewritten.
+          *
+          * The spring rather than a duration: the tooltip is already
+          * sliding from day to day under it, and a spring settles with that
+          * instead of against it.
+          */}
+        <TextMorph
+          as="span"
+          className="site-caption heat-tip__body"
+          plugins={MORPH_PLUGINS}
+          ease={MORPH_EASE}
+        >
+          {at ? lineFor(WEEKS, at.week, at.day) : ""}
+        </TextMorph>
         <span className="heat-tip__nib" aria-hidden="true" />
       </div>
     </div>

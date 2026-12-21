@@ -52,13 +52,16 @@ export interface LensConfig {
   fadeOut: number;
 }
 
+/* Matt's, off the panel. A wide, shallow-swelling lens: nearly the whole
+   grid is in it, so no part of it bulges much, and it keeps up with the
+   pointer. Approach is the one he had not set -- see the Graph tab. */
 export const LENS: LensConfig = {
-  reachX: 4.2,
-  reachY: 2.2,
-  approach: 3.5,
-  swell: 1.45,
-  follow: 20,
-  fadeIn: 14,
+  reachX: 10,
+  reachY: 7,
+  approach: 6,
+  swell: 1.25,
+  follow: 32,
+  fadeIn: 10,
   fadeOut: 8,
 };
 

@@ -441,8 +441,8 @@ const GROUPS: Group[] = [
     presets: [
       {
         name: "Current",
-        note: "What the site plays. Wide across, shallow down, so the line below barely stirs.",
-        values: { reachX: 4.2, reachY: 2.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
+        note: "What the site plays. A wide, shallow lens that keeps up with the pointer, felt six cells out, and the line below held still.",
+        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.25, follow: 32, fadeIn: 10, fadeOut: 8, text: "still" },
       },
       {
         name: "Round",
@@ -460,9 +460,9 @@ const GROUPS: Group[] = [
         values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, text: "moves" },
       },
       {
-        name: "Wide",
-        note: "Matt's: the whole grid in the lens, gentler, felt from a long way off and the line below held still.",
-        values: { reachX: 10, reachY: 7, approach: 8, swell: 1.25, follow: 32, fadeIn: 8, fadeOut: 6, text: "still" },
+        name: "Tight",
+        note: "How it was before: a small, strong lens that starts at the grid's edge and lifts the line below.",
+        values: { reachX: 4.2, reachY: 2.2, approach: 0, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, text: "moves" },
       },
       {
         name: "Off",
