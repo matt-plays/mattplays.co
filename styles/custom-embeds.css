@@ -84,6 +84,50 @@ border-radius: 0px 10px 10px 0px;
   to   { transform: translateX(calc(-1 * var(--strip-overflow, 0px) / 2)); }
 }
 
+/*
+ * Each photo is a third of the wrapper, less its share of the two gutters
+ * that stand between the three of them -- 522.67 at the file's 1600, which
+ * is the eight columns it draws them on. A third rather than eight columns
+ * because the grid coarsens on the way down and eight of twelve is not
+ * eight of twenty-four; see WIDTH in components/InfoPhotoStrip.
+ */
+.infostrip-photo {
+  position: relative;
+  width: calc((100% - 2 * var(--gutter)) / 3);
+}
+
+/*
+ * The two versions of a photo, one over the other. Both are drawn; which of
+ * them is lit is `data-showing` on the frame, and the turn is that light
+ * moving from one to the other.
+ *
+ * Both sit absolutely, including the one showing: the frame's aspect-ratio
+ * is what gives the row its shape, and it is the same shape for both
+ * versions, so neither needs to be the thing that holds the box open. It
+ * also means the two are exactly on top of each other through the fade
+ * rather than one being in the flow and the other laid over it a hair out.
+ */
+.infostrip-photo img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.infostrip-photo[data-showing="a"] img[data-version="a"],
+.infostrip-photo[data-showing="b"] img[data-version="b"] {
+  opacity: 1;
+}
+
+/* Asked for less motion, the strip is simply the first version of it: the
+   component does not start the turning, and this makes sure the second
+   version is not the one left showing. */
+@media (prefers-reduced-motion: reduce) {
+  .infostrip-photo img {
+    transition: none;
+  }
+}
+
 /* Webflow's .overline is an eyebrow-text style (uppercase mono headings in
    the footer, credit grids, text sections). Tailwind ships an `overline`
    utility (text-decoration-line: overline) with the same name, which drew a
