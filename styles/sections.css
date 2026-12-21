@@ -1496,6 +1496,11 @@ is that height too, and its picture is laid over it and cut from the top.
   margin-bottom: var(--space-xl);
 }
 
+/* Given a Space after, the section closes on that instead. */
+.site-comp--spaced {
+  margin-bottom: 0;
+}
+
 .site-comp__stack {
   display: flex;
   flex-direction: column;

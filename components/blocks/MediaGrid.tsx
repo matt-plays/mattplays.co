@@ -209,7 +209,15 @@ export default function MediaGrid({
     const [lead, ...stack] = pictures.slice(0, 3);
     if (!lead) return null;
     return (
-      <section className="image-section image-section--collage image-section--study">
+      <section
+        className={
+          "image-section image-section--collage" +
+          /* The 2-up Asymm closes on its own padding, not a spacer div, so an
+             explicit Space after has to take that padding away or the two
+             would add up. */
+          (block.spaceAfter ? "" : " image-section--study")
+        }
+      >
         <div className="container-width w-container">
           <div className="image-section__stage">
             <AsymmImage item={lead} sizes="(max-width: 767px) 100vw, 60vw" width={1900} />
@@ -227,6 +235,7 @@ export default function MediaGrid({
             ) : null}
           </div>
         </div>
+        {block.spaceAfter ? <ClosingSpacer space={block.spaceAfter} /> : null}
       </section>
     );
   }

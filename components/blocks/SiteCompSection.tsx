@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import SlotFilm from "@/components/home/SlotFilm";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageValue, SiteCompSectionBlock } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
  * SiteCompSection (2509:9276) -- screens of a site, set on the project's
@@ -338,7 +339,13 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
 
   return (
     <section
-      className={`site-comp ${variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}`}
+      className={
+        `site-comp ${variant ? `sitecompsection-${variant}` : "sitecompsection-grid-section"}` +
+        /* The section closes on its own margin, not a spacer div, so an
+           explicit Space after has to take that margin away or the two
+           would add up. */
+        (block.spaceAfter ? " site-comp--spaced" : "")
+      }
       data-comp-surface=""
       style={override ? ({ "--comp-surface": override } as CSSProperties) : undefined}
     >
@@ -354,6 +361,7 @@ export default function SiteCompSection({ block }: { block: SiteCompSectionBlock
           {rows}
         </div>
       </div>
+      {block.spaceAfter ? <ClosingSpacer space={block.spaceAfter} /> : null}
     </section>
   );
 }
