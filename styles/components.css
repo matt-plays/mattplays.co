@@ -765,7 +765,8 @@ links they were a texture behind the words, so they come off the clay.
  */
 .nav-link--soon:hover,
 .footer__nav-link--soon:hover,
-.nav-panel__link--soon:hover {
+.nav-panel__link--soon:hover,
+.footer__link--soon:hover {
   color: inherit;
 }
 

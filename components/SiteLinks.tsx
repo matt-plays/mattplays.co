@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Button from "@/components/Button";
 import CopyLink from "@/components/CopyLink";
+import HoverTag from "@/components/HoverTag";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -30,11 +31,14 @@ export const EMAIL = "matt@mattplays.co";
 type ListLink = NavLinkItem & { copy?: string };
 
 /*
- * Connect. Contact is the contact page. Email does not open a mail app: it
- * copies the address, and shows a copy icon on the way.
+ * Connect. Contact is not open yet -- the page exists and its form works,
+ * but it has not been designed, so it is marked the way Blog and Shop are:
+ * a name that reads as any other and says "Coming soon" at the pointer. The
+ * address under it is the way through in the meantime, which is why Email
+ * copies rather than opening a mail app, and shows a copy icon on the way.
  */
 export const CONNECT_LINKS: ListLink[] = [
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/contact", comingSoon: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/mattplays" },
   { label: "Email", href: `mailto:${EMAIL}`, copy: EMAIL },
 ];
@@ -66,7 +70,28 @@ export function followLinks(socials?: SocialLink[] | null): NavLinkItem[] {
 
 function TextLink({ link }: { link: ListLink }) {
   const href = link.href ?? "#";
-  const className = `site-label footer__link${link.comingSoon ? " disabled" : ""}`;
+  const className = "site-label footer__link";
+  /*
+   * Not open yet, said the way the nav and the footer's own names say it
+   * (components/Nav, components/Footer): the name with nowhere to go, and
+   * the tag on the pointer to say why. It used to be a working link
+   * carrying a `disabled` class, which no stylesheet read and no pointer
+   * felt -- it looked open and it went somewhere, which is the one thing
+   * "coming soon" must not do.
+   */
+  if (link.comingSoon) {
+    return (
+      <HoverTag>
+        <span
+          aria-disabled="true"
+          aria-label={`${link.label}, coming soon`}
+          className={`${className} footer__link--soon`}
+        >
+          {link.label}
+        </span>
+      </HoverTag>
+    );
+  }
   if (link.copy) {
     return (
       <CopyLink value={link.copy} href={href} className={className}>
