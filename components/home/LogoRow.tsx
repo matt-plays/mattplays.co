@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useLogoSoup, type NormalizedLogo } from "react-logo-soup";
+import { useCopy } from "@/components/copy/CopyProvider";
+import type { FieldKey } from "@/lib/copy/registry";
 
 /**
  * LogoRow (2864:7346) -- who the work has been for: a label on the first four
@@ -46,7 +48,7 @@ import { useLogoSoup, type NormalizedLogo } from "react-logo-soup";
  * has asked for less motion gets no loop at all -- the strip is theirs to
  * push instead (overflow-x: auto), so every mark is still reachable.
  *
- * Point at a mark and a tag beside the pointer says what the work was (NOTES).
+ * Point at a mark and a tag beside the pointer says what the work was (NOTE_KEYS).
  * It follows the pointer while it is over that mark, and is written straight
  * to the element as it moves, so the row is not drawn again for every pixel.
  * It is for a mouse; the same words are in each mark's name for anything
@@ -64,12 +66,14 @@ const LOGOS = [
 ];
 
 /* What the tag says over each mark. */
-const NOTES: Record<string, string> = {
-  "/images/logo-burton.svg": "In-house, 4 years",
-  "/images/logo-help-scout.svg": "In-house, 6 years",
-  "/images/logo-prana.svg": "Freelance, 2025",
-  "/images/logo-watershed.svg": "In-house, 1 year",
-  "/images/logo-hubspot.svg": "In-house, 2 years",
+/* What each mark's tag says is site copy, kept under these names
+   (lib/copy/registry.ts). */
+const NOTE_KEYS: Record<string, FieldKey> = {
+  "/images/logo-burton.svg": "home_logo_note_burton",
+  "/images/logo-help-scout.svg": "home_logo_note_helpscout",
+  "/images/logo-prana.svg": "home_logo_note_prana",
+  "/images/logo-watershed.svg": "home_logo_note_watershed",
+  "/images/logo-hubspot.svg": "home_logo_note_hubspot",
 };
 
 /* Where the tag sits from the pointer's tip, and how close to the window's
@@ -99,6 +103,10 @@ function lift(logo: NormalizedLogo) {
 }
 
 export default function LogoRow() {
+  const copy = useCopy();
+  const notes: Record<string, string> = Object.fromEntries(
+    Object.entries(NOTE_KEYS).map(([src, key]) => [src, copy.t(key)]),
+  );
   const { isReady, normalizedLogos } = useLogoSoup({ logos: LOGOS, baseSize: BASE_SIZE });
   const tag = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLUListElement>(null);
@@ -151,7 +159,9 @@ export default function LogoRow() {
     <section className="logo-row">
       <div className="container-width w-container logo-row__frame">
         <div className="logo-row__inner">
-          <p className="site-label logo-row__label">For world-class tech and lifestyle brands</p>
+          <p className="site-label logo-row__label" {...copy.e("home_logos_label")}>
+            {copy.t("home_logos_label")}
+          </p>
           {/* The mask and the edge it fades at; the strip inside it moves. */}
           <div className="logo-row__marquee">
             <ul
@@ -176,12 +186,12 @@ export default function LogoRow() {
                     aria-label={
                       echo
                         ? undefined
-                        : NOTES[logo.src]
-                          ? `${logo.alt}: ${NOTES[logo.src]}`
+                        : notes[logo.src]
+                          ? `${logo.alt}: ${notes[logo.src]}`
                           : logo.alt
                     }
                     data-echo={echo ? "" : undefined}
-                    data-note={NOTES[logo.src]}
+                    data-note={notes[logo.src]}
                     style={
                       {
                         "--logo": `url(${logo.src})`,

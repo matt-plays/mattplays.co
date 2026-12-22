@@ -28,7 +28,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
  *          document's draft. The page is then loaded again, from the draft,
  *          so what is on screen is what was stored rather than what was
  *          typed -- the capital letter the page adds, the tidied spaces.
- * PUBLISH  saves first if there is anything to save, then /api/edit/publish.
+ * PUBLISH  saves first if there is anything to save, then /api/edit/publish
+ *          for every document this page draws from that has a draft -- a
+ *          case study is its project and, in the footer, the Site copy --
+ *          and names them before it does.
  * DISCARD  loads the page again.
  * EXIT     leaves edit mode (/api/edit?exit).
  *
@@ -43,7 +46,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  */
 
 type Span = { text: string; strong?: boolean; em?: boolean; href?: string; blank?: boolean };
-type DocState = { draft: boolean; published: boolean } | null;
+type DocInfo = { id: string; title: string; type: string | null; draft: boolean; published: boolean };
 
 const BLOCKS = new Set(["P", "DIV", "LI", "UL", "OL", "H1", "H2", "H3", "H4", "BLOCKQUOTE"]);
 
@@ -110,7 +113,9 @@ function readRich(root: Element): Span[][] {
       current.push({ ...format, text: "\n" });
       return;
     }
-    if (BLOCKS.has(el.tagName)) {
+    /* A paragraph by its tag, or by being marked as one where a real <p>
+       could not be put (lib/copy/rich.ts). */
+    if (BLOCKS.has(el.tagName) || el.hasAttribute("data-edit-para")) {
       flush();
       el.childNodes.forEach((child) => walk(child, format));
       flush();
@@ -169,6 +174,7 @@ const CSS = `
 [data-edit-kind="lines"] { white-space: pre-wrap; }
 [data-edit-kind="rich"] p { all: unset; display: block; }
 [data-edit-kind="rich"] p + p { margin-top: 1em; }
+[data-edit-para] { display: block; }
 [data-edit-kind="rich"] a { text-decoration: underline; cursor: text; }
 .edit-bar {
   position: fixed;
@@ -224,7 +230,7 @@ export default function EditBar() {
   const initial = useRef(new WeakMap<Element, string>());
   const [changed, setChanged] = useState(0);
   const [docs, setDocs] = useState<string[]>([]);
-  const [doc, setDoc] = useState<DocState>(null);
+  const [info, setInfo] = useState<DocInfo[]>([]);
   const [busy, setBusy] = useState<"save" | "publish" | null>(null);
   const [note, setNote] = useState<{ text: string; error?: boolean } | null>(null);
 
@@ -269,24 +275,27 @@ export default function EditBar() {
     return () => window.clearTimeout(clear);
   }, []);
 
-  /* Where the page's document stands: a draft, something published, both. */
-  const id = docs[0];
-  useEffect(() => {
-    if (!id) {
-      setDoc(null);
-      return;
+  /* Where the page's documents stand: a draft, something published, both. */
+  const ids = docs.join(",");
+  const stand = useCallback(async (): Promise<DocInfo[]> => {
+    if (!ids) return [];
+    try {
+      const response = await fetch(`/api/edit/status?ids=${encodeURIComponent(ids)}`, { cache: "no-store" });
+      return response.ok ? ((await response.json()) as DocInfo[]) : [];
+    } catch {
+      return [];
     }
+  }, [ids]);
+
+  useEffect(() => {
     let live = true;
-    fetch(`/api/edit/status?id=${encodeURIComponent(id)}`, { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((state) => {
-        if (live && state) setDoc({ draft: Boolean(state.draft), published: Boolean(state.published) });
-      })
-      .catch(() => {});
+    void stand().then((found) => {
+      if (live) setInfo(found);
+    });
     return () => {
       live = false;
     };
-  }, [id]);
+  }, [stand]);
 
   const save = useCallback(async (): Promise<boolean> => {
     const byDoc = new Map<string, { path: string[]; value: unknown }[]>();
@@ -328,11 +337,23 @@ export default function EditBar() {
   }, [busy, save, survey]);
 
   const onPublish = useCallback(async () => {
-    if (busy || !id) return;
-    const first = doc && !doc.published;
-    const ask = first
-      ? "Publish this project? It has never been published: this puts the page on the site, in the work list and the menu."
-      : "Publish this draft? It replaces what is on the site now.";
+    if (busy || !ids) return;
+    /* What would go out: whatever has a draft now, and whatever is about to
+       get one from what is unsaved on this page. */
+    const touched = new Set(
+      regions()
+        .filter((el) => el.hasAttribute("data-edit-changed"))
+        .map((el) => el.dataset.edit ?? ""),
+    );
+    const going = info.filter((doc) => doc.draft || touched.has(doc.id));
+    if (!going.length) return;
+    const names = going.map((doc) => doc.title).join(" and ");
+    const first = going.filter((doc) => doc.type === "project" && !doc.published);
+    const ask =
+      `Publish ${names}? This replaces what is on the site now.` +
+      (first.length
+        ? ` ${first.map((doc) => doc.title).join(" and ")} has never been published: this puts the page on the site, in the work list and the menu.`
+        : "");
     if (!window.confirm(ask)) return;
     setBusy("publish");
     setNote(null);
@@ -340,19 +361,21 @@ export default function EditBar() {
       setBusy(null);
       return;
     }
-    const response = await fetch("/api/edit/publish", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    if (!response.ok) {
-      const body = await response.json().catch(() => null);
-      setNote({ text: body?.error ?? `Could not publish (${response.status}).`, error: true });
-      setBusy(null);
-      return;
+    for (const doc of going) {
+      const response = await fetch("/api/edit/publish", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: doc.id }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        setNote({ text: `${doc.title}: ${body?.error ?? `could not publish (${response.status}).`}`, error: true });
+        setBusy(null);
+        return;
+      }
     }
-    reloadSaying("Published.");
-  }, [busy, doc, id, save, survey]);
+    reloadSaying(`Published ${names}.`);
+  }, [busy, ids, info, save, survey]);
 
   const onDiscard = () => {
     if (window.confirm("Discard what has not been saved?")) window.location.reload();
@@ -449,28 +472,27 @@ export default function EditBar() {
   }, [onSave, survey]);
 
   const editable = docs.length > 0;
+  const waiting = info.filter((doc) => doc.draft);
   const tone = note?.error
     ? "error"
     : changed > 0
       ? "changed"
-      : doc?.draft
+      : waiting.length
         ? "draft"
-        : doc?.published
+        : info.some((doc) => doc.published)
           ? "live"
           : undefined;
   const standing = note
     ? note.text
     : !editable
-      ? "Nothing on this page saves from here yet. Case studies do."
+      ? "Nothing on this page can be edited here."
       : changed > 0
         ? `${changed} unsaved ${changed === 1 ? "change" : "changes"}`
-        : doc?.draft && !doc.published
-          ? "Draft. Not on the site yet."
-          : doc?.draft
-            ? "Draft has changes that are not published."
-            : doc?.published
-              ? "Published. No changes."
-              : "";
+        : waiting.length
+          ? `Not published: ${waiting.map((doc) => doc.title).join(", ")}`
+          : info.some((doc) => doc.published)
+            ? "Everything here is published."
+            : "";
 
   return (
     <>
@@ -491,7 +513,7 @@ export default function EditBar() {
             <button
               type="button"
               onClick={onPublish}
-              disabled={busy !== null || (changed === 0 && !doc?.draft)}
+              disabled={busy !== null || (changed === 0 && waiting.length === 0)}
             >
               {busy === "publish" ? "Publishing…" : "Publish"}
             </button>

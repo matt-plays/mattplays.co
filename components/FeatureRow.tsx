@@ -56,6 +56,9 @@ export interface FeatureItem {
   image?: { src: string; video?: string; alt?: string };
   /** The project's colour, for the wipe its picture arrives by. */
   color?: string;
+  /** In edit mode, what makes the two halves of the line editable
+      (lib/copy/core.ts). Absent otherwise. */
+  edit?: { leadIn: Record<string, unknown>; statement: Record<string, unknown> };
 }
 
 export interface FeatureRowProps {
@@ -83,7 +86,10 @@ function Item({
   const content = (
     <>
       <h2 className="site-title-sm feature-item__headline">
-        <span className="feature-item__lead-in">{item.leadIn}</span> {item.statement}
+        <span className="feature-item__lead-in" {...item.edit?.leadIn}>
+          {item.leadIn}
+        </span>{" "}
+        {item.edit ? <span {...item.edit.statement}>{item.statement}</span> : item.statement}
       </h2>
       <FeatureFrame
         src={item.image?.src}

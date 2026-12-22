@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import { getCopy } from "@/lib/copy/server";
 import PreFooter from "@/components/PreFooter";
 import RichText from "@/components/RichText";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -35,9 +36,11 @@ export default async function ChangelogPage() {
     tags: ["changelogEntry"],
   });
 
+  const copy = await getCopy();
+
   return (
     <main className="changelog">
-      <PageHeader title="Changelog" />
+      <PageHeader title={copy.editing ? copy.span("changelog_title") : copy.t("changelog_title")} />
 
       {entries.length > 0 ? (
         <div className="changelog__list">
@@ -83,7 +86,9 @@ export default async function ChangelogPage() {
         </div>
       ) : (
         <div className="container-width w-container">
-          <p className="site-body-md">Nothing here yet.</p>
+          <p className="site-body-md" {...copy.e("changelog_empty")}>
+            {copy.t("changelog_empty")}
+          </p>
         </div>
       )}
 

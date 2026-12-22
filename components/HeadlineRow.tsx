@@ -19,15 +19,24 @@ export interface HeadlineRowProps {
    * each their own point keeps each one whole (styles/sections.css).
    */
   flow?: boolean;
+  /**
+   * In edit mode, what makes the copy an editing region (lib/copy/core.ts
+   * `eRich`). It brings its own contents, so `children` is not drawn then.
+   */
+  bodyEdit?: Record<string, unknown>;
 }
 
-export default function HeadlineRow({ head, id, children, flow }: HeadlineRowProps) {
+export default function HeadlineRow({ head, id, children, flow, bodyEdit }: HeadlineRowProps) {
   return (
     <section className={`headline-row${flow ? " headline-row--flow" : ""}`} id={id}>
       <div className="container-width w-container">
         <div className="headline-row__grid">
           <h2 className="site-title-lg headline-row__head">{head}</h2>
-          <div className="site-body-sm headline-row__body">{children}</div>
+          {bodyEdit ? (
+            <div className="site-body-sm headline-row__body" {...bodyEdit} />
+          ) : (
+            <div className="site-body-sm headline-row__body">{children}</div>
+          )}
         </div>
       </div>
     </section>

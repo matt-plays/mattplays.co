@@ -1,3 +1,4 @@
+import { CopyProvider } from "@/components/copy/CopyProvider";
 import CursorTag from "@/components/CursorTag";
 import EditBar from "@/components/edit/EditBar";
 import Footer from "@/components/Footer";
@@ -6,7 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import PromoBar from "@/components/PromoBar";
 import RevealFooter from "@/components/RevealFooter";
 import type { ProjectCard } from "@/components/blocks/types";
-import { isEditing } from "@/lib/edit/session";
+import { getClientCopy } from "@/lib/copy/server";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { menuProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
@@ -68,14 +69,18 @@ async function getSiteSettings(): Promise<SiteSettings | null> {
  * which needs a bare full-screen canvas.
  */
 export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const [settings, menuProjects, editing] = await Promise.all([
+  const [settings, menuProjects, copy] = await Promise.all([
     getSiteSettings(),
     getMenuProjects(),
-    isEditing(),
+    getClientCopy(),
   ]);
+  const editing = copy.editing;
 
   return (
-    <>
+    /* The site's copy, for the client components under here: the few lines
+       they read, and only where Sanity says something other than the
+       default (lib/copy/server.ts). */
+    <CopyProvider values={copy.values} editing={editing}>
       {/* Everything above the footer is one opaque sheet, so it can scroll
           away over the footer and reveal it (see RevealFooter). */}
       <div className="site-body">
@@ -106,6 +111,6 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
           a visitor's page never names it, so a visitor never downloads it
           (lib/edit/session.ts decides who is editing). */}
       {editing ? <EditBar /> : null}
-    </>
+    </CopyProvider>
   );
 }

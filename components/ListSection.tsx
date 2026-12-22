@@ -45,11 +45,17 @@ export default function ListSection({ label, id, children, footer, followed }: L
 
 /* ---------------------------------------------------------------- Values */
 
+/** In edit mode, what makes each named piece of a row editable
+    (lib/copy/core.ts `eRow`). Absent otherwise, and a piece it does not
+    name is drawn as it always was. */
+type RowEdit<Names extends string> = Partial<Record<Names, Record<string, unknown>>>;
+
 export interface ValueItemProps {
   title: string;
   body: string;
   /** The marker's colour: a project's, as the file binds each one. */
   color?: string;
+  edit?: RowEdit<"title" | "body">;
 }
 
 /**
@@ -66,7 +72,7 @@ export function ValueGrid({ children }: { children: ReactNode }) {
  * by 19 box hung 27 to the left of the name, outside the text; it is there
  * all the time and only seen under the pointer (styles/sections.css).
  */
-export function ValueItem({ title, body, color }: ValueItemProps) {
+export function ValueItem({ title, body, color, edit }: ValueItemProps) {
   return (
     <div
       className="value-item"
@@ -87,9 +93,11 @@ export function ValueItem({ title, body, color }: ValueItemProps) {
             fill="currentColor"
           />
         </svg>
-        {title}
+        {edit?.title ? <span {...edit.title}>{title}</span> : title}
       </h3>
-      <p className="site-body-sm value-item__body">{body}</p>
+      <p className="site-body-sm value-item__body" {...edit?.body}>
+        {body}
+      </p>
     </div>
   );
 }
@@ -101,6 +109,7 @@ export interface ExperienceRowProps {
   company: string;
   role: string;
   location: string;
+  edit?: RowEdit<"years" | "company" | "role" | "location">;
 }
 
 /**
@@ -118,17 +127,25 @@ export interface ExperienceRowProps {
  * row read as a stack of small headlines rather than as a list. The file
  * sets both lists' names on Body/Small (2811:6226).
  */
-export function ExperienceRow({ years, company, role, location }: ExperienceRowProps) {
+export function ExperienceRow({ years, company, role, location, edit }: ExperienceRowProps) {
   return (
     <div className="list-row">
       <div className="list-row__main list-row__role">
-        <h3 className="site-body-sm list-row__name">{company}</h3>
-        <p className="site-micro list-row__meta">{role}</p>
+        <h3 className="site-body-sm list-row__name" {...edit?.company}>
+          {company}
+        </h3>
+        <p className="site-micro list-row__meta" {...edit?.role}>
+          {role}
+        </p>
       </div>
       <div className="list-row__mid">
-        <span className="site-micro tag list-row__tag list-row__tag--outline">{years}</span>
+        <span className="site-micro tag list-row__tag list-row__tag--outline" {...edit?.years}>
+          {years}
+        </span>
       </div>
-      <span className="site-micro tag list-row__tag list-row__tag--outline">{location}</span>
+      <span className="site-micro tag list-row__tag list-row__tag--outline" {...edit?.location}>
+        {location}
+      </span>
     </div>
   );
 }
@@ -147,6 +164,7 @@ export interface PressRowProps {
   /** It was somewhere once and the page is gone: the row ends in a broken
       link, and the pointer over it says there is no way in. */
   gone?: boolean;
+  edit?: RowEdit<"label" | "note" | "source">;
 }
 
 /**
@@ -159,16 +177,24 @@ export interface PressRowProps {
  * happened: the button at the end is a broken link, named as one for
  * anything that reads the page.
  */
-export function PressRow({ source, label, note, href, gone }: PressRowProps) {
+export function PressRow({ source, label, note, href, gone, edit }: PressRowProps) {
   const content = (
     <>
       <span className="list-row__main list-row__role">
-        <span className="site-body-sm list-row__name">{label}</span>
-        {note ? <span className="site-micro list-row__meta">{note}</span> : null}
+        <span className="site-body-sm list-row__name" {...edit?.label}>
+          {label}
+        </span>
+        {note || edit?.note ? (
+          <span className="site-micro list-row__meta" {...edit?.note}>
+            {note}
+          </span>
+        ) : null}
       </span>
       <span className="list-row__mid">
-        {source ? (
-          <span className="site-micro tag list-row__tag list-row__tag--outline">{source}</span>
+        {source || edit?.source ? (
+          <span className="site-micro tag list-row__tag list-row__tag--outline" {...edit?.source}>
+            {source}
+          </span>
         ) : null}
       </span>
     </>
@@ -214,6 +240,7 @@ export interface NumberedRowProps {
   index: number;
   title: string;
   children: ReactNode;
+  edit?: RowEdit<"title" | "body">;
 }
 
 /**
@@ -221,12 +248,16 @@ export interface NumberedRowProps {
  * Site/Micro, a name in Site/Subhead, and a few sentences in Site/Body/Extra
  * Small. The contact page's services and approach are lists of these.
  */
-export function NumberedRow({ index, title, children }: NumberedRowProps) {
+export function NumberedRow({ index, title, children, edit }: NumberedRowProps) {
   return (
     <div className="list-row list-row--numbered">
       <span className="site-micro list-row__index">{String(index).padStart(2, "0")}</span>
-      <h3 className="site-subhead list-row__title">{title}</h3>
-      <p className="site-body-xs list-row__body">{children}</p>
+      <h3 className="site-subhead list-row__title" {...edit?.title}>
+        {title}
+      </h3>
+      <p className="site-body-xs list-row__body" {...edit?.body}>
+        {children}
+      </p>
     </div>
   );
 }

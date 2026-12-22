@@ -6,7 +6,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
+import { useCopy } from "@/components/copy/CopyProvider";
 import { EMAIL } from "@/components/SiteLinks";
+import type { FieldKey } from "@/lib/copy/registry";
 
 /**
  * PreFooterCTA (3105:14948) for every page but the home page: a last line
@@ -35,9 +37,11 @@ type Shape = "next" | "beginning" | "rebus";
 
 const SHAPES: Shape[] = ["next", "beginning"];
 
-const SAYS: Record<"next" | "beginning", string> = {
-  next: "What’s next?",
-  beginning: "This feels more like a beginning",
+/* The two headlines are site copy, kept under these names
+   (lib/copy/registry.ts). The rebus is pictures and is not. */
+const SAYS: Record<"next" | "beginning", FieldKey> = {
+  next: "prefooter_next",
+  beginning: "prefooter_beginning",
 };
 
 /* What is on screen, and the page it was picked for. Module state, so it
@@ -156,6 +160,7 @@ export default function PreFooter({
 }: {
   contactHref?: string;
 }) {
+  const copy = useCopy();
   /*
    * The page is built once and served to everybody, so a choice made where
    * it is rendered would be the same choice until the next build. It is
@@ -206,14 +211,14 @@ export default function PreFooter({
             </h2>
           ) : (
             <h2 className="headline prefooter-cta__headline">
-              <LineReveal text={SAYS[shape]} />
+              {copy.editing ? copy.span(SAYS[shape]) : <LineReveal text={copy.t(SAYS[shape])} />}
             </h2>
           )}
 
           <div className="prefooter-cta__actions">
-            <Button href="/work">See more work</Button>
+            <Button href="/work">{copy.span("prefooter_work_button")}</Button>
             <Button href={contactHref} variant="outline" arrow>
-              Get in touch
+              {copy.span("prefooter_contact_button")}
             </Button>
           </div>
         </div>

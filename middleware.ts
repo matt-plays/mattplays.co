@@ -6,8 +6,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * An agent can ask for the markdown edition in either of the two ways the
  * convention allows, and this is what makes both work:
  *
- *   curl https://mattplays.co/info -H "Accept: text/markdown"
- *   curl https://mattplays.co/info.md
+ *   curl https://mattplays.co/about -H "Accept: text/markdown"
+ *   curl https://mattplays.co/about.md
  *
  * Both are rewritten to /md/<path>, which `app/md/[[...slug]]/route.ts`
  * answers. A browser is never caught by this: it asks for text/html and a
@@ -82,7 +82,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // /info.md, /work/rock-dove.md, and /index.md for the home page.
+  // /about.md, /work/rock-dove.md, and /index.md for the home page.
   if (pathname.endsWith(".md")) {
     const path = pathname === "/index.md" ? "/" : pathname.slice(0, -3);
     return toMarkdown(request, path);

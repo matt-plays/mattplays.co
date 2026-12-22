@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import { getCopy } from "@/lib/copy/server";
 import PreFooter from "@/components/PreFooter";
 import ProjectGrid from "@/components/ProjectGrid";
 import type { ProjectCard } from "@/components/blocks/types";
@@ -22,9 +23,11 @@ export default async function WorkPage() {
     tags: ["project"],
   });
 
+  const copy = await getCopy();
+
   return (
     <main>
-      <PageHeader title="Select work" />
+      <PageHeader title={copy.editing ? copy.span("work_title") : copy.t("work_title")} />
       <div className="section-padding">
         <div className="container-width w-container">
           <ProjectGrid projects={projects} />

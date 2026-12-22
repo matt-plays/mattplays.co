@@ -3,6 +3,7 @@ import FooterBanner from "@/components/FooterBanner";
 import HoverTag from "@/components/HoverTag";
 import Mark from "@/components/Mark";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
+import { getCopy } from "@/lib/copy/server";
 import type { SocialLink } from "@/sanity/lib/types";
 
 export interface FooterProps {
@@ -16,8 +17,9 @@ export interface FooterProps {
  * small lists and the newsletter that this shares with the nav's menu); the
  * footerLinks field in Sanity is no longer read.
  */
-export default function Footer({ socials }: FooterProps) {
+export default async function Footer({ socials }: FooterProps) {
   const navLinks = NAV_LINKS;
+  const copy = await getCopy();
 
   /*
    * Footer/Default (2509:9493). Top to bottom on the container: the mark; the
@@ -74,13 +76,13 @@ export default function Footer({ socials }: FooterProps) {
             )}
           </nav>
 
-          <Newsletter />
+          <Newsletter copy={copy} />
         </div>
 
         <hr className="footer__rule" />
 
         <div className="footer__base">
-          <LinkLists socials={socials} />
+          <LinkLists socials={socials} copy={copy} />
 
           <div className="footer__signoff">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -91,7 +93,9 @@ export default function Footer({ socials }: FooterProps) {
               alt=""
               className="footer__arrow"
             />
-            <p className="site-label-caps footer__tagline">made remotely in new england</p>
+            <p className="site-label-caps footer__tagline" {...copy.e("footer_signoff")}>
+              {copy.t("footer_signoff")}
+            </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-logo-new-eng.webp"

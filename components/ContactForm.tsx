@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Button from "@/components/Button";
 import Checkbox, { Chip } from "@/components/Checkbox";
+import { useCopy } from "@/components/copy/CopyProvider";
 import CopyLink from "@/components/CopyLink";
 import LineField from "@/components/LineField";
 import { EMAIL, NEWSLETTER_ACTION } from "@/components/SiteLinks";
@@ -31,6 +32,10 @@ import { NEEDS, asMail, readMessage, type ContactErrors, type ContactMessage } f
 type Status = "idle" | "sending" | "sent" | "failed";
 
 export default function ContactForm() {
+  /* Four of the form's lines are site copy: the two a visitor reads before
+     writing and the two under it. The field labels and what the form says
+     after sending are not -- they are the form's own working parts. */
+  const copy = useCopy();
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -123,7 +128,7 @@ export default function ContactForm() {
       </div>
 
       <fieldset className="contact-form__needs">
-        <legend className="site-label contact-form__legend">I&rsquo;m looking for</legend>
+        <legend className="site-label contact-form__legend">{copy.span("contact_form_legend")}</legend>
         <div className="contact-form__chips">
           {NEEDS.map((need) => (
             <Chip key={need} name="needs" value={need}>
@@ -135,9 +140,7 @@ export default function ContactForm() {
 
       <LineField multiline label="What are you making?" name="message" required error={errors.message} />
 
-      <Checkbox name="newsletter">
-        Send me &ldquo;One Cool Thing,&rdquo; my monthly newsletter
-      </Checkbox>
+      <Checkbox name="newsletter">{copy.t("contact_form_newsletter")}</Checkbox>
 
       {/* For machines that fill in every field they find. */}
       <div className="contact-form__trap" aria-hidden="true">
@@ -149,9 +152,11 @@ export default function ContactForm() {
 
       <div className="contact-form__send">
         <Button type="submit" disabled={sending}>
-          {sending ? "Sending…" : "Send"}
+          {sending ? "Sending…" : copy.t("contact_form_send")}
         </Button>
-        <p className="site-label contact-form__note">It lands in my inbox. I read every one.</p>
+        <p className="site-label contact-form__note" {...copy.e("contact_form_note")}>
+          {copy.t("contact_form_note")}
+        </p>
       </div>
 
       {status === "failed" && mail ? (

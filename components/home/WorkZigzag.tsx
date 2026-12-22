@@ -4,7 +4,7 @@
 import { BlossomCarousel, type BlossomCarouselHandle } from "@blossom-carousel/react";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import CarouselHeader from "@/components/home/CarouselHeader";
+import CarouselHeader, { type CarouselHeaderEdit } from "@/components/home/CarouselHeader";
 import SlotFilm from "@/components/home/SlotFilm";
 import type { CarouselImage } from "@/components/home/WorkCarousel";
 
@@ -248,6 +248,10 @@ export interface WorkZigzagProps {
   year?: string;
   tags?: string[];
   description?: string;
+  /** What the header's button says, and what makes the header editable in
+      edit mode: both go straight through to CarouselHeader. */
+  cta?: string;
+  edit?: CarouselHeaderEdit;
   href: string;
   images: CarouselImage[];
   /** An id for the section, so it can be linked to from elsewhere. */
@@ -260,6 +264,8 @@ export default function WorkZigzag({
   year,
   tags = [],
   description,
+  cta,
+  edit,
   href,
   images,
 }: WorkZigzagProps) {
@@ -512,6 +518,8 @@ export default function WorkZigzag({
           year={year}
           tags={tags}
           description={description}
+          cta={cta}
+          edit={edit}
           href={href}
           onStep={step}
         />

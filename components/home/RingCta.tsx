@@ -5,6 +5,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
+import { useCopy } from "@/components/copy/CopyProvider";
 import { EMAIL } from "@/components/SiteLinks";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
 
@@ -66,6 +67,7 @@ export interface RingCtaProps {
 }
 
 export default function RingCta({ images, contactHref = `mailto:${EMAIL}` }: RingCtaProps) {
+  const copy = useCopy();
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -167,12 +169,19 @@ export default function RingCta({ images, contactHref = `mailto:${EMAIL}` }: Rin
 
           <div className="ring-cta__content">
             <h2 className="headline ring-cta__headline">
-              <LineReveal text="Keep a good thing going" />
+              {/* Plain letters while the page is being edited: the reveal
+                  draws its own lines, and there is nothing in them to type
+                  into. */}
+              {copy.editing ? (
+                copy.span("home_ring_headline")
+              ) : (
+                <LineReveal text={copy.t("home_ring_headline")} />
+              )}
             </h2>
             <div className="ring-cta__actions">
-              <Button href="/work">See more work</Button>
+              <Button href="/work">{copy.span("home_ring_button")}</Button>
               <Button href={contactHref} variant="outline" arrow>
-                Get in touch
+                {copy.span("prefooter_contact_button")}
               </Button>
             </div>
           </div>

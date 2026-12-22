@@ -8,6 +8,7 @@ import HeroPiece from "@/components/home/HeroPiece";
 import HeroStack, { type StackImage } from "@/components/home/HeroStack";
 import PotterySpeckle from "@/components/home/PotterySpeckle";
 import LineReveal from "@/components/LineReveal";
+import { getCopy } from "@/lib/copy/server";
 
 /**
  * Home hero, from the 2026 design (2864:7345).
@@ -33,6 +34,11 @@ import LineReveal from "@/components/LineReveal";
  * The loose pieces can be dragged (components/home/HeroPiece). They are in
  * the DOM in the order the file paints them and dragging never changes that,
  * so each one stays on its own layer wherever it is put.
+ *
+ * The three pieces of type are site copy (lib/copy/registry.ts). While the
+ * page is being edited the two that arrive by LineReveal are plain letters
+ * instead: the reveal draws its own lines and there would be nothing to
+ * type into.
  */
 
 /** x, y, width, height of a piece, in hundredths of the 1600 container. */
@@ -46,7 +52,8 @@ export interface HomeHeroProps {
   stack?: StackImage[];
 }
 
-export default function HomeHero({ stack = [] }: HomeHeroProps) {
+export default async function HomeHero({ stack = [] }: HomeHeroProps) {
+  const copy = await getCopy();
   return (
     <section className="home-hero" data-hero="">
       {/* Row (2659:3883): the full width of the page, and the box nothing
@@ -56,7 +63,15 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
           <HeroGrid />
 
           <h1 className="headline home-hero__headline">
-            <LineReveal text="Making brands that look the part" autoplay delay="var(--hero-headline-delay)" />
+            {copy.editing ? (
+              copy.span("home_hero_headline")
+            ) : (
+              <LineReveal
+                text={copy.t("home_hero_headline")}
+                autoplay
+                delay="var(--hero-headline-delay)"
+              />
+            )}
           </h1>
 
           <div className="home-hero__stage">
@@ -84,13 +99,8 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
               reflowing in it.
             */}
             <HeroPiece className="home-hero__quote" style={box(-0.208, 34.169, 41.25, 13.5)}>
-              <p className="quote">
-                {[
-                  "“And that’s when art’s not a luxury.",
-                  "It’s actually sustenance. We need it.",
-                  "Okay, well, what is it? Human",
-                  "creativity is nature manifest in us.”",
-                ].join("\n")}
+              <p className="quote" {...copy.e("home_hero_quote")}>
+                {copy.t("home_hero_quote")}
               </p>
             </HeroPiece>
 
@@ -133,12 +143,16 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
             {/* Two lines, and the break is the file's, not the browser's.
                 It is also the way down to the work it is talking about. */}
             <AnchorLink to="select-work" className="home-hero__tagline-link">
-              <LineReveal
-                text={"System-minded\nwork by Matt Plays"}
-                autoplay
-                delay="var(--hero-tagline-delay)"
-                dots={3}
-              />
+              {copy.editing ? (
+                copy.span("home_hero_tagline")
+              ) : (
+                <LineReveal
+                  text={copy.t("home_hero_tagline")}
+                  autoplay
+                  delay="var(--hero-tagline-delay)"
+                  dots={3}
+                />
+              )}
             </AnchorLink>
           </p>
         </div>

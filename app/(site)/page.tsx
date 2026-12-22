@@ -8,6 +8,8 @@ import LogoRow from "@/components/home/LogoRow";
 import RingCta from "@/components/home/RingCta";
 import { RING_COUNT } from "@/components/home/ring";
 import WorkZigzag from "@/components/home/WorkZigzag";
+import { getCopy } from "@/lib/copy/server";
+import type { FieldKey } from "@/lib/copy/registry";
 import { HOME_CAROUSEL, HOME_FEATURES, HOME_STACK, homeRing } from "@/lib/homeVisuals";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { allProjectsQuery } from "@/sanity/lib/queries";
@@ -56,19 +58,10 @@ interface Project {
 const safeColor = (color?: string | null) =>
   color && /^[#a-zA-Z0-9(),.%\s-]+$/.test(color) ? color.trim() : undefined;
 
-/* The zigzag's words; nothing in Sanity holds them, so they are the file's. */
-const ZIGZAG = {
-  title: "Select work",
-  /* The span the work covers, not a date on it. */
-  year: "2016 – 26",
-  tags: ["Brand", "Web", "Art direction", "Systems"],
-  href: "/work",
-  description:
-    "A highlight reel of recent and notable work across physical and digital applications.",
-};
-
 /*
- * STAND-IN. The lines are the file's (3021:6937, 3021:6960, 3021:6981).
+ * The seven feature pieces, in the file's order (3021:6937, 3021:6960,
+ * 3021:6981). What each one says is site copy -- home_feature_1 to _7 in
+ * lib/copy/registry.ts, by its place here -- and this is the rest of it.
  * `slug` is the project a piece opens; without one the piece is not a link.
  * Nothing in Sanity is the home-goods shop, so that one still isn't.
  *
@@ -86,21 +79,17 @@ const FEATURES: {
      picture is wiped in by. STAND-IN, both of them. */
   /* `alt` is for a piece with no project to take a title from: what its
      picture shows. The rest are links and take their project's title. */
-  items: { leadIn: string; statement: string; slug?: string; color?: string; alt?: string }[];
+  items: { slug?: string; color?: string; alt?: string }[];
 }[] = [
   {
     layout: "large-right",
     items: [
       {
-        leadIn: "Celebrating home",
-        statement: "with a new ecomm business launching in 2027",
         /* project/stake-and-heap in the file; this piece was called
            Celebrating Home while the project was. */
         color: "#C2B4AC",
       },
       {
-        leadIn: "Accelerating the climate economy",
-        statement: "by bringing Watershed to life online, at events, and out-of-home",
         slug: "watershed",
         /* project/watershed in the file. It was the deep teal #0D5560 until
            the file moved it; this is the one the variable carries. Kept as
@@ -115,13 +104,9 @@ const FEATURES: {
     layout: "large-left",
     items: [
       {
-        leadIn: "Humanizing AI customer support",
-        statement: "on Help Scout’s marketing site (and beyond)",
         slug: "help-scout-brand-evolution",
       },
       {
-        leadIn: "Shipping snow skateboards",
-        statement: "worldwide for over a decade after co-founding Icon Snowskates",
         slug: "icon-snowskates",
       },
     ],
@@ -130,8 +115,6 @@ const FEATURES: {
     layout: "20-col",
     items: [
       {
-        leadIn: "Creating expressive systems",
-        statement: "and seasonal identities for the legendary Burton Snowboards",
         slug: "burton-seasonal-identities",
       },
     ],
@@ -149,19 +132,15 @@ const FEATURES: {
     layout: "large-right",
     items: [
       {
-        leadIn: "Making a day our own",
         /* Was "a wedding in Vermont". The piece now opens the wedding case
            study, which is Lancaster, Pennsylvania on every page of it --
            the venue is Excelsior, on East King Street. Stand-in copy either
            way, but not a stand-in fact. */
-        statement: "with an identity for a wedding in Lancaster, PA",
         slug: "our-wedding",
         color: "#EAC5C0",
         alt: "Letterpress wedding invitations for Sarah Petrokonis and Matt Plays, spread face-up, each one drawn with the arched façade of the venue.",
       },
       {
-        leadIn: "Ringing in the holidays",
-        statement: "with an illustration and type library for prAna",
         /* The prAna work lives inside the Island of Misfit Work -- there is
            no prAna project of its own -- so this is where the piece opens.
            The colour below is project/prana in the file, which is what the
@@ -183,6 +162,8 @@ export default async function Home() {
     // The features stand without their links.
   }
 
+  const copy = await getCopy();
+
   /* The file's seven feature slots, dealt to the rows in order. */
   let slot = 0;
   const features = FEATURES.map((row) => ({
@@ -190,9 +171,12 @@ export default async function Home() {
     items: row.items.map((item) => {
       const project = projects.find((candidate) => candidate.slug === item.slug);
       const { src, video } = HOME_FEATURES[slot++];
+      const leadIn = `home_feature_${slot}_leadin` as FieldKey;
+      const statement = `home_feature_${slot}_statement` as FieldKey;
       return {
-        leadIn: item.leadIn,
-        statement: item.statement,
+        leadIn: copy.t(leadIn),
+        statement: copy.t(statement),
+        edit: copy.editing ? { leadIn: copy.e(leadIn), statement: copy.e(statement) } : undefined,
         href: project ? `/work/${project.slug}` : undefined,
         color: safeColor(project?.color) ?? item.color,
         image: src ? { src, video, alt: project?.title ?? item.alt ?? "" } : undefined,
@@ -205,7 +189,34 @@ export default async function Home() {
       <HomeHero stack={HOME_STACK} />
       <LogoRow />
       <HomeIntro />
-      <WorkZigzag id="select-work" {...ZIGZAG} images={HOME_CAROUSEL} />
+      {/* The zigzag's words are site copy too. The tags are one line with
+          commas in it, which is what the header draws as pills. */}
+      <WorkZigzag
+        id="select-work"
+        href="/work"
+        title={copy.t("home_work_title")}
+        year={copy.t("home_work_year")}
+        tags={copy
+          .t("home_work_tags")
+          .split(",")
+          .map((tag) => tag.trim())
+          .filter(Boolean)}
+        description={copy.t("home_work_description")}
+        cta={copy.t("home_work_button")}
+        edit={
+          copy.editing
+            ? {
+                title: copy.e("home_work_title"),
+                year: copy.e("home_work_year"),
+                tags: copy.e("home_work_tags"),
+                tagsText: copy.t("home_work_tags"),
+                description: copy.e("home_work_description"),
+                cta: copy.e("home_work_button"),
+              }
+            : undefined
+        }
+        images={HOME_CAROUSEL}
+      />
       {features.map((row, i) => (
         /* Keyed by position, not layout: two rows share a layout now. */
         <FeatureRow key={i} layout={row.layout} items={row.items} index={i} />

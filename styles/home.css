@@ -437,16 +437,18 @@ svg.hero-ovals {
   display: block;
   border: 0;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: max(1px, 0.05em);
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 200ms ease;
+  text-decoration: none;
+  /* The nav's own timing, since it is the nav's own answer. */
+  transition: color 300ms ease;
 }
 
+/* Under the pointer it does what a link in the nav does: takes the accent,
+   and draws no line. It was an underline that faded in, which is how a link
+   in running copy answers; this is a way down the page, not a link in a
+   sentence. */
 .home-hero__tagline-link:hover,
 .home-hero__tagline-link:focus-visible {
-  text-decoration-color: currentColor;
+  color: var(--accent);
 }
 
 /*
@@ -1633,12 +1635,27 @@ Proof  (2896:7910)
   padding: var(--space-l) var(--space-s) var(--space-s);
 }
 
-/* Site/Title/Large over Site/Subhead; both balance their own lines. */
+/*
+ * Site/Title/Large over a line of body copy (SocialProof, 3059:13265). The
+ * line under a figure was Site/Subhead in the page's own ink, which made it
+ * a second headline; the file has it as running text now -- the text face
+ * at body-sm, 162.5% and 2% -- in foreground/muted, so the figure is the
+ * statement and the line is what it is a figure of.
+ *
+ * Both balance their own lines: a column a quarter of the container wide
+ * otherwise leaves one word on the last line more often than not.
+ */
 .home-proof__stat dt,
 .home-proof__stat dd,
 .proof-stats__stat dt,
 .proof-stats__stat dd {
   margin: 0;
+  text-wrap: balance;
+}
+
+.home-proof__stat dd,
+.proof-stats__stat dd {
+  color: var(--foreground-muted);
 }
 
 @media screen and (max-width: 1024px) {

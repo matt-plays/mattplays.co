@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { EDITABLE_TYPES, publishedId, resolve, type Change, type EditableDoc } from "@/lib/edit/fields";
+import { SITE_COPY_ID } from "@/lib/copy/registry";
+import { seedDocument } from "@/lib/copy/seed";
 import { refusal } from "@/lib/edit/session";
 import { writer } from "@/sanity/lib/editClient";
 
@@ -15,7 +17,10 @@ export const dynamic = "force-dynamic";
  * else sees it at all -- and Publish is the separate, deliberate one
  * (../publish). If the document has no draft yet, one is made from the
  * published document first, exactly as the Studio does when a published
- * document is first touched.
+ * document is first touched. The Site copy document may not exist at all
+ * yet; its draft is then made whole, with every line the site already says
+ * (lib/copy/seed.ts), so the first save does not leave a document holding
+ * one field.
  *
  * Every change is resolved against the stored document before anything is
  * written (lib/edit/fields.ts), and it is all or nothing: one address that
@@ -44,7 +49,8 @@ export async function POST(request: NextRequest) {
     writer.getDocument<EditableDoc>(draftId),
     writer.getDocument<EditableDoc>(id),
   ]);
-  const doc = draft ?? published;
+  const fresh = !draft && !published && id === SITE_COPY_ID ? (seedDocument(draftId) as EditableDoc) : null;
+  const doc = draft ?? published ?? fresh;
   if (!doc || !EDITABLE_TYPES.has(doc._type)) {
     return NextResponse.json({ error: "That document cannot be edited from the page." }, { status: 404 });
   }
@@ -70,6 +76,8 @@ export async function POST(request: NextRequest) {
       void _rev;
       void _updatedAt;
       tx.createIfNotExists({ ...rest, _id: draftId });
+    } else if (fresh) {
+      tx.createIfNotExists(fresh);
     }
     tx.patch(draftId, (patch) => {
       let next = patch;

@@ -10,12 +10,29 @@ import IconButton from "@/components/IconButton";
  * them; the zigzag deals its images one place along the path.
  */
 
+export interface CarouselHeaderEdit {
+  title: Record<string, unknown>;
+  year: Record<string, unknown>;
+  tags: Record<string, unknown>;
+  tagsText: string;
+  description: Record<string, unknown>;
+  cta: Record<string, unknown>;
+}
+
 export interface CarouselHeaderProps {
   title: string;
   year?: string;
   tags?: string[];
   description?: string;
+  /** What the button says. */
+  cta?: string;
   href: string;
+  /**
+   * In edit mode, what makes each piece of the header editable
+   * (lib/copy/core.ts). The tags are then one pill holding the whole line,
+   * commas and all, because that line is what is stored.
+   */
+  edit?: CarouselHeaderEdit;
   onStep: (direction: 1 | -1) => void;
   atStart?: boolean;
   atEnd?: boolean;
@@ -46,25 +63,43 @@ export default function CarouselHeader({
   year,
   tags = [],
   description,
+  cta = "See more",
   href,
+  edit,
   onStep,
   atStart = false,
   atEnd = false,
 }: CarouselHeaderProps) {
   return (
     <>
-      <h2 className="site-title-lg work-carousel__title">{title}</h2>
+      <h2 className="site-title-lg work-carousel__title" {...edit?.title}>
+        {title}
+      </h2>
 
       <div className="work-carousel__details">
         <ul className="work-carousel__tags">
-          {year ? <li className="site-caption work-tag work-tag--square">{year}</li> : null}
-          {tags.map((tag) => (
-            <li key={tag} className="site-caption work-tag">
-              {tag}
+          {year ? (
+            <li className="site-caption work-tag work-tag--square" {...edit?.year}>
+              {year}
             </li>
-          ))}
+          ) : null}
+          {edit ? (
+            <li className="site-caption work-tag" {...edit.tags}>
+              {edit.tagsText}
+            </li>
+          ) : (
+            tags.map((tag) => (
+              <li key={tag} className="site-caption work-tag">
+                {tag}
+              </li>
+            ))
+          )}
         </ul>
-        {description ? <p className="site-body-sm work-carousel__body">{description}</p> : null}
+        {description ? (
+          <p className="site-body-sm work-carousel__body" {...edit?.description}>
+            {description}
+          </p>
+        ) : null}
         <div className="work-carousel__action">
           <div className="work-carousel__arrows">
             <IconButton
@@ -84,7 +119,7 @@ export default function CarouselHeader({
               <Arrow />
             </IconButton>
           </div>
-          <Button href={href}>See more</Button>
+          <Button href={href}>{edit ? <span {...edit.cta}>{cta}</span> : cta}</Button>
         </div>
       </div>
     </>

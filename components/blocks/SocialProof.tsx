@@ -37,7 +37,7 @@ export default function SocialProof({ block, edit }: { block: SocialProofBlock; 
                   <MatrixText text={stat.value ?? ""} delay={i * 420} stagger={60} step={75} rows={5} />
                 </dt>
               )}
-              <dd className="site-subhead" {...editText(edit, [...at, stat._key, "label"])}>
+              <dd className="site-body-sm" {...editText(edit, [...at, stat._key, "label"])}>
                 {stat.label}
               </dd>
             </div>

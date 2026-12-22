@@ -14,6 +14,7 @@ import { project } from "./project";
 import { changelogEntry } from "./changelogEntry";
 import { blogPost } from "./blogPost";
 import { siteSettings } from "./siteSettings";
+import { siteCopy } from "./siteCopy";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // shared
@@ -33,4 +34,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   changelogEntry,
   blogPost,
   siteSettings,
+  siteCopy,
 ];

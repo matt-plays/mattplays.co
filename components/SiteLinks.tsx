@@ -2,6 +2,8 @@ import Link from "next/link";
 import Button from "@/components/Button";
 import CopyLink from "@/components/CopyLink";
 import HoverTag from "@/components/HoverTag";
+import type { ReactNode } from "react";
+import type { Copy } from "@/lib/copy/core";
 import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
@@ -13,12 +15,12 @@ import type { NavLinkItem, SocialLink } from "@/sanity/lib/types";
 
 /*
  * Nav Links (2509:9070): Work / About / Blog / Shop. "About" is the page at
- * /info. Blog and Shop are not open yet: each is a name with nowhere to go,
+ * /about. Blog and Shop are not open yet: each is a name with nowhere to go,
  * reading as any other, that says "Coming soon" at the pointer.
  */
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Work", href: "/work" },
-  { label: "About", href: "/info" },
+  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog", comingSoon: true },
   { label: "Shop", href: "/shop", comingSoon: true },
 ];
@@ -47,7 +49,7 @@ export const CONNECT_LINKS: ListLink[] = [
 export const EXPLORE_LINKS: NavLinkItem[] = [
   { label: "Changelog", href: "/changelog" },
   { label: "Styleguide", href: "/style-guide" },
-  { label: "Colophon", href: "/info#colophon" },
+  { label: "Colophon", href: "/about#colophon" },
 ];
 
 const FALLBACK_SOCIALS: SocialLink[] = [
@@ -118,7 +120,7 @@ function TextLink({ link }: { link: ListLink }) {
 }
 
 /** Footer List (3139:15563): a caps title over a column of small links. */
-export function LinkList({ title, links }: { title: string; links: ListLink[] }) {
+export function LinkList({ title, links }: { title: ReactNode; links: ListLink[] }) {
   return (
     <div className="footer__list">
       <h2 className="site-label-caps footer__list-title">{title}</h2>
@@ -134,12 +136,18 @@ export function LinkList({ title, links }: { title: string; links: ListLink[] })
 }
 
 /** Connect / Explore / Follow, side by side. */
-export function LinkLists({ socials }: { socials?: SocialLink[] | null }) {
+/**
+ * These two are drawn twice, by a server component (the footer) and by a
+ * client one (the menu), and neither way of reading the site's copy works
+ * in both. So they are handed it: `copy` is lib/copy's reader, whichever
+ * kind the caller has.
+ */
+export function LinkLists({ socials, copy }: { socials?: SocialLink[] | null; copy: Copy }) {
   return (
     <div className="footer__lists">
-      <LinkList title="Connect" links={CONNECT_LINKS} />
-      <LinkList title="Explore" links={EXPLORE_LINKS} />
-      <LinkList title="Follow" links={followLinks(socials)} />
+      <LinkList title={copy.span("footer_connect_title")} links={CONNECT_LINKS} />
+      <LinkList title={copy.span("footer_explore_title")} links={EXPLORE_LINKS} />
+      <LinkList title={copy.span("footer_follow_title")} links={followLinks(socials)} />
     </div>
   );
 }
@@ -153,23 +161,25 @@ export const NEWSLETTER_ACTION = "https://app.kit.com/forms/7829009/subscription
  * `id` names the field: the footer and the nav's menu each show one of these
  * on the same page, and two fields cannot share an id.
  */
-export function Newsletter({ id = "email_address" }: { id?: string }) {
+export function Newsletter({ id = "email_address", copy }: { id?: string; copy: Copy }) {
   return (
     <div className="footer__newsletter">
+      {/* The span is what is edited, not the label: a label that is itself
+          an editing region sends every click on it to the field instead. */}
       <label className="site-label" htmlFor={id}>
-        Stay up to date with my monthly newsletter, &ldquo;One Cool Thing&rdquo;
+        {copy.span("footer_newsletter_label")}
       </label>
       <form action={NEWSLETTER_ACTION} method="post" className="footer__form">
         <input
           className="footer__input"
           maxLength={256}
           name="email_address"
-          placeholder="Drop your email address here"
+          placeholder={copy.t("footer_newsletter_placeholder")}
           type="email"
           id={id}
           required
         />
-        <Button type="submit">Subscribe</Button>
+        <Button type="submit">{copy.span("footer_newsletter_button")}</Button>
       </form>
     </div>
   );

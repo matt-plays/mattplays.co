@@ -8,6 +8,7 @@ import { arrive, hasArrived, settle } from "@/components/arrival";
 import HoverTag from "@/components/HoverTag";
 import IconButton from "@/components/IconButton";
 import Mark, { MARK_FILE } from "@/components/Mark";
+import { useCopy } from "@/components/copy/CopyProvider";
 import { LinkLists, NAV_LINKS, Newsletter } from "@/components/SiteLinks";
 import { brandSurface, inkOnBrandSurface, surfaceOf } from "@/lib/brandSurface";
 import type { SocialLink } from "@/sanity/lib/types";
@@ -166,6 +167,7 @@ export interface NavProps {
 }
 
 export default function Nav({ socials, projects }: NavProps) {
+  const copy = useCopy();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [past, setPast] = useState(false);
@@ -615,10 +617,10 @@ export default function Nav({ socials, projects }: NavProps) {
 
             <div className="nav-panel__base">
               <div className="nav-panel__lists" style={nth(4)} data-rise="">
-                <LinkLists socials={socials} />
+                <LinkLists socials={socials} copy={copy} />
               </div>
               <div className="nav-panel__newsletter" style={nth(5)} data-rise="">
-                <Newsletter id="menu_email_address" />
+                <Newsletter id="menu_email_address" copy={copy} />
               </div>
             </div>
           </div>

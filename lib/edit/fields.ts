@@ -1,4 +1,5 @@
 import type { PortableTextBlock } from "@portabletext/types";
+import { FIELDS, LISTS, SITE_COPY_TYPE } from "@/lib/copy/registry";
 import { isParagraphs, isSimple, toBlocks } from "./portable";
 
 /**
@@ -12,8 +13,7 @@ import { isParagraphs, isSimple, toBlocks } from "./portable";
  * that has been stolen or a request that has been bent can therefore change
  * a case study's words and not, say, its slug, its pictures or its order.
  *
- * Only projects, for now: a case study is the one kind of page whose copy
- * all lives in Sanity. The addresses:
+ * Two kinds of document. A project, whose addresses are:
  *
  *   title · description · year · roles                   the hero
  *   body/<block>/overline                                a text section or the credits
@@ -22,9 +22,18 @@ import { isParagraphs, isSimple, toBlocks } from "./portable";
  *   body/<block>/credits/<credit>/label|value            one credit
  *   body/<block>/text|attribution|role                   a quote
  *   body/<block>/stats/<stat>/value|label                one figure
+ *
+ * And the Site copy document, whose addresses are the names in
+ * lib/copy/registry.ts and nothing else:
+ *
+ *   <field>                                              a line, or paragraphs
+ *   <list>/<row>/<field>                                 one cell of a list
+ *
+ * A list's rows are added, removed and reordered in the Studio; the page
+ * changes the words in the rows that are there.
  */
 
-export const EDITABLE_TYPES = new Set(["project"]);
+export const EDITABLE_TYPES = new Set(["project", SITE_COPY_TYPE]);
 
 type Keyed = { _key?: string; _type?: string } & Record<string, unknown>;
 export type EditableDoc = { _id: string; _type: string; body?: Keyed[] | null } & Record<string, unknown>;
@@ -68,9 +77,33 @@ function rich(target: string, stored: unknown, value: unknown): Resolved {
   return blocks.length ? { set: { [target]: blocks } } : { unset: [target] };
 }
 
+function resolveSiteCopy(doc: EditableDoc, change: Change): Resolved {
+  const [name, rowKey, cell] = change.path;
+
+  if (change.path.length === 1 && Object.hasOwn(FIELDS, name)) {
+    const field = FIELDS[name as keyof typeof FIELDS];
+    if (field.kind === "rich") return rich(name, doc[name], change.value);
+    return string(name, change.value, field.kind === "lines");
+  }
+
+  if (change.path.length === 3 && Object.hasOwn(LISTS, name) && KEY.test(rowKey)) {
+    const list = LISTS[name as keyof typeof LISTS];
+    const kind = list.fields.find((candidate) => candidate.name === cell)?.kind;
+    if (kind !== "line" && kind !== "lines") return { error: "Not editable here." };
+    const rows = (doc[name] as Keyed[] | null | undefined) ?? [];
+    if (!rows.some((row) => row._key === rowKey)) {
+      return { error: "That row is no longer in the document. Reload the page." };
+    }
+    return string(`${name}[_key=="${rowKey}"].${cell}`, change.value, kind === "lines");
+  }
+
+  return { error: "Not editable here." };
+}
+
 export function resolve(doc: EditableDoc, change: Change): Resolved {
   const path = change.path;
   if (!Array.isArray(path) || path.some((part) => typeof part !== "string")) return { error: "Bad address." };
+  if (doc._type === SITE_COPY_TYPE) return resolveSiteCopy(doc, change);
 
   if (path.length === 1 && TOP.has(path[0])) {
     if (path[0] === "title" && !String(change.value ?? "").trim()) return { error: "A project needs a title." };

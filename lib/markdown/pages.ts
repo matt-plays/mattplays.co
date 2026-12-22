@@ -24,7 +24,7 @@ import { portableTextToMarkdown } from "./portable-text";
  *
  * The three pages whose words live in JSX rather than in Sanity -- home,
  * about and contact -- are written out below. They mirror
- * `app/(site)/page.tsx`, `app/(site)/info/page.tsx` and
+ * `app/(site)/page.tsx`, `app/(site)/about/page.tsx` and
  * `app/(site)/contact/page.tsx`, and they are the one place in here that can
  * drift from what a visitor sees. Changing the copy on those pages means
  * changing it here too, until that copy is lifted into a module both can
@@ -80,7 +80,7 @@ function home(projects: ProjectCard[]): string {
 function siteIndex(): string[] {
   return [
     `- [Work](${abs("/work")}) — every project`,
-    `- [About](${abs("/info")}) — who Matt is, experience, press`,
+    `- [About](${abs("/about")}) — who Matt is, experience, press`,
     `- [Blog](${abs("/blog")}) — writing`,
     `- [Changelog](${abs("/changelog")}) — what changed on this site`,
     `- [Contact](${abs("/contact")}) — how to get in touch`,
@@ -194,10 +194,10 @@ function changelog(entries: ChangelogEntry[]): string {
 
 /* ------------------------------------------------- about and contact -- */
 
-/** Mirrors the bio in `app/(site)/info/page.tsx`. Change both together. */
+/** Mirrors the bio in `app/(site)/about/page.tsx`. Change both together. */
 function about(): string {
   return [
-    ...frontMatter("About — Matt Plays", "/info", {
+    ...frontMatter("About — Matt Plays", "/about", {
       description:
         "Matt Plays is a creative director and designer in New England, currently at Watershed.",
     }),
@@ -215,7 +215,7 @@ function about(): string {
     "",
     "---",
     "",
-    `The About page also lists experience, press and mentions, and a colophon: ${abs("/info")}`,
+    `The About page also lists experience, press and mentions, and a colophon: ${abs("/about")}`,
   ].join("\n");
 }
 
@@ -246,7 +246,7 @@ export async function markdownRoutes(): Promise<string[]> {
     ...projects.map((p) => `/work/${p.slug}`).filter((p) => !p.endsWith("undefined")),
     "/blog",
     ...PUBLISHED_SLUGS.map((slug) => `/blog/${slug}`),
-    "/info",
+    "/about",
     "/changelog",
     "/contact",
   ];
@@ -269,7 +269,7 @@ export async function pageMarkdown(path: string): Promise<string | null> {
 
   if (clean === "/") return home(await projects$());
   if (clean === "/work") return workIndex(await projects$());
-  if (clean === "/info") return about();
+  if (clean === "/about") return about();
   if (clean === "/contact") return contact();
 
   if (clean === "/changelog") {

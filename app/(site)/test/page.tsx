@@ -31,7 +31,7 @@ export default function TestPage() {
             <a href="/work" className="headline size-3xl footer-navlinks">
               Work
             </a>
-            <a href="/info" className="headline size-3xl footer-navlinks">
+            <a href="/about" className="headline size-3xl footer-navlinks">
               Info
             </a>
             <a href="/changelog" className="headline size-3xl footer-navlinks disabled">
@@ -135,10 +135,10 @@ export default function TestPage() {
             <a href="/changelog" className="text-link size-xs">
               Changelog
             </a>
-            <a href="/info#colophon" className="text-link size-xs">
+            <a href="/about#colophon" className="text-link size-xs">
               Colophon
             </a>
-            <a href="/info#press-mentions" className="text-link size-xs disabled">
+            <a href="/about#press-mentions" className="text-link size-xs disabled">
               Press
             </a>
           </div>
