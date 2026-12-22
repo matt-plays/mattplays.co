@@ -91,7 +91,7 @@ export default function Footer({ socials }: FooterProps) {
               alt=""
               className="footer__arrow"
             />
-            <p className="site-label-caps footer__tagline">made remotely in new england, usa</p>
+            <p className="site-label-caps footer__tagline">made remotely in new england</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/portfolio-footer-logo-new-eng.webp"

@@ -14,7 +14,7 @@ import MatrixText from "@/components/MatrixText";
  * box those become items of their own.
  */
 const STATS = [
-  { value: "7 years", label: "of remote-first design, as a principal IC and creative director" },
+  { value: "7 years", label: "of working remote-first as a principal IC and creative director" },
   { value: "+42%", label: "visitor-to-signup rate after the Help Scout brand evolution" },
   { value: "5.8x", label: "weekly MQLs vs. baseline during the Watershed Agents launch" },
   { value: "+47%", label: "branded search, year-over-year after Delight Labs campaign" },

@@ -160,8 +160,8 @@ const FEATURES: {
         alt: "Letterpress wedding invitations for Sarah Petrokonis and Matt Plays, spread face-up, each one drawn with the arched façade of the venue.",
       },
       {
-        leadIn: "Moving with prAna",
-        statement: "on brand and product work for a lifestyle label",
+        leadIn: "Ringing in the holidays",
+        statement: "with an illustration and type library for prAna",
         /* The prAna work lives inside the Island of Misfit Work -- there is
            no prAna project of its own -- so this is where the piece opens.
            The colour below is project/prana in the file, which is what the

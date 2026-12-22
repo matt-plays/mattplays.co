@@ -8,6 +8,8 @@ import PageHeader from "@/components/PageHeader";
 import PreFooter from "@/components/PreFooter";
 import ListSection, { ExperienceRow, PressRow, ValueGrid, ValueItem } from "@/components/ListSection";
 import StatusLine from "@/components/StatusLine";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { allProjectsQuery } from "@/sanity/lib/queries";
 
 /* The status line turns over every five minutes (lib/onRotation.ts), and a
    static page only finds that out by being made again. This is what makes
@@ -133,7 +135,27 @@ const press: { label: string; note?: string; source?: string; href?: string; gon
   { source: "Icon Snowskates", gone: true, label: "The Chive" },
 ];
 
-export default function InfoPage() {
+export default async function InfoPage() {
+  /*
+   * The bio's links go to project pages, and a project that is still a draft
+   * has no page: /work/watershed is a 404 until Watershed is published. So
+   * the link is asked for rather than assumed -- the same bargain the home
+   * page's feature rows strike -- and until the project is there the name
+   * goes out to the company's own site, as it did before. Nothing has to
+   * change here the day it is published.
+   */
+  let slugs: string[] = [];
+  try {
+    const projects = await sanityFetch<{ slug: string | null }[]>({
+      query: allProjectsQuery,
+      tags: ["project"],
+    });
+    slugs = projects.flatMap((project) => (project.slug ? [project.slug] : []));
+  } catch {
+    // Every link falls back to somewhere that exists.
+  }
+  const watershed = slugs.includes("watershed");
+
   return (
     <main>
       {/* Hero/About (3109:7564): the page header, then the bio -- a statement
@@ -159,19 +181,24 @@ export default function InfoPage() {
                 one length it falls the same way, and a paragraph is never
                 split across the gutter (styles/sections.css).
 
-                Watershed is the only link the file draws. The draft this
-                replaces carried four more -- down to the experience list and
-                out to three projects -- and the sentences they were set in
-                are not in this copy.
+                The links are the site copy's, not the file's: five, all to
+                project pages. The file draws one, on Watershed, and takes it
+                out to watershed.com; here it goes to the case study once
+                there is one (see `watershed` above).
               */}
               <div className="site-body-sm about-bio__body">
                 <p>
                   I&rsquo;m Matt Plays. I make brands that look the part and live up to their
                   missions. I&rsquo;ve spent over a decade in-house at category-defining brands
-                  like HubSpot, Burton, Help Scout, and now{" "}
-                  <a href="https://watershed.com/" target="_blank" rel="noreferrer">
-                    Watershed
-                  </a>
+                  like HubSpot, <a href="/work/burton-seasonal-identities">Burton</a>,{" "}
+                  <a href="/work/help-scout-brand-evolution">Help Scout</a>, and now{" "}
+                  {watershed ? (
+                    <a href="/work/watershed">Watershed</a>
+                  ) : (
+                    <a href="https://watershed.com/" target="_blank" rel="noreferrer">
+                      Watershed
+                    </a>
+                  )}
                   .
                 </p>
                 <p>
@@ -184,9 +211,10 @@ export default function InfoPage() {
                   juxtapositions (like art and science), and bouncing from one medium to another.
                 </p>
                 <p>
-                  Away from the desk, I stay curious and inspired by music, art, and getting
-                  outside. Most days, you can find me tinkering on a project or being comfy at
-                  home with my wife and two cats. Hopefully basking in the sun to good tunes. See
+                  Away from the desk, I stay curious and inspired by music, art, and{" "}
+                  <a href="/work/acadia-type-hike">getting outside</a>. Most days, you can find me{" "}
+                  <a href="/work/the-island-of-misfit-work">tinkering on a project</a> or being
+                  comfy at home with my wife and two cats. Hopefully basking in the sun to good tunes. See
                   you out there.
                 </p>
               </div>

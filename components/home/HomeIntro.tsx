@@ -36,7 +36,7 @@ export default async function HomeIntro() {
                   line turns at the full stop and not three words from the end. */}
               <span>
                 <span className="home-intro__sentence">
-                  Working as head of brand design at{" "}
+                  Head of brand design at{" "}
                   <a href="https://watershed.com" target="_blank" rel="noreferrer">
                     Watershed
                   </a>

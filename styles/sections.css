@@ -1587,15 +1587,18 @@ A picture that needs an edge
   content: "";
   position: absolute;
   inset: 0;
-  /* The frame's own radius, whichever it has: 8 on a rounded picture, the
-     small one on a square, none on a full-viewport bleed. */
+  /* The frame's own radius: radius/sm on every picture in a wrapper, none
+     on a full-viewport bleed. */
   border-radius: inherit;
   box-shadow: inset 0 0 0 var(--stroke-default) var(--border-default);
   pointer-events: none;
 }
 
-/* The radius belongs to the wrapper, and the shadow follows it; a square
-   picture takes the small radius the file gives a bordered image. */
+/* The radius belongs to the wrapper, and the shadow follows it. Every
+   picture with a corner has the same one now -- radius/sm, 4px -- where the
+   Webflow sheet had them at anything from 6 to 16 (.img-border-radius and
+   its relations, styles/webflow/mattplays.webflow.css). This rule gives it
+   to a bordered picture that does not carry that class. */
 .image-wrapper--bordered:not(.img-border-radius) {
   border-radius: var(--radius-sm);
 }

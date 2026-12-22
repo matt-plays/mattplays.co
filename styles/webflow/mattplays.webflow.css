@@ -400,7 +400,7 @@ figure {
 
 .img-border-radius {
   object-fit: fill;
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -795,7 +795,7 @@ figure {
 }
 
 .hs-evolution.animation-image-zoom.img-border-radius {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
 }
 
 .itw-videocontainer {
@@ -820,7 +820,7 @@ figure {
 }
 
 .itw-video.img-border-radius.image-lil-dropshadow {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
 }
 
 .image-wrapper-width.img-border-radius {
@@ -850,11 +850,11 @@ figure {
 }
 
 .image-wrapper.img-border-radius {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
 }
 
 .image-wrapper.img-border-radius.projectgrid-image.is-primary {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   width: 100%;
   padding-top: 56.25%;
   position: relative;
@@ -863,7 +863,7 @@ figure {
 
 .image-wrapper.img-border-radius.projectgrid-image.is-secondary {
   opacity: 0;
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   padding-top: 56.25%;
   position: static;
   overflow: hidden;
@@ -878,7 +878,7 @@ figure {
 }
 
 .image-wrapper.img-border-radius.projectgrid-image-33 {
-  border-radius: .375rem;
+  border-radius: var(--radius-sm);
   width: 100%;
 }
 
@@ -1555,13 +1555,13 @@ figure {
 }
 
 .image-photorow-image {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   width: 40%;
   max-width: 632px;
 }
 
 .image-photogrid-image, .image-13 {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
 }
 
 .info-experience-grid {
@@ -1819,7 +1819,7 @@ figure {
   background-image: url('/images/itw-issue-collage.webp');
   background-position: 50% 0;
   background-size: cover;
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   width: 100%;
   max-width: 1920px;
   margin-left: auto;
@@ -1927,7 +1927,7 @@ figure {
 .projectgrid-item-image {
   grid-column-gap: 16px;
   grid-row-gap: 16px;
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   grid-template-rows: auto;
   grid-template-columns: 1fr;
   grid-auto-columns: 1fr;
@@ -1945,7 +1945,7 @@ figure {
 }
 
 .masked-image {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   width: 100%;
   max-width: 1280px;
   height: 100%;
@@ -2019,7 +2019,7 @@ figure {
 }
 
 .casestudy__hero-cardbg {
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   height: 80vh;
   position: sticky;
   top: 7rem;
@@ -2027,7 +2027,7 @@ figure {
 }
 
 .casestudy__hero-cardbg.img-border-radius {
-  border-radius: 1rem;
+  border-radius: var(--radius-sm);
   top: 13rem;
 }
 
@@ -2073,7 +2073,7 @@ figure {
 
 .projectlist-hovercard {
   z-index: -1;
-  border-radius: .5rem;
+  border-radius: var(--radius-sm);
   height: 100%;
   display: block;
   position: absolute;
@@ -2916,7 +2916,7 @@ figure {
   }
 
   .img-border-radius {
-    border-radius: .5rem;
+    border-radius: var(--radius-sm);
   }
 
   .container-full-width {
