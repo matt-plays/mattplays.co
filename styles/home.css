@@ -609,7 +609,8 @@ standing still: the first against the label's gutter, the last against the
 container's right edge, the space between them shared out equally.
 
 That is the wide screen. Below 1024 the label takes a line of its own and
-the marks become a strip that loops behind a mask; see THE LOOPING STRIP.
+the marks become a strip that loops off both edges of the window; see THE
+LOOPING STRIP.
 */
 .logo-row {
   padding-bottom: var(--space-3xl);
@@ -769,31 +770,19 @@ readable and shows about 2.4 instead.
   }
 
   /*
-   * The mask. It fades at both edges instead of cutting, so a mark arrives
-   * and leaves rather than appearing and vanishing at a line; the fade is a
-   * share of the width, since a fixed 80 would eat a third of a phone.
+   * The mask. No fade: it runs out through the page's margins to the edges
+   * of the window, so a mark arrives and leaves at the screen's own edge
+   * rather than at a line drawn inside it. The margin comes back as padding,
+   * which is where the strip starts -- the first mark under the label -- and
+   * the clip is at the padding's outer edge, the window's.
    * overflow: clip rather than hidden -- nothing here scrolls, and clip does
    * not make a scroll container of it.
    */
   .logo-row__marquee {
-    --logo-fade: clamp(24px, 7cqw, 80px);
     flex: none;
-    width: 100%;
+    margin-inline: calc(-1 * var(--gridMargin));
+    padding-inline: var(--gridMargin);
     overflow: clip;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--logo-fade),
-      #000 calc(100% - var(--logo-fade)),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--logo-fade),
-      #000 calc(100% - var(--logo-fade)),
-      transparent
-    );
   }
 
   /*
