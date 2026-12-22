@@ -54,6 +54,8 @@ export default function RootLayout({
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: loadScript }} />
+        {/* What the site offers an agent (lib/agents/discovery.ts). */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
         {preloadFonts.map((href) => (
           <link
             key={href}

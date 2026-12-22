@@ -18,7 +18,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * Every HTML response leaves here carrying `Vary: Accept`, so no cache ever
  * serves one edition to a request that wanted the other, and a set of Link
  * headers (RFC 8288) pointing at the markdown twin, the llms.txt index and
- * the sitemap, so an agent can find all of it from any page.
+ * the sitemap, and the two catalogs of what else the site offers a machine
+ * (lib/agents/discovery.ts), so an agent can find all of it from any page.
  */
 
 /** The highest q-value `accept` gives to `type`, or null if it is absent. */
@@ -47,8 +48,13 @@ function prefersMarkdown(accept: string | null): boolean {
   return html === null || markdown >= html;
 }
 
-/** Paths that have no markdown edition and should never be rewritten. */
-const SKIP = /^\/(api|studio|_next|_vercel|md)(\/|$)/;
+/**
+ * Paths that have no markdown edition and should never be rewritten. The
+ * last two are what the site says to agents about itself (lib/agents): the
+ * MCP server, and the documents under /.well-known, one of which is a
+ * SKILL.md that must be served as the file it is.
+ */
+const SKIP = /^\/(api|studio|_next|_vercel|md|mcp|\.well-known)(\/|$)/;
 const FILE = /\.[a-z0-9]+$/i;
 
 function toMarkdown(request: NextRequest, path: string) {
@@ -107,6 +113,8 @@ export function middleware(request: NextRequest) {
       `<${md}>; rel="alternate"; type="text/markdown"`,
       `</llms.txt>; rel="describedby"; type="text/plain"`,
       `</sitemap.xml>; rel="sitemap"; type="application/xml"`,
+      `</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"`,
+      `</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"`,
     ].join(", "),
   );
   return response;

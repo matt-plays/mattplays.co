@@ -33,6 +33,9 @@ export function GET() {
     "# The markdown edition of every page is indexed here.",
     `# ${SITE.url}/llms.txt`,
     "",
+    "# What else the site offers an agent: an MCP server and a skill.",
+    `Agentmap: ${SITE.url}/.well-known/ai-catalog.json`,
+    "",
     `Sitemap: ${SITE.url}/sitemap.xml`,
     "",
   ].join("\n");
