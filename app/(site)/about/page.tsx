@@ -108,8 +108,8 @@ export default async function AboutPage() {
   return (
     <main>
       {/* Hero/About (3109:7564): the page header, then the bio -- a statement
-          over two columns of copy on fourteen columns, standing on the same
-          line as what is on the last eight: the portrait, and the status
+          over two columns of copy up to 927 wide, standing on the same
+          line as what is on the last six: the portrait, and the status
           line under it as its caption. */}
       <PageHeader title={copy.editing ? copy.span("about_title") : copy.t("about_title")} />
 
@@ -148,7 +148,7 @@ export default async function AboutPage() {
                   srcSet="/images/About-Portrait-800.webp 800w, /images/About-Portrait.webp 1600w"
                   width={1600}
                   height={2400}
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 25vw"
                   loading="eager"
                   decoding="async"
                   alt="Matt Plays"

@@ -294,8 +294,9 @@ Text row
 ================
 Page header  (2783:5655)
 ================
-The top of a page: its name in Site/Display with the open section space (208)
-above it and the default section space (128) below (components/PageHeader).
+The top of a page: its name in Site/Display with the default section space
+(128) above it and below it (components/PageHeader). It was the open space,
+208, above; the file's row is now 128 on both sides (Hero/About, 3109:7564).
 The case study and blog post heroes open with the same row and the same
 space above it, so every page's first line of type is at one height.
 
@@ -303,7 +304,7 @@ With a subhead, the row is the name and a few lines in Site/Subhead on the
 last six columns, both standing on the same line.
 */
 .page-header {
-  padding-top: var(--space-2xl);
+  padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
 }
 
@@ -364,10 +365,11 @@ with it rather than being left behind as a class nothing sets.
 ================
 About hero  (Hero/About, 3109:7564)
 ================
-Under the page header: the bio. A statement over two columns of copy on
-fourteen of the twenty-four columns; on the last eight, two columns clear of
-it, a 2:3 portrait with the status line under it. The two sides stand on the
-same line.
+Under the page header: the bio. A statement over two columns of copy, as
+wide as 927 and never nearer the portrait than space-m; on the last six of
+the twenty-four columns, a 2:3 portrait with the status line under it. The two sides stand on the
+same line. The portrait was eight columns: at six it is a quarter shorter,
+and what follows the bio comes up the page by that much.
 */
 .about-bio {
   padding-bottom: var(--space-2xl);
@@ -390,7 +392,10 @@ same line.
   align-items: flex-end;
   align-items: last baseline;
   justify-content: space-between;
-  gap: var(--gutter);
+  /* The least there is ever between the copy and the portrait. On a wide
+     screen the copy stops at its measure and there is more; as the screen
+     narrows the copy gives way, and this is what it never gives up. */
+  gap: var(--space-m);
 }
 
 /*
@@ -403,7 +408,10 @@ same line.
  * rather than one thought.
  */
 .about-bio__copy {
-  flex: 0 1 calc(14 * var(--col) - var(--gutter));
+  /* A measure, not a count of columns: all the room the portrait leaves, up
+     to the 927 the file draws it at (3644:29629). */
+  flex: 1 1 0;
+  max-width: 927px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -417,7 +425,8 @@ same line.
 }
 
 /*
- * The portrait and the status line under it, space-xs apart (3664:3244). The
+ * The portrait and the status line under it, space-12 apart (3664:3244; the
+ * file still draws space-xs, 16, and is the one to bring into line). The
  * line has moved twice: it hung from the portrait's top, then closed the copy,
  * and is now the portrait's caption.
  *
@@ -425,14 +434,14 @@ same line.
  * two this side is not stretched to match.
  */
 .about-bio__aside {
-  flex: 0 0 calc(8 * var(--col) - var(--gutter));
+  flex: 0 0 calc(6 * var(--col) - var(--gutter));
   min-width: 0;
   /* Its own height, on the row's baseline; see the grid above for the pair. */
   align-self: flex-end;
   align-self: last baseline;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--mpds-space-12);
 }
 
 /* The dot's box is the halo's, 16px, and the dot sits 4px inside it. Left as
@@ -443,6 +452,13 @@ same line.
    graph's left edge, and it stays there. */
 .about-bio__status .status-line__dot {
   margin-left: -4px;
+}
+
+/* Under a six-column portrait the sentence usually takes two lines, and left
+   to itself it leaves a word or two alone on the second. Balanced, the two
+   are near enough the same length. */
+.about-bio__status {
+  text-wrap: balance;
 }
 
 .about-bio__portrait {
@@ -1961,19 +1977,18 @@ size.
    * screen and the nav floats over it. This padding is what puts the title
    * below it.
    *
-   * The open section space, 208, as on every page that opens with a page
+   * The default section space, 128, as on every page that opens with a page
    * header. Every hero on the site stands its name that far below the nav
    * and this one is no exception -- which is the point of a pattern.
    *
-   * It was briefly 128: Hero-CaseStudy (2923:7073) draws 128 between the nav
-   * and the container, and I matched the file. The file was the outlier, not
-   * the rule, and Matt has since set the component to 208 as well. If the two
-   * ever disagree again, the pattern wins and the component is what needs
+   * It follows the page header, not Hero-CaseStudy (2923:7073): when the
+   * header went from 208 to 128 this went with it. If the component and the
+   * pattern ever disagree, the pattern wins and the component is what needs
    * fixing.
    *
    * --nav-height is the nav's own (styles/components.css, Site nav).
    */
-  padding-top: calc(var(--nav-height) + var(--space-2xl));
+  padding-top: calc(var(--nav-height) + var(--space-xl));
   /*
    * One space under the image, and the smaller one. The file draws 208
    * closing the coloured section and 208 opening the page under it, but
