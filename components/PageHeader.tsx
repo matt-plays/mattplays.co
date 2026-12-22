@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 /**
  * PageHeader -- the top of a page (TextRow / Page Header, 2783:5655): its
- * name in Site/Display, with the open section space (208) above it and the
- * default section space (128) below. Every page that opens with a name opens
+ * name in Site/Display, with the default section space (128) above it and
+ * below. Every page that opens with a name opens
  * with this, so they all start at the same height and hand over to their
  * content at the same distance.
  *
