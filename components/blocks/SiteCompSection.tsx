@@ -218,11 +218,14 @@ const FILM: Record<string, Record<number, Reel>> = {
           rect: { left: 0, top: 0, width: 100, height: 32.883 },
           label: "The homepage hero, its gradient drifting behind the headline",
         },
+        /* The inbox film is switched off: the panel is the comp's own still.
+           Its place is kept here, measured as above, for the day it returns.
         {
           src: "/videos/help-scout-brand-evolution--inbox-personal.mp4",
           rect: { left: 9.735, top: 44.793, width: 80.529, height: 27.386 },
           label: "The inbox making a reply personal, the saved reply dropped in and edited",
         },
+        */
       ],
     },
   },
