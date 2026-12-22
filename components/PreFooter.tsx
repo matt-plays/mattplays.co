@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
 import { useCopy } from "@/components/copy/CopyProvider";
-import { EMAIL } from "@/components/SiteLinks";
+import { CONTACT_CTA, EMAIL } from "@/components/SiteLinks";
 import type { FieldKey } from "@/lib/copy/registry";
 
 /**
@@ -217,9 +217,11 @@ export default function PreFooter({
 
           <div className="prefooter-cta__actions">
             <Button href="/work">{copy.span("prefooter_work_button")}</Button>
-            <Button href={contactHref} variant="outline" arrow>
-              {copy.span("prefooter_contact_button")}
-            </Button>
+            {CONTACT_CTA ? (
+              <Button href={contactHref} variant="outline" arrow>
+                {copy.span("prefooter_contact_button")}
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>

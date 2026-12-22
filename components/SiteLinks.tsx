@@ -28,6 +28,14 @@ export const NAV_LINKS: NavLinkItem[] = [
 /** The address the site writes to and gives out. */
 export const EMAIL = "matt@mattplays.co";
 
+/**
+ * Whether the closing CTAs offer "Get in touch" beside "See more work": the
+ * pre-footer on every page and the ring on the home page. Off until the
+ * contact page is up (MP-298); everything the button needs is still in both
+ * components, so turning this on is all it takes to bring it back.
+ */
+export const CONTACT_CTA = false;
+
 /** A link in one of the lists; `copy` makes it one that copies instead of
     opening (components/CopyLink). */
 type ListLink = NavLinkItem & { copy?: string };
