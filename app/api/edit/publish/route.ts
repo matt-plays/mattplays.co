@@ -21,8 +21,15 @@ export const dynamic = "force-dynamic";
  * It publishes the whole draft, not only what this session changed: a draft
  * is one thing, and whatever else was waiting in it goes out too.
  *
- * Then the pages built from that kind of document are marked stale, the
- * same call the Sanity webhook makes (app/api/revalidate).
+ * Then everything read from that kind of document is thrown away, the same
+ * call the Sanity webhook makes (app/api/revalidate).
+ *
+ * Thrown away, not marked stale. `revalidateTag(tag, "max")` is
+ * stale-while-revalidate: the next visitor is served the old read while a
+ * new one is fetched behind them, and a page drawn again in that moment is
+ * drawn from the old read and then kept, with nothing left to say it is
+ * wrong. `{ expire: 0 }` is what Next gives a route handler for "this is
+ * out of date as of now": the next read waits for Sanity.
  */
 export async function POST(request: NextRequest) {
   const no = refusal(request);
@@ -59,6 +66,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Sanity refused the publish." }, { status: 502 });
   }
 
-  revalidateTag(draft._type, "max");
+  revalidateTag(draft._type, { expire: 0 });
   return NextResponse.json({ ok: true, published: id });
 }
