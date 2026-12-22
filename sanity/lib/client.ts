@@ -1,11 +1,25 @@
 import { createClient } from "next-sanity";
 import { apiVersion, dataset, projectId } from "../env";
 
+/*
+ * The CDN is off, and has to be. Sanity's API CDN answers with
+ * `max-age=60, stale-while-revalidate=15`: for a minute or so after a
+ * publish it may still hand back what the document used to say. Every read
+ * here is cached by Next and thrown away by tag the moment something is
+ * published (app/api/edit/publish, app/api/revalidate), and the page is
+ * drawn again from the very next read. If that read comes from the CDN it
+ * can be the old document, and Next then keeps the old page until the next
+ * publish -- the site says one thing and Sanity another, with nothing left
+ * to correct it. The live API is always the document as it is.
+ *
+ * It costs almost nothing: Next's cache sits in front, so Sanity is asked
+ * once per query per publish, not once per visitor.
+ */
 export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false,
 });
 
 /*
@@ -41,9 +55,8 @@ export const client = createClient({
  * builds first, with the flag, rather than trusting whatever build is lying
  * in .next.
  *
- * The CDN is off because it serves published content only, and caching is
- * off at the call site (sanity/lib/fetch.ts) because a preview that shows
- * yesterday's draft is worse than no preview.
+ * Caching is off at the call site (sanity/lib/fetch.ts) because a preview
+ * that shows yesterday's draft is worse than no preview.
  */
 const previewToken = process.env.SANITY_API_WRITE_TOKEN;
 
