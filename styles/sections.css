@@ -2160,7 +2160,15 @@ Title row
    would no longer have started on a column line. */
 .cs-hero__lede {
   display: flex;
+  /* The title's last line sits on the summary's last line. Bottom edges are
+     not the same thing: the display size carries far more under its baseline
+     than the subhead does, so with the two boxes flush at the foot the title
+     read as hanging below the copy. `last baseline` takes each side's final
+     line -- a two-line title's second, and the aside's summary, which is the
+     last thing in its column -- and puts them on one line. flex-end stays as
+     what an older browser falls back to. */
   align-items: flex-end;
+  align-items: last baseline;
   gap: var(--cs-hero-gutter);
   /* The file's Frame 1171279989 is SPACE_BETWEEN. It matters now that the
      title is capped: the slack the cap leaves goes between the two columns

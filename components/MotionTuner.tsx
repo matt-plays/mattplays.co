@@ -428,8 +428,24 @@ const GROUPS: Group[] = [
       { key: "fadeIn", label: "Come up", unit: "", min: 2, max: 30, step: 1, css: "--heat-fade-in" },
       { key: "fadeOut", label: "Go away", unit: "", min: 2, max: 30, step: 1, css: "--heat-fade-out" },
       { key: "tipOut", label: "Tip fade out", unit: "ms", min: 60, max: 800, step: 20, css: "--tip-out" },
+      /* The ripple's own four, read only when Motion is set to it. Speed,
+         ring width (crest to crest) and reach (how far the rings get before
+         they are gone) are cell pitches; rings is how many a drop sends.
+         Swell, above, is how tall the first one stands. */
+      { key: "rippleSpeed", label: "Ripple speed", unit: "", min: 2, max: 60, step: 1, css: "--heat-ripple-speed" },
+      { key: "rippleWidth", label: "Ring width", unit: "", min: 1, max: 10, step: 0.25, css: "--heat-ripple-width" },
+      { key: "rippleReach", label: "Ripple reach", unit: "", min: 3, max: 60, step: 1, css: "--heat-ripple-reach" },
+      { key: "rippleRings", label: "Rings", unit: "", min: 1, max: 6, step: 1, css: "--heat-ripple-rings" },
     ],
     choices: [
+      {
+        key: "motion",
+        label: "Motion",
+        options: {
+          lens: { "--heat-mode": "0" },
+          "ripple in and out": { "--heat-mode": "1" },
+        },
+      },
       {
         key: "text",
         label: "Line below",
@@ -450,33 +466,38 @@ const GROUPS: Group[] = [
     presets: [
       {
         name: "Current",
-        note: "What the site plays. A wide, shallow lens that keeps up with the pointer, felt six cells out, and the line below held still.",
-        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.25, follow: 32, fadeIn: 10, fadeOut: 8, tipOut: 260, text: "still", tip: "hover" },
+        note: "What the site plays. No lens at all: the day under the pointer and nothing else.",
+        values: { reachX: 0.5, reachY: 0.5, approach: 0, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 260, text: "still", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
+      },
+      {
+        name: "Lens",
+        note: "What the site played until it was switched off. A wide, shallow lens that keeps up with the pointer, felt six cells out, and the line below held still.",
+        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.25, follow: 32, fadeIn: 10, fadeOut: 8, tipOut: 260, text: "still", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
+      },
+      {
+        name: "Ripple",
+        note: "No lens. A drop where the pointer comes in and another where it leaves: a few rings spreading from that point and dying away, and nothing in between.",
+        values: { reachX: 10, reachY: 7, approach: 6, swell: 1.6, follow: 32, fadeIn: 10, fadeOut: 8, tipOut: 260, text: "still", tip: "hover", motion: "ripple in and out", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
       },
       {
         name: "Round",
         note: "The first cut: the same reach every way out, which lifts the whole graph and shoves the line down.",
-        values: { reachX: 4.2, reachY: 4.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 260, text: "moves", tip: "hover" },
+        values: { reachX: 4.2, reachY: 4.2, approach: 3.5, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 260, text: "moves", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
       },
       {
         name: "Held in",
         note: "A tight lens: a few days either side and almost nothing above or below.",
-        values: { reachX: 2.6, reachY: 1.4, approach: 2, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, tipOut: 180, text: "still", tip: "hover" },
+        values: { reachX: 2.6, reachY: 1.4, approach: 2, swell: 1.4, follow: 24, fadeIn: 18, fadeOut: 10, tipOut: 180, text: "still", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
       },
       {
         name: "Slow swell",
         note: "Further out and softer, taking its time to come and go.",
-        values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, tipOut: 420, text: "moves", tip: "hover" },
+        values: { reachX: 6.5, reachY: 2.6, approach: 6, swell: 1.3, follow: 11, fadeIn: 7, fadeOut: 4, tipOut: 420, text: "moves", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
       },
       {
         name: "Tight",
         note: "How it was before: a small, strong lens that starts at the grid's edge and lifts the line below.",
-        values: { reachX: 4.2, reachY: 2.2, approach: 0, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 180, text: "moves", tip: "hover" },
-      },
-      {
-        name: "Off",
-        note: "No lens at all: the day under the pointer and nothing else.",
-        values: { reachX: 0.5, reachY: 0.5, approach: 0, swell: 1, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 160, text: "still", tip: "hover" },
+        values: { reachX: 4.2, reachY: 2.2, approach: 0, swell: 1.45, follow: 20, fadeIn: 14, fadeOut: 8, tipOut: 180, text: "moves", tip: "hover", motion: "lens", rippleSpeed: 12, rippleWidth: 2.5, rippleReach: 14, rippleRings: 3 },
       },
     ],
   },
