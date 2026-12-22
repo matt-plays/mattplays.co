@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useLogoSoup, type NormalizedLogo } from "react-logo-soup";
 
 /**
@@ -26,8 +26,25 @@ import { useLogoSoup, type NormalizedLogo } from "react-logo-soup";
  * as an <img>: an <img> of an SVG cannot inherit ink, so the logos would stay
  * black on the dark page.
  *
- * This used to be a strip that drifted leftwards off the page. It is still
- * now; the sizing is as it was, at the scale the file now draws the marks.
+ * On a wide screen it stands still, five marks spread from one edge of the
+ * twenty columns to the other. Below 1024 there is no longer room to stand
+ * five marks side by side at a size worth reading, so the row becomes a
+ * strip that loops: the set is laid out twice, end to end, and slid left by
+ * exactly one set over and over, which never shows a seam. The strip is
+ * masked, fading out at both edges rather than stopping at a cut, so the
+ * marks arrive and leave rather than appearing and vanishing.
+ *
+ * How big the marks are there is a sum, not a guess: see --logo-unit in
+ * styles/home.css. Two and a half marks are always in view, which is what
+ * says the strip goes on past the edge -- one mark and a sliver reads as a
+ * row that has run out, and the whole point is that it has not.
+ *
+ * The loop runs at a steady speed rather than for a fixed time, so the marks
+ * travel at the same pace whatever size they have come out: one set's width
+ * is measured and divided by SPEED. Point at it and it holds still, since
+ * the tag below is no use over a mark that is walking away. A visitor who
+ * has asked for less motion gets no loop at all -- the strip is theirs to
+ * push instead (overflow-x: auto), so every mark is still reachable.
  *
  * Point at a mark and a tag beside the pointer says what the work was (NOTES).
  * It follows the pointer while it is over that mark, and is written straight
@@ -70,6 +87,10 @@ const TAG = { right: 14, down: 18, margin: 8 };
  */
 const BASE_SIZE = 76;
 
+/* How fast the looping strip travels, in pixels a second. Slow enough to
+   read a mark as it goes by, quick enough that the row is plainly moving. */
+const SPEED = 42;
+
 /** How far to move a mark so its visual centre sits on the row's centre line. */
 function lift(logo: NormalizedLogo) {
   if (!logo.visualCenter) return 0;
@@ -80,9 +101,38 @@ function lift(logo: NormalizedLogo) {
 export default function LogoRow() {
   const { isReady, normalizedLogos } = useLogoSoup({ logos: LOGOS, baseSize: BASE_SIZE });
   const tag = useRef<HTMLSpanElement>(null);
+  const strip = useRef<HTMLUListElement>(null);
   const [note, setNote] = useState<string | null>(null);
   const last = useRef("");
   if (note) last.current = note;
+
+  /*
+   * How far the strip slides, and how long it takes.
+   *
+   * The list is in the page twice over, so one set plus the gap that follows
+   * it is (the whole width + one gap) / 2 -- which holds even though the
+   * marks are all different widths, since the two halves are the same marks.
+   * Slide by exactly that and the second set lands where the first began.
+   *
+   * Measured rather than worked out in CSS, because the width depends on
+   * what Logo Soup made of each file, and re-measured when the window
+   * changes: the marks are sized off the container, so the distance moves
+   * with it and a stale one would show as a jump at the seam.
+   */
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const span = (el.scrollWidth + gap) / 2;
+      el.style.setProperty("--logo-span", `${span.toFixed(2)}px`);
+      el.style.setProperty("--logo-loop", `${(span / SPEED).toFixed(2)}s`);
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [isReady, normalizedLogos]);
 
   const follow = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return;
@@ -102,30 +152,49 @@ export default function LogoRow() {
       <div className="container-width w-container logo-row__frame">
         <div className="logo-row__inner">
           <p className="site-label logo-row__label">For world-class tech and lifestyle brands</p>
-          <ul
-            className="logo-row__logos"
-            data-ready={isReady ? "" : undefined}
-            onPointerMove={follow}
-            onPointerLeave={() => setNote(null)}
-          >
-            {normalizedLogos.map((logo) => (
-              <li
-                key={logo.src}
-                className="logo-row__logo"
-                role="img"
-                aria-label={NOTES[logo.src] ? `${logo.alt}: ${NOTES[logo.src]}` : logo.alt}
-                data-note={NOTES[logo.src]}
-                style={
-                  {
-                    "--logo": `url(${logo.src})`,
-                    "--w": logo.normalizedWidth.toFixed(2),
-                    "--h": logo.normalizedHeight.toFixed(2),
-                    "--dy": lift(logo).toFixed(2),
-                  } as CSSProperties
-                }
-              />
-            ))}
-          </ul>
+          {/* The mask and the edge it fades at; the strip inside it moves. */}
+          <div className="logo-row__marquee">
+            <ul
+              ref={strip}
+              className="logo-row__logos"
+              data-ready={isReady ? "" : undefined}
+              onPointerMove={follow}
+              onPointerLeave={() => setNote(null)}
+            >
+              {/* Twice over, so the strip can run on past its own end. The
+                  second set is the same marks again and says nothing new,
+                  so it is hidden from anything that reads the page -- and
+                  on a wide screen, where the row stands still, it is not
+                  drawn at all (styles/home.css). */}
+              {[false, true].map((echo) =>
+                normalizedLogos.map((logo) => (
+                  <li
+                    key={echo ? `${logo.src}-echo` : logo.src}
+                    className="logo-row__logo"
+                    role={echo ? undefined : "img"}
+                    aria-hidden={echo ? true : undefined}
+                    aria-label={
+                      echo
+                        ? undefined
+                        : NOTES[logo.src]
+                          ? `${logo.alt}: ${NOTES[logo.src]}`
+                          : logo.alt
+                    }
+                    data-echo={echo ? "" : undefined}
+                    data-note={NOTES[logo.src]}
+                    style={
+                      {
+                        "--logo": `url(${logo.src})`,
+                        "--w": logo.normalizedWidth.toFixed(2),
+                        "--h": logo.normalizedHeight.toFixed(2),
+                        "--dy": lift(logo).toFixed(2),
+                      } as CSSProperties
+                    }
+                  />
+                )),
+              )}
+            </ul>
+          </div>
         </div>
       </div>
       {/* Keeps its last words while it fades, so it does not empty first. */}
