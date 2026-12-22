@@ -154,6 +154,19 @@ const CASES = {
       /* The Wrapper that draws the Summit identity, tiled. */
       "1:4219": "personal--portfolio-work-watershed-summit.mp4",
     },
+    /*
+     * Sections that close on something other than their usual gap. The file
+     * pads nearly every section by the same 208, which the page already
+     * draws as each block's own spacer, so that is left unset; only a
+     * section the file sets tighter or looser is named here, by the step
+     * its padding is (80 is "l", 128 "xl", 208 "2xl").
+     */
+    spaceAfter: {
+      /* The Summit billboard, and the pair of pictures under it: the three
+         run together as one group, 80 apart. */
+      "80:27553": "l",
+      "66:35124": "l",
+    },
   },
 };
 
@@ -180,6 +193,9 @@ const LIVE = CASE.live ?? null;
 const COMP = CASE.comp ?? null;
 /* Sections drawn as one picture of a frame, rather than picture by picture. */
 const COMPOSED = new Set(CASE.composed ?? []);
+
+/* Sections whose closing gap is set rather than left to the block. */
+const SPACE_AFTER = CASE.spaceAfter ?? {};
 
 /* Sections whose picture comes from a file rather than from the frame. */
 const STILLS = {};
@@ -638,6 +654,8 @@ for (const step of plan) {
       })),
     });
   }
+  const space = SPACE_AFTER[step.section.id];
+  if (space && body.at(-1)?._key === _key) body.at(-1).spaceAfter = space;
 }
 
 /* ------------------------------------------------------------------ plan */
