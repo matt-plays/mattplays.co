@@ -331,15 +331,22 @@ different crop of the same arrangement, further down.
   white-space: pre-line;
   text-wrap: wrap;
   /*
-   * No hang on this one. .quote sets hanging-punctuation and the piece had a
-   * negative indent under it, which between them took the opening mark a
-   * whole quote-width left of the box -- outside the container, with the A
-   * where the mark should have been. The file does not hang it: the frame
-   * starts three pixels left of the container and the mark is simply the
-   * first character on the line (2686:7749). So the piece sits where the
-   * file puts it and the type starts at its edge.
+   * The opening mark hangs, by hand and by a little less than its own width.
+   *
+   * .quote asks for hanging-punctuation, which only Safari honours, and the
+   * piece had -0.45em of indent under it for everyone else: a full hang in
+   * one browser and a double one in the other, and either way the A ended up
+   * left of the container. Taking the hang off altogether was wrong the
+   * other way -- the mark is meant to stand outside the column.
+   *
+   * So the property is off here and the indent does the whole job, the same
+   * in every browser. --quote-hang is the dial: 0.32em is the mark's own
+   * advance in Tiempos, so the mark stands wholly outside and the A starts
+   * on the same edge as the three lines under it -- the box's edge, not past
+   * it. It is this piece's exception, not the role's; .quote is unchanged.
    */
-  text-indent: 0;
+  --quote-hang: 0.32em;
+  text-indent: calc(-1 * var(--quote-hang));
   hanging-punctuation: none;
   color: light-dark(var(--neutral-clay-400), #4f4a45);
 }
