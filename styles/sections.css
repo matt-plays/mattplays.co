@@ -1348,7 +1348,7 @@ Changelog  (3082:7226)
 ================
 One entry after another (ChangelogEntry): its title and date on the first
 eight columns; on the other sixteen its image, and under that its copy on
-twelve, the blog's measure. A hairline under each, and under the last the
+the text block's measure. A hairline under each, and under the last the
 open section space instead.
 */
 .changelog-entry__inner {
@@ -1400,8 +1400,15 @@ open section space instead.
   border-radius: var(--radius-sm);
 }
 
+/*
+ * The entry's copy is the text block's paragraph (THE TEXT BLOCK below):
+ * Site/Body/Small, foreground/muted, on the same 725 measure. It was the
+ * blog's twelve columns in Site/Body/Medium and the page's own ink, which
+ * made a changelog entry read louder than a case study's copy.
+ */
 .changelog-entry__body {
-  max-width: calc(12 * var(--col) - var(--gutter));
+  max-width: 725px;
+  color: var(--foreground-muted);
 }
 
 .changelog-entry__body > * {
@@ -3220,10 +3227,6 @@ container by here, which is why this block is as short as it is.
     max-width: calc(7 * var(--col) - var(--gutter));
   }
 
-  .changelog-entry__body {
-    max-width: calc(6 * var(--col) - var(--gutter));
-  }
-
   .site-comp__stack {
     width: min(100%, calc(8 * var(--col) - var(--gutter)));
   }
@@ -3239,17 +3242,11 @@ The grid at six
 ================
 Below 767 it is six columns, and the two spans that are still set here do not
 halve again -- seven of twelve and six of twelve come out at three and a half
-and three. Three of six is the same share as six of twelve, so the changelog
-body keeps its count; the feature headline has no line and takes the whole
-container, which is where a 20-column headline was heading at this width
-anyway.
+and three. The feature headline has no line and takes the whole container,
+which is where a 20-column headline was heading at this width anyway.
 */
 @media screen and (max-width: 767px) {
   .feature-row--20-col .feature-item__headline {
     max-width: none;
-  }
-
-  .changelog-entry__body {
-    max-width: calc(3 * var(--col) - var(--gutter));
   }
 }

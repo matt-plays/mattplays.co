@@ -73,7 +73,7 @@ export default async function ChangelogPage() {
                         />
                       ) : null}
                       {entry.body?.length ? (
-                        <div className="site-body-md changelog-entry__body">
+                        <div className="site-body-sm changelog-entry__body">
                           <RichText value={entry.body} />
                         </div>
                       ) : null}
