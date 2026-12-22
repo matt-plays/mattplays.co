@@ -72,13 +72,25 @@ export default function HomeHero({ stack = [] }: HomeHeroProps) {
 
             {/*
               Drawn as texture rather than as something to read -- Clay/400 on
-              Clay/200 -- and the copy is the file's placeholder. Hidden from
-              assistive tech with the rest of the collage until it is real.
+              Clay/200 -- so the words are there for anyone who leans in and
+              the piece is a shape in the collage for everyone else.
+
+              The breaks are the file's, written out rather than left to the
+              browser. The box is 660 of the file's 1600 and three of the four
+              lines fill it to within a word, so a wrap the browser chose for
+              itself -- a hair's difference in the face's metrics is enough --
+              would re-break the whole quote. Given here, it reads the same at
+              every size, since the type scales with the box rather than
+              reflowing in it.
             */}
-            <HeroPiece className="home-hero__quote" style={box(-0.208, 34.169, 63.125, 13.5)}>
+            <HeroPiece className="home-hero__quote" style={box(-0.208, 34.169, 41.25, 13.5)}>
               <p className="quote">
-                “We often record our meetings to share out for attendees who are unable to attend
-                and use Loom to share presentations and prep for meetings across time zones.”
+                {[
+                  "“And that’s when art’s not a luxury.",
+                  "It’s actually sustenance. We need it.",
+                  "Okay, well, what is it? Human",
+                  "creativity is nature manifest in us.”",
+                ].join("\n")}
               </p>
             </HeroPiece>
 

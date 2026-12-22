@@ -530,14 +530,17 @@ section gives its label.
 }
 
 /*
- * The About bio is the exception (MP-271): the file sets the whole block in
- * primary, statement and running copy alike, so the page reads as one voice
- * rather than a headline with its explanation behind it. Everywhere else the
- * headline row keeps the muted body, which is what makes the About page feel
- * like it is talking to you and the others feel like they are labelled.
+ * The About bio is set the same way (Hero/About, 3109:7565): the statement
+ * over it in foreground/primary and the copy under it in foreground/muted,
+ * which is the step every other text row on the site is drawn with.
+ *
+ * It was primary for a while under MP-271, when the file put the whole block
+ * in one ink so the page would read as a single voice. The file has since
+ * taken the copy back to muted, so the exception is gone and the bio is the
+ * rule again.
  */
 .about-bio__body {
-  color: var(--foreground-primary);
+  color: var(--foreground-muted);
 }
 
 /* The Webflow layer gives every p and list a size and colour of its own;

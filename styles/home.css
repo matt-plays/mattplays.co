@@ -325,6 +325,11 @@ different crop of the same arrangement, further down.
   margin: 0;
   /* Site/Quote/Small, 42 in a 1600 container. */
   font-size: calc(2.625 * var(--u));
+  /* The breaks come with the copy (components/HomeHero); this only keeps
+     them. .quote asks for a balanced wrap, which has nothing left to balance
+     once every break is given, so it is turned back off. */
+  white-space: pre-line;
+  text-wrap: wrap;
   text-indent: -0.45em;
   color: light-dark(var(--neutral-clay-400), #4f4a45);
 }
@@ -1141,8 +1146,16 @@ The file draws four across. This is three, as a trial -- set --across back to
   border-radius: 0;
 }
 
+/*
+ * The carousel's one line of copy is muted, as every Site/Body/Small body
+ * layer in the file is: the title above it carries the page's ink and this
+ * stands behind it. Both layouts come through here -- the row carousel and
+ * the zigzag share one header (components/home/CarouselHeader) -- so the
+ * step is the same wherever a carousel is used.
+ */
 .work-carousel__body {
   margin: 0;
+  color: var(--foreground-muted);
 }
 
 .work-carousel__action {

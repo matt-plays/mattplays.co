@@ -56,14 +56,15 @@ interface Project {
 const safeColor = (color?: string | null) =>
   color && /^[#a-zA-Z0-9(),.%\s-]+$/.test(color) ? color.trim() : undefined;
 
-/* STAND-IN. The zigzag's words; nothing in Sanity holds them. */
+/* The zigzag's words; nothing in Sanity holds them, so they are the file's. */
 const ZIGZAG = {
   title: "Select work",
-  year: "2026",
-  tags: ["Web", "Brand", "Art direction", "UX"],
+  /* The span the work covers, not a date on it. */
+  year: "2016 – 26",
+  tags: ["Brand", "Web", "Art direction", "Systems"],
   href: "/work",
   description:
-    "A cross-section of brand, web and print work for in-house teams and freelance clients.",
+    "A highlight reel of recent and notable work across physical and digital applications.",
 };
 
 /*
