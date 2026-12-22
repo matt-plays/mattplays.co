@@ -6,7 +6,7 @@ import Button from "@/components/Button";
 import { ms } from "@/components/cssTime";
 import LineReveal from "@/components/LineReveal";
 import { useCopy } from "@/components/copy/CopyProvider";
-import { EMAIL } from "@/components/SiteLinks";
+import { CONTACT_CTA, EMAIL } from "@/components/SiteLinks";
 import { RING_COUNT, RING_SLOTS } from "@/components/home/ring";
 
 /**
@@ -180,9 +180,11 @@ export default function RingCta({ images, contactHref = `mailto:${EMAIL}` }: Rin
             </h2>
             <div className="ring-cta__actions">
               <Button href="/work">{copy.span("home_ring_button")}</Button>
-              <Button href={contactHref} variant="outline" arrow>
-                {copy.span("prefooter_contact_button")}
-              </Button>
+              {CONTACT_CTA ? (
+                <Button href={contactHref} variant="outline" arrow>
+                  {copy.span("prefooter_contact_button")}
+                </Button>
+              ) : null}
             </div>
           </div>
         </div>
