@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { editText, type EditTarget } from "@/components/edit/editable";
 import LineReveal from "@/components/LineReveal";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
@@ -60,9 +61,16 @@ export interface CaseStudyHeroProps {
   /** Ink chosen for that colour's luminance (lib/brandSurface), as a token. */
   ink: string;
   image?: HeroShot;
+  /**
+   * Set while the page is in edit mode. The title is then plain letters
+   * rather than a LineReveal -- the reveal draws its own lines and leaves
+   * nothing to type into -- and the fields are one tag holding the whole
+   * string, commas and all, since that string is what is stored.
+   */
+  edit?: EditTarget;
 }
 
-export default function CaseStudyHero({ title, summary, year, roles, color, ink, image }: CaseStudyHeroProps) {
+export default function CaseStudyHero({ title, summary, year, roles, color, ink, image, edit }: CaseStudyHeroProps) {
   /*
    * The year and the fields, as one row of credits over the summary -- the
    * file draws them that way (Hero-CaseStudy, 2923:7073): the year in a
@@ -182,9 +190,37 @@ export default function CaseStudyHero({ title, summary, year, roles, color, ink,
         <div className="container-width">
           <div className="cs-hero__lede">
             <h1 className="site-display cs-hero__title">
-              <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
+              {edit ? (
+                <span {...editText(edit, ["title"])}>{title}</span>
+              ) : (
+                <LineReveal text={title} autoplay delay="var(--hero-headline-delay)" />
+              )}
             </h1>
-            {summary || when || fields.length ? (
+            {edit ? (
+              <div className="cs-hero__aside">
+                <ul className="cs-hero__meta">
+                  <li
+                    className="site-caption-sm tag cs-hero__tag cs-hero__tag--year"
+                    {...editText(edit, ["year"], { placeholder: "Year" })}
+                  >
+                    {when}
+                  </li>
+                  <li className="cs-hero__meta-rule" aria-hidden="true" />
+                  <li
+                    className="site-caption-sm tag cs-hero__tag"
+                    {...editText(edit, ["roles"], { placeholder: "Fields, with commas" })}
+                  >
+                    {roles}
+                  </li>
+                </ul>
+                <p
+                  className="site-subhead cs-hero__summary"
+                  {...editText(edit, ["description"], { placeholder: "Card description" })}
+                >
+                  {summary}
+                </p>
+              </div>
+            ) : summary || when || fields.length ? (
               <div className="cs-hero__aside">
                 {when || fields.length ? (
                   <ul className="cs-hero__meta">

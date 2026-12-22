@@ -3141,6 +3141,21 @@ spacer the export puts between the two, which is the file's 16.
   margin-inline: auto;
 }
 
+/*
+ * A paragraph in a text section. The copy has no <p> to it (components/
+ * RichText, `plain`), so each paragraph is a span set as a line of its own,
+ * and two of them stand a line of the measure apart -- the gap the Webflow
+ * copy made with a pair of <br>s, and the one the headline row's paragraphs
+ * keep.
+ */
+.text-para {
+  display: block;
+}
+
+.text-para + .text-para {
+  margin-top: 1em;
+}
+
 .textsection-container .text {
   color: var(--foreground-muted);
 }

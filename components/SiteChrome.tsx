@@ -1,10 +1,12 @@
 import CursorTag from "@/components/CursorTag";
+import EditBar from "@/components/edit/EditBar";
 import Footer from "@/components/Footer";
 import Nav, { type MenuProject } from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import PromoBar from "@/components/PromoBar";
 import RevealFooter from "@/components/RevealFooter";
 import type { ProjectCard } from "@/components/blocks/types";
+import { isEditing } from "@/lib/edit/session";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { menuProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
@@ -66,7 +68,11 @@ async function getSiteSettings(): Promise<SiteSettings | null> {
  * which needs a bare full-screen canvas.
  */
 export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const [settings, menuProjects] = await Promise.all([getSiteSettings(), getMenuProjects()]);
+  const [settings, menuProjects, editing] = await Promise.all([
+    getSiteSettings(),
+    getMenuProjects(),
+    isEditing(),
+  ]);
 
   return (
     <>
@@ -96,6 +102,10 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
       <RevealFooter>
         <Footer socials={settings?.socials} />
       </RevealFooter>
+      {/* Edit mode's bar, and the only place the editor's code is asked for:
+          a visitor's page never names it, so a visitor never downloads it
+          (lib/edit/session.ts decides who is editing). */}
+      {editing ? <EditBar /> : null}
     </>
   );
 }

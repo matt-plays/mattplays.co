@@ -6,6 +6,7 @@ import CaseStudyHero from "@/components/CaseStudyHero";
 import type { ProjectCard, ProjectDetail } from "@/components/blocks/types";
 import PreFooter from "@/components/PreFooter";
 import ProjectList from "@/components/ProjectList";
+import { isEditing } from "@/lib/edit/session";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
@@ -65,6 +66,11 @@ export default async function CaseStudyPage({
     sanityFetch<ProjectCard[]>({ query: allProjectsQuery, tags: ["project"] }),
   ]);
   if (!project) notFound();
+
+  /* In edit mode the copy on this page can be changed where it stands and
+     saved to the project's draft (lib/edit/session.ts). The id is the
+     published one whichever of the two the page was drawn from. */
+  const edit = (await isEditing()) ? { id: project._id.replace(/^drafts\./, "") } : undefined;
 
   /* The hero surface flips with the mode now, so its ink has to follow it
      rather than the page's. Both arrive as one light-dark() value, resolved
@@ -169,8 +175,9 @@ export default async function CaseStudyPage({
         color={surface}
         ink={brandInk}
         image={heroImage ? { src: heroImage, alt: heroAlt } : undefined}
+        edit={edit}
       />
-      <BlockRenderer blocks={project.body} />
+      <BlockRenderer blocks={project.body} edit={edit} />
       <ProjectList projects={projects} currentSlug={slug} />
       <PreFooter />
     </main>

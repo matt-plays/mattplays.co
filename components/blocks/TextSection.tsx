@@ -1,5 +1,7 @@
 import RichText from "@/components/RichText";
 import { ClosingSpacer } from "./ClosingSpacer";
+import { editRich, editText, type EditTarget } from "@/components/edit/editable";
+import { isSimple, toEditHtml } from "@/lib/edit/portable";
 import { withCapitalFirstLetter } from "@/lib/headline";
 import type { TextSectionBlock } from "./types";
 
@@ -15,22 +17,40 @@ import type { TextSectionBlock } from "./types";
  * THE TEXT BLOCK in styles/sections.css. Because the style no longer does
  * the shouting, the first letter is capitalised on the way out — see
  * lib/headline.
+ *
+ * In edit mode (`edit`) the heading and the paragraphs are editing regions.
+ * The heading is always there then, even when the section has none, so one
+ * can be given. The paragraphs are only offered when they are nothing but
+ * paragraphs; a body with more in it than that is drawn as usual and left
+ * to the Studio (lib/edit/portable.ts).
  */
-export default function TextSection({ block }: { block: TextSectionBlock }) {
+export default function TextSection({ block, edit }: { block: TextSectionBlock; edit?: EditTarget }) {
+  const at = ["body", block._key];
+  const editable = edit && isSimple(block.body) ? edit : undefined;
   return (
     <div className="creditgrid">
       <div className="section-padding">
         <div className="container-width w-container">
           <div className="textsection-container textsection-container--measure">
-            {block.overline ? (
-              <h2 className="site-title-xs textsection-head">
-                {withCapitalFirstLetter(block.overline)}
+            {block.overline || edit ? (
+              <h2
+                className="site-title-xs textsection-head"
+                {...editText(edit, [...at, "overline"], { placeholder: "Heading" })}
+              >
+                {block.overline ? withCapitalFirstLetter(block.overline) : null}
               </h2>
             ) : null}
             <div className="spacer-xs"></div>
-            <div className="text size-lg">
-              {block.body ? <RichText value={block.body} plain /> : null}
-            </div>
+            {editable ? (
+              <div
+                className="text size-lg"
+                {...editRich(editable, [...at, "body"], toEditHtml(block.body), "Write something")}
+              />
+            ) : (
+              <div className="text size-lg">
+                {block.body ? <RichText value={block.body} plain /> : null}
+              </div>
+            )}
           </div>
           <ClosingSpacer space={block.spaceAfter} />
         </div>

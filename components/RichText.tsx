@@ -74,12 +74,20 @@ const components: PortableTextComponents = {
 /**
  * Webflow parity: case-study text sections are plain Webflow text elements
  * (no <p> wrapper — line breaks are <br> nodes), so the global `p` rule must
- * not apply. `plain` renders blocks unwrapped, exactly like the export.
+ * not apply. `plain` therefore draws no <p>.
+ *
+ * It used to draw nothing at all around a block, which was right for as long
+ * as every body was one block with its breaks inside it, as the export had
+ * them. A body written since -- from the file, or on the page -- is a block
+ * to a paragraph, and with nothing around them two paragraphs ran together
+ * into one: "…married us.It was the perfect day." So each block is a span
+ * that is its own line, a paragraph in everything but name, and the gap
+ * between two is in styles/sections.css (.text-para).
  */
 const plainComponents: PortableTextComponents = {
   ...components,
   block: {
-    normal: ({ children }) => <>{children}</>,
+    normal: ({ children }) => <span className="text-para">{children}</span>,
   },
 };
 

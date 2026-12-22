@@ -63,6 +63,25 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (SKIP.test(pathname)) return NextResponse.next();
 
+  /*
+   * `?edit=<key>` on any page is the way into edit mode, and `?edit=off` the
+   * way out. Neither can be done from here -- draft mode is switched by a
+   * route handler -- so the request is handed to /api/edit with the page it
+   * came from, and comes back to that page with the key gone from the
+   * address. Nothing is checked here; the route does the checking
+   * (lib/edit/session.ts).
+   */
+  if (request.nextUrl.searchParams.has("edit")) {
+    const value = request.nextUrl.searchParams.get("edit") ?? "";
+    const url = request.nextUrl.clone();
+    url.pathname = "/api/edit";
+    url.search = "";
+    if (value === "off" || value === "exit") url.searchParams.set("exit", "1");
+    else url.searchParams.set("key", value);
+    url.searchParams.set("to", pathname);
+    return NextResponse.redirect(url);
+  }
+
   // /info.md, /work/rock-dove.md, and /index.md for the home page.
   if (pathname.endsWith(".md")) {
     const path = pathname === "/index.md" ? "/" : pathname.slice(0, -3);
