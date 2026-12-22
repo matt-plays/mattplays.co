@@ -1,0 +1,88 @@
+/*
+ * Tool panel — default tokens.
+ *
+ * This is the only file in the kit that holds raw values. They mirror the
+ * Figma variables (Portfolio Core 2026, "Tool UI"). A consumer can skip this
+ * file and supply the same custom properties from its own token source.
+ *
+ * Light is the default. Dark applies under [data-tp-theme="dark"], which
+ * <Panel theme="dark"> sets, or which a host can set on any ancestor.
+ */
+
+/* Theme-independent tokens. */
+:where(:root) {
+  /* radius */
+  --tp-radius-xs: 2px;
+  --tp-radius-sm: 4px;
+  --tp-radius-md: 8px;
+  --tp-radius-pill: 80px;
+  /* Corner smoothing, the CSS counterpart of Figma's 60% (iOS) setting. */
+  --tp-corner-shape: squircle;
+
+  /* type: one sans family. The host loads the font; system fonts follow. */
+  --tp-font-sans: "Universal Sans Display", ui-sans-serif, system-ui, sans-serif;
+  /* Figures in values: lining and tabular, so numbers do not shift as they change. */
+  --tp-numeric: lining-nums tabular-nums;
+
+  /* type: Text/sm, Text/xs */
+  --tp-text-sm-size: 14px;
+  --tp-text-xs-size: 12px;
+  --tp-text-2xs-size: 10px;
+  --tp-text-weight: 400;
+  --tp-text-leading: 1.625;
+  --tp-text-tracking: 0.02em;
+
+  /* type: Button/sm, Button/md */
+  --tp-button-sm-size: 14px;
+  --tp-button-md-size: 16px;
+  --tp-button-weight: 500;
+  --tp-button-leading: 1.25;
+  --tp-button-tracking: 0;
+
+  /* effects */
+  --tp-shadow-menu: 0 8px 24px 0 #00000014;
+}
+
+/* Light */
+:where(:root),
+[data-tp-theme="light"] {
+  /* surface */
+  --tp-surface-default: #ffffff;
+  --tp-surface-subtle: #f4f5f6;
+  --tp-surface-recessed: #e5e8e9;
+  --tp-surface-track: #bfc6ca;
+  --tp-surface-inverse: #0b0c0d;
+  --tp-surface-fill: #0b0c0d14;
+
+  /* border */
+  --tp-border-default: #0b0c0d29;
+  /* Dividers: a dark veil, so they darken rows and slider fills alike. */
+  --tp-border-subtle: #0b0c0d0f;
+
+  /* foreground */
+  --tp-foreground-primary: #0b0c0d;
+  --tp-foreground-muted: #70777b;
+  --tp-foreground-on-inverse: #ffffff;
+
+  /* Declared per theme so it resolves against that theme's foreground. */
+  --tp-focus-ring: var(--tp-foreground-primary);
+}
+
+/* Dark */
+[data-tp-theme="dark"] {
+  --tp-surface-default: #0b0c0d;
+  --tp-surface-subtle: #1f2223;
+  --tp-surface-recessed: #35393b;
+  --tp-surface-track: #7c8387;
+  --tp-surface-inverse: #ffffff;
+  --tp-surface-fill: #ffffff14;
+
+  --tp-border-default: #f6f5f429;
+  --tp-border-subtle: #0b0c0d73;
+
+  --tp-foreground-primary: #ffffff;
+  --tp-foreground-muted: #747b7f;
+  --tp-foreground-on-inverse: #0b0c0d;
+
+  --tp-focus-ring: var(--tp-foreground-primary);
+}

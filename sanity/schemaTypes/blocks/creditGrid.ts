@@ -1,5 +1,7 @@
 import { defineArrayMember, defineType } from "sanity";
 
+import { spaceAfterField } from "./spaceAfter";
+
 /** Mirrors Webflow's `creditgrid`: closing section with credits/roles. */
 export const creditGrid = defineType({
   name: "creditGrid",
@@ -25,6 +27,7 @@ export const creditGrid = defineType({
         }),
       ],
     },
+    spaceAfterField,
   ],
   preview: {
     select: { overline: "overline" },

@@ -1,0 +1,2421 @@
+[
+  {
+    "id": "image-565fef41ee22cd1a4e9d075408e7a6e839d54d6a-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-BlogArtMaroon",
+    "file": "HelpScout-BrandEvolution--Grid-BlogArtMaroon.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-6b7b35e69de55cf0352773931d3737ef968a5975-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-Swag",
+    "file": "HelpScout-BrandEvolution--Grid-Swag.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-343bed5c0dc37ab253676a1abde08feb3f43782c-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-TheSupportive",
+    "file": "HelpScout-BrandEvolution--Grid-TheSupportive.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-130685e592d512f6d061bf2ceb8172b8fe802640-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-AIBlogARt",
+    "file": "HelpScout-BrandEvolution--Grid-AIBlogARt.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-55810e22517de094176408fdd2a8ec6fd8c945a4-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-Larq",
+    "file": "HelpScout-BrandEvolution--Grid-Larq.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-19be35e54972db010304de178f0a04665bcc7622-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-BlogArtValues",
+    "file": "HelpScout-BrandEvolution--Grid-BlogArtValues.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-ee9d9eaeeb85548ec71d3bcbf8dbd6e9c74de1db-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-BlogArtPink",
+    "file": "HelpScout-BrandEvolution--Grid-BlogArtPink.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-874d3dcb10ccae3e86d582582908b1421f2efa40-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-DarkMode",
+    "file": "HelpScout-BrandEvolution--Grid-DarkMode.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "home--hero-platform.png",
+        "c": 0.931,
+        "rms": 50,
+        "box": {
+          "left": 453,
+          "top": 654,
+          "width": 1106,
+          "height": 623
+        },
+        "W": 4000,
+        "H": 1333
+      }
+    ]
+  },
+  {
+    "id": "image-11651775e6557766ba5310e1554c07a235e12b3b-1015x572-jpg",
+    "name": "HelpScout-BrandEvolution--Grid-AIEbook",
+    "file": "HelpScout-BrandEvolution--Grid-AIEbook.jpg",
+    "project": "Help Scout Brand Evolution",
+    "w": 1015,
+    "h": 572,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-008754db1c3a9f8e1c5027f77b1b3b2450c5d865-812x456-jpg",
+    "name": "ITW-PostArt-01",
+    "file": "ITW-PostArt-01.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-c3e16c8be799b4d457ffcd109d9ada5e85dbf3be-812x456-jpg",
+    "name": "ITW-PostArt-02",
+    "file": "ITW-PostArt-02.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-127981b7397ad70be44c333cbe723e9a5b77aa74-812x456-jpg",
+    "name": "ITW-PostArt-03",
+    "file": "ITW-PostArt-03.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": {
+      "src": "Dropbox",
+      "path": "574-5595.jpg",
+      "c": 0.994,
+      "rms": 5.3,
+      "box": {
+        "left": 2,
+        "top": 0,
+        "width": 2639,
+        "height": 1482
+      },
+      "W": 2642,
+      "H": 1484
+    },
+    "others": []
+  },
+  {
+    "id": "image-9ae692470febe90075329bb8e5285e239da481c4-812x456-jpg",
+    "name": "ITW-PostArt-04",
+    "file": "ITW-PostArt-04.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": {
+      "src": "Figma",
+      "path": "Case Study / In the Works",
+      "c": 0.998,
+      "rms": 4.7,
+      "box": {
+        "left": 2,
+        "top": 0,
+        "width": 2639,
+        "height": 1482
+      },
+      "W": 2642,
+      "H": 1484
+    },
+    "others": []
+  },
+  {
+    "id": "image-badc9c15789ce659701d7aa16ec74b7758a925cb-812x456-jpg",
+    "name": "ITW-PostArt-05",
+    "file": "ITW-PostArt-05.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-c4ccc5fd7db70f86b2e6aca6c87f58dffd9d8877-812x456-jpg",
+    "name": "ITW-PostArt-06",
+    "file": "ITW-PostArt-06.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": {
+      "src": "Dropbox",
+      "path": "574-5565.jpg",
+      "c": 0.997,
+      "rms": 5.2,
+      "box": {
+        "left": 2,
+        "top": 0,
+        "width": 2639,
+        "height": 1482
+      },
+      "W": 2642,
+      "H": 1484
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "574-8176.png",
+        "c": 0.997,
+        "rms": 4.9,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1668,
+          "height": 937
+        },
+        "W": 1668,
+        "H": 1476
+      }
+    ]
+  },
+  {
+    "id": "image-d4282dd87144e868b4c033d10cf80396242a43de-812x456-jpg",
+    "name": "ITW-PostArt-07",
+    "file": "ITW-PostArt-07.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-b1c1f20317c54806da7d93b92d82d288038b335c-812x456-jpg",
+    "name": "ITW-PostArt-08",
+    "file": "ITW-PostArt-08.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-687bdbe0057371271821086167ae73437ea73507-812x456-jpg",
+    "name": "ITW-PostArt-09",
+    "file": "ITW-PostArt-09.jpg",
+    "project": "In the Works",
+    "w": 812,
+    "h": 456,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-1d732f99a0700efffc98698ff4e1d17e52b0716b-812x608-jpg",
+    "name": "Epicurrence-04",
+    "file": "Epicurrence-04.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final11.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.535,
+        "rms": 44.3,
+        "box": {
+          "left": 282,
+          "top": 0,
+          "width": 3539,
+          "height": 2650
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-4a8696182c3f97d224ac47f6d1657334b6db38c3-812x608-jpg",
+    "name": "Epicurrence-05",
+    "file": "Epicurrence-05.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final24.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.871,
+        "rms": 52.2,
+        "box": {
+          "left": 922,
+          "top": 354,
+          "width": 3059,
+          "height": 2290
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-f045ff228e1cf2473148b8dc88330f342091d432-812x608-jpg",
+    "name": "Epicurrence-06",
+    "file": "Epicurrence-06.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final26.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.489,
+        "rms": 20.3,
+        "box": {
+          "left": 483,
+          "top": 0,
+          "width": 3487,
+          "height": 2611
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-0a5b341c54db4df6becb8389d4ec5e005fc75527-812x608-jpg",
+    "name": "Epicurrence-07",
+    "file": "Epicurrence-07.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final21.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.589,
+        "rms": 56,
+        "box": {
+          "left": 288,
+          "top": 0,
+          "width": 3539,
+          "height": 2650
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-93e44decddd51b3e946119222f3799d14033cbde-812x608-jpg",
+    "name": "Epicurrence-08",
+    "file": "Epicurrence-08.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final28.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.671,
+        "rms": 71.1,
+        "box": {
+          "left": 160,
+          "top": 0,
+          "width": 3539,
+          "height": 2650
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-b89171a91d803f4851102aaadb55296a2d1af629-812x608-jpg",
+    "name": "Epicurrence-09",
+    "file": "Epicurrence-09.jpg",
+    "project": "Epicurrence",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Final32.jpg",
+      "W": 5100,
+      "H": 3300,
+      "pad": {
+        "top": 260,
+        "bottom": 259,
+        "bg": [
+          252,
+          249,
+          244
+        ]
+      },
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 5100,
+        "height": 3819
+      }
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.261,
+        "rms": 48.3,
+        "box": {
+          "left": 295,
+          "top": 0,
+          "width": 3539,
+          "height": 2650
+        },
+        "W": 4096,
+        "H": 2650
+      }
+    ]
+  },
+  {
+    "id": "image-add5fa56f23a72080316266dcf06f0a254e41f42-1248x936-jpg",
+    "name": "Epicurrence-12",
+    "file": "Epicurrence-12.jpg",
+    "project": "Epicurrence",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Badges-05.png",
+      "c": 0.994,
+      "rms": 1.7,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 3200,
+        "height": 2400
+      },
+      "W": 3200,
+      "H": 2400
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.994,
+        "rms": 1.7,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 3200,
+          "height": 2400
+        },
+        "W": 3200,
+        "H": 2400
+      }
+    ]
+  },
+  {
+    "id": "image-6ffbf21b2954e035e26274e9901aafd7813fdb69-1248x936-jpg",
+    "name": "Epicurrence-13",
+    "file": "Epicurrence-13.jpg",
+    "project": "Epicurrence",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Epicurrence-2018-Epicurrence2.0-Badges-03.png",
+      "c": 0.992,
+      "rms": 1.4,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 3200,
+        "height": 2400
+      },
+      "W": 3200,
+      "H": 2400
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Epicurrence",
+        "c": 0.992,
+        "rms": 1.4,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 3200,
+          "height": 2400
+        },
+        "W": 3200,
+        "H": 2400
+      }
+    ]
+  },
+  {
+    "id": "image-494c46666705a5fefafe236f289b0c52dd936edc-1248x936-jpg",
+    "name": "Acadia-04",
+    "file": "Acadia-04.jpg",
+    "project": "Acadia Type Hike",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "acadia-cotton-bureau-ig.jpg",
+      "c": 0.997,
+      "rms": 1.3,
+      "box": {
+        "left": 1,
+        "top": 1,
+        "width": 2046,
+        "height": 1535
+      },
+      "W": 2048,
+      "H": 1536
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "acadia-cotton-bureau-1600.jpg",
+        "c": 0.997,
+        "rms": 1.3,
+        "box": {
+          "left": 1,
+          "top": 0,
+          "width": 1599,
+          "height": 1199
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.997,
+        "rms": 1.3,
+        "box": {
+          "left": 1,
+          "top": 1,
+          "width": 2046,
+          "height": 1535
+        },
+        "W": 2048,
+        "H": 1536
+      }
+    ]
+  },
+  {
+    "id": "image-9c412dbfe72f038bb7fe0dae0733bf27d7999ef4-1248x936-jpg",
+    "name": "Acadia-05",
+    "file": "Acadia-05.jpg",
+    "project": "Acadia Type Hike",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Artboard 4 copy.png",
+      "c": 0.953,
+      "rms": 1.5,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 3200,
+        "height": 2400
+      },
+      "W": 3200,
+      "H": 2400
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "acadia-bbb-survey-1600.jpg",
+        "c": 0.95,
+        "rms": 2.1,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Dropbox",
+        "path": "acadia-bbb-survey.jpg",
+        "c": 0.952,
+        "rms": 1.5,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.953,
+        "rms": 1.5,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 3200,
+          "height": 2400
+        },
+        "W": 3200,
+        "H": 2400
+      }
+    ]
+  },
+  {
+    "id": "image-8dab3d597f532d65ac28a27a7294d49567d863d0-812x608-jpg",
+    "name": "Acadia-06",
+    "file": "Acadia-06.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-acadia-roadside-0757.jpg",
+      "c": 0.999,
+      "rms": 3.3,
+      "box": {
+        "left": 112,
+        "top": 0,
+        "width": 1825,
+        "height": 1365
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.999,
+        "rms": 3.2,
+        "box": {
+          "left": 54,
+          "top": 0,
+          "width": 891,
+          "height": 667
+        },
+        "W": 1000,
+        "H": 667
+      }
+    ]
+  },
+  {
+    "id": "image-e782c51abfca9e3ef6d7552377aa8d70e771f251-812x608-jpg",
+    "name": "Acadia-07",
+    "file": "Acadia-07.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-typehike-thumbnailsketches-0559.jpg",
+      "c": 0.995,
+      "rms": 3.8,
+      "box": {
+        "left": 167,
+        "top": 0,
+        "width": 2735,
+        "height": 2048
+      },
+      "W": 3072,
+      "H": 2048
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.995,
+        "rms": 3.8,
+        "box": {
+          "left": 54,
+          "top": 0,
+          "width": 890,
+          "height": 666
+        },
+        "W": 1000,
+        "H": 667
+      }
+    ]
+  },
+  {
+    "id": "image-781ba9d75758a197720d15ddddc28fa7c845dd78-812x608-jpg",
+    "name": "Acadia-08",
+    "file": "Acadia-08.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-acadiasurveymarker-1029.jpg",
+      "c": 0.991,
+      "rms": 2.9,
+      "box": {
+        "left": 112,
+        "top": 0,
+        "width": 1825,
+        "height": 1365
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.991,
+        "rms": 3.4,
+        "box": {
+          "left": 54,
+          "top": 0,
+          "width": 891,
+          "height": 667
+        },
+        "W": 1000,
+        "H": 667
+      }
+    ]
+  },
+  {
+    "id": "image-3b1dee9c623a07cf0b5ca68c29af9ec606c6e991-812x608-jpg",
+    "name": "Acadia-09",
+    "file": "Acadia-09.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-Acadia-MorningCampsiteWater-0825.jpg",
+      "c": 0.999,
+      "rms": 4.2,
+      "box": {
+        "left": 59,
+        "top": 0,
+        "width": 962,
+        "height": 720
+      },
+      "W": 1080,
+      "H": 720
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.999,
+        "rms": 4.2,
+        "box": {
+          "left": 59,
+          "top": 0,
+          "width": 962,
+          "height": 720
+        },
+        "W": 1080,
+        "H": 720
+      }
+    ]
+  },
+  {
+    "id": "image-20a43618ac41516e191de4afe993a47771508887-812x608-jpg",
+    "name": "Acadia-10",
+    "file": "Acadia-10.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "acadia-research-0756.jpg",
+      "c": 0.997,
+      "rms": 2.9,
+      "box": {
+        "left": 87,
+        "top": 0,
+        "width": 1424,
+        "height": 1066
+      },
+      "W": 1600,
+      "H": 1067
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.997,
+        "rms": 5.3,
+        "box": {
+          "left": 54,
+          "top": 0,
+          "width": 890,
+          "height": 666
+        },
+        "W": 1000,
+        "H": 667
+      }
+    ]
+  },
+  {
+    "id": "image-594ad32c54ce8ea9117a7875fce374e4380c7f7a-812x608-jpg",
+    "name": "Acadia-11",
+    "file": "Acadia-11.jpg",
+    "project": "Acadia Type Hike",
+    "w": 812,
+    "h": 608,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-acadia-1122.jpg",
+      "c": 0.995,
+      "rms": 3.2,
+      "box": {
+        "left": 169,
+        "top": 0,
+        "width": 2735,
+        "height": 2048
+      },
+      "W": 3072,
+      "H": 2048
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "acadia-research-1122.jpg",
+        "c": 0.995,
+        "rms": 3.2,
+        "box": {
+          "left": 87,
+          "top": 0,
+          "width": 1426,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.995,
+        "rms": 4.8,
+        "box": {
+          "left": 54,
+          "top": 0,
+          "width": 891,
+          "height": 667
+        },
+        "W": 1000,
+        "H": 667
+      }
+    ]
+  },
+  {
+    "id": "image-eeb16db16b1f976a5f4bff07e8db42300e2cec9d-1248x936-jpg",
+    "name": "Acadia-13",
+    "file": "Acadia-13.jpg",
+    "project": "Acadia Type Hike",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-acadia-screen-print-1080-4739.jpg",
+      "c": 0.995,
+      "rms": 0.9,
+      "box": {
+        "left": 90,
+        "top": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "W": 1620,
+      "H": 1080
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "personal-ig-acadia-screen-print-1600-4739.jpg",
+        "c": 0.995,
+        "rms": 1,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Acadia Type Hike",
+        "c": 0.995,
+        "rms": 2.6,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-ca782d16e136190975c9054e08ce4087b72cfa4e-1248x936-jpg",
+    "name": "Acadia-14",
+    "file": "Acadia-14.jpg",
+    "project": "Acadia Type Hike",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-acadia-screen-print-1080-4733.jpg",
+      "c": 0.997,
+      "rms": 1.1,
+      "box": {
+        "left": 118,
+        "top": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "W": 1620,
+      "H": 1080
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "personal-ig-acadia-screen-print-1600-4733.jpg",
+        "c": 0.997,
+        "rms": 1.1,
+        "box": {
+          "left": 117,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-49000bd58d47249b1876ac5c38a59278fc3193e9-1248x936-jpg",
+    "name": "BurtonSeasonalIdentities-04-1",
+    "file": "BurtonSeasonalIdentities-04-1.jpg",
+    "project": "Burton Seasonal Identities",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-ss17process-4709.jpg",
+      "c": 0.997,
+      "rms": 1.9,
+      "box": {
+        "left": 294,
+        "top": 3,
+        "width": 4298,
+        "height": 3224
+      },
+      "W": 4840,
+      "H": 3227
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "personal-ig-ss17process-4709 copy.jpg",
+        "c": 0.948,
+        "rms": 11.2,
+        "box": {
+          "left": 91,
+          "top": 0,
+          "width": 1441,
+          "height": 1080
+        },
+        "W": 1620,
+        "H": 1080
+      },
+      {
+        "src": "Dropbox",
+        "path": "burton-ss17-1600-4709.jpg",
+        "c": 0.997,
+        "rms": 1.9,
+        "box": {
+          "left": 97,
+          "top": 1,
+          "width": 1421,
+          "height": 1066
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-6340dd9fd9929597f40cdd18b463a1f6f914ef90-1248x936-jpg",
+    "name": "BurtonSeasonalIdentities-06",
+    "file": "BurtonSeasonalIdentities-06.jpg",
+    "project": "Burton Seasonal Identities",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-ig-ss17process-4696.jpg",
+      "c": 0.997,
+      "rms": 1.4,
+      "box": {
+        "left": 90,
+        "top": 0,
+        "width": 1440,
+        "height": 1080
+      },
+      "W": 1620,
+      "H": 1080
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "burton-ss17-1600-4696.jpg",
+        "c": 0.997,
+        "rms": 1.4,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Seasonal Identities",
+        "c": 0.997,
+        "rms": 1.4,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-4b37b96a4c232cca1ceab82e66b8745b18bf3ec1-1248x936-jpg",
+    "name": "BurtonSeasonalIdentities-10",
+    "file": "BurtonSeasonalIdentities-10.jpg",
+    "project": "Burton Seasonal Identities",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-2017-Burton-17FOutsideVersatility-5341.jpg",
+      "c": 0.996,
+      "rms": 1.2,
+      "box": {
+        "left": 291,
+        "top": 0,
+        "width": 4649,
+        "height": 3487
+      },
+      "W": 5231,
+      "H": 3487
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "burton-17F-ov-mark-ad-1600.jpg",
+        "c": 0.995,
+        "rms": 6.8,
+        "box": {
+          "left": 90,
+          "top": 0,
+          "width": 1420,
+          "height": 1065
+        },
+        "W": 1600,
+        "H": 1066
+      },
+      {
+        "src": "Dropbox",
+        "path": "Personal-2017-Burton-17FOutsideVersatility-1600-5341.jpg",
+        "c": 0.996,
+        "rms": 1.1,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Dropbox",
+        "path": "Personal-2017-Burton-17FOutsideVersatility-1600-5341.jpg",
+        "c": 0.996,
+        "rms": 1.1,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Seasonal Identities",
+        "c": 0.997,
+        "rms": 1.1,
+        "box": {
+          "left": 228,
+          "top": 0,
+          "width": 3641,
+          "height": 2730
+        },
+        "W": 4096,
+        "H": 2730
+      }
+    ]
+  },
+  {
+    "id": "image-c2f1b98ea87e521cb6b7a09fe71c95229abcd6b8-1248x936-jpg",
+    "name": "BurtonSeasonalIdentities-11",
+    "file": "BurtonSeasonalIdentities-11.jpg",
+    "project": "Burton Seasonal Identities",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-2017-Burton-17FOutsideVersatility-5381.jpg",
+      "c": 0.995,
+      "rms": 1,
+      "box": {
+        "left": 291,
+        "top": 1,
+        "width": 4651,
+        "height": 3488
+      },
+      "W": 5233,
+      "H": 3489
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "Personal-2017-Burton-17FOutsideVersatility-1600-5381.jpg",
+        "c": 0.995,
+        "rms": 0.9,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Dropbox",
+        "path": "Personal-2017-Burton-17FOutsideVersatility-1600-5381.jpg",
+        "c": 0.995,
+        "rms": 0.9,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Seasonal Identities",
+        "c": 0.995,
+        "rms": 0.9,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-c2f6ad098d83e651670e0808dcb53100a7799a05-1248x936-jpg",
+    "name": "BurtonWebDesign-02",
+    "file": "BurtonWebDesign-02.jpg",
+    "project": "Burton Web Design",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-summerupdates-burton-0256.jpg",
+      "c": 0.998,
+      "rms": 1.4,
+      "box": {
+        "left": 89,
+        "top": 0,
+        "width": 1422,
+        "height": 1067
+      },
+      "W": 1600,
+      "H": 1067
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Web Design",
+        "c": 0.998,
+        "rms": 1.4,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-6a5734ff81687d7282def4a93d68314e73f05e99-1248x936-jpg",
+    "name": "BurtonWebDesign-03",
+    "file": "BurtonWebDesign-03.jpg",
+    "project": "Burton Web Design",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-summerupdates-burton-0681.jpg",
+      "c": 0.997,
+      "rms": 1.3,
+      "box": {
+        "left": 88,
+        "top": 0,
+        "width": 1423,
+        "height": 1067
+      },
+      "W": 1600,
+      "H": 1067
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Web Design",
+        "c": 0.997,
+        "rms": 1.3,
+        "box": {
+          "left": 88,
+          "top": 0,
+          "width": 1423,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-cbfc9d87834f3b9c3de9ea36c0cdbdac19ddefb2-1248x936-jpg",
+    "name": "BurtonWebDesign-05",
+    "file": "BurtonWebDesign-05.jpg",
+    "project": "Burton Web Design",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-summerupdates-burton-0671.jpg",
+      "c": 0.983,
+      "rms": 1.3,
+      "box": {
+        "left": 89,
+        "top": 0,
+        "width": 1422,
+        "height": 1067
+      },
+      "W": 1600,
+      "H": 1067
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Web Design",
+        "c": 0.983,
+        "rms": 1.3,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-f2073fae180ad3c22614faebff152ebacd044c00-1248x936-jpg",
+    "name": "BurtonWebDesign-06",
+    "file": "BurtonWebDesign-06.jpg",
+    "project": "Burton Web Design",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "personal-summerupdates-burton-0243.jpg",
+      "c": 0.997,
+      "rms": 1.6,
+      "box": {
+        "left": 89,
+        "top": 0,
+        "width": 1422,
+        "height": 1067
+      },
+      "W": 1600,
+      "H": 1067
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Web Design",
+        "c": 0.997,
+        "rms": 1.6,
+        "box": {
+          "left": 89,
+          "top": 0,
+          "width": 1422,
+          "height": 1067
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-e5d14207b7be8e671ae7f7cbe2469f8003228ab1-1248x936-jpg",
+    "name": "BurtonCampaigns-03",
+    "file": "BurtonCampaigns-03.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "082918_PassAlong_JesseDawson_006.jpg",
+      "c": 0.997,
+      "rms": 1.5,
+      "box": {
+        "left": 374,
+        "top": 0,
+        "width": 5973,
+        "height": 4480
+      },
+      "W": 6720,
+      "H": 4480
+    },
+    "others": []
+  },
+  {
+    "id": "image-6e9cc1e108137393f9c1a78059f382634baab546-1248x936-jpg",
+    "name": "BurtonCampaigns-04",
+    "file": "BurtonCampaigns-04.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "082918_PassAlong_JesseDawson_048.jpg",
+      "c": 0.997,
+      "rms": 1.6,
+      "box": {
+        "left": 374,
+        "top": 0,
+        "width": 5973,
+        "height": 4480
+      },
+      "W": 6720,
+      "H": 4480
+    },
+    "others": []
+  },
+  {
+    "id": "image-adf42d697802a2770532c598f696cc4fd11de53f-1248x936-jpg",
+    "name": "BurtonCampaigns-06",
+    "file": "BurtonCampaigns-06.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "burton-mood-1600.jpg",
+      "c": 0.975,
+      "rms": 1.8,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 1600,
+        "height": 1200
+      },
+      "W": 1600,
+      "H": 1200
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "burton-mood-1600.jpg",
+        "c": 0.975,
+        "rms": 1.8,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      }
+    ]
+  },
+  {
+    "id": "image-e014cb713f570451cba29832441daf23bd56acb3-1248x936-jpg",
+    "name": "BurtonCampaigns-07",
+    "file": "BurtonCampaigns-07.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "burton-holiday-email-2400.jpg",
+      "c": 0.989,
+      "rms": 1.6,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 2400,
+        "height": 1800
+      },
+      "W": 2400,
+      "H": 1800
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "burton-shippingcutoff-1600.jpg",
+        "c": 0.99,
+        "rms": 2,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Dropbox",
+        "path": "burton-holiday-email-1600.jpg",
+        "c": 0.989,
+        "rms": 1.6,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      }
+    ]
+  },
+  {
+    "id": "image-299753b326c8d373c411e0f4e8630b662fef45f6-1248x936-jpg",
+    "name": "BurtonCampaigns-08",
+    "file": "BurtonCampaigns-08.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "burton-holiday-gift.jpg",
+      "c": 0.998,
+      "rms": 1.5,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 1600,
+        "height": 1200
+      },
+      "W": 1600,
+      "H": 1200
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Ads & Campaigns",
+        "c": 0.998,
+        "rms": 6.4,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      }
+    ]
+  },
+  {
+    "id": "image-0254ec63a1b9269f2725e11f0b4c90059c102a99-1248x936-jpg",
+    "name": "BurtonCampaigns-09",
+    "file": "BurtonCampaigns-09.jpg",
+    "project": "Burton Campaigns",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "18H-Shipping-Cut-Off-Date-Reminders-PortfolioStatic-01.jpg",
+      "c": 0.994,
+      "rms": 1.7,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 1600,
+        "height": 1200
+      },
+      "W": 1600,
+      "H": 1200
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Burton Ads & Campaigns",
+        "c": 0.995,
+        "rms": 5.1,
+        "box": {
+          "left": 1,
+          "top": 0,
+          "width": 1599,
+          "height": 1199
+        },
+        "W": 1600,
+        "H": 1200
+      }
+    ]
+  },
+  {
+    "id": "image-2f0ce5e0290bda635eb3c759a1d59c1ffabc7a5b-812x540-jpg",
+    "name": "IconSnowskates-01",
+    "file": "IconSnowskates-01.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-08.jpg",
+      "c": 0.997,
+      "rms": 5.4,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "portfolio-9807.jpg",
+        "c": 0.997,
+        "rms": 5,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1600,
+          "height": 1064
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Dropbox",
+        "path": "icon16-brandpage-9807.jpg",
+        "c": 0.997,
+        "rms": 5.3,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1200,
+          "height": 798
+        },
+        "W": 1200,
+        "H": 800
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.997,
+        "rms": 5.4,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      }
+    ]
+  },
+  {
+    "id": "image-7cb0f19120101b6ac660a69644192380b88f8220-812x540-jpg",
+    "name": "IconSnowskates-02",
+    "file": "IconSnowskates-02.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-21.jpg",
+      "c": 0.994,
+      "rms": 4.9,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.994,
+        "rms": 4.9,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      }
+    ]
+  },
+  {
+    "id": "image-d4126aa008a9949455db036009b2276e2d68553b-812x540-jpg",
+    "name": "IconSnowskates-03",
+    "file": "IconSnowskates-03.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-09.jpg",
+      "c": 0.997,
+      "rms": 2.8,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "portfolio-0003.jpg",
+        "c": 0.997,
+        "rms": 2.6,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1600,
+          "height": 1064
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Dropbox",
+        "path": "icon16-brandpage-0003.jpg",
+        "c": 0.997,
+        "rms": 2.7,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1200,
+          "height": 798
+        },
+        "W": 1200,
+        "H": 800
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.997,
+        "rms": 2.8,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      }
+    ]
+  },
+  {
+    "id": "image-f840311867f883e02c69e1231165c6886b8170b1-812x540-jpg",
+    "name": "IconSnowskates-04",
+    "file": "IconSnowskates-04.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon17-ig-4101.jpg",
+      "c": 0.997,
+      "rms": 5,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 3072,
+        "height": 2043
+      },
+      "W": 3072,
+      "H": 2048
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.997,
+        "rms": 5,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 3072,
+          "height": 2043
+        },
+        "W": 3072,
+        "H": 2048
+      }
+    ]
+  },
+  {
+    "id": "image-055cff901dcda87ea87a5b8a7ba64ce5d2200148-812x540-jpg",
+    "name": "IconSnowskates-05",
+    "file": "IconSnowskates-05.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon17-ig-duraspeedcorecut-8644.jpg",
+      "c": 0.999,
+      "rms": 5.8,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 3072,
+        "height": 2043
+      },
+      "W": 3072,
+      "H": 2048
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "personal-portolio-W16Update-8644.jpg",
+        "c": 0.995,
+        "rms": 11.7,
+        "box": {
+          "left": 1,
+          "top": 3,
+          "width": 1599,
+          "height": 1063
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.999,
+        "rms": 5.8,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 3072,
+          "height": 2043
+        },
+        "W": 3072,
+        "H": 2048
+      }
+    ]
+  },
+  {
+    "id": "image-a0b8cd5eb567fa7eca134b7d8331b2ab11ebfbba-812x540-jpg",
+    "name": "IconSnowskates-06",
+    "file": "IconSnowskates-06.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-14.jpg",
+      "c": 0.998,
+      "rms": 5.6,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "iconshopmattplaysollie.jpg",
+        "c": 0.913,
+        "rms": 27.8,
+        "box": {
+          "left": 0,
+          "top": 5,
+          "width": 4826,
+          "height": 3209
+        },
+        "W": 4826,
+        "H": 3217
+      },
+      {
+        "src": "Dropbox",
+        "path": "icon16-presskit-13.jpg",
+        "c": 0.994,
+        "rms": 37.5,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      },
+      {
+        "src": "Dropbox",
+        "path": "portfolio-6385.jpg",
+        "c": 0.901,
+        "rms": 22.9,
+        "box": {
+          "left": 0,
+          "top": 7,
+          "width": 1598,
+          "height": 1063
+        },
+        "W": 1600,
+        "H": 1070
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.998,
+        "rms": 5.6,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      }
+    ]
+  },
+  {
+    "id": "image-cff2c2e54fc0cb3735f8eabd11d5aeeee62ad239-812x540-jpg",
+    "name": "IconSnowskates-07",
+    "file": "IconSnowskates-07.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-12.jpg",
+      "c": 0.996,
+      "rms": 3.3,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "portfolio-3462.jpg",
+        "c": 0.996,
+        "rms": 3.1,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1600,
+          "height": 1064
+        },
+        "W": 1600,
+        "H": 1067
+      }
+    ]
+  },
+  {
+    "id": "image-2a03b0d1703c1a5e69f1abdb814269772ffb2f0a-812x540-jpg",
+    "name": "IconSnowskates-08",
+    "file": "IconSnowskates-08.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon16-presskit-02.jpg",
+      "c": 0.997,
+      "rms": 4.3,
+      "box": {
+        "left": 0,
+        "top": 2,
+        "width": 2048,
+        "height": 1362
+      },
+      "W": 2048,
+      "H": 1365
+    },
+    "others": [
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.997,
+        "rms": 4.3,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      }
+    ]
+  },
+  {
+    "id": "image-b7d85f3db90c5794ff7fbbd44a8c4290ac8403fe-812x540-jpg",
+    "name": "IconSnowskates-09",
+    "file": "IconSnowskates-09.jpg",
+    "project": "Icon Snowskates",
+    "w": 812,
+    "h": 540,
+    "best": {
+      "src": "Dropbox",
+      "path": "icon-steve-shopstack-8626.jpg",
+      "c": 0.996,
+      "rms": 9.4,
+      "box": {
+        "left": 0,
+        "top": 4,
+        "width": 5472,
+        "height": 3639
+      },
+      "W": 5472,
+      "H": 3648
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "icon-steve-shopstack-8626-2.jpg",
+        "c": 0.992,
+        "rms": 20.1,
+        "box": {
+          "left": 0,
+          "top": 4,
+          "width": 5472,
+          "height": 3639
+        },
+        "W": 5472,
+        "H": 3648
+      },
+      {
+        "src": "Dropbox",
+        "path": "icon16-ig-dadshopemail-8626.jpg",
+        "c": 0.995,
+        "rms": 11.3,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2048,
+          "height": 1362
+        },
+        "W": 2048,
+        "H": 1365
+      },
+      {
+        "src": "Dropbox",
+        "path": "personal-portolio-W16Update-8626.jpg",
+        "c": 0.996,
+        "rms": 9.1,
+        "box": {
+          "left": 0,
+          "top": 1,
+          "width": 1600,
+          "height": 1064
+        },
+        "W": 1600,
+        "H": 1067
+      },
+      {
+        "src": "Figma",
+        "path": "Case Study / Icon Snowskates",
+        "c": 0.997,
+        "rms": 8.3,
+        "box": {
+          "left": 0,
+          "top": 2,
+          "width": 2400,
+          "height": 1596
+        },
+        "W": 2400,
+        "H": 1600
+      }
+    ]
+  },
+  {
+    "id": "image-bccbe836e360b4ca79d6ef23d9664e780f584048-1248x3144-png",
+    "name": "IconSnowskates-14",
+    "file": "IconSnowskates-14.png",
+    "project": "Icon Snowskates",
+    "w": 1248,
+    "h": 3144,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-e59ea4ba9888835b11f094a3bb14d622fae4bb5d-1248x2700-png",
+    "name": "IconSnowskates-15",
+    "file": "IconSnowskates-15.png",
+    "project": "Icon Snowskates",
+    "w": 1248,
+    "h": 2700,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-77965e965dbdcc62cf43583e9932f52a5ed848dc-1248x936-png",
+    "name": "personal--portfolio-misfit-10-paper-cut-process",
+    "file": "personal--portfolio-misfit-10-paper-cut-process.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-85for85-Social-6396.jpg",
+      "c": 0.998,
+      "rms": 1.8,
+      "box": {
+        "left": 338,
+        "top": 5,
+        "width": 5323,
+        "height": 3992
+      },
+      "W": 6000,
+      "H": 4000
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "Personal-CanonM50TestShots-6396.jpg",
+        "c": 0.998,
+        "rms": 1.8,
+        "box": {
+          "left": 338,
+          "top": 5,
+          "width": 5323,
+          "height": 3992
+        },
+        "W": 6000,
+        "H": 4000
+      },
+      {
+        "src": "Dropbox",
+        "path": "Personal-85for85-1600-03.jpg",
+        "c": 0.998,
+        "rms": 2.1,
+        "box": {
+          "left": 90,
+          "top": 0,
+          "width": 1420,
+          "height": 1065
+        },
+        "W": 1600,
+        "H": 1066
+      }
+    ]
+  },
+  {
+    "id": "image-f4c9ebbbdef38394779452d35d798987e3fd26fa-1248x936-png",
+    "name": "personal--portfolio-misfit-11-ours-printed-spread",
+    "file": "personal--portfolio-misfit-11-ours-printed-spread.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-e719063441bbd3d14adf835c6c5be4f720f0f5c1-1248x1664-png",
+    "name": "personal--portfolio-misfit-13-tree-ring-sticker",
+    "file": "personal--portfolio-misfit-13-tree-ring-sticker.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 1664,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-CS25-Stickers-03.jpg",
+      "c": 0.989,
+      "rms": 1.8,
+      "box": {
+        "left": 68,
+        "top": 0,
+        "width": 2025,
+        "height": 2700
+      },
+      "W": 2160,
+      "H": 2700
+    },
+    "others": []
+  },
+  {
+    "id": "image-c1b734595714ad92653d0549b74dce2a2f03e228-1248x1664-png",
+    "name": "personal--portfolio-misfit-14-sticker-set",
+    "file": "personal--portfolio-misfit-14-sticker-set.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 1664,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-CS25-Stickers-06.jpg",
+      "c": 0.987,
+      "rms": 2,
+      "box": {
+        "left": 68,
+        "top": 0,
+        "width": 2025,
+        "height": 2700
+      },
+      "W": 2160,
+      "H": 2700
+    },
+    "others": []
+  },
+  {
+    "id": "image-982116e983099007cfb048822df97bc72b0a8218-1248x936-png",
+    "name": "personal--portfolio-misfit-18-pine-canopy",
+    "file": "personal--portfolio-misfit-18-pine-canopy.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": null,
+    "others": []
+  },
+  {
+    "id": "image-bc6e51cc2e9aa4536309bf9546991f6cccceacc7-1248x936-png",
+    "name": "personal--portfolio-misfit-20-seven-hills-brand-sheet",
+    "file": "personal--portfolio-misfit-20-seven-hills-brand-sheet.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "seven-hills-wheelmen-jersey-2400.jpg",
+      "c": 0.991,
+      "rms": 2.3,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 2400,
+        "height": 1800
+      },
+      "W": 2400,
+      "H": 1800
+    },
+    "others": [
+      {
+        "src": "Dropbox",
+        "path": "seven-hills-wheelmen-jersey-2400.jpg",
+        "c": 0.991,
+        "rms": 2.3,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 2400,
+          "height": 1800
+        },
+        "W": 2400,
+        "H": 1800
+      },
+      {
+        "src": "Dropbox",
+        "path": "seven-hills-wheelmen-brand-guidelines-1600-02.jpg",
+        "c": 0.992,
+        "rms": 1.7,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Dropbox",
+        "path": "seven-hills-wheelmen-brand-guidelines-1600.jpg",
+        "c": 0.992,
+        "rms": 1.7,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1600,
+          "height": 1200
+        },
+        "W": 1600,
+        "H": 1200
+      },
+      {
+        "src": "Dropbox",
+        "path": "seven-hills-wheelmen-brand-guidelines-1080.jpg",
+        "c": 0.992,
+        "rms": 1.3,
+        "box": {
+          "left": 0,
+          "top": 0,
+          "width": 1440,
+          "height": 1080
+        },
+        "W": 1440,
+        "H": 1080
+      }
+    ]
+  },
+  {
+    "id": "image-325ea5d74e58688752f8ab18ad374742c3c4396a-1248x936-png",
+    "name": "personal--portfolio-misfit-21-seven-hills-route-badge",
+    "file": "personal--portfolio-misfit-21-seven-hills-route-badge.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "seven-hills-wheelmen-treated-badge-1600.jpg",
+      "c": 0.982,
+      "rms": 1.4,
+      "box": {
+        "left": 2,
+        "top": 1,
+        "width": 1596,
+        "height": 1197
+      },
+      "W": 1600,
+      "H": 1200
+    },
+    "others": []
+  },
+  {
+    "id": "image-f70e9e970f02670120a890f12b6550adb0af5503-1248x936-png",
+    "name": "personal--portfolio-misfit-27-holiday-cards-stacked",
+    "file": "personal--portfolio-misfit-27-holiday-cards-stacked.png",
+    "project": "The Island of Misfit Work",
+    "w": 1248,
+    "h": 936,
+    "best": {
+      "src": "Dropbox",
+      "path": "Personal-HolidayCard2018-SocialPhotos-Dribbble-5.jpg",
+      "c": 0.998,
+      "rms": 1.3,
+      "box": {
+        "left": 0,
+        "top": 0,
+        "width": 2400,
+        "height": 1800
+      },
+      "W": 2400,
+      "H": 1800
+    },
+    "others": []
+  }
+]

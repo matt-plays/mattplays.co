@@ -1,0 +1,3094 @@
+/*
+================================================================================
+Components
+================================================================================
+Built entirely on the semantic tokens in theme.css, so every component here
+works in both modes without a mode-specific rule of its own.
+================================================================================
+*/
+
+/*
+================
+Button
+================
+Pill-shaped, in a solid and an outline variant.
+
+Geometry is expressed in `em` so one set of rules covers every size — change
+the font-size (via a .button--* size class or the Button type scale) and the
+padding, gap, icon and radius all follow. The two knobs below are the ones
+worth tuning by eye.
+*/
+.button {
+  --button-padding-y: 0.75em;
+  --button-padding-x: 1.75em;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625em;
+
+  font-family: var(--font-button);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-md);
+  line-height: var(--button-leading);
+  letter-spacing: var(--button-tracking);
+
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border: var(--stroke-default) solid transparent;
+  border-radius: 999px;            /* pill: any radius past half the height */
+
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 150ms ease, border-color 150ms ease,
+              color 150ms ease, transform 150ms ease;
+}
+
+.button:focus-visible {
+  /* Same conditional as the outline variant below: the ring has to be visible
+     against a fixed surface too, and --focus-ring flips with the mode. */
+  outline: 2px solid var(--ink-on-brand, var(--focus-ring));
+  outline-offset: 2px;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:active { transform: none; }
+}
+
+/*
+----------------
+Variants
+----------------
+*/
+.button--solid {
+  background-color: var(--button-solid-bg);
+  color: var(--button-solid-fg);
+  border-color: var(--button-solid-bg);
+}
+.button--solid:hover {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+}
+.button--solid:active {
+  background-color: var(--button-solid-bg-active);
+  border-color: var(--button-solid-bg-active);
+}
+
+/*
+ * An outline button is drawn only in ink and border, so it is the one variant
+ * that has to survive a surface which does not flip with the mode — the theme
+ * toggle now rides in the nav, and the nav sits on the brand-coloured case
+ * study heroes and on the fixed cream of the Icon page.
+ *
+ * --ink-on-brand is set only on those fixed surfaces (styles/theme.css), so
+ * reading it with the semantic token as the fallback is a conditional: on a
+ * fixed surface the button takes that surface's locked ink, and anywhere else
+ * the variable is unset and these resolve exactly as they did before.
+ *
+ * The resting border is the exception. It is a see-through 16%, not solid
+ * ink, and a strength cannot be expressed as a fallback, so the fixed
+ * surfaces re-point --button-outline-border at 16% of their own ink instead.
+ */
+.button--outline {
+  background-color: transparent;
+  color: var(--ink-on-brand, var(--button-outline-fg));
+  border-color: var(--button-outline-border);
+}
+.button--outline:hover {
+  background-color: var(--button-outline-bg-hover);
+  border-color: var(--ink-on-brand, var(--button-outline-border-hover));
+}
+.button--outline:active {
+  background-color: var(--button-outline-bg-active);
+}
+
+/*
+----------------
+Sizes
+----------------
+Mapped to the Button steps in the Figma library. Everything else is in `em`,
+so setting the font-size resizes the whole control.
+*/
+.button--sm  {font-size: var(--text-sm);}
+.button--md  {font-size: var(--text-md);}
+.button--lg  {font-size: var(--text-lg);}
+.button--xl  {font-size: var(--text-xl);}
+.button--2xl {font-size: var(--text-2xl);}
+
+/*
+----------------
+Disabled
+----------------
+*/
+.button:disabled,
+.button[aria-disabled="true"] {
+  background-color: var(--button-disabled-bg);
+  /* Not the fill's colour: the fill is see-through, and the same colour
+     again on top of it would draw a darker ring. */
+  border-color: transparent;
+  color: var(--button-disabled-fg);
+  cursor: not-allowed;
+  transform: none;
+}
+.button--outline:disabled,
+.button--outline[aria-disabled="true"] {
+  background-color: transparent;
+  border-color: var(--border-disabled);
+}
+
+/*
+================
+Icon button
+================
+The circular icon-only control from the 2026 library (Figma "Icon Button",
+2771:6343). It shares every token with .button above — the two controls are
+the same button in two shapes, so they must never drift apart in colour.
+
+Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
+/ outline here to keep one vocabulary across the codebase.
+*/
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* A circular control must stay circular. Dropped into a flex row whose
+     align-items is the default stretch — the project card's details row, say
+     — it would otherwise be pulled into an ellipse by a taller sibling. The
+     2026 layouts centre it in every row it appears in. */
+  flex: none;
+  align-self: center;
+
+  /* 12px around a 20px icon is the 44px control the design draws, and the
+     smallest comfortable touch target. Fixed rather than fluid: this control
+     is sized by its icon, not by a text step. */
+  padding: 12px;
+
+  border: var(--stroke-default) solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: inherit;
+
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 150ms ease, border-color 150ms ease,
+              color 150ms ease;
+}
+
+/* The Webflow export underlines every <a> globally (a { border-bottom }), but
+   the `border` shorthand above already outranks it on every edge, so the link
+   form needs no extra rule — and must not get `border-bottom: 0`, which would
+   make it a pixel shorter than the button form. */
+
+.icon-button__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.icon-button:focus-visible {
+  /* Same conditional as .button: the ring has to stay visible on a fixed
+     surface, where --ink-on-brand is set and the semantic token is not. */
+  outline: 2px solid var(--ink-on-brand, var(--focus-ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button { transition: none; }
+}
+
+.icon-button--solid {
+  background-color: var(--button-solid-bg);
+  border-color: var(--button-solid-bg);
+  color: var(--button-solid-fg);
+}
+.icon-button--solid:hover {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+}
+.icon-button--solid:active {
+  background-color: var(--button-solid-bg-active);
+  border-color: var(--button-solid-bg-active);
+}
+
+/* Figma's Secondary: action/secondary/*, the see-through fills. */
+.icon-button--secondary {
+  background-color: var(--action-secondary-default);
+  color: var(--content-primary);
+}
+
+/* Drawn only in ink and border, so — like .button--outline — it is the one
+   variant that has to survive a surface which does not flip with the mode. */
+.icon-button--outline {
+  background-color: transparent;
+  color: var(--ink-on-brand, var(--button-outline-fg));
+  border-color: var(--button-outline-border);
+}
+
+/*
+ * Under the pointer every icon button is the Primary one: it inverts, to the
+ * solid fill (action/primary/hovered, then pressed) with the icon in the
+ * colour that sits on it. A filled disc carries its own contrast, so this
+ * holds on a fixed surface too and needs no --ink-on-brand conditional.
+ * Before the disabled rules, which must still win.
+ */
+.icon-button--secondary:hover,
+.icon-button--outline:hover {
+  background-color: var(--button-solid-bg-hover);
+  border-color: var(--button-solid-bg-hover);
+  color: var(--button-solid-fg);
+}
+.icon-button--secondary:active,
+.icon-button--outline:active {
+  background-color: var(--button-solid-bg-active);
+  border-color: var(--button-solid-bg-active);
+  color: var(--button-solid-fg);
+}
+
+.icon-button:disabled,
+.icon-button[aria-disabled="true"] {
+  background-color: var(--button-disabled-bg);
+  border-color: transparent;
+  color: var(--button-disabled-fg);
+  cursor: not-allowed;
+}
+.icon-button--outline:disabled,
+.icon-button--outline[aria-disabled="true"] {
+  background-color: transparent;
+  border-color: var(--border-disabled);
+}
+
+/*
+----------------
+Trailing icon
+----------------
+The arrow nudges forward on hover. It is marked aria-hidden in the component,
+so it is decoration only.
+*/
+.button__icon {
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transition: transform 150ms ease;
+}
+.button:hover .button__icon {
+  transform: translateX(0.175em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button__icon,
+  .button:hover .button__icon { transition: none; transform: none; }
+}
+
+/*
+================
+Mark  (mark/mattplays.co, 2761:15128)
+================
+The logo as outlines: four prints of the stamp, one showing at a time. It is
+drawn in currentColor, and its colour is the nav's ink where the nav sits on
+a brand-coloured hero, the page's foreground everywhere else -- so it flips
+with the mode like the type around it.
+
+The four <use> frames are stacked. Each is shown for a quarter of the 520ms
+cycle (130ms, the GIF's own frame time) and starts a quarter later than the
+one before it; the negative delay just means the cycle is already running
+when the page loads, so exactly one frame is showing from the first paint.
+*/
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink-on-brand, var(--foreground-primary));
+  fill: currentColor;
+  overflow: visible;
+}
+
+.mark__frame {
+  visibility: hidden;
+  animation: mark-boil 520ms steps(1) infinite;
+  animation-delay: calc(var(--frame) * 130ms - 520ms);
+}
+
+@keyframes mark-boil {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark__frame {
+    animation: none;
+  }
+  .mark__frame:first-child {
+    visibility: visible;
+  }
+}
+
+/*
+================
+Nav actions  (Button Group, 3003:10638)
+================
+The menu button, at the far end of the bar at every width. The mode switch
+stands beside it, --button-group-space apart, when dark mode is back (MP-295).
+*/
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-group-space);
+}
+
+/*
+================
+Footer  (Footer/Default, 2509:9493)
+================
+The one warm surface on the site: Neutral/Clay/300, where everything above it
+is white and slate. It does not name that colour itself. The footer is in the
+file's Clay mode (data-mode="clay" on the element, styles/theme.css), so its
+surface is the ordinary --surface-page and everything on it reads the ordinary
+semantic variables, with clay's values. The dark footer is in that mode too.
+
+Top to bottom on the container, 48 between each: the mark; the sections set
+large beside the newsletter; a hairline; three lists of links beside the
+sign-off. The newsletter and the sign-off are the same eight columns, so they
+share a left edge.
+
+These rules come after the ported Webflow sheet and replace what it says about
+.footer; the old footer-* classes it styled are no longer in the markup.
+*/
+/*
+================
+Footer banner  (watershed--x-banner-personal, 3429:21134)
+================
+The band of picture over the footer's own content. Everything in it is placed
+as a share of a stage 2400 by 800 -- the file's viewport and the band's height
+-- so the whole composition scales with the width of the window and keeps the
+proportions it was drawn at.
+
+The band is as tall as the window can spare under the footer's content, and
+never taller than the stage. The stage sits at the bottom of it, so a window
+with less room to give loses the top of the picture: the sky goes, the line
+and the refracted band and the foot of the hill stay. That is the way round
+that matters, and it is what keeps the whole footer inside the window, which
+is the condition the reveal is switched on by (components/RevealFooter) -- the
+band gives its height up to that rather than the other way about.
+
+--footer-body is the height of the footer's own content, measured there; the
+fallback is roughly what it comes to on a desktop, used for the first paint
+before the measure lands.
+*/
+.footer-banner {
+  /*
+  The band at its full height. 800 flat, not a share of the window: the file
+  is drawn on a 2400 viewport whose container is the site's 1600, so what it
+  measures down the page it measures in the same pixels the site does -- the
+  same 96 under the band and 48 between the footer's rows. Scaling it by the
+  width instead made the band short and left the footer's own padding looking
+  twice the size the file gives it.
+  */
+  --stage: 800px;
+
+  /*
+  The two hard edges in the band, as the file draws them, and both of them
+  on the grid the band is showing. Measured from the left of the stage:
+
+    --rule-4    the right edge of the fourth column (653 of the file's 2400)
+                where the dark quarter stops
+    --rule-17   the left edge of the seventeenth (1477) where the refracted
+                band stops and the paper panel starts
+
+  Written in --col and --container-width rather than in percentages, so they
+  stay on the lines at any width -- which is the whole point of drawing the
+  grid in the first place. n columns in from the container's left is
+  n * --col; the right edge of the nth is one gutter back from the next.
+  */
+  --rule-4: calc(50% - var(--container-width) / 2 + 4 * var(--col) - var(--gutter));
+  --rule-17: calc(50% - var(--container-width) / 2 + 16 * var(--col));
+
+  /* The same two lines once the grid is twelve and then six (tokens.css).
+     Both land on a line at every step -- 4 of 24 is 2 of 12 is 1 of 6, and
+     16 of 24 is 8 of 12 is 4 of 6 -- so the rules stay exactly where they
+     are and the counts follow the grid that is up. */
+  /*
+  --rule-4 is the same line read coarser -- 4 of 24 is 2 of 12 is 1 of 6 --
+  so the dark quarter stops exactly where it did.
+
+  --rule-17 is not. The file gives the panel a third of the page below
+  desktop rather than the third-from-the-right it has up there: eight columns
+  in of twenty-four, which is four of twelve at tablet and two of six on a
+  phone. Held at sixteen the panel kept shrinking with the page until the
+  line had nothing to run across.
+  */
+  @media screen and (max-width: 1024px) {
+    --rule-4: calc(50% - var(--container-width) / 2 + 2 * var(--col) - var(--gutter));
+    --rule-17: calc(50% - var(--container-width) / 2 + 4 * var(--col));
+  }
+
+  @media screen and (max-width: 767px) {
+    --rule-4: calc(50% - var(--container-width) / 2 + 1 * var(--col) - var(--gutter));
+    --rule-17: calc(50% - var(--container-width) / 2 + 2 * var(--col));
+  }
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  /*
+  What the window has left under the footer's own content, and never more
+  than the stage. There is no floor on purpose: a band that insisted on a
+  height of its own would push the footer past the window and switch the
+  reveal off, and the reveal is worth more than the last inch of picture. A
+  window with nothing to spare gets no band; one with a little gets a little.
+
+  The fallback is about what the footer's content comes to on a desktop. It
+  is only read before the measure lands, and on a page whose script never
+  runs -- where a band of nothing would be a worse answer than a band of
+  roughly the right height.
+  */
+  height: min(var(--stage), max(0px, calc(100svh - var(--footer-body, 780px))));
+  background-color: var(--neutral-clay-100);
+}
+
+.footer-banner__stage {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--stage);
+}
+
+.footer-banner__stage > * {
+  position: absolute;
+}
+
+/* The hill: 2400 by 1200 at (8, -128) on the stage, which is to say it hangs
+   above the band by a sixth of it and runs half as deep again. */
+.footer-banner__ridge {
+  top: -16%;
+  left: 0.33%;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;
+}
+
+/*
+The refracted band along the bottom left. The file draws it 1477 by 295 at
+(0, 552), which runs 47 past the foot of the band; what is exported, and what
+is drawn here, is the 248 of it the band shows -- 552 to the bottom.
+*/
+.footer-banner__lens {
+  top: 69%;
+  left: 0;
+  width: var(--rule-17);
+  height: 31%;
+  object-fit: cover;
+}
+
+/* The grain that darkens the left of the band: 1202 by 801 at (-549, 0),
+   multiplied. It is what makes the dark quarter, and it ends on a hard edge
+   a little over a quarter of the way across. */
+.footer-banner__grain {
+  top: 0;
+  right: calc(100% - var(--rule-4));
+  width: 50.08%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+/*
+The site's twenty-four columns, drawn over the picture in light: each column
+a hairline either side of it, so the gutters read as pairs. Soft light rather
+than plain white, so the lines take the picture's own tone -- bright over the
+hill, barely there over the dark quarter.
+*/
+.footer-banner__grid {
+  top: 0;
+  left: 50%;
+  display: flex;
+  gap: var(--gutter);
+  width: var(--container-width);
+  height: 100%;
+  translate: -50% 0;
+  mix-blend-mode: soft-light;
+}
+
+.footer-banner__column {
+  flex: 1 0 0;
+  min-width: 1px;
+  /* The file draws half a pixel on a 2400 viewport, which at the width the
+     site is actually read at comes to about a third of one. A browser will
+     not draw a border thinner than one device pixel, so the rest of that
+     weight is taken out of the white instead. */
+  border-right: 0.5px solid rgb(255 255 255 / 0.66);
+  border-left: 0.5px solid rgb(255 255 255 / 0.66);
+}
+
+/*
+The panel at the bottom right: tracing paper, with the line set large on it
+and cut off by the edge of the page. 923 by 248 in the corner of the stage,
+its left edge sixteen columns along -- the file puts it there, and so the
+grid above runs under it.
+
+The line is wider than the panel and taller than it, and the panel clips: the
+sentence is whole in the markup and the page's edge takes the end of it.
+*/
+.footer-banner__plate {
+  right: 0;
+  bottom: 0;
+  left: var(--rule-17);
+  overflow: hidden;
+  height: 31%;
+  /* The line is measured against this, below -- both ways round, so `size`
+     rather than `inline-size`. It also makes the panel a context of its own,
+     which is what the file's frame is: the paper screens over the words
+     inside it rather than over the picture behind it. */
+  container-type: size;
+}
+
+.footer-banner__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+/*
+The line, set to be cut by the panel, and cut the same way at every width --
+scaled, the way a drawing of it would be, rather than reflowed.
+
+Nothing in it is measured against anything but itself. Every distance around
+it is in ems of its own size, so the block is one shape at every scale: the
+file's 29.77 and 20.84 in from the corner of a 923 by 248 panel become 0.22em
+and, counted up from the bottom edge instead, -0.3232em.
+
+The size is what an SVG's would be, laid in this panel anchored to its bottom
+left corner and set to cover it (preserveAspectRatio: xMinYMax slice): the
+larger of the two shares of the panel, so whichever side has room to spare
+decides the scale and the other is sliced.
+
+  54.626cqh  the file's 135.47 in its 248 -- what the panel's height asks for
+  14.677cqw  the file's 135.47 in its 923 -- what its width asks for
+
+The panel is as tall as the file draws it and as wide as sixteen columns
+leave, so under a 2300-odd viewport the height is the binding side: the line
+is the file's own 135 and more of its tail runs off the page the narrower the
+page gets. Over that the width takes over and the line grows with the panel,
+keeping the tail cut where the file cuts it and taking the slice off the top
+instead.
+
+Either way it is anchored to the bottom, so the one cut that never moves is
+the one along the bottom edge: 0.3232em of the second line, always, which is
+what the file takes off it.
+
+There is no ceiling on the size on purpose. One was the whole bug: above a
+2400-odd viewport the size stopped growing with the panel while the panel
+kept widening, so the crop loosened and then stopped being a crop at all.
+
+The turn after "brands" is written into the markup (components/FooterBanner).
+A balanced or wrapped line is free to turn somewhere else when the measure
+changes, and then it is a different picture.
+*/
+.footer-banner__line {
+  position: absolute;
+  bottom: -0.3232em;
+  left: 0.22em;
+  margin: 0;
+  color: var(--neutral-slate-1200);
+  font-family: var(--font-headline);
+  font-size: max(54.626cqh, 14.677cqw);
+  font-weight: 400;
+  line-height: 1;
+  /* As wide as the longer line wants to be, so neither is squeezed by the
+     panel it is meant to be running past. */
+  width: max-content;
+}
+
+.footer-banner__line span {
+  display: block;
+  white-space: nowrap;
+}
+
+/*
+No columns to draw on, and no room for a panel a third of the page wide: the
+picture carries the band alone and the line comes off it.
+
+The stage goes too. Three to one is a shape for a window, not for a phone:
+held to it, the crop would land under the horizon and the band would be a
+strip of hillside with nothing in it. So on a phone the band is the stage --
+nothing is cropped off the top, because there is nothing to spare -- and the
+picture is held at its horizon instead, with the refracted band along the
+foot of it.
+*/
+@media screen and (max-width: 767px) {
+  .footer-banner {
+    /*
+    Three to two, the shape the file draws the band in at tablet and the one
+    it now draws it in down here as well, so the same composition carries all
+    the way down rather than becoming a strip. It was a flat 240, which on a
+    wide phone was shallower than the picture wanted and on a narrow one was
+    deeper. As a share of the width it is the file's 320 in its 480 at every
+    size, and the reveal still only ever shows what the window has spare.
+    */
+    --stage: calc(100vw / 1.5);
+  }
+
+  /* Nothing is cropped off the top down here: the band is short enough
+     already, so the picture fills whatever height it is given rather than
+     being a crop of a crop. */
+  .footer-banner__stage {
+    height: 100%;
+  }
+
+  .footer-banner__ridge {
+    top: 0;
+    left: 0;
+    height: 100%;
+    object-position: 50% 58%;
+  }
+
+  .footer-banner__lens {
+    top: auto;
+    bottom: 0;
+    width: 72%;
+    height: 42%;
+  }
+
+
+  .footer-banner__grain {
+    right: auto;
+    left: -34%;
+    width: 60%;
+  }
+}
+
+.footer {
+  /* Eight of the 24 columns. */
+  --footer-aside: calc((100% + var(--space-xs)) / 3 - var(--space-xs));
+  position: relative;
+  margin-top: auto;
+  padding: 0;
+  background-color: var(--surface-page);
+  color: var(--foreground-primary);
+}
+
+/*
+The columns that are not there at this width are put away, and the ones left
+grow into their places. Twenty-four, twelve, six: the same lines read coarser,
+which is why hiding the odd ones out lands the rest exactly on the twelve- and
+six-column boundaries rather than somewhere between them.
+
+Only the banner draws them. The clay footer had the same grid over it for a
+while, on the thought that the footer is where the page admits how it is
+built; over a photograph the lines are an accent, and over a flat panel of
+links they were a texture behind the words, so they come off the clay.
+*/
+@media screen and (max-width: 1024px) {
+  .footer-banner__column:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .footer-banner__column:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+.footer__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-top: var(--mpds-space-96);
+  padding-bottom: var(--space-m);
+}
+
+.footer a {
+  border: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer__mark {
+  align-self: flex-start;
+  display: block;
+  width: 48px;
+}
+
+.footer__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-top: var(--mpds-space-96);
+  padding-bottom: var(--space-s);
+}
+
+.footer__nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-l);
+}
+
+.footer__nav-link {
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.footer__nav-link:hover,
+.footer__link:hover {
+  color: var(--foreground-muted);
+}
+
+/*
+ * Not open yet. A name in the nav or the footer with nowhere to go yet
+ * reads as any other -- there is nothing wrong with it, it is simply not
+ * there to be gone to. All that is missing is the answer to the pointer:
+ * it holds its colour where a link would change, and the tag hanging from
+ * the pointer says why (components/HoverTag).
+ */
+.nav-link--soon:hover,
+.footer__nav-link--soon:hover,
+.nav-panel__link--soon:hover,
+.footer__link--soon:hover {
+  color: inherit;
+}
+
+/* The pointer it would have if it were a link: the tag is doing the saying,
+   and a second thing saying it would be one too many. The wrapper is
+   display: contents, so this is the thing it wraps. */
+.hover-tag > * {
+  cursor: pointer;
+}
+
+/* The tag that follows the pointer: a Tag, fixed to the window and moved by
+   the two properties HoverTag sets. */
+.cursor-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  translate: var(--tag-x, 0) var(--tag-y, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.cursor-tag[data-on] {
+  opacity: 1;
+}
+
+/* The one that hangs instead of sitting: centred under the pointer, on a
+   string --tag-drop long, and turning about the pointer itself rather than
+   about any part of itself. All three properties are the component's, and
+   are written straight to the element every frame it swings. */
+.cursor-tag--hangs {
+  rotate: var(--tag-angle, 0deg);
+  transform-origin: 50% calc(-1 * var(--tag-drop, 0px));
+  /* Going: it is left hanging a moment, and then takes its time. It goes
+     on hanging from the pointer for all of it, and the swing it was in the
+     middle of carries on under the fade, so it comes to rest as it goes
+     rather than being cut off mid-air. The two are named because the
+     component reads them back: they say how long it keeps following
+     (components/CursorTag). */
+  --tag-hold: 180ms;
+  --tag-gone: 480ms;
+  transition: opacity var(--tag-gone) cubic-bezier(0.37, 0, 0.63, 1) var(--tag-hold);
+}
+
+/* Coming: at once, since it is answering the pointer. */
+.cursor-tag--hangs[data-on] {
+  transition: opacity 140ms ease;
+  will-change: translate, rotate;
+}
+
+
+.footer__newsletter {
+  flex: 0 0 var(--footer-aside);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-12);
+}
+
+.footer__newsletter label {
+  margin: 0;
+}
+
+/*
+ * Email Catcher / Inline (2772:6404). One pill, not two: the form itself is
+ * the box -- a tint, a hairline and 4 of padding -- and the field and the
+ * Subscribe button sit inside it. It used to be a bordered field with a
+ * button beside it, two pills with a gap between them; the file draws them
+ * as one control, and one control is also what it is.
+ *
+ * The tint is Alpha/Clay/600 (32%), the file's own fill. It is a near-white
+ * laid over whatever the chrome is wearing, so it lifts the control off a
+ * light surface and off a dark one without being told which it is on.
+ */
+.footer__form {
+  display: flex;
+  align-items: center;
+  gap: var(--mpds-space-6);
+  margin: 0;
+  padding: var(--mpds-space-4);
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--alpha-clay-600);
+}
+
+/*
+ * The field carries the padding and the type and nothing else: the box
+ * around it is the form's now. 12 and 24 round Text/md, whose 162.5% is
+ * what makes the field the taller of the two things inside and so sets the
+ * pill's height, as the file has it (51 against the button's 44).
+ */
+.footer__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--mpds-space-12) var(--mpds-space-24);
+  border: 0;
+  background: none;
+  color: var(--foreground-primary);
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+}
+
+/* Muted, not placeholder: the file sets this one a step stronger than the
+   standalone Input's, which sits on white where this sits on the tint. */
+.footer__input::placeholder {
+  color: var(--foreground-muted);
+  opacity: 1;
+}
+
+/*
+ * The ring goes round the whole pill, since the pill is the box the field
+ * is in. :has() rather than :focus-within so that focusing Subscribe rings
+ * the button and not the control it sits in.
+ */
+.footer__form:has(.footer__input:focus-visible) {
+  border-color: var(--border-strong);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.footer__input:focus-visible {
+  outline: none;
+}
+
+/* border/subdued: border/default at half strength, at the UI's stroke weight.
+   There to be felt, not seen. */
+.footer__rule {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--stroke-default) solid color-mix(in srgb, var(--border-default) 50%, transparent);
+}
+
+.footer__base {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.footer__lists {
+  display: flex;
+  gap: var(--space-m);
+}
+
+.footer__list {
+  width: 173px;
+}
+
+.footer__list-title {
+  margin: 0 0 var(--mpds-space-20);
+}
+
+/* The ported sheet colours every <ul> slate; these take the footer's ink. */
+.footer__list ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: inherit;
+}
+
+/* The ported sheet pads every <li>; the gap above is the only space here. */
+.footer__list li {
+  margin: 0;
+  padding: 0;
+}
+
+/* A block, so each row is exactly the link's own line and no taller. */
+.footer__link {
+  display: block;
+  width: fit-content;
+  transition: color 200ms ease;
+}
+
+.footer__signoff {
+  flex: 0 0 var(--footer-aside);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.footer__arrow {
+  flex: none;
+  width: 14px;
+  height: 20px;
+}
+
+.footer__tagline {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+}
+
+.footer__new-england {
+  flex: none;
+  width: 44px;
+  height: auto;
+}
+
+/*
+Tablet, from Footer/Viewport=Tablet. The aside drops under what it sat
+beside, at the width of the page -- and once it has, the file stops grouping
+anything: the mark, the four sections, the newsletter, the rule, the lists
+and the sign-off are all one step apart down the column.
+
+So the lead and the base keep no padding or step of their own here. Their
+gap is the container's, which makes their children read as the container's
+children, which is how the file draws them.
+
+The one thing that is not that step is the air over the four sections: the
+file gives the nav its own 96 on top, so the sections stand away from the
+mark rather than following it. The phone does not have it -- down there the
+mark is one step from the sections like everything else -- so it is taken
+off again below.
+*/
+@media screen and (max-width: 1024px) {
+  .footer__lead,
+  .footer__base {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+  }
+  .footer__newsletter,
+  .footer__signoff {
+    flex: none;
+  }
+  .footer__lead {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .footer__container {
+    padding-bottom: var(--space-s);
+  }
+  .footer__nav {
+    padding-top: var(--mpds-space-96);
+  }
+}
+
+/*
+The phone, from Footer/Viewport=Mobile.
+
+The file flattens it. Everything in the column -- the mark, the four
+sections, the newsletter, the rule, the lists and the sign-off -- is one
+step apart, and that step is space-l, which is 53 down here. So the lead
+carries no padding of its own at this width: the container's gap is the
+whole rhythm, and the two things inside the lead sit the same 53 apart as
+everything around them. 64 over the mark and 21 under the sign-off are the
+only numbers that are not it.
+
+The tokens are picked by what they come to HERE, not by what they are
+called: the site's steps are fluid, so mpds-space-96 is the 64 the file
+asks for at 480 and mpds-space-64 would be 43. Likewise space-m for the 32
+between the sections and space-s for the 21 at the foot.
+
+The four sections go down the page rather than across it, which is where
+they were before I put them in a row and Matt put them back. At 28 they do
+fit across -- that part was true -- but stacked, each is its own line at the
+size the file sets them, and the column they start on is visible behind
+them.
+
+The field keeps the row. Side by side at this width it was once about 200
+wide with the placeholder cut mid word; inside a 416 page with Subscribe
+hugging its label it has about 300, which is enough for the whole sentence.
+*/
+@media screen and (max-width: 767px) {
+  .footer__container {
+    gap: var(--space-l);
+    padding-top: var(--mpds-space-96);
+  }
+  .footer__lead {
+    gap: var(--space-l);
+  }
+  .footer__nav {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: var(--space-m);
+    /* The sections follow the mark down here; the air the tablet puts over
+       them is the tablet's. */
+    padding-top: 0;
+  }
+  .footer__base {
+    /* The file's 48, and the only step down here that no token lands on:
+       space-m comes to 32 at this width and space-l to 53. Written out,
+       rather than reaching for the nearest one and being 5 or 16 off. */
+    gap: 48px;
+  }
+  .footer__lists {
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--gutter);
+  }
+  .footer__list {
+    width: calc((100% - 2 * var(--gutter)) / 3);
+    min-width: 96px;
+  }
+}
+
+/*
+================
+Reveal footer
+================
+The page is a sheet that scrolls over the footer. .site-body is the sheet:
+everything above the footer, opaque, in the page's own colour (inherited, so
+it follows the theme and any page that recolours the body). The footer holds
+to the bottom of the window underneath it and shows as the sheet's bottom
+edge goes by -- that is, once the last section has scrolled past.
+
+Sticky rather than fixed, so the footer keeps its place in the document and
+the page needs no padding to make room for it. components/RevealFooter.tsx
+adds data-reveal only while the footer fits in the window; without it this is
+an ordinary footer.
+
+<body> is a flex column (the footer's margin-top: auto pins it to the bottom
+of a short page), so the sheet takes the slack and both wrappers act as the
+column's items in the footer's place.
+*/
+.site-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  background-color: inherit;
+}
+
+.site-footer {
+  flex: none;
+}
+
+/* The page being left fades out under this (components/PageTransition). It
+   is on the sheet, over everything on the page and under the nav, which
+   stays where it is from one page to the next. */
+.site-body .page-transition {
+  z-index: 90;
+}
+
+.site-footer[data-reveal] {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
+
+/*
+================
+Site nav  (SiteNav, 2509:9066)
+================
+One bar on the container: the mark at the left, the links in the middle, the
+mode switch and the menu button at the right. 32 above it and a small step
+below, which with the 48 mark makes it 112 tall. It has three states
+(components/Nav.tsx sets them as attributes on .navigation):
+
+  at the top     the bar across the container, on nothing: the page shows
+                 through it. It is a block at the top of the page, and goes
+                 with the page when it scrolls
+  data-scrolled  past the page's hero, while the page is scrolled back up:
+                 the bar as a pill, twelve of the 24 columns wide, on the
+                 page's surface, with a 44 mark, held to the top of the
+                 window. It is put above the window first and comes down
+                 into it (data-in); scrolled down again, or up into the
+                 hero, it goes up the way it came (data-leaving) and is the
+                 bar again
+  data-open      the menu. A clay surface comes down over the window from
+                 behind the bar, the links leave the bar, and the menu
+                 button's three lines close into a cross
+
+The pill is never seen being drawn in from the bar or let out to it as the
+page scrolls: it arrives as a pill and leaves as one. The two meet in two
+places. One is the menu, which opens the pill out to the full bar and draws
+it back in on closing. The other is a new page: the nav is the same nav from
+one page to the next, so a pill that was showing is at the top of the new
+page when it arrives, and opens out there into that page's bar
+(data-expanding).
+While the menu is open the bar is at full width whether or not the page has
+scrolled, and it holds to the top of the window.
+
+.navigation keeps the same height in every state, so nothing under it moves
+when the bar changes shape. It takes no clicks itself -- only the bar and the
+menu do -- so what scrolls under the empty strip beside the pill can still be
+reached.
+
+--nav-height is for anything that has to clear the nav: the case study hero,
+which the nav floats over, and a heading jumped to by a link.
+
+The dials. Durations, the one curve they share, and how the menu's contents
+arrive; tune them at /?tune (components/MotionTuner, Nav).
+*/
+:root {
+  --nav-mark: 48px;
+  --nav-height: calc(32px + var(--nav-mark) + var(--space-s));
+
+  /* Twelve columns, but never too narrow for the links. */
+  --nav-pill: max(calc(12 * var(--col) - var(--gutter)), min(100%, 34rem));
+
+  --nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-shift: 600ms;      /* the pill to the bar and back, round the menu */
+  --nav-drop: 600ms;       /* the pill coming down, on the way back up     */
+  --nav-lift: 350ms;       /* and going back up, on the way down           */
+  --nav-open: 700ms;       /* the surface coming down                      */
+  --nav-close: 450ms;      /* and going back up                            */
+  --nav-icon: 400ms;       /* three lines to a cross                       */
+  --nav-lead: 160ms;       /* how long the contents wait for the surface   */
+  --nav-stagger: 60ms;     /* between one piece of the contents and the next */
+  --nav-rise: 0.5em;       /* how far each piece comes up                  */
+  --nav-rise-time: 900ms;
+  --nav-fade: 500ms;
+  --nav-fade-out: 150ms;   /* the contents leaving, ahead of the surface   */
+}
+
+@media screen and (max-width: 1024px) {
+  :root {
+    /* No links in the bar to make room for. */
+    --nav-pill: min(100%, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nav-shift: 0ms;
+    --nav-drop: 0ms;
+    --nav-lift: 0ms;
+    --nav-open: 0ms;
+    --nav-close: 0ms;
+    --nav-icon: 0ms;
+    --nav-lead: 0ms;
+    --nav-stagger: 0ms;
+    --nav-rise: 0px;
+    --nav-rise-time: 0ms;
+    --nav-fade: 0ms;
+    --nav-fade-out: 0ms;
+  }
+}
+
+/* Where the bar starts from. On a page with no hero, Nav.tsx watches it to
+   know the bar has gone. */
+.nav-top {
+  display: block;
+  height: 0;
+}
+
+.navigation {
+  position: relative;
+  z-index: 100;
+  height: var(--nav-height);
+  pointer-events: none;
+}
+
+/* Only the pill and the open menu hold to the window. The switch is never
+   seen: the pill is made while the bar's place is off the top of the page,
+   and the box keeps its room in the page either way. */
+.navigation:is([data-scrolled], [data-open]) {
+  position: sticky;
+  top: 0;
+}
+
+/* The ported sheet pads the bar's sides by different amounts at different
+   widths; the container inside it is already the page's, so it needs none. */
+.navbar {
+  position: relative;
+  z-index: 1;
+  padding: 32px 0 0;
+  background-color: transparent;
+}
+
+/*
+ * The pill's way in and out. It moves .navbar, not .navigation: the menu is
+ * fixed to the window from inside .navigation, and a transform there would
+ * fix it to the bar instead.
+ *
+ * Staged (data-scrolled alone) it is its own height above the window, with
+ * no transition, so that is simply where it is. data-in brings it down and
+ * data-leaving sends it back; each carries its own timing, so either can
+ * take over from the other part-way.
+ */
+.navigation[data-scrolled] .navbar {
+  translate: 0 -100%;
+}
+
+.navigation[data-scrolled][data-in] .navbar,
+.navigation[data-open] .navbar {
+  translate: 0 0;
+}
+
+.navigation[data-in] .navbar {
+  transition: translate var(--nav-drop) var(--nav-ease);
+}
+
+.navigation[data-leaving] .navbar {
+  transition: translate var(--nav-lift) cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+/*
+ * Arriving. The nav is the first thing seen on a first load, and it is held
+ * until it can be seen whole (components/arrival.ts): unseen while the page
+ * says data-load="wait", then down a little and in as it says "go". The
+ * headline waits --arrive-lead longer than it otherwise would, so the nav is
+ * on its way first. After that load it is never held again.
+ *
+ * data-arriving is the one other time it has to appear: a page arrived at
+ * from part-way down the last one, where the bar had scrolled away. It fades
+ * in with the page.
+ */
+:root {
+  --arrive-nav: 800ms;     /* the nav coming in, on a first load      */
+  --arrive-drop: 0.5rem;   /* from how far above its place            */
+  --arrive-fade: 400ms;    /* the bar fading in on a later page       */
+}
+
+html[data-load] {
+  --arrive-lead: 200ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-load="wait"] .navigation .navbar {
+    opacity: 0;
+  }
+
+  /* Nothing on the page starts before the nav does. */
+  html[data-load="wait"] .site-body * {
+    animation-play-state: paused;
+  }
+
+  html[data-load="go"] .navigation .navbar {
+    animation: nav-arrive var(--arrive-nav) var(--nav-ease) backwards;
+  }
+
+  .navigation[data-arriving] .navbar {
+    animation: nav-arrive-fade var(--arrive-fade) ease-out backwards;
+  }
+}
+
+@keyframes nav-arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--arrive-drop));
+  }
+}
+
+@keyframes nav-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The bar. Its surface is a layer of its own so it can fade in without the
+   colour passing through grey on the way, and so what is on the bar is not
+   on the glass. */
+.nav-items {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--nav-mark);
+  margin-inline: auto;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+}
+
+/* Liquid Glass (components/Nav, glisse). Its shape is read off this
+   radius, and the page bends and frosts through it. Behind everything on
+   the bar: .nav-items isolates, so a layer below is still the bar's own. */
+.nav-items .nav-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * The bar and the pill change into each other round the menu -- opening it
+ * from the pill, and closing it back to one (data-in is the pill at rest in
+ * the window) -- and on arriving at a new page with the pill showing, where
+ * it opens out into the bar (data-expanding). Staged, leaving, or gone, the
+ * shape is just set, so the pill is whole before it comes down and the bar
+ * is whole once it has left.
+ */
+.navigation:is([data-open], [data-in], [data-expanding]) .nav-items {
+  transition: width var(--nav-shift) var(--nav-ease),
+              padding var(--nav-shift) var(--nav-ease);
+}
+
+.navigation:is([data-open], [data-in], [data-expanding]) .nav-items .nav-glass {
+  transition: opacity var(--nav-shift) var(--nav-ease);
+}
+
+.navigation:is([data-open], [data-in], [data-expanding]) .navbar .brand {
+  transition: width var(--nav-shift) var(--nav-ease);
+}
+
+.navigation[data-scrolled]:not([data-open]) .nav-items {
+  width: var(--nav-pill);
+  padding: var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-8, 8px) var(--mpds-space-12, 12px);
+}
+
+.navigation[data-scrolled]:not([data-open]) .nav-items .nav-glass {
+  opacity: 1;
+}
+
+/*
+ * On a case study the bar is in the brand's ink, for the brand's colour
+ * behind it (app/(site)/work/[slug]/page.tsx). The pill and the menu are on
+ * the page's surface instead, so they take the page's ink back: the same
+ * escape the footer makes (styles/theme.css). So does the bar while a page is
+ * being left: that page fades out to the page's surface under it.
+ */
+html[data-leaving]:not([data-leaving-ink]) .navigation .nav-items,
+.navigation:is([data-scrolled], [data-open]) .nav-items,
+.nav-panel {
+  --ink-on-brand: initial;
+  --button-outline-bg-hover: var(--action-outlined-hovered);
+  --button-outline-bg-active: var(--action-outlined-pressed);
+  --button-outline-border: var(--border-default);
+  color: var(--content-primary);
+}
+
+/*
+ * Leaving for a page whose own surface is a brand colour -- a case study --
+ * where the sheet under the nav is that colour rather than the page's. The
+ * nav takes that brand's ink for the 200ms it stands on it, which is also
+ * the ink it will be in on the page it is about to be on, so it does not
+ * change again on arrival. components/PageTransition sets both.
+ */
+html[data-leaving-ink] .navigation .nav-items {
+  --ink-on-brand: var(--leaving-ink);
+  --button-outline-bg-hover: color-mix(in srgb, var(--leaving-ink) 10%, transparent);
+  --button-outline-bg-active: color-mix(in srgb, var(--leaving-ink) 16%, transparent);
+  --button-outline-border: color-mix(in srgb, var(--leaving-ink) 16%, transparent);
+  color: var(--leaving-ink);
+}
+
+html[data-leaving-ink] .navigation .nav-link,
+html[data-leaving-ink] .navigation .mono,
+html[data-leaving-ink] .navigation .text {
+  color: var(--leaving-ink);
+}
+
+.navbar .brand,
+.navbar .brand.w--current {
+  flex: none;
+  display: block;
+  width: var(--nav-mark);
+  height: auto;
+}
+
+.navigation[data-scrolled]:not([data-open]) .brand {
+  width: 44px;
+}
+
+.navbar .nav-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The ink changes with the state on a case study; let it. */
+.navbar .mark,
+.navbar .nav-link {
+  transition: color 300ms ease;
+}
+
+/* Nav Links: only on a screen wide enough for them. Below that they are in
+   the menu. */
+.nav-links {
+  display: none;
+  transition: opacity 250ms ease, visibility 0s;
+}
+
+@media screen and (min-width: 992px) {
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: min(var(--mpds-space-48, 48px), 3.5vw);
+  }
+}
+
+.navigation[data-open] .nav-links {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+
+/*
+ * The menu button's icon. Open, the top and bottom lines come to the middle,
+ * turn 45 degrees and grow to the length of the cross's strokes (the file's
+ * close icon runs corner to corner of a 12.08 square: 17.09 against the
+ * lines' 15.42), and the middle line draws in to nothing.
+ */
+.nav-toggle__line {
+  transform-box: view-box;
+  transition: translate var(--nav-icon) var(--nav-ease),
+              rotate var(--nav-icon) var(--nav-ease),
+              scale var(--nav-icon) var(--nav-ease),
+              opacity var(--nav-icon) var(--nav-ease);
+}
+
+.nav-toggle__line--top {
+  transform-origin: 10px 4.79167px;
+}
+
+.nav-toggle__line--middle {
+  transform-origin: 10px 10px;
+}
+
+.nav-toggle__line--bottom {
+  transform-origin: 10px 15.2083px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--top {
+  translate: 0 5.20833px;
+  rotate: 45deg;
+  scale: 1.1084 1;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--middle {
+  scale: 0 1;
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line--bottom {
+  translate: 0 -5.20833px;
+  rotate: -45deg;
+  scale: 1.1084 1;
+}
+
+/*
+================
+Site nav: the menu  (SiteNav / Open, 3139:15222)
+================
+A clay surface over the whole window, behind the bar: the menu is in the
+file's Clay mode (data-mode="clay" on the panel, styles/theme.css), so the
+--surface-page it paints itself with is clay and what is on it reads clay's
+values. It comes down from the top edge and goes back up to it. At the
+bottom of the window, 80 from the edge, are the footer's three lists beside
+the newsletter, under a hairline. Everything above the hairline belongs to
+the sections, set large, and three pieces of work beside them: the two stand
+in the middle of that room, top to bottom, with the open section space (208)
+kept clear under the bar. The work and the newsletter are the same eight
+columns, so they share a left edge.
+
+The lists and the newsletter are the footer's own (components/SiteLinks) and
+keep the footer's classes; what is here is where they sit.
+
+Each piece marked data-rise comes up and fades in after the surface, one
+after another in the order --i gives it, and all of them leave at once.
+
+If the window is too short for it all, the menu scrolls.
+*/
+.nav-panel {
+  --nav-aside: calc(8 * var(--col) - var(--gutter));
+  /* The file's 80 between the menu's parts and under them, on its 1200-tall
+     window; a little less on a shorter one, so it all still fits. */
+  --nav-panel-step: clamp(var(--space-m), 8vh, var(--space-l));
+  /* And its 208 clear under the bar, on that window. This is the first
+     thing given up on a shorter one: it goes at twice the rate the window
+     shrinks, down to a small gap, so the menu still fits without scrolling. */
+  --nav-panel-clear: clamp(var(--space-s), calc(34vh - 200px), var(--space-2xl));
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--surface-page);
+  pointer-events: auto;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path var(--nav-close) var(--nav-ease),
+              visibility 0s linear var(--nav-close);
+}
+
+.navigation[data-open] .nav-panel {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path var(--nav-open) var(--nav-ease), visibility 0s;
+}
+
+.nav-panel a {
+  border: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-panel__container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  /* The bar: 32 above the mark, and the mark. */
+  padding-top: calc(32px + var(--nav-mark));
+  padding-bottom: var(--nav-panel-step);
+}
+
+/* All the room above the hairline, with the sections and the work standing
+   in the middle of it. */
+.nav-panel__lead {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--nav-panel-clear);
+  padding-bottom: var(--nav-panel-step);
+}
+
+.nav-panel__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(var(--space-s), 5vh, var(--space-m));
+}
+
+.nav-panel__link {
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-panel a.nav-panel__link:hover,
+.nav-panel a.nav-panel__link:focus-visible {
+  color: var(--foreground-muted);
+}
+
+/*
+ * Three pieces of work (3146:15710). Each row is a link: the project's name
+ * over its roles, and its picture at the right, 16 between the rows.
+ */
+.nav-panel__work {
+  flex: 0 0 var(--nav-aside);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-16);
+}
+
+/* The anchor is named so this outranks `.nav-panel a`, which takes every
+   border off the menu's links. */
+.nav-panel a.nav-panel__project {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.nav-panel__project-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-8);
+}
+
+.nav-panel__project-title {
+  transition: color 200ms ease;
+}
+
+/*
+ * The row for the page you are already on (MP-291). It stays a link and
+ * stays in the list -- the menu is how you get around the site, not a
+ * read-next list, so dropping an item depending on where you stand would
+ * make the menu different on every page. Instead it is marked: aria-current
+ * for anything reading the page, and a tick for anything looking at it.
+ *
+ * The tick is the blog section nav's mark (styles/editorial.css,
+ * .post-nav__tick): a hairline level with the first line of the name, which
+ * sets the name in. Only the current row carries one, so only that row sets
+ * in, and the other two stand where they always did.
+ *
+ * The step is padding on the text, and the tick stands in it rather than
+ * taking part in the row's layout. Two things fall out of that. The picture
+ * keeps its place and its width on every row -- it is sized as a share of
+ * the row, so a flex item or a padding on the row itself would have made
+ * the current row's picture the odd one. And the tick is placed against the
+ * text rather than the row, which is taller than the text and centres it,
+ * so the tick lands on the name's first line even when the name takes two
+ * (Help Scout Brand Evolution does).
+ *
+ * Inside the row rather than hanging to its left because .nav-panel clips
+ * horizontally (overflow: hidden auto): anything outside the column would
+ * never be drawn.
+ *
+ * Not drawn in the project's own colour, which the row already carries as
+ * data-surface. Those run pale and the menu is clay.
+ */
+.nav-panel__project[aria-current] .nav-panel__project-text {
+  position: relative;
+  padding-left: 32px;
+}
+
+.nav-panel__project-tick {
+  position: absolute;
+  left: 0;
+  /* Half a line of the name down, so it sits on the first line's middle.
+     .site-subhead is --site-body-md at 1.25 (styles/typography.css). */
+  top: calc(var(--site-body-md) * 1.25 / 2);
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.nav-panel__project-roles {
+  color: var(--foreground-muted);
+}
+
+.nav-panel a.nav-panel__project:hover .nav-panel__project-title,
+.nav-panel a.nav-panel__project:focus-visible .nav-panel__project-title {
+  color: var(--foreground-muted);
+}
+
+/* Primary Visual: 186 by 105 in the file's eight columns, and the same share
+   of the row where the columns are narrower. */
+.nav-panel__project-image {
+  flex: none;
+  width: clamp(96px, 35.5%, 186px);
+  aspect-ratio: 186 / 105;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+}
+
+.nav-panel__project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.nav-panel__base {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--nav-panel-step);
+}
+
+.nav-panel__newsletter {
+  flex: 0 0 var(--nav-aside);
+  min-width: 0;
+}
+
+/* The pieces arriving. Closed, each is put back down at once, after it has
+   faded, ready to come up again. */
+.nav-panel [data-rise] {
+  --nav-at: calc(var(--nav-lead) + var(--i, 0) * var(--nav-stagger));
+  opacity: 0;
+  translate: 0 var(--nav-rise);
+  transition: opacity var(--nav-fade-out) ease,
+              translate 0s linear var(--nav-fade-out),
+              color 200ms ease;
+}
+
+.navigation[data-open] .nav-panel [data-rise] {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity var(--nav-fade) ease var(--nav-at),
+              translate var(--nav-rise-time) var(--nav-ease) var(--nav-at),
+              color 200ms ease;
+}
+
+/* The hairline draws across from the left as the first pieces arrive. */
+.nav-panel__rule {
+  flex: none;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0s linear var(--nav-fade-out), opacity var(--nav-fade-out) ease;
+  opacity: 0;
+}
+
+.navigation[data-open] .nav-panel__rule {
+  scale: 1 1;
+  opacity: 1;
+  transition: scale var(--nav-open) var(--nav-ease) var(--nav-lead), opacity 0s linear var(--nav-lead);
+}
+
+@media screen and (max-width: 1024px) {
+  /* One column: the sections, the work, the lists, the newsletter, read
+     down from the bar and standing at the bottom of the window. */
+  .nav-panel__container {
+    justify-content: flex-end;
+    padding-top: calc(var(--nav-height) + var(--space-s));
+    padding-bottom: var(--space-m);
+  }
+  .nav-panel__lead,
+  .nav-panel__base {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+  }
+  .nav-panel__lead {
+    flex: none;
+    justify-content: flex-start;
+    padding-block: var(--space-m);
+  }
+  .nav-panel__base {
+    padding-top: var(--space-m);
+  }
+  .nav-panel__nav {
+    gap: var(--space-s);
+  }
+  .nav-panel__work,
+  .nav-panel__newsletter {
+    flex: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  /* The sections are what a phone's menu is for; the work would push them
+     off the screen. */
+  .nav-panel__work {
+    display: none;
+  }
+}
+
+/*
+================
+Matrix text
+================
+A line of type that loads in through dot-matrix tiles (components/MatrixText).
+Each letter holds its place, shows four tiles one after another, and then is
+the letter. The tiles stand where a terminal loader would put block characters
+(░ ▒ ▓ █), but they are drawn here, as grids of dots in a few densities.
+
+Every tile is cut from one grid. Its height is the type's cap height, split
+into --matrix-rows rows; a cell is one row tall and as wide. A tile is the
+letter's own width rounded down to whole cells, so no dot is ever sliced, and
+that rounding is also what leaves the hair of space between one tile and the
+next. Everything is in the letter's ink, so it follows the mode and any fixed
+surface the line sits on.
+
+The set, lightest to heaviest:
+
+  sparse     one dot a cell
+  quincunx   two dots a cell, on the diagonal: a checker of dots
+  bars       one rule a cell
+  fine       a dot every half cell
+  half       sparse above, solid below
+  dense      a fat dot every half cell
+  solid      the whole tile
+
+Timing comes from the component as --matrix-delay, --matrix-stagger and
+--matrix-step. A letter's four tiles are the four quarters of one animation;
+steps(1) holds each for its quarter, with no blend between them.
+
+Two layers, one over the other. Underneath is the line itself, set as it
+will be when it is done, unseen: it is what takes up the room, so nothing
+around it can move. Over it are the letters one at a time, each with its
+tile. A letter in a box of its own loses the font's kerning with its
+neighbours, so the component nudges each one on to the place the same letter
+has in the line underneath. When the last letter has landed the line is
+shown and the letters are taken away, and because they were standing exactly
+on it, nothing is seen to change.
+*/
+.matrix-text {
+  --matrix-cap: 0.7em;
+  --matrix-rows: 8;
+  --matrix-delay: 0ms;
+  --matrix-stagger: 38ms;
+  --matrix-step: 55ms;
+  --matrix-letters: 1;
+  /* When the last letter lands. */
+  --matrix-end: calc(
+    var(--matrix-delay) + (var(--matrix-letters) - 1) * var(--matrix-stagger) + var(--matrix-step) * 4
+  );
+  position: relative;
+  display: block;
+}
+
+/* The font's real cap height, where the browser can report it. */
+@supports (height: 1cap) {
+  .matrix-text,
+  .line-reveal {
+    --matrix-cap: 1cap;
+  }
+}
+
+/* The line underneath: there for the layout and for anything that reads it,
+   and not seen until the letters are done. */
+.matrix-text[data-state] .matrix-text__text {
+  opacity: 0;
+}
+
+/* The letters over it, in a box the same size, so they wrap as it does. */
+.matrix-text__tiles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A letter on its own could be broken away from its word. */
+.matrix-text__word {
+  white-space: nowrap;
+}
+
+/*
+ * One cell holding two things: the letter, and its tile. Lining the two up
+ * on their baselines sits the tile's bottom edge on the line the letter
+ * stands on, whatever the font, so the tile covers exactly the capitals'
+ * height. The letter sets the cell's width.
+ */
+.matrix-text__letter {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.matrix-text__tile,
+.matrix-text__glyph {
+  grid-area: 1 / 1;
+}
+
+.matrix-text[data-state] .matrix-text__glyph {
+  opacity: 0;
+}
+
+/* Line reveal borrows the tiles for its lead-in (.line-reveal__dots). */
+.matrix-text__tile,
+.line-reveal__dots {
+  --cell: calc(var(--matrix-cap) / var(--matrix-rows));
+  --half: calc(var(--cell) / 2);
+
+  /* The dots. Each is a hard circle with a fraction of a pixel of softening
+     at its edge, which is what keeps a small one round. */
+  --dot: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.15 - 0.3px), transparent calc(var(--cell) * 0.15 + 0.3px));
+  --dot-nw: radial-gradient(circle at 25% 25%, currentColor calc(var(--cell) * 0.13 - 0.3px), transparent calc(var(--cell) * 0.13 + 0.3px));
+  --dot-se: radial-gradient(circle at 75% 75%, currentColor calc(var(--cell) * 0.13 - 0.3px), transparent calc(var(--cell) * 0.13 + 0.3px));
+  --dot-fine: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.12 - 0.3px), transparent calc(var(--cell) * 0.12 + 0.3px));
+  --dot-fat: radial-gradient(circle at 50% 50%, currentColor calc(var(--cell) * 0.2 - 0.3px), transparent calc(var(--cell) * 0.2 + 0.3px));
+  --ink: linear-gradient(currentColor, currentColor);
+
+  /* The tiles. */
+  --sparse: var(--dot) 0 0 / var(--cell) var(--cell);
+  --quincunx: var(--dot-nw) 0 0 / var(--cell) var(--cell), var(--dot-se) 0 0 / var(--cell) var(--cell);
+  --bars: linear-gradient(transparent 36%, currentColor 36% 64%, transparent 64%) 0 0 / 100% var(--cell);
+  --fine: var(--dot-fine) 0 0 / var(--half) var(--half);
+  --half-solid: var(--ink) 0 100% / 100% 50% no-repeat, var(--dot) 0 0 / var(--cell) var(--cell);
+  --dense: var(--dot-fat) 0 0 / var(--half) var(--half);
+  --solid: var(--ink);
+
+  justify-self: center;
+  height: var(--matrix-cap);
+  width: 100%;
+  /* Whole cells only, and never fewer than one. */
+  width: max(var(--cell), round(down, 100%, var(--cell)));
+  opacity: 0;
+}
+
+.matrix-text[data-state="play"] .matrix-text__glyph {
+  animation: matrix-glyph calc(var(--matrix-step) * 4) steps(1, end) forwards;
+  animation-delay: calc(var(--matrix-delay) + var(--i) * var(--matrix-stagger));
+}
+
+/* Not filled backwards: until its turn a tile is not there at all. */
+.matrix-text[data-state="play"] .matrix-text__tile {
+  animation: matrix-tile-0 calc(var(--matrix-step) * 4) steps(1, end) forwards;
+  animation-delay: calc(var(--matrix-delay) + var(--i) * var(--matrix-stagger));
+}
+.matrix-text[data-state="play"] [data-order="1"] .matrix-text__tile {
+  animation-name: matrix-tile-1;
+}
+.matrix-text[data-state="play"] [data-order="2"] .matrix-text__tile {
+  animation-name: matrix-tile-2;
+}
+
+/* The handover: the line in, the letters out, on the same tick. */
+.matrix-text[data-state="play"] .matrix-text__text {
+  animation: matrix-glyph 1ms steps(1, end) forwards;
+  animation-delay: var(--matrix-end);
+}
+.matrix-text[data-state="play"] .matrix-text__tiles {
+  animation: matrix-clear 1ms steps(1, end) forwards;
+  animation-delay: var(--matrix-end);
+}
+
+@keyframes matrix-glyph {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes matrix-clear {
+  to { visibility: hidden; }
+}
+
+/*
+ * Three orders through the set, each getting heavier, so the letters along a
+ * line are not all showing the same tile at once.
+ *
+ * They stop short of the heavy end. Every order used to climb to --dense or
+ * --solid, so each letter went very nearly black in the frame before it
+ * dissolved and a whole line of them read as a black bar rather than as
+ * something resolving. Capped at --fine and --bars, the ink a tile carries
+ * over its four frames averages 18% of its cell against the 34% it did --
+ * half the weight, which is what was asked for, and the climb is still a
+ * climb.
+ *
+ * (Coverage is pi * r^2 per cell for a dot grid: sparse 7%, quincunx 11%,
+ * fine 18%, bars 28%, dense 50%, half-solid 54%, solid 100%.)
+ *
+ * This also puts the tiles on the ladder the line-reveal lead-in already
+ * used, which tops out in the same place -- the two were drawing the same
+ * letters at different weights.
+ *
+ * --dense, --half-solid and --solid are left defined: they are the top of
+ * the density ladder above, which is a set worth keeping whole, and no
+ * sequence calls on them now.
+ */
+@keyframes matrix-tile-0 {
+  0%   { background: var(--sparse);   opacity: 1; }
+  25%  { background: var(--quincunx); opacity: 1; }
+  50%  { background: var(--fine);     opacity: 1; }
+  75%  { background: var(--fine);     opacity: 1; }
+  100% { background: var(--fine);     opacity: 0; }
+}
+@keyframes matrix-tile-1 {
+  0%   { background: var(--quincunx); opacity: 1; }
+  25%  { background: var(--fine);     opacity: 1; }
+  50%  { background: var(--bars);     opacity: 1; }
+  75%  { background: var(--bars);     opacity: 1; }
+  100% { background: var(--bars);     opacity: 0; }
+}
+@keyframes matrix-tile-2 {
+  0%   { background: var(--sparse);   opacity: 1; }
+  25%  { background: var(--fine);     opacity: 1; }
+  50%  { background: var(--bars);     opacity: 1; }
+  75%  { background: var(--bars);     opacity: 1; }
+  100% { background: var(--bars);     opacity: 0; }
+}
+
+/* Less motion: the line is there, and that is all. */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-text[data-state] .matrix-text__text {
+    opacity: 1;
+    animation: none;
+  }
+  .matrix-text[data-state] .matrix-text__tiles {
+    display: none;
+  }
+}
+
+/*
+================
+Line reveal
+================
+Type that comes up a line at a time, each line as an arc
+(components/LineReveal). A letter starts below its place, tipped back and
+unseen, and rises into it; along a line each letter starts a little after the
+one before, so the line's baseline is a curve while it arrives -- up at the
+left, still low at the right -- and levels out as the last letters land.
+
+These are the dials. They are on :root so one edit here changes every line
+on the site, and an element can set its own to differ. The values are Matt's,
+tuned on the page: a short rise and a quick sweep, so the curve is slight,
+with a long slow settle. They are the "Current" preset in
+components/MotionTuner.tsx, which is a panel for trying others on the
+page (add ?tune to the address).
+
+  --lr-rise       how far below its place a letter starts, in ems
+  --lr-tilt       how far it starts tipped, hinged at the foot of its left
+                  edge; positive drops its right side, which is the way the
+                  curve runs
+  --lr-sweep      how long after a line's first letter a letter at the far
+                  edge of the block would start: the length of the arc
+  --lr-duration   how long one letter takes to rise
+  --lr-fade       how long one letter takes to fade in
+  --lr-line-gap   how long after one line starts the next one does
+  --lr-mask       1 hides whatever of a letter is below its own line, so it
+                  comes up from behind the baseline; 0 leaves it free
+  --lr-ease       the curve of the rise
+
+As in Matrix text there are two layers: the type itself underneath, holding
+the room and unseen, and the letters over it, each stood exactly on its place
+in the type. The component gives every letter --line (which line it is on)
+and --x (how far across the block it starts, 0 to 1); its delay is those two
+multiplied out.
+*/
+:root {
+  --lr-rise: 0.25em;
+  --lr-tilt: 4deg;
+  --lr-sweep: 200ms;
+  --lr-duration: 1400ms;
+  --lr-fade: 640ms;
+  --lr-line-gap: 120ms;
+  --lr-mask: 0;
+  --lr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The dots: see "The lead-in" below. */
+  --lr-dot-lead: 160ms;
+  --lr-dot-step: 60ms;
+  --lr-dot-out: 360ms;
+  --lr-dot-strength: 1;
+  --lr-dot-ink: light-dark(var(--neutral-clay-400), var(--alpha-clay-500));
+}
+
+.line-reveal {
+  --lr-delay: 0ms;
+  /* How long the letters hold back for the dots; none, unless there are any. */
+  --lr-lead: 0ms;
+  /* The dots are cut from Matrix text's grid, to the same two measures. */
+  --matrix-cap: 0.7em;
+  --matrix-rows: 8;
+  position: relative;
+  display: block;
+}
+
+.line-reveal[data-dots] {
+  --lr-lead: var(--lr-dot-lead);
+}
+
+.line-reveal[data-state] .line-reveal__text {
+  opacity: 0;
+}
+
+/* Sent hidden, and the script that plays it never came: show the type. */
+.line-reveal[data-state="wait"][data-autoplay] .line-reveal__text {
+  animation: line-reveal-fade 400ms ease-out 3s both;
+}
+
+.line-reveal__letters {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A letter on its own could be broken away from its word. */
+.line-reveal__word {
+  white-space: nowrap;
+}
+
+/* The letter's place. With the mask on, its lower edge is where the letter
+   comes up from behind; with it off, the edge is pushed well out of the way. */
+.line-reveal__letter {
+  display: inline-block;
+  clip-path: inset(-1em -1em calc((1 - var(--lr-mask)) * -2em) -1em);
+}
+
+.line-reveal__glyph {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+
+.line-reveal[data-state="play"] .line-reveal__glyph {
+  animation:
+    line-reveal-rise var(--lr-duration) var(--lr-ease) both,
+    line-reveal-fade var(--lr-fade) ease-out both;
+  animation-delay: calc(
+    var(--lr-delay) + var(--lr-lead) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) *
+      var(--lr-sweep)
+  );
+}
+
+@keyframes line-reveal-rise {
+  from {
+    translate: 0 var(--lr-rise);
+    rotate: var(--lr-tilt);
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes line-reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/*
+ * The lead-in. A line can ask for dots (LineReveal's `dots`), and then every
+ * letter is announced by a tile from Matrix text: where the letter is about
+ * to stand, a block of dots the letter's width and the capitals' height
+ * flickers through three of the lighter densities and dissolves as the letter
+ * comes up through it. It is the stats' loader, said under the breath -- in a
+ * tone of the page rather than in ink, and gone in a quarter of a second.
+ *
+ *   --lr-dot-lead      how long the dots stand before their letter starts
+ *   --lr-dot-step      how long each of the three tiles is held
+ *   --lr-dot-out       how long the last tile takes to dissolve
+ *   --lr-dot-strength  how much of the tone shows; 0 is no dots at all
+ *   --lr-dot-ink       the tone
+ *
+ * The tile stays where it is while the letter moves: it is the letter's
+ * place, not the letter. The two share a cell and line up on the baseline,
+ * as they do in Matrix text.
+ */
+.line-reveal[data-dots] .line-reveal__letter {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.line-reveal__dots,
+.line-reveal[data-dots] .line-reveal__glyph {
+  grid-area: 1 / 1;
+}
+
+.line-reveal__dots {
+  color: var(--lr-dot-ink);
+}
+
+/* Three animations: which tile, the dots arriving, the dots dissolving. The
+   last is listed last so that once it starts it is the one that counts. */
+.line-reveal[data-state="play"] .line-reveal__dots {
+  --at: calc(var(--lr-delay) + var(--line, 0) * var(--lr-line-gap) + var(--x, 0) * var(--lr-sweep));
+  animation:
+    line-reveal-dots-0 calc(var(--lr-dot-step) * 3) steps(1, end) both,
+    line-reveal-dots-in 1ms steps(1, end) forwards,
+    line-reveal-dots-out var(--lr-dot-out) ease-out forwards;
+  animation-delay: var(--at), var(--at), calc(var(--at) + var(--lr-dot-step) * 3);
+}
+.line-reveal[data-state="play"] .line-reveal__letter:nth-child(3n + 2) .line-reveal__dots {
+  animation-name: line-reveal-dots-1, line-reveal-dots-in, line-reveal-dots-out;
+}
+.line-reveal[data-state="play"] .line-reveal__letter:nth-child(3n) .line-reveal__dots {
+  animation-name: line-reveal-dots-2, line-reveal-dots-in, line-reveal-dots-out;
+}
+
+/* Three orders through the lighter tiles, so neighbours are not in step. */
+@keyframes line-reveal-dots-0 {
+  0%      { background: var(--sparse); }
+  33.33%  { background: var(--quincunx); }
+  66.66%  { background: var(--fine); }
+  100%    { background: var(--fine); }
+}
+@keyframes line-reveal-dots-1 {
+  0%      { background: var(--quincunx); }
+  33.33%  { background: var(--sparse); }
+  66.66%  { background: var(--bars); }
+  100%    { background: var(--bars); }
+}
+@keyframes line-reveal-dots-2 {
+  0%      { background: var(--fine); }
+  33.33%  { background: var(--bars); }
+  66.66%  { background: var(--quincunx); }
+  100%    { background: var(--quincunx); }
+}
+
+@keyframes line-reveal-dots-in {
+  from { opacity: 0; }
+  to { opacity: var(--lr-dot-strength); }
+}
+@keyframes line-reveal-dots-out {
+  from { opacity: var(--lr-dot-strength); }
+  to { opacity: 0; }
+}
+
+/* Less motion: the type is there, and that is all. */
+@media (prefers-reduced-motion: reduce) {
+  .line-reveal[data-state] .line-reveal__text {
+    opacity: 1;
+    animation: none;
+  }
+  .line-reveal[data-state] .line-reveal__letters {
+    display: none;
+  }
+}
+
+/*
+================
+Motion tuner
+================
+The panel for trying motion values on the page (components/MotionTuner). Not
+part of the site's design: it is a tool, shown only when the address asks
+for it.
+*/
+.motion-tuner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  width: 300px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 12px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 8px;
+  background-color: var(--surface-page);
+  color: var(--foreground-primary);
+  box-shadow: 0 12px 40px var(--alpha-slate-400);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-ligatures: none;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.motion-tuner__tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.motion-tuner__presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.motion-tuner button {
+  padding: 5px 6px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.motion-tuner button:hover {
+  background-color: var(--surface-tint);
+}
+
+.motion-tuner button[aria-pressed="true"] {
+  border-color: transparent;
+  background-color: var(--action-primary-default);
+  color: var(--surface-page);
+}
+
+.motion-tuner__row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.motion-tuner__row input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--foreground-primary);
+}
+
+.motion-tuner__row output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.motion-tuner__row select {
+  grid-column: 2 / -1;
+  padding: 3px 4px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.motion-tuner .motion-tuner__note {
+  margin: 0 0 10px;
+  font: inherit;
+  color: var(--foreground-muted);
+}
+
+.motion-tuner__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+/*
+================
+Line field  (Input, Style=Line)
+================
+A field that is only a line (components/LineField). The label stands in the
+field at the size of what will be typed; with the focus, or with something
+in it, the label draws back to two thirds and goes up above the line the
+value is on. One hairline under it, which goes to ink under the pointer and
+to three times the weight with the focus.
+
+Everything is in ems of the field's own type, so the whole field scales with
+it: 1.15 above the value for the label to go up into, 0.6 under it.
+
+The field has a placeholder of one space, which is what :placeholder-shown
+reads to know it is empty.
+*/
+.line-field {
+  --line-field-size: var(--site-body-md);
+  --line-field-above: 1.15em;
+  --line-field-below: 0.6em;
+  --line-field-lift: 1.1em;
+  --line-field-scale: 0.667;
+  --line-field-move: 250ms;
+  position: relative;
+  display: block;
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: var(--line-field-size);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  letter-spacing: var(--text-tracking);
+}
+
+.line-field__control {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--line-field-above) 0 var(--line-field-below);
+  border: 0;
+  border-bottom: var(--stroke-default) solid var(--border-default);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+  color: var(--foreground-primary);
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* The same field, as tall as what is written in it. Where a field cannot
+   size itself to its content, it is given five lines to start with. */
+textarea.line-field__control {
+  min-height: calc(var(--line-field-above) + var(--line-field-below) + 1.25em);
+  max-height: 22em;
+  overflow-y: auto;
+  resize: none;
+  field-sizing: content;
+}
+
+@supports not (field-sizing: content) {
+  textarea.line-field__control {
+    min-height: calc(var(--line-field-above) + var(--line-field-below) + 6.25em);
+  }
+}
+
+.line-field__label {
+  position: absolute;
+  left: 0;
+  top: var(--line-field-above);
+  margin: 0;
+  color: var(--foreground-muted);
+  font-weight: inherit;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: translate var(--line-field-move) var(--nav-ease),
+              scale var(--line-field-move) var(--nav-ease);
+}
+
+.line-field__control:focus + .line-field__label,
+.line-field__control:not(:placeholder-shown) + .line-field__label {
+  translate: 0 calc(-1 * var(--line-field-lift));
+  scale: var(--line-field-scale);
+}
+
+/* A browser filling the field in counts as something in it. Kept apart from
+   the rule above: one selector a browser does not know drops the whole list. */
+.line-field__control:-webkit-autofill + .line-field__label {
+  translate: 0 calc(-1 * var(--line-field-lift));
+  scale: var(--line-field-scale);
+}
+
+/* ...and it keeps the page's surface and ink while it does. */
+.line-field__control:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground-primary);
+  transition: background-color 600000s 0s, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.line-field__control:hover {
+  border-bottom-color: var(--border-strong);
+}
+
+.line-field__control:focus {
+  border-bottom-color: var(--border-strong);
+  box-shadow: 0 1px 0 0 var(--border-strong);
+}
+
+.line-field__control[aria-invalid="true"] {
+  border-bottom-color: var(--border-error);
+}
+
+.line-field__control[aria-invalid="true"]:focus {
+  box-shadow: 0 1px 0 0 var(--border-error);
+}
+
+.line-field__control:disabled {
+  border-bottom-color: var(--border-disabled);
+  color: var(--foreground-disabled);
+  cursor: not-allowed;
+}
+
+.line-field__control:disabled + .line-field__label {
+  color: var(--foreground-disabled);
+}
+
+.line-field__error {
+  margin: 0.5rem 0 0;
+  color: var(--foreground-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-field {
+    --line-field-move: 0ms;
+  }
+}
+
+/*
+================
+Checkbox  (2772:6335)  and  Chip  (2772:6265)
+================
+Both are a checkbox and its label (components/Checkbox). The checkbox is a
+20 square on the control surface with a hairline round it, which goes to ink
+under the pointer; chosen, it fills with ink and takes a tick. The chip is a
+pill in Button/sm that does the same without the square.
+*/
+.checkbox,
+.chip {
+  margin: 0;
+  font-weight: var(--weight-regular);
+  cursor: pointer;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  line-height: var(--text-leading);
+  letter-spacing: var(--text-tracking);
+  color: var(--foreground-primary);
+}
+
+.checkbox__input {
+  flex: none;
+  /* Centred on the label's first line. */
+  width: 20px;
+  height: 20px;
+  margin: calc((1lh - 20px) / 2) 0 0;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-control);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* The icon set's checkmark-1, as a mask, so it takes the ink it is given. */
+.checkbox__input::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--foreground-on-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M4.75 12.7768L10 19.25L19.25 4.75'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M4.75 12.7768L10 19.25L19.25 4.75'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.checkbox:hover .checkbox__input {
+  border-color: var(--border-strong);
+}
+
+.checkbox__input:checked {
+  border-color: var(--action-primary-default);
+  background-color: var(--action-primary-default);
+}
+
+.checkbox__input:checked::after {
+  opacity: 1;
+}
+
+.checkbox__input:focus-visible,
+.chip__input:focus-visible + .chip__label {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.checkbox__input:disabled {
+  border-color: var(--border-disabled);
+  background-color: var(--action-disabled);
+  cursor: not-allowed;
+}
+
+.checkbox__input:disabled + .checkbox__label {
+  color: var(--foreground-disabled);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The checkbox itself is the whole chip, unseen. */
+.chip__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.chip__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-control);
+  color: var(--foreground-primary);
+  font-family: var(--font-button);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-sm);
+  line-height: var(--button-leading);
+  letter-spacing: var(--button-tracking);
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.chip:hover .chip__label {
+  border-color: var(--border-strong);
+}
+
+.chip__input:active + .chip__label {
+  background-color: var(--action-outlined-pressed);
+}
+
+.chip__input:checked + .chip__label {
+  border-color: var(--action-primary-default);
+  background-color: var(--action-primary-default);
+  color: var(--foreground-on-primary);
+}
+
+.chip__input:disabled + .chip__label {
+  border-color: var(--border-disabled);
+  background-color: var(--action-disabled);
+  color: var(--foreground-disabled);
+  cursor: not-allowed;
+}
+
+/*
+================
+Copy link
+================
+A link that copies what it would have opened (components/CopyLink): the
+footer's and the menu's Email. Under the pointer, or with the focus, a copy
+icon the height of the word comes out from behind it, left to right. The box
+it comes out of opens as it does, so the word does not move and nothing after
+it is pushed until it is wanted. Once copied it is a tick, and stays out
+while the word says so.
+*/
+.copy-link,
+.footer__link.copy-link {
+  display: inline-flex;
+  align-items: center;
+  --copy-out: 320ms;
+}
+
+.copy-link__icon {
+  display: inline-flex;
+  flex: none;
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width var(--copy-out) var(--nav-ease),
+              margin-left var(--copy-out) var(--nav-ease),
+              opacity 200ms ease;
+}
+
+.copy-link__icon svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  translate: -100% 0;
+  transition: translate var(--copy-out) var(--nav-ease);
+}
+
+.copy-link:is(:hover, :focus-visible, [data-copied]) .copy-link__icon {
+  width: 1em;
+  margin-left: 0.5em;
+  opacity: 1;
+}
+
+.copy-link:is(:hover, :focus-visible, [data-copied]) .copy-link__icon svg {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-link,
+  .footer__link.copy-link {
+    --copy-out: 0ms;
+  }
+}
+
+/*
+================
+Out link
+================
+A link that leaves the site carries the icon set's up-and-to-the-right
+arrow, and it works the way the Email's copy icon does (Copy link, above):
+point at the link and the arrow slides out from behind its last letter,
+left to right, and takes nothing of the line until it does.
+
+The slide is one box and one mask, where the Email needs two elements. The
+box opens from nothing to the arrow's width, and the mask is pinned to the
+box's right edge -- so as the edge travels right the arrow travels with it,
+clipped by the left edge, which stands still against the word. That is the
+same picture as the Email's icon translating out of a box that is opening
+under it, and it is why the mask is given its own size rather than
+`contain`: `contain` would scale the arrow to the box, and the box starts
+at nothing.
+
+It is the footer's, and only the footer's. The footer is a list of
+destinations, where saying that one leaves the site is useful and a box
+opening beside a line on its own pushes nothing. Everywhere else the links
+are in running prose, and there the arrow costs about three quarters of a
+letter while the link is pointed at -- enough to re-wrap the paragraph under
+the pointer -- and it lands mid-sentence, where it reads as punctuation that
+isn't there. The underline already says the word is a link.
+
+To put it back somewhere else, add that place to the selector. To hold the
+space instead, so a line never moves, give --out-arrow-size to the resting
+width and the gap to the resting margin, and the arrow becomes a mark that
+is always there.
+
+It is matched on the href, not on target="_blank": a link that leaves the
+site is one that names a host, and that is what the arrow is telling you.
+Three kinds opt out -- the two controls that draw their own icon, and the
+Email, which draws a copy icon instead -- and so does any link wrapped round
+a picture, which has no last letter to come out from behind.
+
+The arrow is painted as a mask so it takes the link's own ink and flips with
+the mode. The path is the one in components/IconButton.tsx (ArrowUpRightIcon)
+and has to be changed in both places or neither.
+*/
+:root {
+  /* The arrow's size, the space that opens before it, and how long it takes
+     to come out. The size is a little under the cap height on purpose: it
+     is a mark beside the word, not a letter in it. The timing is the
+     Email's --copy-out, because they are the same move. */
+  --out-arrow-size: 0.62em;
+  --out-arrow-gap: 0.12em;
+  --out-arrow-out: 320ms;
+}
+
+.footer a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video))::after {
+  content: "";
+  display: inline-block;
+  /* Nothing at rest: no width, no margin, so the line is set as though the
+     arrow were not there. */
+  width: 0;
+  height: var(--out-arrow-size);
+  margin-left: 0;
+  vertical-align: baseline;
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.375 5C14.72 5.00018 15 5.27993 15 5.625V12.708C15 13.0531 14.72 13.3328 14.375 13.333C14.03 13.3328 13.75 13.0531 13.75 12.708V7.13379L6.06738 14.8164C5.82331 15.0605 5.42669 15.0605 5.18262 14.8164C4.93908 14.5723 4.93887 14.1765 5.18262 13.9326L12.8652 6.25H7.29199C6.94681 6.25 6.66699 5.97018 6.66699 5.625C6.66699 5.27982 6.94681 5 7.29199 5H14.375Z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  /* Pinned to the right edge, which is the edge that moves. */
+  mask-position: right center;
+  mask-size: var(--out-arrow-size) var(--out-arrow-size);
+  opacity: 0;
+  transition:
+    width var(--out-arrow-out) var(--nav-ease),
+    margin-left var(--out-arrow-out) var(--nav-ease),
+    opacity 200ms ease;
+}
+
+.footer a[href^="http"]:not(.button, .icon-button, .copy-link):not(:has(img, svg, picture, video)):is(:hover, :focus-visible)::after {
+  width: var(--out-arrow-size);
+  margin-left: var(--out-arrow-gap);
+  opacity: 1;
+}
+
+/* No slide, but still an arrow: it is there the moment the link is pointed
+   at, which is what it is for. The Email does the same (--copy-out). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --out-arrow-out: 0ms;
+  }
+}
+
+/*
+================
+Word reveal
+================
+A passage that settles a letter at a time (components/WordReveal): the whole
+of it is there to read in the quiet colour, sitting a little low and tipped,
+and it comes up straight into the full colour the first time the passage is
+well up the window.
+
+The moves are the headline's, quieter (Line reveal, above): the same rise
+from below, the same tip hinged at the foot of the letter, the same settling
+curve, and the same left-to-right sweep -- so while a line is arriving its
+baseline is an arc, up at the left and still low at the right. What the
+headline does not do is leave the words there to read first; that is this
+one's own, and it is why the distances here are a fraction of the
+headline's. A quote is read where it stands, not performed.
+
+These are the dials, on :root so one edit changes every passage.
+
+  --wr-fade    how long one letter takes to take the colour
+  --wr-move    how long it takes to come up straight
+  --wr-step    how long after one letter takes the colour the next one does;
+               a small fraction of the fade on purpose, so dozens are
+               part-way at once and what crosses the passage is a soft band
+  --wr-lift-step  the same, for the rise: how long after one letter starts
+               coming up the next one does
+  --wr-rise    how far below its place a letter waits, in ems
+  --wr-tilt    how far it waits tipped, hinged at its left foot
+  --wr-delay   before the first letter
+  --wr-ease    the curve of the colour
+  --wr-settle  the curve of the rise: the headline's, shared on purpose
+
+Each word is one nowrap span of letter spans, with the spaces between the
+words left as text: the passage breaks its lines where it always would,
+never inside a word, and the spans stay after the wave has gone by so the
+setting never shifts.
+*/
+:root {
+  --wr-fade: 680ms;
+  --wr-move: 900ms;
+  --wr-step: 22ms;
+  --wr-rise: 0.1em;
+  --wr-tilt: 2deg;
+  --wr-delay: 0ms;
+  --wr-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --wr-settle: var(--lr-ease);
+
+  /* The passage's own arrival, before any letter takes the colour: it comes
+     up and in as one block, the way a headline does, in the quiet colour.
+     The rise and the curve are the headline's (--lr-rise, --lr-ease), so the
+     two read as the same move at two sizes. */
+  --wr-lift-rise: var(--lr-rise);
+  --wr-lift-fade: var(--lr-fade);
+  --wr-lift-move: var(--lr-duration);
+  --wr-lift-ease: var(--lr-ease);
+
+  /* How long after the passage starts arriving the colour starts crossing
+     it. A full --wr-lift-move, so the words have landed before the first
+     letter darkens rather than the two running together. */
+  --wr-lead: var(--wr-lift-move);
+
+  /* The letters' own rise and tip belong to the lift, not to the ink. They
+     sweep left to right while the block is coming up and the passage is
+     still the quiet colour, so the arrival is a sweep rather than a slab,
+     and it is over before anything darkens.
+
+     12ms a letter puts the last letter's rise (--wr-move) just inside
+     --wr-lead on the quote this is written for. A much longer passage would
+     still be settling as the ink reached the front of it; raise --wr-lead,
+     or lower this, if one ever is. */
+  --wr-lift-step: 12ms;
+}
+
+/* A word holds its letters together: the line may break beside it, not
+   through it. */
+.word-reveal[data-state] .word-reveal__word {
+  white-space: nowrap;
+}
+
+/* Waiting: the passage is not there yet. Block, not inline-block, because
+   it is the whole of its paragraph and has to break its lines the way the
+   paragraph would; an inline-block would shrink to fit and run past the
+   measure. */
+.word-reveal[data-state] {
+  display: block;
+  opacity: 0;
+  translate: 0 var(--wr-lift-rise);
+}
+
+/* Arriving: up and in, all of it together, still in the quiet colour. */
+.word-reveal[data-state="play"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--wr-lift-fade) var(--wr-lift-ease),
+    translate var(--wr-lift-move) var(--wr-lift-ease);
+  transition-delay: var(--wr-delay);
+}
+
+.word-reveal[data-state="done"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Waiting: the quiet colour, low and tipped. Inline-block is what lets a
+   letter be moved at all, and the hinge is the foot of its left side, as in
+   the headline. A letter keeps its own place in the queue (--n).
+
+   An inline-block is a block container, so it inherits text-indent and is
+   measured with it: in a passage hung on a negative indent (the quote's
+   opening mark) every letter would be measured an indent narrower, down to
+   nothing, and the lines would pile up. The indent belongs to the passage,
+   not to the letters. */
+.word-reveal[data-state] .word-reveal__letter {
+  display: inline-block;
+  text-indent: 0;
+  color: var(--foreground-blockquote-light);
+  translate: 0 var(--wr-rise);
+  rotate: var(--wr-tilt);
+  transform-origin: 0 100%;
+}
+
+/* Two passes over the same words.
+
+   The rise comes first and belongs to the lift: a letter starts coming up
+   straight --wr-lift-step after the one before it, while the block is still
+   arriving and every letter is the quiet colour. Nothing has darkened yet.
+
+   The ink is the second pass. It waits --wr-lead -- the passage's own
+   arrival -- and then crosses on its own, slower stagger. So the passage
+   lifts in the quiet colour, and the primary ink is written on afterwards,
+   rather than the two being one move.
+
+   Each property carries its own delay: the delays below are in the order
+   the properties are listed above them, colour first. */
+.word-reveal[data-state="play"] .word-reveal__letter {
+  color: inherit;
+  translate: 0 0;
+  rotate: 0deg;
+  transition-property: color, translate, rotate;
+  transition-duration: var(--wr-fade), var(--wr-move), var(--wr-move);
+  transition-timing-function: var(--wr-ease), var(--wr-settle), var(--wr-settle);
+  transition-delay:
+    calc(var(--wr-delay) + var(--wr-lead) + var(--n, 0) * var(--wr-step)),
+    calc(var(--wr-delay) + var(--n, 0) * var(--wr-lift-step)),
+    calc(var(--wr-delay) + var(--n, 0) * var(--wr-lift-step));
+}
+
+/* Over: it stays where it landed, and the delays go with the transitions,
+   so a theme change later is not replayed as a wave. */
+.word-reveal[data-state="done"] .word-reveal__letter {
+  color: inherit;
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-reveal[data-state] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .word-reveal[data-state] .word-reveal__letter {
+    color: inherit;
+    translate: none;
+    rotate: none;
+    transition: none;
+  }
+}
+/*
+================
+Status line  (Hero/About > Status Line, 3644:29636)
+================
+A dot and one sentence: what the sky is doing over Hopkinton and what is
+playing. components/StatusLine builds the sentence; this draws the dot and
+makes it pulse.
+
+THE DOT
+
+The file draws it as two circles on a 16px square -- Halo at r=8, Dot at r=4 --
+so the solid dot is 8px and the halo around it is 16px, twice its width. The
+dot is a 16px box so the halo has room to be 16px without the line's leading
+moving when the weather changes.
+
+THE COLOUR
+
+Two tokens per sky, and both are the file's: status/sky-<sky> for the dot and
+status/sky-<sky>-halo for the halo (styles/theme.css). The component says
+which sky it is with data-sky and the rules below pick the pair. Nothing is
+mixed here; to change a sky, repoint its two tokens. Partly cloudy and
+overcast are the same pair on purpose.
+
+The halo is a colour of its own and not the dot thinned out, because the file
+names each one, and in dark mode night's pair turns over -- a pale dot in a
+deep halo -- which no thinning would give.
+
+The dot is decoration. The sentence beside it says what the weather is in
+words, so nothing here is information carried by colour alone -- which is as
+well, since every dot but night's measures between 2.08:1 and 2.84:1 on the
+page's white.
+
+With no weather at all there is no data-sky, and the dot falls back to the
+site's own green: Cool Green/500 in a halo of Cool Green/100, which is the
+pair the file gives the home page's role line (TextRow, Slot > Status Dot),
+and that line is this component without a sky.
+
+THE SONAR
+
+Lifted from the timeline on sarahandmatt.wedding, which is where Matt wanted
+it from: the halo scales out from its own size while it fades to nothing,
+ease-out, forever. There it starts from a tenth; here it starts from the halo
+as the file draws it, which is already the pale one. The translate(-50%, -50%)
+is carried through both keyframes because the halo is centred by its own
+transform, and a transform in a keyframe replaces it rather than adding to it.
+
+The wedding site's dial is 16px out to 48px every 1.5s, and on a page that
+quiet it carries. Here it sat beside the copy and read loud, so the ring
+stops at 32px -- scale(2) rather than scale(3) -- and takes 2.4s to come
+round rather than 1.5s.
+
+It starts from scale(0.5), which is 8px: the solid dot's own size, exactly.
+Starting from the halo's resting 16px made every loop land as a pop, because
+the frame that follows a ring faded out at 32px is a solid ring at twice the
+dot's width, appearing from nothing. At 8px the ring begins underneath the
+dot -- the dot is an ::after and paints over its own children -- so there is
+nothing to see until it has cleared the dot's edge, and the loop has no seam.
+
+The cycle has no pause in it either. The halo is the pale ring you see at
+rest as well as the thing that expands, so holding it at nothing between
+pulses would blink the dot's ring out rather than calm it.
+
+It runs on a dot nobody has to look at, beside a sentence that says the same
+thing, so for a visitor who has asked for less motion it simply does not run:
+the halo stays at its resting size and the dot is the file's static dot.
+*/
+.status-line {
+  /* No weather: the site's own green, Cool Green/500 in Cool Green/100. */
+  --status-dot: var(--color-cool-green-500);
+  --status-halo: var(--color-cool-green-100);
+
+  display: flex;
+  /* From the top, with the dot centred on the first line by its own margin
+     below: on one line that is the same as centring the row, and when the
+     sentence wraps on a phone the dot stays with its first line instead of
+     drifting down between the two. */
+  align-items: flex-start;
+  /* space/space-8 in the file. */
+  gap: 8px;
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+/* One pair per sky. */
+.status-line[data-sky="clear"] {
+  --status-dot: var(--status-sky-clear);
+  --status-halo: var(--status-sky-clear-halo);
+}
+
+.status-line[data-sky="partly-cloudy"] {
+  --status-dot: var(--status-sky-partly-cloudy);
+  --status-halo: var(--status-sky-partly-cloudy-halo);
+}
+
+.status-line[data-sky="overcast"] {
+  --status-dot: var(--status-sky-overcast);
+  --status-halo: var(--status-sky-overcast-halo);
+}
+
+.status-line[data-sky="rain"] {
+  --status-dot: var(--status-sky-rain);
+  --status-halo: var(--status-sky-rain-halo);
+}
+
+.status-line[data-sky="snow"] {
+  --status-dot: var(--status-sky-snow);
+  --status-halo: var(--status-sky-snow-halo);
+}
+
+.status-line[data-sky="fog"] {
+  --status-dot: var(--status-sky-fog);
+  --status-halo: var(--status-sky-fog-halo);
+}
+
+.status-line[data-sky="night"] {
+  --status-dot: var(--status-sky-night);
+  --status-halo: var(--status-sky-night-halo);
+}
+
+.status-line__dot {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  /* Centred on the first line; see align-items above. */
+  margin-top: calc((1lh - 16px) / 2);
+}
+
+/* The solid dot: 8px, centred in the 16px box. */
+.status-line__dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--status-dot);
+}
+
+/* The halo: 16px at rest, and what the sonar scales away. */
+.status-line__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--status-halo);
+  transform: translate(-50%, -50%);
+  animation: sonar 2.4s ease-out infinite;
+}
+
+@keyframes sonar {
+  0%   {transform: translate(-50%, -50%) scale(0.5); opacity: 1;}
+  100% {transform: translate(-50%, -50%) scale(2); opacity: 0;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-line__halo {
+    animation: none;
+  }
+}

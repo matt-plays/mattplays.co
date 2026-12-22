@@ -4,23 +4,31 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:drafts": "SANITY_PREVIEW_DRAFTS=1 next dev",
     "build": "next build",
     "start": "next start",
+    "start:drafts": "SANITY_PREVIEW_DRAFTS=1 next build && SANITY_PREVIEW_DRAFTS=1 next start",
     "lint": "eslint",
     "optimize": "node scripts/optimize-images.mjs",
+    "graph:snapshot": "node scripts/contribution-snapshot.mjs",
     "build:loader": "node scripts/build-loader-keyframes.mjs"
   },
   "dependencies": {
+    "@blossom-carousel/react": "^1.8.0",
+    "@mattplays/mpds": "git+https://github.com/matt-plays/mpds.git",
     "@portabletext/react": "^6.2.0",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.5.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "glisse": "^1.0.2",
     "next": "^16.2.10",
     "next-sanity": "^13.1.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "sanity": "^6.5.0"
+    "react-logo-soup": "^0.4.1",
+    "sanity": "^6.5.0",
+    "torph": "^0.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -31,6 +39,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "csv-parse": "^7.0.1",
+    "dialkit": "^3.0.1",
     "eslint": "^9",
     "eslint-config-next": "^16.2.10",
     "jsdom": "^29.1.1",

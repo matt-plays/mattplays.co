@@ -43,7 +43,7 @@ h1 .CaseStudy__Hero-TextSection-Grid .CaseStudy__Hero-H1 {
 }
 @media screen and (max-width: 1600px) {
 .image-atg-brandboard .img-border-radius .left-bleed {
-border-radius: 0px 10px 10px 0px;
+border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 }
 
@@ -82,6 +82,54 @@ border-radius: 0px 10px 10px 0px;
 @keyframes infostrip-slide {
   from { transform: translateX(calc(var(--strip-overflow, 0px) / 2)); }
   to   { transform: translateX(calc(-1 * var(--strip-overflow, 0px) / 2)); }
+}
+
+/*
+ * Eight columns each, which on the redesign's twenty-four is a third of the
+ * wrapper -- 522.67 at the file's 1600, three of them with a gutter between.
+ *
+ * --col-24 and not --col: --col follows the grid as it coarsens to twelve at
+ * tablet and six at mobile, so eight of it would mean two thirds of the page
+ * at tablet and the whole of it below that, and the row would swell as the
+ * window shrank. --col-24 is the twenty-fourth whatever the grid is doing
+ * (styles/tokens.css), which is what this row wants: it was drawn on the
+ * twenty-four and it is a third at every width.
+ */
+.infostrip-photo {
+  position: relative;
+  width: calc(8 * var(--col-24) - var(--gutter));
+}
+
+/*
+ * The two versions of a photo, one over the other. Both are drawn; which of
+ * them is lit is `data-showing` on the frame, and the turn is that light
+ * moving from one to the other.
+ *
+ * Both sit absolutely, including the one showing: the frame's aspect-ratio
+ * is what gives the row its shape, and it is the same shape for both
+ * versions, so neither needs to be the thing that holds the box open. It
+ * also means the two are exactly on top of each other through the fade
+ * rather than one being in the flow and the other laid over it a hair out.
+ */
+.infostrip-photo img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.infostrip-photo[data-showing="a"] img[data-version="a"],
+.infostrip-photo[data-showing="b"] img[data-version="b"] {
+  opacity: 1;
+}
+
+/* Asked for less motion, the strip is simply the first version of it: the
+   component does not start the turning, and this makes sure the second
+   version is not the one left showing. */
+@media (prefers-reduced-motion: reduce) {
+  .infostrip-photo img {
+    transition: none;
+  }
 }
 
 /* Webflow's .overline is an eyebrow-text style (uppercase mono headings in

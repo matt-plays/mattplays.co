@@ -1,5 +1,7 @@
 import { defineArrayMember, defineType } from "sanity";
 
+import { spaceAfterField } from "./spaceAfter";
+
 /**
  * Mirrors Webflow's image grids: `image-grid-3x3` (flexible spans),
  * `image-grid-2-upgrid`, and `image-fullviewport-container`.
@@ -18,6 +20,7 @@ export const mediaGrid = defineType({
           { title: "Single / stacked (3x3 grid)", value: "grid" },
           { title: "Two-up", value: "twoUp" },
           { title: "Full viewport", value: "fullViewport" },
+          { title: "Two-up, asymmetric (one large beside two)", value: "asymm" },
         ],
         layout: "radio",
       },
@@ -34,6 +37,21 @@ export const mediaGrid = defineType({
           fields: [
             { name: "alt", type: "string", title: "Alt text" },
             { name: "rounded", type: "boolean", title: "Rounded corners", initialValue: true },
+            /*
+             * Off by default, and that is the point. A picture that reaches
+             * its own edges needs no line round it; one that fades to near
+             * white, or is a screenshot of a near-white interface, otherwise
+             * dissolves into the page. The file draws that line as
+             * border/default at stroke/default -- see styles/sections.css.
+             */
+            {
+              name: "bordered",
+              type: "boolean",
+              title: "Border",
+              description:
+                "A hairline in border/default, for a picture whose own edges do not hold against the page.",
+              initialValue: false,
+            },
             {
               name: "width",
               type: "string",
@@ -47,6 +65,7 @@ export const mediaGrid = defineType({
         defineArrayMember({ type: "videoLoop" }),
       ],
     },
+    spaceAfterField,
   ],
   preview: {
     select: { layout: "layout", items: "items" },

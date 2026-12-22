@@ -13,9 +13,10 @@ export interface PromoBarProps {
  * Promo banner — Portfolio Core 2026 (Figma nodes 3243:9255 / 3243:14353).
  *
  * Message plus loader, as drawn. No link: the design has none, and at mobile
- * widths it crowded the message and the loader onto one row. PromoBarSettings
- * and the Sanity schema still carry linkLabel / linkHref so no content is
- * orphaned — they are simply unused here. Per-path `text` overrides still apply.
+ * widths it crowded the message and the loader onto one row. The link fields
+ * are gone from the schema as well, so they stop riding along in the RSC
+ * payload for a component that never rendered them. Per-path `text` overrides
+ * still apply.
  */
 const FALLBACK: PromoBarSettings = {
   enabled: true,
@@ -25,6 +26,16 @@ const FALLBACK: PromoBarSettings = {
 function normalizePath(path: string) {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
 }
+
+/**
+ * A case study is the one place the banner contradicts itself.
+ *
+ * It says the site is out of date and a new one is coming -- which is true
+ * of the site around it, and not of the page it is sitting on top of: these
+ * pages are the new one. The work index keeps the banner, since that is a
+ * list of old pages and new ones together.
+ */
+const CASE_STUDY = /^\/work\/[^/]+$/;
 
 /**
  * Split the message at its first comma, keeping the comma with the lede.
@@ -81,6 +92,7 @@ export default function PromoBar({ settings }: PromoBarProps) {
   const wrapped = useIsWrapped(textRef, text);
 
   if (base.enabled === false || !text) return null;
+  if (CASE_STUDY.test(current)) return null;
 
   const parts = splitLede(text);
 

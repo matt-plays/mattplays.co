@@ -1,11 +1,12 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { brandSurface, inkOnBrandSurface, surfaceOf } from "@/lib/brandSurface";
 import { urlFor } from "@/sanity/lib/image";
 import type { ProjectCard } from "@/components/blocks/types";
 
 /**
  * The ordered project list that closes every case study (Webflow's
- * `.collectionlist.is-list`). The live site renders all projects, current one
- * included. Hover reveals were Webflow IX2 interactions ("Project List
+ * `.collectionlist.is-list`). Hover reveals were Webflow IX2 interactions ("Project List
  * Hover", a-12/a-13) replicated with scoped CSS:
  *   - the project-colored triangle at the left is ALWAYS visible (IX2 never
  *     touches its opacity),
@@ -21,12 +22,12 @@ const HOVER_CSS = `
 .collectionlist.is-list .link-block:hover .projectlist-hovercard.elevation-m { opacity: 1; }
 .collectionlist.is-list .projectlist-hoverrule { width: 0; transition: width .25s ease-out; }
 .collectionlist.is-list .link-block:hover .projectlist-hoverrule { width: 91px; }
-.collectionlist.is-list .projectgrid-item-description { color: rgb(106, 111, 113); transition: color .25s ease-out; }
-.collectionlist.is-list .link-block:hover .projectgrid-item-description { color: rgb(19, 31, 37); }
-.collectionlist.is-list .projectlist-item-button { border-color: rgb(106, 111, 113); background-color: transparent; transition: background-color .25s ease-out, border-color .25s ease-out; }
-.collectionlist.is-list .link-block:hover .projectlist-item-button { border-color: transparent; background-color: rgb(19, 31, 37); }
-.collectionlist.is-list .projectlist-item-buttonarrow { color: rgb(106, 111, 113); transition: color .25s ease-out; }
-.collectionlist.is-list .link-block:hover .projectlist-item-buttonarrow { color: rgb(245, 242, 239); }
+.collectionlist.is-list .projectgrid-item-description { color: var(--content-muted); transition: color .25s ease-out; }
+.collectionlist.is-list .link-block:hover .projectgrid-item-description { color: var(--content-primary); }
+.collectionlist.is-list .projectlist-item-button { border-color: var(--content-muted); background-color: transparent; transition: background-color .25s ease-out, border-color .25s ease-out; }
+.collectionlist.is-list .link-block:hover .projectlist-item-button { border-color: transparent; background-color: var(--button-solid-bg); }
+.collectionlist.is-list .projectlist-item-buttonarrow { color: var(--content-muted); transition: color .25s ease-out; }
+.collectionlist.is-list .link-block:hover .projectlist-item-buttonarrow { color: var(--button-solid-fg); }
 `;
 
 function Triangle() {
@@ -47,13 +48,30 @@ export default function ProjectList({
   projects: ProjectCard[];
   currentSlug?: string;
 }) {
+  /* On a project's own page the list is what to read next, so the page you
+     are already on has no place in it -- the old list carried it with
+     aria-current and a live link back to itself. Elsewhere (the homepage,
+     the Creative South page) no slug is passed and the list is the whole
+     ordered set, unchanged. Filtering here rather than at the call site
+     means the link cannot be rendered at all, so there is nothing to see or
+     tab to. The order of the rest is untouched, and the list is a stack of
+     equal rows with no positional CSS, so one row fewer simply ends sooner
+     at every width. */
+  const shown = currentSlug
+    ? projects.filter((project) => project.slug !== currentSlug)
+    : projects;
   return (
     <div className="section-padding">
       <div className="container-width w-container">
         <style dangerouslySetInnerHTML={{ __html: HOVER_CSS }} />
         <div className="collectionlistwrapper is-list w-dyn-list">
           <div role="list" className="collectionlist is-list w-dyn-items">
-            {projects.map((project) => (
+            {shown.map((project) => {
+              /* One value for both modes: light-dark(), resolved in the
+                 cascade rather than picked here, since this is rendered on
+                 the server where the mode is not known yet. */
+              const surface = brandSurface(project.color, project.colorDark);
+              return (
               <div
                 key={project._id}
                 id="w-node-_9cba2268-2fec-28ce-38b7-0d6298a9b775-98a9b771"
@@ -62,8 +80,18 @@ export default function ProjectList({
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  aria-current={project.slug === currentSlug ? "page" : undefined}
+                  {...surfaceOf(project.color, project.colorDark)}
                   className="link-block w-inline-block"
+                  /* The row's own highlight: see SELECTION ON ANYTHING THAT
+                     BELONGS TO A PROJECT in styles/sections.css. */
+                  style={
+                    surface
+                      ? ({
+                          "--card-surface": surface,
+                          "--card-ink": inkOnBrandSurface(project.color, project.colorDark),
+                        } as CSSProperties)
+                      : undefined
+                  }
                 >
                   <div className="projectlist-item">
                     <div className="grid-globalgrid isprojectlist">
@@ -73,7 +101,7 @@ export default function ProjectList({
                       >
                         <div className="projectlist-hoverrule"></div>
                         <div
-                          style={project.color ? { color: project.color } : undefined}
+                          style={surface ? { color: surface } : undefined}
                           className="projectlist-triangle w-embed"
                         >
                           <Triangle />
@@ -90,7 +118,7 @@ export default function ProjectList({
                           >
                             {project.title}
                           </div>
-                          <div className="detail size-xs">{project.roles}</div>
+                          <div className="mono size-xs">{project.roles}</div>
                         </div>
                       </div>
                       <div
@@ -101,7 +129,7 @@ export default function ProjectList({
                       </div>
                     </div>
                     <div
-                      style={project.color ? { backgroundColor: project.color } : undefined}
+                      style={surface ? { backgroundColor: surface } : undefined}
                       className="projectlist-hovercard elevation-m"
                     >
                       <div className="projectlist-thumb-container">
@@ -122,7 +150,8 @@ export default function ProjectList({
                   </div>
                 </Link>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

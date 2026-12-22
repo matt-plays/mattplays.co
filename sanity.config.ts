@@ -27,6 +27,12 @@ export default defineConfig({
               .title("Site settings")
               .id("siteSettings")
               .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+            /* One document, like the settings: the words on the home page,
+               About, contact and the footer (sanity/schemaTypes/siteCopy). */
+            S.listItem()
+              .title("Site copy")
+              .id("siteCopy")
+              .child(S.document().schemaType("siteCopy").documentId("siteCopy")),
           ]),
     }),
     visionTool({ defaultApiVersion: apiVersion }),

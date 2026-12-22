@@ -2,9 +2,11 @@ import CreditGrid from "./CreditGrid";
 import MediaGrid from "./MediaGrid";
 import Quote from "./Quote";
 import SiteCompSection from "./SiteCompSection";
+import SocialProof from "./SocialProof";
 import TextSection from "./TextSection";
 import VideoEmbed from "./VideoEmbed";
 import VideoLoop from "./VideoLoop";
+import type { EditTarget } from "@/components/edit/editable";
 import type { MediaGridBlock, ProjectBodyBlock } from "./types";
 
 function isStandardGrid(block?: ProjectBodyBlock): block is MediaGridBlock {
@@ -16,18 +18,28 @@ function isStandardGrid(block?: ProjectBodyBlock): block is MediaGridBlock {
   return !cellGrid;
 }
 
-function Block({ block, next }: { block: ProjectBodyBlock; next?: ProjectBodyBlock }) {
+function Block({
+  block,
+  next,
+  edit,
+}: {
+  block: ProjectBodyBlock;
+  next?: ProjectBodyBlock;
+  edit?: EditTarget;
+}) {
   switch (block._type) {
     case "textSection":
-      return <TextSection block={block} />;
+      return <TextSection block={block} edit={edit} />;
     case "mediaGrid":
       return <MediaGrid block={block} nextIsGrid={isStandardGrid(next)} />;
     case "siteCompSection":
       return <SiteCompSection block={block} />;
     case "creditGrid":
-      return <CreditGrid block={block} />;
+      return <CreditGrid block={block} edit={edit} />;
     case "quote":
-      return <Quote block={block} />;
+      return <Quote block={block} edit={edit} />;
+    case "socialProof":
+      return <SocialProof block={block} edit={edit} />;
     case "videoEmbed":
       return <VideoEmbed block={block} />;
     case "videoLoop":
@@ -37,12 +49,23 @@ function Block({ block, next }: { block: ProjectBodyBlock; next?: ProjectBodyBlo
   }
 }
 
-export default function BlockRenderer({ blocks }: { blocks?: ProjectBodyBlock[] | null }) {
+/**
+ * `edit` is there only while the page is in edit mode, and names the document
+ * the blocks belong to; the blocks that hold copy turn it into editing
+ * regions (components/edit/editable.ts). Pictures and films ignore it.
+ */
+export default function BlockRenderer({
+  blocks,
+  edit,
+}: {
+  blocks?: ProjectBodyBlock[] | null;
+  edit?: EditTarget;
+}) {
   if (!blocks?.length) return null;
   return (
     <>
       {blocks.map((block, i) => (
-        <Block key={block._key} block={block} next={blocks[i + 1]} />
+        <Block key={block._key} block={block} next={blocks[i + 1]} edit={edit} />
       ))}
     </>
   );

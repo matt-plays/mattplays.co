@@ -1,0 +1,797 @@
+/*
+ * Tool panel — component styles.
+ *
+ * Every color, radius and type value reads from a --tp-* custom property
+ * (see tokens.css). Lengths written here are layout dimensions only.
+ */
+
+/* ---------- Scope and reset ---------- */
+
+.tp-panel,
+.tp-panel *,
+.tp-panel *::before,
+.tp-panel *::after {
+  box-sizing: border-box;
+}
+
+.tp-panel :where(button, input, textarea) {
+  all: unset;
+  box-sizing: border-box;
+}
+
+.tp-panel :where(p, label, span, div) {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Smoothed corners on every rounded rectangle. Browsers without corner-shape
+ * keep plain circular corners. Pills opt out further down: a superellipse
+ * would square them off.
+ */
+.tp-panel,
+.tp-panel *,
+.tp-panel *::before,
+.tp-panel *::after,
+.tp-menu,
+.tp-menu * {
+  corner-shape: var(--tp-corner-shape, round);
+}
+
+/* ---------- Type styles ---------- */
+
+.tp-panel,
+.tp-text-sm {
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-text-sm-size);
+  font-weight: var(--tp-text-weight);
+  line-height: var(--tp-text-leading);
+  letter-spacing: var(--tp-text-tracking);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  text-transform: none;
+}
+
+.tp-text-xs {
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-text-xs-size);
+  font-weight: var(--tp-text-weight);
+  line-height: var(--tp-text-leading);
+  letter-spacing: var(--tp-text-tracking);
+}
+
+/* Values: numbers, hex codes, summaries. Same sans, tabular figures. */
+.tp-value-xs,
+.tp-value-2xs {
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-text-xs-size);
+  font-weight: var(--tp-text-weight);
+  line-height: var(--tp-text-leading);
+  letter-spacing: var(--tp-text-tracking);
+  font-variant-numeric: var(--tp-numeric);
+}
+
+.tp-value-2xs {
+  font-size: var(--tp-text-2xs-size);
+}
+
+.tp-button-sm {
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-button-sm-size);
+  font-weight: var(--tp-button-weight);
+  line-height: var(--tp-button-leading);
+  letter-spacing: var(--tp-button-tracking);
+}
+
+.tp-button-md {
+  font-family: var(--tp-font-sans);
+  font-size: var(--tp-button-md-size);
+  font-weight: var(--tp-button-weight);
+  line-height: var(--tp-button-leading);
+  letter-spacing: var(--tp-button-tracking);
+}
+
+/* ---------- Panel ---------- */
+
+.tp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: var(--tp-panel-width, 320px);
+  max-width: 100%;
+  padding: 8px 12px 12px;
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-default);
+  border-radius: var(--tp-radius-md);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tp-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding-left: 4px;
+}
+
+.tp-panel-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tp-foreground-primary);
+}
+
+.tp-panel-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+/* ---------- Icons and icon buttons ---------- */
+
+.tp-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.tp-icon-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--tp-foreground-muted);
+  border-radius: var(--tp-radius-xs);
+  cursor: pointer;
+}
+
+.tp-icon-button:hover,
+.tp-icon-button:active {
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-recessed);
+}
+
+.tp-icon-button:disabled,
+.tp-icon-button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+  background: none;
+  color: var(--tp-foreground-muted);
+}
+
+/* ---------- Focus ---------- */
+
+.tp-panel :focus-visible,
+.tp-menu :focus-visible {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: -2px;
+}
+
+.tp-field:focus-visible,
+.tp-field:focus-within {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: -1px;
+}
+
+/* ---------- Section ---------- */
+
+.tp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 4px;
+  color: var(--tp-foreground-primary);
+  border-radius: var(--tp-radius-xs);
+  cursor: pointer;
+}
+
+.tp-section-title {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tp-section-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  color: var(--tp-foreground-muted);
+}
+
+.tp-section-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Group and rows ---------- */
+
+.tp-group {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: var(--tp-radius-sm);
+}
+
+/*
+ * Dividers are drawn over the rows, not between them, in a translucent dark.
+ * They darken a slider fill by the same amount as an empty row, so a rule
+ * never reads lighter than what it crosses.
+ */
+.tp-row::before,
+.tp-nested::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--tp-border-subtle);
+  pointer-events: none;
+}
+
+.tp-group > .tp-row:first-child::before {
+  display: none;
+}
+
+.tp-nested {
+  position: relative;
+  display: flex;
+  padding-left: 12px;
+  background: var(--tp-surface-subtle);
+}
+
+.tp-nested > .tp-group {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 0;
+}
+
+.tp-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-subtle);
+}
+
+.tp-label {
+  display: block;
+  flex: none;
+  font-weight: inherit;
+  white-space: nowrap;
+  color: var(--tp-foreground-primary);
+}
+
+.tp-trailing {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* ---------- SliderRow ---------- */
+
+.tp-slider {
+  height: 36px;
+  padding: 0;
+  overflow: clip;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tp-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: max(8px, calc(var(--tp-slider-fraction, 0) * 100%));
+  padding-right: 4px;
+  background: var(--tp-surface-fill);
+  pointer-events: none;
+}
+
+.tp-slider-handle {
+  width: 2px;
+  height: 16px;
+  background: var(--tp-foreground-primary);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tp-slider:hover .tp-slider-handle,
+.tp-slider:focus-visible .tp-slider-handle,
+.tp-slider[data-dragging] .tp-slider-handle,
+.tp-slider[data-editing] .tp-slider-handle {
+  opacity: 1;
+}
+
+.tp-slider-label {
+  position: relative;
+  padding-left: 12px;
+  pointer-events: none;
+}
+
+.tp-slider-value {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 24px;
+  margin-right: 4px;
+  padding: 0 8px;
+  color: var(--tp-foreground-muted);
+  text-align: right;
+  white-space: nowrap;
+  border-radius: var(--tp-radius-xs);
+  cursor: text;
+}
+
+.tp-slider:hover .tp-slider-value,
+.tp-slider:focus-visible .tp-slider-value,
+.tp-slider[data-dragging] .tp-slider-value {
+  color: var(--tp-foreground-primary);
+}
+
+.tp-slider-input {
+  position: relative;
+  width: 72px;
+  height: 24px;
+  margin-right: 4px;
+  padding: 0 8px;
+  color: var(--tp-foreground-primary);
+  text-align: right;
+  background: var(--tp-surface-default);
+  border-radius: var(--tp-radius-xs);
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tp-slider[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- ToggleRow ---------- */
+
+.tp-toggle {
+  cursor: pointer;
+}
+
+.tp-switch {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  background: var(--tp-surface-track);
+  border-radius: var(--tp-radius-pill);
+  corner-shape: round;
+  transition: background-color 120ms ease;
+}
+
+.tp-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  background: var(--tp-surface-default);
+  border-radius: var(--tp-radius-pill);
+  corner-shape: round;
+  transition: transform 120ms ease;
+}
+
+.tp-toggle[aria-checked="true"] .tp-switch {
+  background: var(--tp-foreground-primary);
+}
+
+.tp-toggle[aria-checked="true"] .tp-switch::after {
+  transform: translateX(12px);
+}
+
+.tp-toggle:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- SelectRow ---------- */
+
+.tp-select {
+  cursor: pointer;
+}
+
+.tp-select-trailing {
+  gap: 6px;
+  color: var(--tp-foreground-muted);
+}
+
+.tp-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tp-foreground-primary);
+}
+
+.tp-select-hex {
+  flex: none;
+  color: var(--tp-foreground-muted);
+  white-space: nowrap;
+}
+
+.tp-chip {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--tp-swatch-color, transparent);
+  border: 1px solid var(--tp-border-default);
+  border-radius: var(--tp-radius-xs);
+}
+
+.tp-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 160px;
+  max-width: 320px;
+  max-height: 280px;
+  padding: 4px;
+  overflow-y: auto;
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-default);
+  border: 1px solid var(--tp-border-default);
+  border-radius: var(--tp-radius-sm);
+  box-shadow: var(--tp-shadow-menu);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tp-menu:focus-visible {
+  outline: none;
+}
+
+.tp-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px;
+  white-space: nowrap;
+  border-radius: var(--tp-radius-xs);
+  cursor: pointer;
+}
+
+.tp-option[data-active] {
+  background: var(--tp-surface-recessed);
+}
+
+.tp-option-label {
+  flex: 1 1 auto;
+}
+
+.tp-option-check {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  background: var(--tp-foreground-primary);
+  border-radius: var(--tp-radius-pill);
+  corner-shape: round;
+  visibility: hidden;
+}
+
+.tp-option[aria-selected="true"] .tp-option-check {
+  visibility: visible;
+}
+
+/* ---------- InputRow ---------- */
+
+.tp-input-row {
+  padding-right: 6px;
+}
+
+.tp-input-row[data-layout="stacked"] {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.tp-input-row[data-layout="stacked"] .tp-label {
+  color: var(--tp-foreground-muted);
+}
+
+.tp-field {
+  display: block;
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-recessed);
+  border-radius: var(--tp-radius-xs);
+  cursor: text;
+}
+
+.tp-field::placeholder {
+  color: var(--tp-foreground-muted);
+  opacity: 1;
+}
+
+/* Inline field with a middle-truncated display while it is not focused. */
+.tp-field-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 1 168px;
+  min-width: 0;
+}
+
+.tp-field-wrap > .tp-field-inline {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.tp-field-wrap > .tp-field-inline:not(:focus) {
+  color: transparent;
+}
+
+.tp-field-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--tp-foreground-primary);
+  pointer-events: none;
+}
+
+.tp-field-wrap:focus-within > .tp-field-display {
+  display: none;
+}
+
+.tp-middle {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tp-middle-head {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.tp-middle-tail {
+  flex: none;
+  white-space: pre;
+}
+
+.tp-field-inline {
+  flex: 0 1 168px;
+  width: 168px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-field-stacked {
+  width: 100%;
+  min-height: 35px;
+  padding: 6px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: none;
+  field-sizing: content;
+}
+
+/* ---------- StepperRow ---------- */
+
+.tp-stepper-row {
+  padding-right: 6px;
+}
+
+.tp-stepper {
+  gap: 2px;
+}
+
+.tp-stepper-field {
+  width: 40px;
+  height: 24px;
+  text-align: center;
+}
+
+/* ---------- ImageRow ---------- */
+
+.tp-image-row {
+  height: 56px;
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+.tp-image-leading {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tp-thumb {
+  display: block;
+  flex: none;
+  /* Full bleed: the thumbnail fills the row's height and meets its left edge. */
+  width: 56px;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  background: var(--tp-surface-track);
+}
+
+.tp-image-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tp-image-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-image-source {
+  color: var(--tp-foreground-muted);
+}
+
+.tp-image-actions {
+  flex: none;
+  gap: 2px;
+}
+
+.tp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- SwatchRow ---------- */
+
+.tp-swatch-row {
+  padding-right: 8px;
+}
+
+.tp-swatches {
+  gap: 1px;
+}
+
+.tp-swatch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--tp-radius-sm);
+  cursor: pointer;
+}
+
+.tp-swatch::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--tp-swatch-color, transparent);
+  border: 1px solid var(--tp-border-default);
+  border-radius: var(--tp-radius-xs);
+}
+
+/* Selected: a ring 1px clear of the swatch, which keeps its full size. */
+.tp-swatch[aria-checked="true"]::after {
+  outline: 1px solid var(--tp-foreground-primary);
+  outline-offset: 1px;
+}
+
+.tp-swatch:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- Button ---------- */
+
+.tp-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--tp-radius-sm);
+  cursor: pointer;
+}
+
+.tp-button[data-variant="primary"] {
+  color: var(--tp-foreground-on-inverse);
+  background: var(--tp-surface-inverse);
+}
+
+.tp-button[data-variant="secondary"] {
+  color: var(--tp-foreground-primary);
+  background: var(--tp-surface-subtle);
+  border-color: var(--tp-border-default);
+}
+
+.tp-button[data-variant="secondary"]:hover {
+  background: var(--tp-surface-recessed);
+}
+
+.tp-button[data-variant="primary"]:hover {
+  opacity: 0.88;
+}
+
+.tp-button:focus-visible {
+  outline-offset: 2px;
+}
+
+.tp-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* ---------- Hint ---------- */
+
+.tp-hint {
+  padding: 6px 4px 8px;
+  color: var(--tp-foreground-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-switch,
+  .tp-switch::after,
+  .tp-slider-handle {
+    transition: none;
+  }
+}

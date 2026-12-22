@@ -1,3 +1,4 @@
+import LineReveal from "@/components/LineReveal";
 import type { Metadata } from "next";
 import ProjectList from "@/components/ProjectList";
 import type { ProjectCard } from "@/components/blocks/types";
@@ -26,7 +27,9 @@ export default async function CreativeSouth2025Page() {
                 id="w-node-_8ba8e993-c01e-d0a5-c936-cc452189c3fd-769d64a9"
                 className="textsection-container"
               >
-                <h1>Sup, y&rsquo;all 👋 </h1>
+                <h1>
+                  <LineReveal text="Sup, y’all 👋" autoplay delay="var(--hero-headline-delay)" />
+                </h1>
                 <div
                   id="w-node-_8ba8e993-c01e-d0a5-c936-cc452189c400-769d64a9"
                   className="spacer-xs"

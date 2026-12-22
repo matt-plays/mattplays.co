@@ -1,6 +1,10 @@
 import { Fragment } from "react";
 import RichText from "@/components/RichText";
+import { editRich, editText, type EditTarget } from "@/components/edit/editable";
+import { isSimple, toEditHtml } from "@/lib/edit/portable";
+import { withCapitalFirstLetter } from "@/lib/headline";
 import type { CreditGridBlock } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
  * Closing credits section (Webflow's `.creditgrid` with `.iscreditgrid`).
@@ -42,8 +46,10 @@ function Lines({ value }: { value: string }) {
   );
 }
 
-export default function CreditGrid({ block }: { block: CreditGridBlock }) {
+export default function CreditGrid({ block, edit }: { block: CreditGridBlock; edit?: EditTarget }) {
   const credits = block.credits ?? [];
+  const at = ["body", block._key];
+  const introEditable = edit && block.intro && isSimple(block.intro) ? edit : undefined;
   return (
     <div className="creditgrid">
       <div className="section-padding">
@@ -54,12 +60,21 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
                 id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded166-e8ded162"
                 className="textsection-container"
               >
-                {block.overline ? <div className="overline size-sm">{block.overline}</div> : null}
+                {block.overline ? (
+                  <h2 className="site-title-xs textsection-head" {...editText(edit, [...at, "overline"])}>
+                    {withCapitalFirstLetter(block.overline)}
+                  </h2>
+                ) : null}
                 <div
                   id="w-node-_0970d66a-2dd6-eb11-632b-6477e8ded169-e8ded162"
                   className="spacer-xs"
                 ></div>
-                {block.intro ? (
+                {introEditable ? (
+                  <div
+                    className="text size-lg"
+                    {...editRich(introEditable, [...at, "intro"], toEditHtml(block.intro))}
+                  />
+                ) : block.intro ? (
                   <div className="text size-lg">
                     <RichText value={block.intro} plain />
                   </div>
@@ -73,9 +88,23 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
                 const [itemId, spacerId] = ITEM_IDS[i % ITEM_IDS.length];
                 return (
                   <div key={credit._key} id={itemId} className="creditgrid-item">
-                    <div className="overline size-xs">{credit.label}</div>
+                    <div
+                      className="overline size-xs"
+                      {...editText(edit, [...at, "credits", credit._key, "label"], { placeholder: "Label" })}
+                    >
+                      {credit.label}
+                    </div>
                     <div id={spacerId} className="spacer-xs"></div>
-                    <div className="detail size-sm creditgrid-list">
+                    {/* A name to a line, and Return makes the next line. A
+                        credit that is a link keeps its link: the words are
+                        edited inside it. */}
+                    <div
+                      className="mono size-sm creditgrid-list"
+                      {...editText(edit && !credit.url ? edit : undefined, [...at, "credits", credit._key, "value"], {
+                        lines: true,
+                        placeholder: "Names",
+                      })}
+                    >
                       {credit.url ? (
                         <a href={credit.url} target="_blank" rel="noopener noreferrer">
                           <Lines value={credit.value ?? ""} />
@@ -89,7 +118,7 @@ export default function CreditGrid({ block }: { block: CreditGridBlock }) {
               })}
             </div>
           ) : null}
-          <div className="spacer-xl"></div>
+          <ClosingSpacer space={block.spaceAfter} />
         </div>
       </div>
     </div>

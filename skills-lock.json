@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "skills": {
+    "blossom-carousel-core": {
+      "source": "blossom-carousel.com",
+      "sourceType": "well-known",
+      "computedHash": "b8dae96af84969ca600dae076b3d587364ec3a6cdcd84e1a5ca89f2aae60febe"
+    },
+    "blossom-carousel-react": {
+      "source": "blossom-carousel.com",
+      "sourceType": "well-known",
+      "computedHash": "419a72d63fb545434638e5365a74aeb247ef6df9047585577bf47c413000921c"
+    },
+    "glisse": {
+      "source": "0kzh/glisse",
+      "sourceType": "github",
+      "skillPath": "skills/glisse/SKILL.md",
+      "computedHash": "50bec207dfd7405243a86f033b4a053a77134e3d12e0cc5d5186f80daf9a7236"
+    },
+    "stageshow": {
+      "source": "benjitaylor/skills",
+      "sourceType": "github",
+      "skillPath": "stageshow/SKILL.md",
+      "computedHash": "92725a1d58ce8fbc9b80bd117b4a78feefa230e0feb24865b70c9ed1cfdb581b"
+    }
+  }
+}

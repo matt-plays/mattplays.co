@@ -1,4 +1,5 @@
 import type { VideoLoopValue } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
  * Background videos sit in an aspect-ratio wrapper class:
@@ -49,12 +50,17 @@ export default function VideoLoop({ block }: { block: VideoLoopValue }) {
     <div className="video-wrapperwidth">
       <div className="section-padding">
         <div className="container-width w-container">
-          <div className="image-wrapper img-border-radius">
+          <div
+            className={
+              "image-wrapper img-border-radius" +
+              (block.bordered ? " image-wrapper--bordered" : "")
+            }
+          >
             <BackgroundVideo loop={block} />
           </div>
         </div>
       </div>
-      <div className="spacer-xl"></div>
+      <ClosingSpacer space={block.spaceAfter} />
     </div>
   );
 }

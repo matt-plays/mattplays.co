@@ -1,0 +1,884 @@
+/*
+================================================================================
+Editorial -- the blog index, a blog post, and the page for choosing posts
+================================================================================
+From the 2026 file: the index is 2796:8931, a post is 2796:7933.
+
+Both are set on the site's 24-column grid: widths here are in columns
+(--col and --gutter, styles/tokens.css), so they hold at any container width
+and not only at the file's 1600. The page header they open with is in
+styles/sections.css.
+
+Colour is semantic throughout, so both pages follow the mode with no rule of
+their own, and type is the Site styles (styles/typography.css).
+================================================================================
+*/
+
+/*
+================
+Post grid
+================
+ContentGrid / Editorial (2796:8936). Three equal columns on the site's
+gutter -- eight of the twenty-four each -- with the lead row's picture across
+two of them and its stack on the third. The rows under it put one post in
+each column.
+*/
+.post-grid {
+  padding-bottom: var(--space-xl);
+}
+
+.post-grid__container {
+  display: flex;
+  flex-direction: column;
+  /* The file's space-xl between the lead and the rows. */
+  gap: var(--space-xl);
+}
+
+.post-grid__rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l) var(--gutter);
+}
+
+@media screen and (max-width: 1024px) {
+  /* Two across still reads at tablet width; one across wastes the row. */
+  .post-grid__rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m) var(--gutter);
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .post-grid__rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+================
+Post card
+================
+.PostGridItem (2804:6079): a 16:9 picture, then the title and the read time.
+
+Default is the tile in the rows: the two sit on one line, the title at the
+left and the read time at the right, on the same baseline. Large is the lead,
+which is the same picture across two columns with the stack beside it.
+
+Hovered, the picture answers and the words do not: the title is not
+underlined, because a card is a link whole and underlining the words inside
+it says the words are the link.
+
+  --post-zoom       how far in the picture goes
+  --post-zoom-in    how long it takes to get there
+  --post-zoom-out   how long it takes to come back
+  --post-zoom-ease  the curve of both
+*/
+:root {
+  --post-zoom: 1.05;
+  --post-zoom-in: 3s;
+  --post-zoom-out: 600ms;
+  --post-zoom-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: inherit;
+  text-decoration: none;
+  /* The Webflow layer underlines every <a> with a border. A card is a link
+     but not a text link, so that is undone here. */
+  border-bottom: 0;
+}
+
+.post-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+}
+
+.post-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Hovered, the picture pushes in, as a project's does on /work: the same
+     1.05 over the same three seconds, which is slow enough that it reads as
+     the picture leaning in under the cursor rather than as a state
+     changing. The way out is quicker -- there the second picture fades off
+     and takes the scale with it, while here there is one picture and a
+     three-second retreat would still be moving long after the cursor had
+     gone. */
+  scale: 1;
+  transition: scale var(--post-zoom-out) var(--post-zoom-ease);
+}
+
+.post-card:hover .post-card__media img,
+.post-card:focus-visible .post-card__media img {
+  scale: var(--post-zoom);
+  transition: scale var(--post-zoom-in) var(--post-zoom-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card__media img,
+  .post-card:hover .post-card__media img,
+  .post-card:focus-visible .post-card__media img {
+    scale: 1;
+    transition: none;
+  }
+}
+
+/* The stand-in for a post with no picture: its year. */
+.post-card__media--empty {
+  display: grid;
+  place-items: center;
+}
+
+.post-card__media--empty span {
+  color: var(--foreground-muted);
+  user-select: none;
+}
+
+/* The tile's one line. The title may take a second line; the read time holds
+   its width and stays on the first line's baseline. */
+.post-card__details {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.post-card__title {
+  margin: 0;
+  min-width: 0;
+}
+
+.post-card__meta {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--foreground-muted);
+  white-space: nowrap;
+}
+
+/*
+----------------
+The lead
+----------------
+The picture across two columns and the stack on the third, which holds the
+title at the top and the excerpt at the foot of it. The stack's own padding
+is the file's: it keeps the title off the picture's edge and drops the
+excerpt to about the picture's lower third.
+*/
+.post-card--lead {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: stretch;
+}
+
+.post-card--lead .post-card__media {
+  grid-column: span 2;
+  /* The file squares the picture off where the container begins and rounds
+     only the outer edge. */
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.post-card__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-s);
+}
+
+/* The title, then the read time under it: a column here, not the tiles' one
+   line, because the title is set large enough to take two or three. */
+.post-card--lead .post-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+.post-card__excerpt {
+  margin: 0;
+  color: var(--foreground-muted);
+  /* A longer excerpt is cut rather than pushed past the picture's foot. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1024px) {
+  /* Stacked, the picture is the full width and the padding that held the
+     stack off it is only distance. */
+  .post-card--lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .post-card--lead .post-card__media {
+    border-radius: var(--radius-sm);
+  }
+
+  .post-card__stack {
+    gap: var(--space-s);
+    padding: 0;
+  }
+
+  .post-card--lead .post-card__head {
+    gap: var(--space-xs);
+  }
+}
+
+/*
+================
+Blog post: the hero
+================
+Hero/BlogPost. The page header's own row and space above (styles/
+sections.css), with more under it: the lead image across the container and
+the byline beneath. The space below is the open one, since the post starts
+straight after.
+*/
+.page-header.post-hero {
+  padding-bottom: var(--space-2xl);
+}
+
+/* "This post was originally shared on ...", above the title. */
+.post-hero__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-m);
+  padding: 12px 16px;
+  border: var(--stroke-default) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+}
+
+.post-hero__note-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--foreground-primary);
+}
+
+/* A link in running copy, as everywhere (styles/sections.css). */
+.post-hero__note a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.post-hero__note a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* The default section space under the row when there is an image to come;
+   without one the byline follows the title more closely. */
+.post-hero__media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.post-hero__media:has(.post-hero__image) {
+  margin-top: var(--space-xl);
+}
+
+.post-hero__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.post-hero__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px var(--space-s);
+}
+
+.post-hero__byline p {
+  margin: 0;
+}
+
+.post-hero__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-hero__avatar {
+  width: 36px;
+  height: 36px;
+  margin-right: 2px;
+  padding: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+}
+
+.post-hero__quiet {
+  color: var(--foreground-muted);
+}
+
+/*
+================
+Blog post: the body
+================
+The 24 columns. Copy is on the twelve in the middle (TextRow / Content's Text
+Column, 792 of the file's 1600); a quote takes sixteen, and an image eighteen
+unless it asks for the copy's twelve, sixteen or twenty
+(components/blog/PostBody.tsx).
+
+Space is set above each thing, by what it is and what it follows, to the
+rhythm the file draws: a line of space between paragraphs; 48 above a heading
+and above and below an image; a section heading (H2) a line above its copy
+and a sub-heading (H3) hard on top of it; 80 either side of a quote. Images
+one after another are a gutter apart, like images everywhere on the site.
+*/
+.post__article {
+  position: relative;
+  padding-bottom: var(--space-l);
+}
+
+.post__body {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.post__body > * {
+  grid-column: 7 / span 12;
+  margin: 0;
+}
+
+.post__body > * + * {
+  margin-top: var(--site-body-md);
+}
+
+.post__body > .post__h2,
+.post__body > .post__h3,
+.post__body > .post__h4 {
+  margin-top: var(--space-m);
+  /* A heading jumped to lands clear of the nav, which holds to the top. */
+  scroll-margin-top: var(--nav-height);
+}
+
+/* The Webflow layer holds every h3 to half its container. */
+.post__body > .post__h3 {
+  max-width: none;
+}
+
+.post__body > .post__h3 + *,
+.post__body > .post__h4 + * {
+  margin-top: 0;
+}
+
+.post__body > .post__figure {
+  grid-column: 4 / span 18;
+  margin-top: var(--space-m);
+}
+
+.post__body > .post__figure--text {
+  grid-column: 7 / span 12;
+}
+
+.post__body > .post__figure--wide {
+  grid-column: 5 / span 16;
+}
+
+.post__body > .post__figure--widest {
+  grid-column: 3 / span 20;
+}
+
+.post__body > .post__figure + * {
+  margin-top: var(--space-m);
+}
+
+.post__body > .post__figure + .post__figure {
+  margin-top: var(--gutter);
+}
+
+.post__body > .post__quote {
+  grid-column: 5 / span 16;
+  margin-top: var(--space-l);
+}
+
+.post__quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--foreground-blockquote);
+}
+
+/* Who said it, and after a dot where they are from: the name in ink, the
+   rest muted. */
+.post__quote-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-s);
+}
+
+.post__quote-credit span + span {
+  color: var(--foreground-muted);
+}
+
+.post__body > .post__quote + * {
+  margin-top: var(--space-l);
+}
+
+.post__body > :first-child {
+  margin-top: 0;
+}
+
+.post__figure img,
+.post__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+/*
+A group of pictures under one caption (Image Grid, 3115:7642).
+
+Two arrangements:
+
+  row      every picture flexes by its own shape (--a, its width over its
+           height) from a basis of nothing, so the widths come out in
+           proportion to the shapes -- which is to say every picture lands on
+           the same height, and the row fills its columns exactly.
+  feature  the first one large, the rest stacked beside it at the comp's
+           eight to five. The two sides are centred on each other, because
+           neither is taller for a reason.
+
+Below 992px the columns are gone and so is the arrangement: the pictures go
+one under another at the width of the page, which is the only way a tile a
+third of a phone wide is worth drawing at all.
+*/
+.post__group-items {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+}
+
+.post__group--row > .post__group-items > img {
+  flex: var(--a, 1) 1 0;
+  min-width: 0;
+}
+
+/* Eight to five, which is the file's 724.667 beside 455.333. */
+.post__group--feature > .post__group-items > img {
+  flex: 8 1 0;
+  min-width: 0;
+}
+
+.post__group-stack {
+  display: flex;
+  flex: 5 1 0;
+  flex-direction: column;
+  gap: var(--gutter);
+  min-width: 0;
+}
+
+.post__group img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+@media screen and (max-width: 1024px) {
+  .post__group-items,
+  .post__group-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .post__group--row > .post__group-items > img,
+  .post__group--feature > .post__group-items > img {
+    flex: none;
+  }
+}
+
+/* Image Caption: mono, muted, a little under the image, from its left edge.
+   Webflow's stylesheet centres every figcaption on the page; the file sets
+   this one from the left, where a line of it sits under the first word of
+   the picture's own left edge rather than floating in the middle of it. */
+.post__caption {
+  margin-top: 12px;
+  color: var(--foreground-muted);
+  text-align: left;
+  text-wrap: balance;
+}
+
+/*
+ * The running copy is muted, as every Site/Body/Small Body layer in the text
+ * row is (TextRow / Content (Share + Nav), 2681:7445; the rule that says so
+ * is in styles/sections.css). Paragraphs and lists only: the headings, the
+ * quotes and the captions each have an ink of their own.
+ */
+.post__p,
+.post__list {
+  color: var(--foreground-muted);
+}
+
+.post__list {
+  padding-left: 1.25em;
+}
+
+.post__list li + li {
+  margin-top: 0.25em;
+}
+
+/* A link in running copy, as everywhere (styles/sections.css). */
+.post__body a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-default);
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+.post__body a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* No room for columns: everything is the width of the page. */
+@media screen and (max-width: 1024px) {
+  .post__body {
+    display: block;
+  }
+}
+
+/*
+================
+Blog post: the rails
+================
+The post's sections on the left and the share buttons on the right
+(components/blog/PostRails.tsx), in the page's margins.
+
+Neither is drawn until there is a margin for it. The share buttons are narrow
+and clear the widest image from 1400 up, so from there they follow the reader
+down the post. The list of sections is wide, and an image runs under it on
+anything narrower than 2000. With its script (components/blog/PostNav) it
+follows the reader all the same, and goes while an image passes; without, it
+stands beside the top of the post, where the file draws it, follows only from
+2000, and steps aside for a post that opens with an image.
+*/
+.post__rail {
+  display: none;
+}
+
+@media screen and (min-width: 1400px) {
+  .post__rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  /* A 32 tick, 4, and 220 of name: the width of an item at its widest. */
+  .post__rail--nav {
+    left: var(--gridMargin);
+    width: 256px;
+  }
+
+  .post__rail--share {
+    right: var(--gridMargin);
+  }
+
+  .post__rail--share .post__rail-inner {
+    position: sticky;
+    top: var(--space-m);
+  }
+
+  .post__rail--nav .post__rail-inner[data-follow] {
+    position: sticky;
+    top: var(--space-m);
+    transition: opacity 200ms ease, visibility 0s;
+  }
+
+  /* An image is going by under it. */
+  .post__rail--nav .post__rail-inner[data-away] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s 200ms;
+  }
+
+  .post__article:has(.post__body > .post__figure:first-child)
+    .post__rail--nav:not(:has([data-follow])) {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 2000px) {
+  .post__rail--nav .post__rail-inner {
+    position: sticky;
+    top: var(--space-m);
+  }
+
+  .post__article:has(.post__body > .post__figure:first-child) .post__rail--nav {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post__rail--nav .post__rail-inner[data-follow],
+  .post__rail--nav .post__rail-inner[data-away] {
+    transition: none;
+  }
+}
+
+.post-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * .TextRow-ArticleNav-Item (2680:10072). At rest a section's name is muted,
+ * behind a 24 tick. Under the pointer, and while it is the section being
+ * read, both are in the accent and the tick is 32, which sets the name in by
+ * 8. The file's action/hovered is too pale to read as text this small on a
+ * white page, so the colour is the accent the site's other text links use.
+ */
+.post-nav__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--foreground-muted);
+  border-bottom: 0;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.post-nav__link:hover,
+.post-nav__link:focus-visible,
+.post-nav__link[aria-current] {
+  color: var(--accent);
+}
+
+/* The tick before a section's name: a hairline, level with its first line. */
+.post-nav__tick {
+  flex: none;
+  width: 24px;
+  height: 1px;
+  margin-top: calc(var(--site-label) * var(--mono-leading) / 2);
+  background-color: currentColor;
+  opacity: 0.5;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.post-nav__link:hover .post-nav__tick,
+.post-nav__link:focus-visible .post-nav__tick,
+.post-nav__link[aria-current] .post-nav__tick {
+  width: 32px;
+  opacity: 1;
+}
+
+.post-nav__text {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-nav__link,
+  .post-nav__tick {
+    transition: none;
+  }
+}
+
+.post-share {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/*
+================
+Blog post: more posts
+================
+*/
+.post__more {
+  padding-bottom: var(--space-xl);
+}
+
+.post__more > .container-width {
+  padding-top: var(--space-l);
+  border-top: var(--stroke-default) solid var(--border-subtle);
+}
+
+.post__more-title {
+  margin: 0 0 var(--space-m);
+}
+
+/*
+================
+Post review
+================
+/blog/review, on a development server only: every post in the archive with a
+switch beside it (components/blog/PostReview.tsx). A working page, not one of
+the site's: it is plain on purpose.
+*/
+.post-review {
+  padding-bottom: var(--space-xl);
+}
+
+.post-review__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px var(--space-s);
+  padding-block: 16px;
+  border-bottom: var(--stroke-default) solid var(--border-default);
+  background-color: var(--surface-page);
+}
+
+.post-review__count {
+  margin: 0;
+}
+
+.post-review__note {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.post-review__filters {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.post-review__filter {
+  padding: 6px 12px;
+  border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--foreground-primary);
+  cursor: pointer;
+}
+
+.post-review__filter[aria-pressed="true"] {
+  background-color: var(--surface-inverse);
+  color: var(--foreground-on-inverse);
+}
+
+.post-review__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b3261e;
+}
+
+.post-review__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-review__row {
+  display: grid;
+  grid-template-columns: auto 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gutter) var(--space-s);
+  padding-block: 16px;
+  border-bottom: var(--stroke-default) solid var(--border-subtle);
+}
+
+.post-review__row[data-published] {
+  background-color: color-mix(in srgb, var(--surface-subtle) 60%, transparent);
+}
+
+.post-review__check {
+  width: 22px;
+  height: 22px;
+  margin: 0 0 0 4px;
+  accent-color: var(--foreground-primary);
+  cursor: pointer;
+}
+
+.post-review__thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  color: var(--foreground-muted);
+}
+
+.post-review__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-review__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.post-review__title {
+  margin: 0;
+}
+
+.post-review__meta,
+.post-review__excerpt {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.post-review__excerpt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.post-review__open {
+  color: var(--foreground-primary);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media screen and (max-width: 639px) {
+  .post-review__row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .post-review__thumb,
+  .post-review__open {
+    display: none;
+  }
+}

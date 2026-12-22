@@ -1,64 +1,49 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useRef, type PointerEvent, type ReactNode } from "react";
+import { drop, raise } from "@/components/CursorTag";
 
 export interface HoverTagProps {
+  /** Given, this is what the tag says over this. Left out, it picks -- and
+      keeps what it is already saying if it is already up. */
   label?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 /**
- * Reimplements the Webflow "Coming Soon" cursor tooltip (.tag-viewport /
- * .hover-tag). Webflow drove this with an interaction that pinned the tag to
- * the cursor; here the wrapped element shows the tag on hover and the tag
- * tracks mousemove. The viewport container is pointer-events: none via the
- * ported `.tag-viewport` CSS.
+ * HoverTag -- marks something that has nothing to open yet, and raises the
+ * page's hover tag over it (components/CursorTag): a name in the nav or the
+ * footer whose page is not there, a piece of work with no case study.
+ *
+ * It draws nothing of its own. There is one tag on the page and this hands
+ * it over, so two of them can never be on screen at once however close
+ * together the things it wraps are -- crossing from one to the next is the
+ * same tag, still hanging from the pointer, still in the same swing.
+ *
+ * The wrapper is display: contents, so what it wraps keeps its own place in
+ * whatever lays it out. What it wraps also takes the pointer a link would
+ * take (styles/components.css): the tag is doing the saying, and a second
+ * thing saying it would be one too many.
+ *
+ * Pointer only, and only a mouse. The tag is hidden from anything reading
+ * the page aloud, so what this wraps has to say the same thing in its own
+ * name.
  */
-export default function HoverTag({ label = "Coming Soon", children }: HoverTagProps) {
-  const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
-  const frame = useRef<number | null>(null);
-
-  const move = useCallback((event: React.MouseEvent) => {
-    const { clientX, clientY } = event;
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      setPosition({ x: clientX, y: clientY });
-    });
-  }, []);
-
-  const leave = useCallback(() => {
-    if (frame.current !== null) cancelAnimationFrame(frame.current);
-    frame.current = null;
-    setPosition(null);
-  }, []);
+export default function HoverTag({ label, children }: HoverTagProps) {
+  /* This one's own identity, so the tag knows which of them has it. */
+  const me = useRef({});
 
   return (
     <span
+      className="hover-tag"
       style={{ display: "contents" }}
-      onMouseEnter={move}
-      onMouseMove={move}
-      onMouseLeave={leave}
+      onPointerMove={(event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        raise(me.current, label, event.clientX, event.clientY);
+      }}
+      onPointerLeave={() => drop(me.current)}
     >
       {children}
-      {position && (
-        <span
-          className="tag-viewport"
-          style={{ display: "flex", top: 0, left: 0 }}
-          aria-hidden="true"
-        >
-          <span
-            className="hover-tag"
-            style={{
-              position: "absolute",
-              left: position.x,
-              top: position.y,
-              transform: "translate(-50%, -100%)",
-            }}
-          >
-            <span className="hover-text overline size-xs">{label}</span>
-          </span>
-        </span>
-      )}
     </span>
   );
 }

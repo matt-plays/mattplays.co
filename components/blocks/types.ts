@@ -1,6 +1,8 @@
 import type { PortableTextBlock } from "@portabletext/types";
 import type { SanityImageSource } from "@sanity/image-url";
 
+import type { SpaceAfter } from "@/sanity/schemaTypes/blocks/spaceAfter";
+
 /**
  * Shapes returned by `projectBySlugQuery` / `allProjectsQuery` for the work
  * section. Asset references inside body blocks arrive dereferenced (asset->)
@@ -13,6 +15,7 @@ export interface SanityImageValue {
   asset?: SanityImageSource | null;
   alt?: string | null;
   rounded?: boolean | null;
+  bordered?: boolean | null;
   width?: "full" | "half" | null;
 }
 
@@ -21,6 +24,7 @@ export interface TextSectionBlock {
   _key: string;
   overline?: string | null;
   body?: PortableTextBlock[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoLoopValue {
@@ -31,6 +35,8 @@ export interface VideoLoopValue {
   videoFile?: string | null;
   posterUrl?: string | null;
   posterAspect?: number | null;
+  bordered?: boolean | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoEmbedValue {
@@ -38,6 +44,7 @@ export interface VideoEmbedValue {
   _key?: string;
   url?: string | null;
   aspectRatio?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export type MediaGridItem = SanityImageValue | VideoLoopValue | VideoEmbedValue;
@@ -45,8 +52,9 @@ export type MediaGridItem = SanityImageValue | VideoLoopValue | VideoEmbedValue;
 export interface MediaGridBlock {
   _type: "mediaGrid";
   _key: string;
-  layout?: "grid" | "twoUp" | "fullViewport" | null;
+  layout?: "grid" | "twoUp" | "fullViewport" | "asymm" | null;
   items?: MediaGridItem[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface SiteCompSectionBlock {
@@ -55,6 +63,13 @@ export interface SiteCompSectionBlock {
   variant?: string | null;
   background?: string | null;
   media?: SanityImageValue[] | null;
+  /** A site shown live, in full, in a Desktop slot of its own. */
+  liveUrl?: string | null;
+  /** How tall that site's page is when it is 1920 wide, in px. */
+  liveHeight?: number | null;
+  /** What the live site is, for someone who cannot see it. */
+  liveLabel?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface Credit {
@@ -70,6 +85,20 @@ export interface CreditGridBlock {
   overline?: string | null;
   intro?: PortableTextBlock[] | null;
   credits?: Credit[] | null;
+  spaceAfter?: SpaceAfter | null;
+}
+
+export interface ProofStat {
+  _key: string;
+  value?: string | null;
+  label?: string | null;
+}
+
+export interface SocialProofBlock {
+  _type: "socialProof";
+  _key: string;
+  stats?: ProofStat[] | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface QuoteBlock {
@@ -78,6 +107,7 @@ export interface QuoteBlock {
   text?: string | null;
   attribution?: string | null;
   role?: string | null;
+  spaceAfter?: SpaceAfter | null;
 }
 
 export interface VideoEmbedBlock extends VideoEmbedValue {
@@ -94,6 +124,7 @@ export type ProjectBodyBlock =
   | SiteCompSectionBlock
   | CreditGridBlock
   | QuoteBlock
+  | SocialProofBlock
   | VideoEmbedBlock
   | VideoLoopBlock;
 
@@ -103,7 +134,11 @@ export interface ProjectCard {
   slug?: string | null;
   description?: string | null;
   roles?: string | null;
+  /** When the work was made: one year, or a span the CMS writes out in full. */
+  year?: string | null;
   color?: string | null;
+  /** The same colour deepened for dark mode; absent means one colour for both. */
+  colorDark?: string | null;
   order?: number | null;
   heroVisual?: SanityImageSource | null;
   primaryThumbnail?: SanityImageSource | null;

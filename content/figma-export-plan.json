@@ -1,0 +1,834 @@
+{
+  "generated": "2026-12-16T15:35:35.360Z",
+  "better": [
+    {
+      "key": "epicurrence-04",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-1d732f99a0700efffc98698ff4e1d17e52b0716b-812x608-jpg",
+      "filename": "Epicurrence-04.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "epicurrence-05",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-4a8696182c3f97d224ac47f6d1657334b6db38c3-812x608-jpg",
+      "filename": "Epicurrence-05.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "epicurrence-06",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-f045ff228e1cf2473148b8dc88330f342091d432-812x608-jpg",
+      "filename": "Epicurrence-06.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "epicurrence-07",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-0a5b341c54db4df6becb8389d4ec5e005fc75527-812x608-jpg",
+      "filename": "Epicurrence-07.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "epicurrence-08",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-93e44decddd51b3e946119222f3799d14033cbde-812x608-jpg",
+      "filename": "Epicurrence-08.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "epicurrence-09",
+      "have": 812,
+      "offer": 4096,
+      "gain": 5.044334975369458,
+      "assetId": "image-b89171a91d803f4851102aaadb55296a2d1af629-812x608-jpg",
+      "filename": "Epicurrence-09.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2650
+    },
+    {
+      "key": "iconsnowskates-04",
+      "have": 812,
+      "offer": 3072,
+      "gain": 3.7832512315270934,
+      "assetId": "image-f840311867f883e02c69e1231165c6886b8170b1-812x540-jpg",
+      "filename": "IconSnowskates-04.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 2048
+    },
+    {
+      "key": "iconsnowskates-05",
+      "have": 812,
+      "offer": 3072,
+      "gain": 3.7832512315270934,
+      "assetId": "image-055cff901dcda87ea87a5b8a7ba64ce5d2200148-812x540-jpg",
+      "filename": "IconSnowskates-05.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 2048
+    },
+    {
+      "key": "burtonseasonalidentities-10",
+      "have": 1248,
+      "offer": 4096,
+      "gain": 3.282051282051282,
+      "assetId": "image-4b37b96a4c232cca1ceab82e66b8745b18bf3ec1-1248x936-jpg",
+      "filename": "BurtonSeasonalIdentities-10.jpg",
+      "file": "Case Study / Burton Seasonal Identities",
+      "offerHeight": 2730
+    },
+    {
+      "key": "iomw-08",
+      "have": 1248,
+      "offer": 4096,
+      "gain": 3.282051282051282,
+      "assetId": "image-08d5b5926e24354566ece89f819cb5ebeca00b6b-1248x936-jpg",
+      "filename": "IoMW-08.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2731
+    },
+    {
+      "key": "iomw-15",
+      "have": 1248,
+      "offer": 4096,
+      "gain": 3.282051282051282,
+      "assetId": "image-d50833ef182bbebb55585b3d615f0a0496832519-1248x936-jpg",
+      "filename": "IoMW-15.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2731
+    },
+    {
+      "key": "itw-postart-04",
+      "have": 812,
+      "offer": 2642,
+      "gain": 3.2536945812807883,
+      "assetId": "image-9ae692470febe90075329bb8e5285e239da481c4-812x456-jpg",
+      "filename": "ITW-PostArt-04.jpg",
+      "file": "Case Study / In the Works",
+      "offerHeight": 1484
+    },
+    {
+      "key": "iconsnowskates-09",
+      "have": 812,
+      "offer": 2400,
+      "gain": 2.955665024630542,
+      "assetId": "image-b7d85f3db90c5794ff7fbbd44a8c4290ac8403fe-812x540-jpg",
+      "filename": "IconSnowskates-09.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1600
+    },
+    {
+      "key": "acadia-05",
+      "have": 1248,
+      "offer": 3200,
+      "gain": 2.5641025641025643,
+      "assetId": "image-9c412dbfe72f038bb7fe0dae0733bf27d7999ef4-1248x936-jpg",
+      "filename": "Acadia-05.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 2400
+    },
+    {
+      "key": "epicurrence-12",
+      "have": 1248,
+      "offer": 3200,
+      "gain": 2.5641025641025643,
+      "assetId": "image-add5fa56f23a72080316266dcf06f0a254e41f42-1248x936-jpg",
+      "filename": "Epicurrence-12.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2400
+    },
+    {
+      "key": "epicurrence-13",
+      "have": 1248,
+      "offer": 3200,
+      "gain": 2.5641025641025643,
+      "assetId": "image-6ffbf21b2954e035e26274e9901aafd7813fdb69-1248x936-jpg",
+      "filename": "Epicurrence-13.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2400
+    },
+    {
+      "key": "iconsnowskates-01",
+      "have": 812,
+      "offer": 2048,
+      "gain": 2.522167487684729,
+      "assetId": "image-2f0ce5e0290bda635eb3c759a1d59c1ffabc7a5b-812x540-jpg",
+      "filename": "IconSnowskates-01.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1365
+    },
+    {
+      "key": "iconsnowskates-02",
+      "have": 812,
+      "offer": 2048,
+      "gain": 2.522167487684729,
+      "assetId": "image-7cb0f19120101b6ac660a69644192380b88f8220-812x540-jpg",
+      "filename": "IconSnowskates-02.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1365
+    },
+    {
+      "key": "iconsnowskates-03",
+      "have": 812,
+      "offer": 2048,
+      "gain": 2.522167487684729,
+      "assetId": "image-d4126aa008a9949455db036009b2276e2d68553b-812x540-jpg",
+      "filename": "IconSnowskates-03.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1365
+    },
+    {
+      "key": "iconsnowskates-06",
+      "have": 812,
+      "offer": 2048,
+      "gain": 2.522167487684729,
+      "assetId": "image-a0b8cd5eb567fa7eca134b7d8331b2ab11ebfbba-812x540-jpg",
+      "filename": "IconSnowskates-06.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1365
+    },
+    {
+      "key": "iconsnowskates-08",
+      "have": 812,
+      "offer": 2048,
+      "gain": 2.522167487684729,
+      "assetId": "image-2a03b0d1703c1a5e69f1abdb814269772ffb2f0a-812x540-jpg",
+      "filename": "IconSnowskates-08.jpg",
+      "file": "Case Study / Icon Snowskates",
+      "offerHeight": 1365
+    },
+    {
+      "key": "iomw-14",
+      "have": 1248,
+      "offer": 2400,
+      "gain": 1.9230769230769231,
+      "assetId": "image-6f548c1648207f28ddb077ed6d7d8d7e0fdab3e4-1248x936-jpg",
+      "filename": "IoMW-14.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 1800
+    },
+    {
+      "key": "rockdove-casestudy-08",
+      "have": 1560,
+      "offer": 2867,
+      "gain": 1.8378205128205127,
+      "assetId": "image-243ed1797213b5399177c77ea5439357c652dca9-1560x2228-jpg",
+      "filename": "RockDove-CaseStudy-08.jpg",
+      "file": "Case Study / Rock Dove",
+      "offerHeight": 4096
+    },
+    {
+      "key": "iconsnowskates-primaryvisual",
+      "have": 2400,
+      "offer": 4096,
+      "gain": 1.7066666666666668,
+      "assetId": "image-595e4232af797cd20ffee68e88f85ee734968472-2400x1350-jpg",
+      "filename": "63ba4af37fceb04bc54d3ce7_IconSnowskates-PrimaryVisual.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 2731
+    },
+    {
+      "key": "acadia-04",
+      "have": 1248,
+      "offer": 2048,
+      "gain": 1.641025641025641,
+      "assetId": "image-494c46666705a5fefafe236f289b0c52dd936edc-1248x936-jpg",
+      "filename": "Acadia-04.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 1536
+    },
+    {
+      "key": "epicurrence-03",
+      "have": 2560,
+      "offer": 4096,
+      "gain": 1.6,
+      "assetId": "image-5f23b550efd5a5bbc3172a178389b644267b0c60-2560x1920-jpg",
+      "filename": "Epicurrence-03.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2732
+    },
+    {
+      "key": "helpscoutmicrobrands-05",
+      "have": 2560,
+      "offer": 4096,
+      "gain": 1.6,
+      "assetId": "image-3d00ad183cb9c0c14401e259b3b09b703811ebfd-2560x1440-jpg",
+      "filename": "HelpScoutMicrobrands-05.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 2303
+    },
+    {
+      "key": "progress-august-18-22",
+      "have": 2560,
+      "offer": 4096,
+      "gain": 1.6,
+      "assetId": "image-50e4b8cb86bc957ea13362db9286562bd1fbe8e9-2560x1552-jpg",
+      "filename": "637c2ce80fae7151308bdfa4_Progress-August-18-22.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2450
+    },
+    {
+      "key": "helpscoutmarketingsite-01",
+      "have": 2560,
+      "offer": 4096,
+      "gain": 1.6,
+      "assetId": "image-d0f30eef2198808ba9f037b461fb2efa7015cd5b-2560x1440-jpg",
+      "filename": "HelpScoutMarketingSite-01.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2305
+    },
+    {
+      "key": "rockdove-casestudy-09",
+      "have": 1560,
+      "offer": 2400,
+      "gain": 1.5384615384615385,
+      "assetId": "image-fdcfcc254aba9a1c525e82f6eb1549c47a02c4df-1560x2228-jpg",
+      "filename": "RockDove-CaseStudy-09.jpg",
+      "file": "Case Study / Rock Dove",
+      "offerHeight": 3428
+    },
+    {
+      "key": "3",
+      "have": 2500,
+      "offer": 3840,
+      "gain": 1.536,
+      "assetId": "image-2a30710c588167d040e88198d62835228c8d2199-2500x1667-jpg",
+      "filename": "63137fa6926bb375ad87de05_3.jpeg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2160
+    },
+    {
+      "key": "epicurrence-15",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-bf7025f9feddc07638ce4047af96c3b6e9f96386-2116x1766-jpg",
+      "filename": "Epicurrence-15.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2660
+    },
+    {
+      "key": "epicurrence-16",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-7e065d74341bdfcc6a20bee5e1a2bebf9ad400d3-2116x1766-jpg",
+      "filename": "Epicurrence-16.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2660
+    },
+    {
+      "key": "epicurrence-17",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-37421ec33b0253a421d369d7e0d77591b1eef871-2116x1766-jpg",
+      "filename": "Epicurrence-17.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2660
+    },
+    {
+      "key": "itw-sitecomp-05",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-30def061ebe1854185ad05594db03bd13d6c1828-2116x1728-jpg",
+      "filename": "ITW-SiteComp-05.jpg",
+      "file": "Case Study / In the Works",
+      "offerHeight": 2612
+    },
+    {
+      "key": "itw-sitecomp-06",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-7c5b1dbcc330acb50d1454f61d832767a61bcc73-2116x2118-jpg",
+      "filename": "ITW-SiteComp-06.jpg",
+      "file": "Case Study / In the Works",
+      "offerHeight": 3548
+    },
+    {
+      "key": "helpscoutmicrobrands-03",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-cf29fe40648df2f1aa8ce7fa5a1cf4bfad3ee79c-2116x1850-jpg",
+      "filename": "HelpScoutMicrobrands-03.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 2800
+    },
+    {
+      "key": "helpscoutmicrobrands-09",
+      "have": 2116,
+      "offer": 3200,
+      "gain": 1.5122873345935728,
+      "assetId": "image-6b9abc6f359bd776d65ce8d358e77419fc0231fa-2116x2576-jpg",
+      "filename": "HelpScoutMicrobrands-09.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 3896
+    },
+    {
+      "key": "helpscoutmicrobrands-07",
+      "have": 2560,
+      "offer": 3840,
+      "gain": 1.5,
+      "assetId": "image-8afe31e2dd83595924de7568e5e720078d74a625-2560x1440-jpg",
+      "filename": "HelpScoutMicrobrands-07.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 2160
+    },
+    {
+      "key": "helpscoutmicrobrands-08",
+      "have": 2560,
+      "offer": 3840,
+      "gain": 1.5,
+      "assetId": "image-31a58263380fcd02dbaa847fd7bffa603365b7b9-2560x1440-jpg",
+      "filename": "HelpScoutMicrobrands-08.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 2160
+    },
+    {
+      "key": "burtonwebdesign-08",
+      "have": 2560,
+      "offer": 3840,
+      "gain": 1.5,
+      "assetId": "image-275d528989d8df71a7a5dc246af0b5ab9431a26e-2560x1440-jpg",
+      "filename": "BurtonWebDesign-08.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 2160
+    },
+    {
+      "key": "burtonwebdesign-09",
+      "have": 2560,
+      "offer": 3840,
+      "gain": 1.5,
+      "assetId": "image-1c372718c9375a35e4f14df6087badc1685cafa3-2560x1440-jpg",
+      "filename": "BurtonWebDesign-09.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 2160
+    },
+    {
+      "key": "burtoncampaigns-11",
+      "have": 2560,
+      "offer": 3840,
+      "gain": 1.5,
+      "assetId": "image-2585ccd599b43e3b13184a6b9c2eb2b92361a737-2560x1440-jpg",
+      "filename": "BurtonCampaigns-11.jpg",
+      "file": "Case Study / Burton Ads & Campaigns",
+      "offerHeight": 2160
+    },
+    {
+      "key": "iomw-20",
+      "have": 2116,
+      "offer": 2931,
+      "gain": 1.3851606805293006,
+      "assetId": "image-646c80aefcdfd6ded93af950448200e5b21d4821-2116x2956-jpg",
+      "filename": "IoMW-20.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 4096
+    },
+    {
+      "key": "helpscout-delightlabs-07",
+      "have": 1560,
+      "offer": 2138,
+      "gain": 1.3705128205128205,
+      "assetId": "image-b4fff6b80302245758dac2f759b2d8c32822f3a3-1560x2333-jpg",
+      "filename": "HelpScout-DelightLabs-07.jpg",
+      "file": "Case Study / Delight Labs",
+      "offerHeight": 3200
+    },
+    {
+      "key": "helpscout-delightlabs-06",
+      "have": 1560,
+      "offer": 2133,
+      "gain": 1.3673076923076923,
+      "assetId": "image-4159e33ef3ad69202ccf68cc39b67331e24c3394-1560x2333-jpg",
+      "filename": "HelpScout-DelightLabs-06.jpg",
+      "file": "Case Study / Delight Labs",
+      "offerHeight": 3200
+    },
+    {
+      "key": "acadia-09",
+      "have": 812,
+      "offer": 1080,
+      "gain": 1.3300492610837438,
+      "assetId": "image-3b1dee9c623a07cf0b5ca68c29af9ec606c6e991-812x608-jpg",
+      "filename": "Acadia-09.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 720
+    },
+    {
+      "key": "acadia-13",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-eeb16db16b1f976a5f4bff07e8db42300e2cec9d-1248x936-jpg",
+      "filename": "Acadia-13.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtonseasonalidentities-06",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-6340dd9fd9929597f40cdd18b463a1f6f914ef90-1248x936-jpg",
+      "filename": "BurtonSeasonalIdentities-06.jpg",
+      "file": "Case Study / Burton Seasonal Identities"
+    },
+    {
+      "key": "burtonseasonalidentities-11",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-c2f1b98ea87e521cb6b7a09fe71c95229abcd6b8-1248x936-jpg",
+      "filename": "BurtonSeasonalIdentities-11.jpg",
+      "file": "Case Study / Burton Seasonal Identities",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtonwebdesign-02",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-c2f6ad098d83e651670e0808dcb53100a7799a05-1248x936-jpg",
+      "filename": "BurtonWebDesign-02.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtonwebdesign-03",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-6a5734ff81687d7282def4a93d68314e73f05e99-1248x936-jpg",
+      "filename": "BurtonWebDesign-03.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtonwebdesign-05",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-cbfc9d87834f3b9c3de9ea36c0cdbdac19ddefb2-1248x936-jpg",
+      "filename": "BurtonWebDesign-05.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtonwebdesign-06",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-f2073fae180ad3c22614faebff152ebacd044c00-1248x936-jpg",
+      "filename": "BurtonWebDesign-06.jpg",
+      "file": "Case Study / Burton Web Design",
+      "offerHeight": 1067
+    },
+    {
+      "key": "burtoncampaigns-08",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-299753b326c8d373c411e0f4e8630b662fef45f6-1248x936-jpg",
+      "filename": "BurtonCampaigns-08.jpg",
+      "file": "Case Study / Burton Ads & Campaigns",
+      "offerHeight": 1200
+    },
+    {
+      "key": "burtoncampaigns-09",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-0254ec63a1b9269f2725e11f0b4c90059c102a99-1248x936-jpg",
+      "filename": "BurtonCampaigns-09.jpg",
+      "file": "Case Study / Burton Ads & Campaigns",
+      "offerHeight": 1200
+    },
+    {
+      "key": "iomw-02",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-2f9a874effb2049a62d9fcfe1c1e8574820bd7ef-1248x936-jpg",
+      "filename": "IoMW-02.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 1066
+    },
+    {
+      "key": "iomw-03",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-4564d56657cd2172f4ad99132a082b4e6b2512af-1248x936-jpg",
+      "filename": "IoMW-03.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 1067
+    },
+    {
+      "key": "iomw-09",
+      "have": 1248,
+      "offer": 1600,
+      "gain": 1.2820512820512822,
+      "assetId": "image-e0c8be4cd38882ccc1d649e2bc2c3d06a50902ce-1248x936-jpg",
+      "filename": "IoMW-09.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 1200
+    },
+    {
+      "key": "islandofmisfitprojects-primaryvisual",
+      "have": 2400,
+      "offer": 3072,
+      "gain": 1.28,
+      "assetId": "image-cf22d7228b4d318702f824fba12d2117d93b8248-2400x1350-jpg",
+      "filename": "63adae13dbb8c1289eea1567_IslandOfMisfitProjects-PrimaryVisual.jpg",
+      "file": "Case Study / Icon Snowskates"
+    },
+    {
+      "key": "iomw-21",
+      "have": 3200,
+      "offer": 4096,
+      "gain": 1.28,
+      "assetId": "image-6efc488fd5cebf5e0c732747a420de387048cfa7-3200x2134-jpg",
+      "filename": "IoMW-21.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2731
+    },
+    {
+      "key": "acadia-02",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-a008b35c83a82ed5ada2f9cfca25c9c4c27cf050-2560x1920-jpg",
+      "filename": "Acadia-02.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 2400
+    },
+    {
+      "key": "acadia-03",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-9264c78f4be6dedcc45b33ed9c8baca20254cd91-2560x1920-jpg",
+      "filename": "Acadia-03.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 2400
+    },
+    {
+      "key": "epicurrence-10",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-bc1aaf45b0f71508699da9d879f9865076ef469a-2560x1920-jpg",
+      "filename": "Epicurrence-10.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2400
+    },
+    {
+      "key": "epicurrence-11",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-58191582f1bddf6bb5f81b1eeb9e7dfeb09d157f-2560x1920-jpg",
+      "filename": "Epicurrence-11.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2400
+    },
+    {
+      "key": "epicurrence-14",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-a133043c947db6e1eac700f476d9f9f8c9343051-2560x1920-jpg",
+      "filename": "Epicurrence-14.jpg",
+      "file": "Case Study / Epicurrence",
+      "offerHeight": 2400
+    },
+    {
+      "key": "iomw-07",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-0b74d247f2adcee0d63cd26aff33f1e21c6447c4-2560x1920-png",
+      "filename": "IoMW-07.png",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2400
+    },
+    {
+      "key": "iomw-13",
+      "have": 2560,
+      "offer": 3200,
+      "gain": 1.25,
+      "assetId": "image-7f33e4578ce2230d7632d8436913dd7bcdbe39d4-2560x1920-jpg",
+      "filename": "IoMW-13.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2400
+    },
+    {
+      "key": "acadia-06",
+      "have": 812,
+      "offer": 1000,
+      "gain": 1.2315270935960592,
+      "assetId": "image-8dab3d597f532d65ac28a27a7294d49567d863d0-812x608-jpg",
+      "filename": "Acadia-06.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 667
+    },
+    {
+      "key": "acadia-07",
+      "have": 812,
+      "offer": 1000,
+      "gain": 1.2315270935960592,
+      "assetId": "image-e782c51abfca9e3ef6d7552377aa8d70e771f251-812x608-jpg",
+      "filename": "Acadia-07.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 667
+    },
+    {
+      "key": "acadia-08",
+      "have": 812,
+      "offer": 1000,
+      "gain": 1.2315270935960592,
+      "assetId": "image-781ba9d75758a197720d15ddddc28fa7c845dd78-812x608-jpg",
+      "filename": "Acadia-08.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 667
+    },
+    {
+      "key": "acadia-10",
+      "have": 812,
+      "offer": 1000,
+      "gain": 1.2315270935960592,
+      "assetId": "image-20a43618ac41516e191de4afe993a47771508887-812x608-jpg",
+      "filename": "Acadia-10.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 667
+    },
+    {
+      "key": "acadia-11",
+      "have": 812,
+      "offer": 1000,
+      "gain": 1.2315270935960592,
+      "assetId": "image-594ad32c54ce8ea9117a7875fce374e4380c7f7a-812x608-jpg",
+      "filename": "Acadia-11.jpg",
+      "file": "Case Study / Acadia Type Hike",
+      "offerHeight": 667
+    },
+    {
+      "key": "rockdove-casestudy-10",
+      "have": 2645,
+      "offer": 3200,
+      "gain": 1.2098298676748582,
+      "assetId": "image-76db67ff63322bf02a7ffa97bb773ec0293046aa-2645x3355-jpg",
+      "filename": "RockDove-CaseStudy-10.jpg",
+      "file": "Case Study / Rock Dove",
+      "offerHeight": 4060
+    },
+    {
+      "key": "rockdove-casestudy-11",
+      "have": 2645,
+      "offer": 3200,
+      "gain": 1.2098298676748582,
+      "assetId": "image-e0fba80504f5b3a7b1f9ae356e464c2bcad56503-2645x3085-jpg",
+      "filename": "RockDove-CaseStudy-11.jpg",
+      "file": "Case Study / Rock Dove",
+      "offerHeight": 3731
+    },
+    {
+      "key": "itw-sitecomp-04",
+      "have": 628,
+      "offer": 750,
+      "gain": 1.194267515923567,
+      "assetId": "image-a9b11129922c7cf463472b177fdc2f64dc91dfd4-628x2188-jpg",
+      "filename": "ITW-SiteComp-04.jpg",
+      "file": "Case Study / In the Works",
+      "offerHeight": 3752
+    },
+    {
+      "key": "helpscoutmicrobrands-11",
+      "have": 628,
+      "offer": 750,
+      "gain": 1.194267515923567,
+      "assetId": "image-f0880f808d9539ae0d1ef86f6db918a21c29514a-628x1528-jpg",
+      "filename": "HelpScoutMicrobrands-11.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 1824
+    },
+    {
+      "key": "helpscoutmarketingsite-04",
+      "have": 628,
+      "offer": 750,
+      "gain": 1.194267515923567,
+      "assetId": "image-a0bd5a2a737ef711818d78a837c5d7b90c05c3f1-628x2034-jpg",
+      "filename": "HelpScoutMarketingSite-04.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2774
+    },
+    {
+      "key": "helpscoutmarketingsite-07",
+      "have": 628,
+      "offer": 748,
+      "gain": 1.1910828025477707,
+      "assetId": "image-17722762c6ce786f69726b5571915e58413fca9b-628x2048-jpg",
+      "filename": "HelpScoutMarketingSite-07.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2572
+    },
+    {
+      "key": "iomw-01",
+      "have": 3200,
+      "offer": 3600,
+      "gain": 1.125,
+      "assetId": "image-cdaa27c9e58dc3702110b39097d6bd7c5c007743-3200x2000-jpg",
+      "filename": "IoMW-01.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2250
+    },
+    {
+      "key": "helpscoutmicrobrands-10",
+      "have": 1392,
+      "offer": 1536,
+      "gain": 1.103448275862069,
+      "assetId": "image-77e5eea91eea67812e323583682da17139cd5be3-1392x1528-jpg",
+      "filename": "HelpScoutMicrobrands-10.jpg",
+      "file": "Case Study / Help Scout Microbrands",
+      "offerHeight": 3666
+    },
+    {
+      "key": "helpscoutmarketingsite-03",
+      "have": 1392,
+      "offer": 1536,
+      "gain": 1.103448275862069,
+      "assetId": "image-1de4086e6ea1f4b5b59201a05cf3ebe6bd9bbdb5-1392x2034-jpg",
+      "filename": "HelpScoutMarketingSite-03.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 3586
+    },
+    {
+      "key": "helpscoutmarketingsite-06",
+      "have": 1392,
+      "offer": 1536,
+      "gain": 1.103448275862069,
+      "assetId": "image-4c084fb0bf902881f9c839eae0f079511e6d98fe-1392x2048-jpg",
+      "filename": "HelpScoutMarketingSite-06.jpg",
+      "file": "Portfolio Core 2022-24 (holds Help Scout Marketing Site)",
+      "offerHeight": 2672
+    }
+  ],
+  "same": 44
+}

@@ -1,4 +1,5 @@
 import type { VideoEmbedValue } from "./types";
+import { ClosingSpacer } from "./ClosingSpacer";
 
 function paddingFor(aspectRatio?: string | null) {
   if (aspectRatio === "4:3") return "75%";
@@ -52,7 +53,7 @@ export default function VideoEmbed({ block }: { block: VideoEmbedValue }) {
           </div>
         </div>
       </div>
-      <div className="spacer-xl"></div>
+      <ClosingSpacer space={block.spaceAfter} />
     </div>
   );
 }
