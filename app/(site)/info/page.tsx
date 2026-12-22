@@ -151,37 +151,43 @@ export default function InfoPage() {
                 New England-based designer with a thing for skateboarding, rock climbing,
                 and chicken parm&rsquo;
               </p>
-              {/* PLACEHOLDER, as the file has it: "Some more words.", "One more
-                  sentence to balance this out and a few more words.", "And a
-                  few more thangs here." and "and hope you're doing well." are
-                  there to fill the two columns out evenly while the copy is
-                  being finished. They are not for launch. */}
+              {/*
+                The file's copy (Hero/About, 3109:7565), which sets it as two
+                layers of two paragraphs: Body and Body (Column 2). The two
+                columns here are the browser's, balanced by height rather than
+                cut where the file cuts them -- with four paragraphs of about
+                one length it falls the same way, and a paragraph is never
+                split across the gutter (styles/sections.css).
+
+                Watershed is the only link the file draws. The draft this
+                replaces carried four more -- down to the experience list and
+                out to three projects -- and the sentences they were set in
+                are not in this copy.
+              */}
               <div className="site-body-sm about-bio__body">
                 <p>
-                  I&rsquo;m Matt Plays, a designer and creative director, currently working at{" "}
-                  <a href="https://watershed.com" target="_blank" rel="noreferrer">
+                  I&rsquo;m Matt Plays. I make brands that look the part and live up to their
+                  missions. I&rsquo;ve spent over a decade in-house at category-defining brands
+                  like HubSpot, Burton, Help Scout, and now{" "}
+                  <a href="https://watershed.com/" target="_blank" rel="noreferrer">
                     Watershed
                   </a>
-                  . Some more words.
+                  .
                 </p>
                 <p>
-                  From dialing-in components to setting the tone with a new direction doc, my
-                  goal is to craft brands that look the part and live up to their missions. It
-                  helps that I&rsquo;ve linked up with <a href="#experience">some good ones</a>.
-                  One more sentence to balance this out and a few more words.
+                  Well-made brands create virtuous cycles. They communicate a product&rsquo;s
+                  value, deliver on the promise, and earn trust along the way. My design practice
+                  is all about making those stars align.
                 </p>
                 <p>
-                  I&rsquo;ve been lucky to get in on{" "}
-                  <a href="/work/epicurrence">projects that stoke out the design community</a>,{" "}
-                  <a href="/work/icon-snowskates">ship products worldwide</a>, and{" "}
-                  <a href="/work/acadia-type-hike">protect public lands</a>. And a few more thangs
-                  here.
+                  Right now, I&rsquo;m finding fun in emerging technologies, playing with
+                  juxtapositions (like art and science), and bouncing from one medium to another.
                 </p>
                 <p>
-                  Most days you can find me outside, tinkering on a project, or being comfy at
+                  Away from the desk, I stay curious and inspired by music, art, and getting
+                  outside. Most days, you can find me tinkering on a project or being comfy at
                   home with my wife and two cats. Hopefully basking in the sun to good tunes. See
-                  you out there and hope you&rsquo;re doing well.
-                  <span aria-hidden="true">☼</span>
+                  you out there.
                 </p>
               </div>
             </div>

@@ -1616,6 +1616,23 @@ A picture that needs an edge
   object-fit: fill;
 }
 
+/*
+ * The film over a full-viewport still takes radius/sm at its corners. The
+ * panel it is laid over is all but square in the picture -- its own corner
+ * turns over about two pixels at the size the still is drawn -- so this is
+ * the film's own round rather than a match to what is under it: enough to
+ * read as a screen set into the page instead of a rectangle cut out of it.
+ *
+ * On the film and not the video, because the video is sized to fill it and
+ * clipping is what makes the corner; a radius on the video alone leaves the
+ * frame square behind it. Only the full-viewport case: a film in a site comp
+ * sits in a slot that already has whatever corner the device gives it.
+ */
+.image-fullviewport-container--filmed .film-over {
+  border-radius: var(--radius-sm);
+  overflow: clip;
+}
+
 .site-comp__slot[data-fade] {
   --site-comp-fade-to: to bottom;
   -webkit-mask-image: linear-gradient(

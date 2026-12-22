@@ -330,7 +330,17 @@ different crop of the same arrangement, further down.
      once every break is given, so it is turned back off. */
   white-space: pre-line;
   text-wrap: wrap;
-  text-indent: -0.45em;
+  /*
+   * No hang on this one. .quote sets hanging-punctuation and the piece had a
+   * negative indent under it, which between them took the opening mark a
+   * whole quote-width left of the box -- outside the container, with the A
+   * where the mark should have been. The file does not hang it: the frame
+   * starts three pixels left of the container and the mark is simply the
+   * first character on the line (2686:7749). So the piece sits where the
+   * file puts it and the type starts at its edge.
+   */
+  text-indent: 0;
+  hanging-punctuation: none;
   color: light-dark(var(--neutral-clay-400), #4f4a45);
 }
 
