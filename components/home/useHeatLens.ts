@@ -50,19 +50,43 @@ export interface LensConfig {
   /** Per second, how fast the lens comes up on enter and goes on leave. */
   fadeIn: number;
   fadeOut: number;
+  /**
+   * 0 is the lens. 1 is the ripple instead: nothing rides under the pointer,
+   * and the only thing the graph does is take a drop where the pointer came
+   * in, and another where it left -- a few rings spreading from that point
+   * and dying away, as on water.
+   */
+  mode: number;
+  /** How fast the rings travel, in cell pitches per second. */
+  rippleSpeed: number;
+  /** Crest to crest, in cell pitches. Small, so the rings read as rings:
+      the grid is seven days tall, and a wide one is a bar across it. */
+  rippleWidth: number;
+  /** How far from the drop the rings get before they are gone, in cell
+      pitches. This is what keeps it a drop and not a sweep of the graph. */
+  rippleReach: number;
+  /** How many rings a drop sends, each lower than the one ahead of it. */
+  rippleRings: number;
 }
 
-/* Matt's, off the panel. A wide, shallow-swelling lens: nearly the whole
-   grid is in it, so no part of it bulges much, and it keeps up with the
-   pointer. Approach is the one he had not set -- see the Graph tab. */
+/* Off, for now: a lens of no height. The day under the pointer steps
+   forward, its tooltip comes up, and nothing else on the graph moves. The
+   lens Matt set on the panel -- wide, shallow, keeping up with the pointer
+   -- is the Graph tab's "Lens" preset, numbers and all, for when it comes
+   back. */
 export const LENS: LensConfig = {
-  reachX: 10,
-  reachY: 7,
-  approach: 6,
-  swell: 1.25,
-  follow: 32,
-  fadeIn: 10,
+  reachX: 0.5,
+  reachY: 0.5,
+  approach: 0,
+  swell: 1,
+  follow: 20,
+  fadeIn: 14,
   fadeOut: 8,
+  mode: 0,
+  rippleSpeed: 12,
+  rippleWidth: 2.5,
+  rippleReach: 14,
+  rippleRings: 3,
 };
 
 /*
@@ -78,6 +102,11 @@ const PROPS: Record<keyof LensConfig, string> = {
   follow: "--heat-follow",
   fadeIn: "--heat-fade-in",
   fadeOut: "--heat-fade-out",
+  mode: "--heat-mode",
+  rippleSpeed: "--heat-ripple-speed",
+  rippleWidth: "--heat-ripple-width",
+  rippleReach: "--heat-ripple-reach",
+  rippleRings: "--heat-ripple-rings",
 };
 
 function readConfig(el: Element): LensConfig {
@@ -160,6 +189,15 @@ export function useHeatLens({
     let frame = 0;
     let last = 0;
 
+    /* The ripples under way: where each began, in the grid's own pixels, and
+       when. And whether the pointer is over the grid, which is the only
+       thing that starts one. */
+    const ripples: { x: number; y: number; t: number }[] = [];
+    let within = false;
+    /* How long a ripple takes to stand up where it begins, in seconds, so
+       the day under the pointer swells rather than jumps. */
+    const RISE = 0.12;
+
     /* Measured on pointer events and on resize -- never inside the loop. */
     const measure = () => {
       const outer = sheet.getBoundingClientRect();
@@ -219,6 +257,15 @@ export function useHeatLens({
       amp += (want - amp) * fade;
 
       const { cell, gap, pitch, cols, rows } = rest;
+      const rippling = cfg.mode >= 0.5;
+      /* A drop is done once its last ring has run out of reach. */
+      const far = Math.max(cfg.rippleReach * pitch, 0.0001);
+      const band = Math.max(cfg.rippleWidth * pitch, 0.0001);
+      const rings = Math.max(1, Math.round(cfg.rippleRings));
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const reached = ((now - ripples[i].t) / 1000) * cfg.rippleSpeed * pitch;
+        if (reached - rings * band > far) ripples.splice(i, 1);
+      }
       const Rx = Math.max(cfg.reachX * pitch, 0.0001);
       const Ry = Math.max(cfg.reachY * pitch, 0.0001);
       const grow = cell * (cfg.swell - 1);
@@ -233,12 +280,31 @@ export function useHeatLens({
           /* The distance in lens radii rather than in pixels, so the lens
              can be an ellipse: 1 is its edge whichever way out you go. */
           const d = Math.hypot((cx - s.x) / Rx, (cy - s.y) / Ry);
-          if (d >= 1 || amp <= 0.0001) {
-            col.push(0);
-            continue;
+          let dd = 0;
+          if (d < 1 && amp > 0.0001) {
+            const t = 1 - d;
+            dd = grow * (t * t * (3 - 2 * t)) * amp;
           }
-          const t = 1 - d;
-          col.push(grow * (t * t * (3 - 2 * t)) * amp);
+          /* A drop is a short train of rings about one point. Where a day
+             sits in the train is its distance behind the leading crest, in
+             ring widths: whole numbers are crests, halves the still water
+             between. Each ring is lower than the one ahead, and all of them
+             sink with distance from the drop until, at reach, there is
+             nothing left -- so near the drop the rings are plainly round,
+             and they never get far enough to flatten into bars. */
+          for (const ripple of ripples) {
+            const age = Math.max(0, (now - ripple.t) / 1000);
+            const reached = age * cfg.rippleSpeed * pitch;
+            const from = Math.hypot(cx - ripple.x, cy - ripple.y);
+            if (from >= far) continue;
+            const behind = (reached - from) / band;
+            if (behind <= -0.5 || behind >= rings - 0.5) continue;
+            const ring = Math.round(behind);
+            const crest = 0.5 * (1 + Math.cos(2 * Math.PI * (behind - ring)));
+            const near = 1 - from / far;
+            dd += grow * crest * 0.55 ** ring * near * near * Math.min(1, age / RISE);
+          }
+          col.push(Math.min(dd, grow));
         }
         delta.push(col);
       }
@@ -246,9 +312,12 @@ export function useHeatLens({
       /* The point under the pointer must not move, so every offset is taken
          relative to how much has grown before the lens's own fractional
          position in that row or column. */
-      const fc = clamp((s.x + gap / 2) / pitch, 0, cols);
+      /* A ripple has no pointer to hold still, and two of them have two
+         origins, so the ripple packs about the middle of the grid: the
+         graph breathes where it stands rather than leaning one way. */
+      const fc = rippling ? cols / 2 : clamp((s.x + gap / 2) / pitch, 0, cols);
       const c0 = Math.min(Math.floor(fc), cols - 1);
-      const fr = clamp((s.y + gap / 2) / pitch, 0, rows);
+      const fr = rippling ? rows / 2 : clamp((s.y + gap / 2) / pitch, 0, rows);
       const r0 = Math.min(Math.floor(fr), rows - 1);
 
       /* Across each row: the offset is everything grown to the left, plus
@@ -311,7 +380,7 @@ export function useHeatLens({
       /* Keep going while the pointer is in, or while the lens is still on its
          way out. Then stop: a still grid costs nothing. */
       const moving = Math.abs(p.x - s.x) > 0.1 || Math.abs(p.y - s.y) > 0.1;
-      if (inside || amp > 0.001 || moving) {
+      if (ripples.length || (!rippling && (inside || moving)) || amp > 0.001) {
         frame = requestAnimationFrame(step);
       } else {
         amp = 0;
@@ -348,6 +417,36 @@ export function useHeatLens({
       return t * t * (3 - 2 * t);
     };
 
+    /* Start a ripple where the pointer is, held to the grid: one that
+       begins on the way out begins at the edge it went out by. */
+    const ripple = () => {
+      if (!rest) return;
+      ripples.push({
+        x: clamp(p.x, 0, rest.width),
+        y: clamp(p.y, 0, rest.height),
+        t: performance.now(),
+      });
+      run();
+    };
+
+    /*
+     * The ripple's whole behaviour: has the pointer crossed the grid's edge
+     * since it was last looked at? In either direction that is one ripple.
+     * It also puts the lens away, in case the mode was changed mid-hover.
+     */
+    const cross = () => {
+      if (!rest) return;
+      const now = p.x >= 0 && p.x <= rest.width && p.y >= 0 && p.y <= rest.height;
+      const was = within;
+      within = now;
+      if (cfg.mode < 0.5) return;
+      want = 0;
+      inside = false;
+      box.removeAttribute("data-lens");
+      if (now !== was) ripple();
+      else if (amp > 0.001) run();
+    };
+
     /* The pointer is followed on the window, not on the grid: the lens has
        to know the pointer is coming before it gets here. */
     const onMove = (event: PointerEvent) => {
@@ -362,6 +461,8 @@ export function useHeatLens({
       const was = want;
       p.x = event.clientX - rest.left;
       p.y = event.clientY - rest.top;
+      cross();
+      if (cfg.mode >= 0.5) return;
       want = asked();
       /* Coming in from nothing: put the lens where the pointer is rather
          than let it fly in from wherever it was left. */
@@ -370,7 +471,11 @@ export function useHeatLens({
         s.y = p.y;
       }
       inside = want > 0;
-      if (inside) box.setAttribute("data-lens", "");
+      /* Only a lens with some height takes the hovered day's size over from
+         the stylesheet. With none, the day's own step forward is all there
+         is, and it is left to make it. */
+      if (inside && cfg.swell > 1) box.setAttribute("data-lens", "");
+      else box.removeAttribute("data-lens");
       if (want > 0 || amp > 0.001) run();
     };
 
@@ -378,6 +483,9 @@ export function useHeatLens({
       if (event.pointerType !== "mouse") return;
       inside = false;
       want = 0;
+      /* Out of the window from over the grid is a way of leaving it too. */
+      if (cfg.mode >= 0.5 && within && active()) ripple();
+      within = false;
       run();
     };
 
@@ -399,6 +507,8 @@ export function useHeatLens({
         s.y += rest.top - m.top;
         rest = m;
       }
+      cross();
+      if (cfg.mode >= 0.5) return;
       want = asked();
       inside = want > 0;
       if (want > 0 || amp > 0.001) run();
@@ -408,6 +518,25 @@ export function useHeatLens({
        the pointer to leave and come back. */
     const onRetune = () => {
       cfg = readConfig(sheet);
+      if (cfg.mode >= 0.5) {
+        /* Nothing plays in this mode until an edge is crossed, so the panel
+           shows what it has just been set to: one ripple, from wherever the
+           pointer last was -- or the left edge, if it has not been here. */
+        if (!active()) return;
+        if (!rest) {
+          const m = measure();
+          if (!m) return;
+          rest = m;
+          buildCells();
+          p.x = 0;
+          p.y = m.height / 2;
+        }
+        want = 0;
+        inside = false;
+        box.removeAttribute("data-lens");
+        ripple();
+        return;
+      }
       if (inside) run();
     };
 

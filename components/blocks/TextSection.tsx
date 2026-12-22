@@ -25,6 +25,18 @@ import type { TextSectionBlock } from "./types";
  * to the Studio (lib/edit/portable.ts).
  */
 export default function TextSection({ block, edit }: { block: TextSectionBlock; edit?: EditTarget }) {
+  /* A section with no heading and no words is drawn as nothing at all, its
+     closing spacer included. Emptied in the Studio and not deleted, it used
+     to leave that spacer behind: a gap as tall as the section's Space after,
+     under whatever came before it. In edit mode it is still drawn, so there
+     is something to type into. */
+  const words = (block.body ?? []).some((node) =>
+    node._type !== "block"
+      ? true
+      : ((node as { children?: { text?: string }[] }).children ?? []).some((child) => child.text?.trim()),
+  );
+  if (!edit && !block.overline?.trim() && !words) return null;
+
   const at = ["body", block._key];
   const editable = edit && isSimple(block.body) ? edit : undefined;
   return (
