@@ -470,11 +470,13 @@ before the measure lands.
   position: absolute;
 }
 
-/* The hill: 2400 by 1200 at (8, -128) on the stage, which is to say it hangs
-   above the band by a sixth of it and runs half as deep again. */
+/* The hill: 2400 by 1200 at (0, -128) on the stage, which is to say it hangs
+   above the band by a sixth of it and runs half as deep again. It is flush
+   to the left edge: the file once had it nudged 8 in, which left a strip of
+   bare band down that side. */
 .footer-banner__ridge {
   top: -16%;
-  left: 0.33%;
+  left: 0;
   width: 100%;
   height: 150%;
   object-fit: cover;
