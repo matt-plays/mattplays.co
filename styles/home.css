@@ -58,8 +58,9 @@ The dials, on :root so the tuning panel (?tune) can turn them:
 }
 
 .hero-grid {
-  --cols: 24;
-  --col: calc((var(--container-width) - (var(--cols) - 1) * var(--space-xs)) / var(--cols));
+  /* The page's own count (styles/tokens.css): 24, then 12 from 1024 down,
+     then 6 from 767. */
+  --cols: var(--grid-columns);
   position: fixed;
   top: 0;
   bottom: 0;
@@ -79,10 +80,10 @@ The dials, on :root so the tuning panel (?tune) can turn them:
   position: absolute;
   top: 0;
   bottom: 0;
-  /* --col-24, not --col: these are placed from the comp's own coordinates,
-     which are twenty-fourths. The grid coarsens below 1024 (styles/tokens.css)
-     and the composition should not move with it. */
-  left: calc(var(--c) * (var(--col-24) + var(--space-xs)) + var(--side) * var(--col-24));
+  /* --col, not --col-24: this is the page grid itself, so it coarsens with
+     it. --col is a column and its gutter; a column's right-hand line is a
+     gutter short of the next column's left. */
+  left: calc(var(--c) * var(--col) + var(--side) * (var(--col) - var(--gutter)));
   width: 0;
   border-left: var(--stroke-default) solid var(--border-subtle);
   /* A column's right-hand line is inside its edge, not past it. */
@@ -111,11 +112,15 @@ The dials, on :root so the tuning panel (?tune) can turn them:
   }
 }
 
-/* Phones set out on six columns: the first six are kept and the rest go. */
-@media screen and (max-width: 767px) {
-  .hero-grid {
-    --cols: 6;
+/* Two lines to a column, so only the first twelve columns' are kept at
+   tablet and the first six's on phones. */
+@media screen and (max-width: 1024px) {
+  .hero-grid__line:nth-child(n + 25) {
+    display: none;
   }
+}
+
+@media screen and (max-width: 767px) {
   .hero-grid__line:nth-child(n + 13) {
     display: none;
   }
