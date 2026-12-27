@@ -16,7 +16,8 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
  *   +out     the block is gone
  *
  * The turns are a stagger apart, and which picture goes first is the row's
- * to say (--wipe-order on each, set by components/FeatureRow).
+ * to say (--wipe-order on each, set by components/FeatureRow). Where the
+ * row has stacked, there are no turns: each picture plays as it is reached.
  *
  * All of the motion is in styles/sections.css (Feature wipe), timed by
  * custom properties (--wipe-*) the tuning panel can change. This only says
@@ -42,29 +43,44 @@ export default function WipeGroup({ className, children }: WipeGroupProps) {
     if (!el) return;
     const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* Side by side, the pictures are one arrival: the group plays when it
+       comes into view, a stagger apart. Stacked (a phone), the second is a
+       screen further down, and played with the group it would be over
+       before anyone got to it -- so there each picture waits for itself,
+       and plays, with no stagger, when it is the one that has arrived. */
+    const items = Array.from(el.querySelectorAll<HTMLElement>(".feature-item"));
+    const stacked =
+      items.length > 1 &&
+      items[1].getBoundingClientRect().top >= items[0].getBoundingClientRect().bottom - 1;
+    const targets = stacked ? items : [el];
+
     const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.wipe = "play";
-        seen.disconnect();
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.wipe = "play";
+          seen.unobserve(entry.target);
+        }
       },
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
     );
 
     const replay = () => {
       if (calm()) return;
-      el.dataset.wipe = "wait";
+      for (const target of targets) target.dataset.wipe = "wait";
       /* Read it back, so the browser has seen it empty before it plays. */
       void el.offsetWidth;
-      el.dataset.wipe = "play";
+      for (const target of targets) target.dataset.wipe = "play";
     };
     window.addEventListener(WIPE_REPLAY, replay);
 
-    const box = el.getBoundingClientRect();
-    const onScreen = box.top < window.innerHeight && box.bottom > 0;
-    if (!calm() && !onScreen) {
-      el.dataset.wipe = "wait";
-      seen.observe(el);
+    if (!calm()) {
+      for (const target of targets) {
+        const box = target.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) continue;
+        target.dataset.wipe = "wait";
+        seen.observe(target);
+      }
     }
 
     return () => {

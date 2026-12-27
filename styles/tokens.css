@@ -153,7 +153,23 @@ Grid
 ================
 */
   --gridGutter:var(--space-m);
-  --gridMargin:var(--space-m); 
+  /*
+   * The page margin, tweened: 32 on a 375 phone (what space-m is there) to
+   * 262.5 at 2125, which is what is left either side of the 1600 container
+   * at the width MPDS has everything at full size. So the container reaches
+   * its cap exactly as the margin stops growing, and past that the cap is
+   * what sets the margin.
+   *
+   * It is one straight line between the two, and deliberately not a step of
+   * the spacing ramp: it was space-m everywhere, which left a laptop's page
+   * wall to wall, and then space-xl down to 1024 and space-m under it, which
+   * dropped by 70px across a single pixel of window. A margin is a layout
+   * decision of this site's, so it is declared here rather than in MPDS.
+   *
+   *   375  32      1024  117      1700  207
+   *   768  84      1440  172      2125  262.5
+   */
+  --gridMargin: clamp(32px, calc(32px + (262.5 - 32) * ((100vw - 375px) / (2125 - 375))), 262.5px);
   /*
    * The wrapper fills the viewport less its margins and stops at this cap.
    * It is the one place the cap is set: every .container-width reads it, and

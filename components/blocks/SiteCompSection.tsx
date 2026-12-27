@@ -94,8 +94,9 @@ candidate away from becoming a visible fault, so the widths below are derived
 from the tokens the layout is built out of (styles/tokens.css) instead of
 being read off a screen:
 
-  gridMargin  clamp(32, 24 + 1.6667vw, 48)   -- 32 to 480, then 48 from 1440
-  container   min(100vw - 2 * gridMargin, 1600)
+  gridMargin  32 + 230.5 * (100vw - 375) / 1750, held to 32..262.5
+              -- 13.17vw - 17.4 from 375 to 2125
+  container   min(100vw - 2 * gridMargin, 1600)  ->  73.66vw + 34.8 to 2125
   col         (container + gutter) / columns, gutter 16
   columns     24, 12 under 1024, 6 under 768
 
@@ -105,53 +106,45 @@ expression covers both:
 
   stack = 2/3 * (container + 16) - 16
 
-What that leaves is three bands above 768, because the container has three:
-
-  from 1696   container capped at 1600, so the stack is a flat 1061
-  1440-1695   container = 100vw - 96      ->  66.67vw - 69
-  768-1439    gridMargin is still growing, container = 96.67vw - 48,
-              so the stack is 64.44vw - 37 -- wider than the band above it
-              would predict, which is why it gets its own clause rather than
-              being folded into that one
+The margin is one straight line from a phone to 2125, so above 768 the stack
+is too -- 49.1vw + 18 -- until the container reaches its cap there and the
+stack is a flat 1061.
 
 Under 768 the grid is six columns and eight of them overflow it, so `min(100%)`
-wins and the stack is just the container: 80 to 90vw depending on the margin.
-100vw stays the answer there, the one band where asking too much costs nothing,
-since the small candidate is what a phone takes either way.
+wins and the stack is just the container. 100vw stays the answer there, the
+one band where asking too much costs nothing, since the small candidate is
+what a phone takes either way.
 
 A pair divides the stack between its two slots by flex-grow, 696 to 314 of
 1010, after the gap between them comes out (space-m, space-s under 768). Each
-is therefore a fixed share of `stack - gap`, and the tablet and mobile rows
-are that share carried through the same bands.
+is therefore a fixed share of `stack - gap`. The gap is an MPDS step, which
+sits on its mobile size until about 1417 and grows with the window from
+there, so a pair has one more band than the stack does.
 
 Check these by measuring the rendered boxes, never by re-reading this comment.
 What they came out at, slot / tablet / phone, asked against measured:
 
-  1760   1061 1061    698 698    315 315
-  1613   1006 1006    660 660    298 298
-  1280    788  788    512 511    231 231
-  1024    623  623    401 401    181 181
-   768    458  458    290 290    131 131
-   390    390  326    213 210     96  95
-
-all of it to the pixel bar the rounding in the last two rows, and bar the
-phone's Desktop slot, which is the 100vw above.
+  2200   1061 1061    698 698    315 315
+  1700    853  853    561 561    254 253
+  1280    646  646    423 423    191 191
+  1024    521  521
+   768    395  395    250 250    113 113
+   390    390  322    208 207     93  94
 */
 const SIZES = {
   desktop:
     "(max-width: 767px) 100vw," +
-    " (max-width: 1439px) calc(64.44vw - 37px)," +
-    " (max-width: 1695px) calc(66.67vw - 69px)," +
+    " (max-width: 2124px) calc(49.1vw + 18px)," +
     " 1061px",
   tablet:
-    "(max-width: 767px) calc(65.83vw - 44px)," +
-    " (max-width: 1439px) calc(43.26vw - 42px)," +
-    " (max-width: 1695px) calc(45.94vw - 81px)," +
+    "(max-width: 767px) calc(50.76vw + 10px)," +
+    " (max-width: 1416px) calc(33.84vw - 10px)," +
+    " (max-width: 2124px) calc(32.28vw + 12px)," +
     " 698px",
   mobile:
-    "(max-width: 767px) calc(29.7vw - 20px)," +
-    " (max-width: 1439px) calc(19.52vw - 19px)," +
-    " (max-width: 1695px) calc(20.73vw - 36px)," +
+    "(max-width: 767px) calc(22.9vw + 4px)," +
+    " (max-width: 1416px) calc(15.27vw - 4px)," +
+    " (max-width: 2124px) calc(14.57vw + 6px)," +
     " 315px",
 };
 

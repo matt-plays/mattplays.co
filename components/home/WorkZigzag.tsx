@@ -145,6 +145,14 @@ const LEAD = 2;
    pointer exactly. styles/home.css sets the stops this far apart. */
 const STEP = 404;
 
+/* The line down the stage (in the file's pixels) below which a drag is on
+   row two: under the tallest tile of row one, over the tallest of row two. */
+const ROW_TWO = 880;
+
+/* Where the pointer really is, for a pointermove this component has handed
+   to Blossom mirrored (see `mirror` below). */
+const TRUE_X = new WeakMap<Event, number>();
+
 /* Laps of the path the scroller holds, and the one it rests in. */
 const LAPS = 3;
 const HOME_LAP = 1;
@@ -394,10 +402,27 @@ export default function WorkZigzag({
       rest = window.setTimeout(settle, 160);
     };
 
-    const onDown = () => {
+    /* The path comes back along row two, so there the images move against
+       the scroller: dragged as it stands, a tile would run away from the
+       pointer. Blossom works a drag out from clientX and offers no way to
+       turn one round, so a drag that starts on row two is handed to it
+       mirrored about the point it started from -- every move, and so the
+       throw at the end of it too. Capture, to get there before Blossom. */
+    let mirror: number | null = null;
+    const onDown = (event: PointerEvent) => {
       held = true;
+      const rect = el.getBoundingClientRect();
+      const y = ((event.clientY - rect.top) / rect.width) * STAGE.w;
+      mirror = onPath() && event.pointerType === "mouse" && y > ROW_TWO ? event.clientX : null;
+    };
+    const onDrag = (event: PointerEvent) => {
+      if (mirror === null) return;
+      const x = event.clientX;
+      TRUE_X.set(event, x);
+      Object.defineProperty(event, "clientX", { value: 2 * mirror - x, configurable: true });
     };
     const onUp = () => {
+      mirror = null;
       if (!held) return;
       held = false;
       window.clearTimeout(rest);
@@ -413,7 +438,8 @@ export default function WorkZigzag({
     if (onPath()) put(place);
     track.addEventListener("scroll", onScroll, { passive: true });
     track.addEventListener("scrollend", settle);
-    track.addEventListener("pointerdown", onDown);
+    track.addEventListener("pointerdown", onDown, true);
+    window.addEventListener("pointermove", onDrag, true);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
     resize.observe(el);
@@ -421,7 +447,8 @@ export default function WorkZigzag({
       window.clearTimeout(rest);
       track.removeEventListener("scroll", onScroll);
       track.removeEventListener("scrollend", settle);
-      track.removeEventListener("pointerdown", onDown);
+      track.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("pointermove", onDrag, true);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       resize.disconnect();
@@ -437,7 +464,7 @@ export default function WorkZigzag({
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const unit = rect.width / STAGE.w;
-      const x = (event.clientX - rect.left) / unit;
+      const x = ((TRUE_X.get(event) ?? event.clientX) - rect.left) / unit;
       const y = (event.clientY - rect.top) / unit;
       const reach = REACH[open];
       if (x < reach.left || x > reach.right || y < reach.top || y > reach.bottom) {
