@@ -94,9 +94,9 @@ candidate away from becoming a visible fault, so the widths below are derived
 from the tokens the layout is built out of (styles/tokens.css) instead of
 being read off a screen:
 
-  gridMargin  32 + 230.5 * (100vw - 375) / 1750, held to 32..262.5
-              -- 13.17vw - 17.4 from 375 to 2125
-  container   min(100vw - 2 * gridMargin, 1600)  ->  73.66vw + 34.8 to 2125
+  gridMargin  24 + 238.5 * (100vw - 375) / 1750, held to 24..262.5
+              -- 13.63vw - 27.1 from 375 to 2125
+  container   min(100vw - 2 * gridMargin, 1600)  ->  72.74vw + 54.2 to 2125
   col         (container + gutter) / columns, gutter 16
   columns     24, 12 under 1024, 6 under 768
 
@@ -107,7 +107,7 @@ expression covers both:
   stack = 2/3 * (container + 16) - 16
 
 The margin is one straight line from a phone to 2125, so above 768 the stack
-is too -- 49.1vw + 18 -- until the container reaches its cap there and the
+is too -- 48.49vw + 31 -- until the container reaches its cap there and the
 stack is a flat 1061.
 
 Under 768 the grid is six columns and eight of them overflow it, so `min(100%)`
@@ -125,26 +125,26 @@ Check these by measuring the rendered boxes, never by re-reading this comment.
 What they came out at, slot / tablet / phone, asked against measured:
 
   2200   1061 1061    698 698    315 315
-  1700    853  853    561 561    254 253
-  1280    646  646    423 423    191 191
-  1024    521  521
-   768    395  395    250 250    113 113
-   390    390  322    208 207     93  94
+  1700    855  855    563 563    254 254
+  1280    652  652    427 427    193 193
+  1024    528  527    341 341    154 154
+   768    403  403    256 256    116 115
+   390    390  338    220 218     99  99
 */
 const SIZES = {
   desktop:
     "(max-width: 767px) 100vw," +
-    " (max-width: 2124px) calc(49.1vw + 18px)," +
+    " (max-width: 2124px) calc(48.49vw + 31px)," +
     " 1061px",
   tablet:
-    "(max-width: 767px) calc(50.76vw + 10px)," +
-    " (max-width: 1416px) calc(33.84vw - 10px)," +
-    " (max-width: 2124px) calc(32.28vw + 12px)," +
+    "(max-width: 767px) calc(50.13vw + 24px)," +
+    " (max-width: 1416px) calc(33.41vw - 1px)," +
+    " (max-width: 2124px) calc(31.86vw + 21px)," +
     " 698px",
   mobile:
-    "(max-width: 767px) calc(22.9vw + 4px)," +
-    " (max-width: 1416px) calc(15.27vw - 4px)," +
-    " (max-width: 2124px) calc(14.57vw + 6px)," +
+    "(max-width: 767px) calc(22.61vw + 11px)," +
+    " (max-width: 1416px) 15.08vw," +
+    " (max-width: 2124px) calc(14.37vw + 10px)," +
     " 315px",
 };
 
