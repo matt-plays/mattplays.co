@@ -564,7 +564,12 @@ running off both sides.
     width: auto;
   }
 
+  /* Out of the collage the line has the whole width, and from about 600 up
+     that is enough to set it in one. It is a two-line headline: this is
+     short of the full line (some 14.6em) and clear of the longer half (8em),
+     so it still breaks, and balance puts the break after "brands". */
   .home-hero__headline {
+    max-width: 13em;
     padding-top: var(--space-l);
   }
 
@@ -1244,8 +1249,22 @@ The file draws four across. This is three, as a trial -- set --across back to
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-s);
   }
+  /* Balanced. Wrapped as a flex row the tags filled the first line and left
+     whatever was over alone on the second -- four and one. Set as a line of
+     text instead, they can be balanced like one: three and two here, and
+     whatever is even for any other set of tags, with no widths written
+     down. The gap is margins, since a line of text has no gap, and the list
+     gives the last row's back. */
   .work-carousel__tags {
     grid-column: auto;
+    display: block;
+    margin-bottom: -8px;
+    font-size: 0;
+    text-wrap: balance;
+  }
+  .work-carousel__tags .work-tag {
+    margin: 0 8px 8px 0;
+    vertical-align: top;
   }
   .work-carousel__action {
     justify-content: space-between;
@@ -1536,7 +1555,10 @@ Proof  (2896:7910)
 .home-proof__text {
   margin: 0;
   text-align: center;
+  /* The indent is what hangs the opening mark here, in every browser, so
+     Safari's own hanging is off: with both, the mark was hung twice. */
   text-indent: -0.45em;
+  hanging-punctuation: none;
   color: var(--foreground-primary);
 }
 
@@ -1919,11 +1941,18 @@ and shows the ring in place, which is the right thing for it to fall back to.
    places left 16 of nothing between the nearest pair at every turn of the
    ring; 1.4 closes it and 1.45 holds it closed. The pictures are bigger on
    a phone than they were, which on a ring that runs off both sides is the
-   lesser thing to give up. */
+   lesser thing to give up.
+
+   It was 62 wide when that was measured and is 76 now: at 62 the pictures
+   at either side came in far enough to sit against the words, and one was
+   under the start of the headline. At 76 the nearest stops 30 short of
+   them, and the sides run further off the screen, which is fine. A wider
+   ring is a rounder one, so the places part less unevenly than they did
+   and 1.45 still holds it closed. */
 @media screen and (max-width: 767px) {
   .ring-cta__stage {
     --u: 1.45cqw;
-    --rx: 62cqw;
+    --rx: 76cqw;
     --ry: 98cqw;
     --lean: 0;
     height: 250cqw;

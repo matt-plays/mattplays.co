@@ -125,6 +125,12 @@ waits its turn (--wipe-order, 0 then 1) times the stagger.
   --wipe-wait: calc(var(--wipe-order, 0) * var(--wipe-stagger));
 }
 
+/* Stacked, each picture is played on its own (components/WipeGroup puts the
+   state on the item, not the row), and has no turn to wait for. */
+.feature-item[data-wipe] {
+  --wipe-wait: 0ms;
+}
+
 .feature-item__image {
   position: relative;
 }

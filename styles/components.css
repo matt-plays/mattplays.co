@@ -1104,7 +1104,16 @@ column's items in the footer's place.
   background-color: inherit;
 }
 
+/* A layer of its own, always, and under the sheet. The footer's container
+   is lifted over its banner (z-index 1), and while the footer was not a
+   stacking context that lift was counted against the whole page: level with
+   the sheet, and later in the document, so over it -- and over the menu,
+   which is in the sheet. On a phone, where the footer is too tall to be the
+   revealed one and so had no z-index of its own, the open menu had the
+   footer's mark and links showing through it. */
 .site-footer {
+  position: relative;
+  z-index: 0;
   flex: none;
 }
 
@@ -1189,8 +1198,9 @@ arrive; tune them at /?tune (components/MotionTuner, Nav).
 
 @media screen and (max-width: 1024px) {
   :root {
-    /* No links in the bar to make room for. */
-    --nav-pill: min(100%, 22rem);
+    /* No links in the bar to make room for, and no room to float in: the
+       pill is the container's width. */
+    --nav-pill: 100%;
   }
 }
 
@@ -2881,6 +2891,11 @@ setting never shifts.
 .word-reveal[data-state] .word-reveal__letter {
   display: inline-block;
   text-indent: 0;
+  /* The same goes for hung punctuation, which Safari alone honours: each
+     letter is its own block, so an opening mark was hung out of its own box
+     -- drawn a mark's width to the left of where it was measured -- and
+     stood a gap away from the word it opens. */
+  hanging-punctuation: none;
   color: var(--foreground-blockquote-light);
   translate: 0 var(--wr-rise);
   rotate: var(--wr-tilt);

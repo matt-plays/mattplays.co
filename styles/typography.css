@@ -20,11 +20,9 @@ and the Button role, which lives with the button component in components.css:
 
   .button     Universal Sans Display 540 · 125% leading · 0% tracking
 
-Sizes come from the Figma "metrics" variable collection, which defines each step
-in three modes — Mobile / Tablet / Desktop. Figma's Tablet value sits almost
-exactly on the straight line between Mobile and Desktop, so a single clamp()
-interpolating 375px → 1600px reproduces all three modes (e.g. 11xl resolves to
-90px at 1024px wide, against Figma's 88px Tablet value).
+Sizes come from MPDS (@mattplays/mpds), which scales every step in proportion
+to the window: its desktop size times the window over 2125, held between its
+mobile and desktop sizes. See the size ramp below.
 ================================================================================
 */
 
@@ -144,27 +142,39 @@ set so one can be retuned without disturbing the others.
 
 /*
 ================
-Size ramp  (Figma "metrics" collection · Mobile → Desktop, fluid 375px → 1600px)
+Size ramp  (MPDS font sizes: @mattplays/mpds, css/mpds-metrics-fluid.css)
 ================
-Figma modes per step:            Mobile / Tablet / Desktop
+Every step is the MPDS step of the same name, and MPDS is where a size
+changes. This ramp had its own clamps until MPDS 0.2.0, running in a
+straight line from a 375 phone to full size at 1600 -- which put a laptop
+within a few pixels of the sizes drawn for a big monitor, and the site read
+a size too large on one.
+
+MPDS scales in proportion to the window instead: a step is its desktop size
+times the window over 2125, never under its mobile size and never over its
+desktop one. 2125 is the width the design is at full size. A 1700 window
+gets 80% of it, 1440 gets 68%, and the small steps sit on their mobile size
+until the window is wide enough to lift them (base text is 13 up to ~1730).
+
+Sizes per step:                Mobile / at 1440 / Desktop (2125 and up)
 */
-  --text-2xs:  clamp(8px,  calc(8px  + (10 - 8)    * ((100vw - 375px) / (1600 - 375))), 10px);   /*  8 /   9 /  10 */
-  --text-xs:   clamp(10px, calc(10px + (12 - 10)   * ((100vw - 375px) / (1600 - 375))), 12px);   /* 10 /  11 /  12 */
-  --text-sm:   clamp(12px, calc(12px + (14 - 12)   * ((100vw - 375px) / (1600 - 375))), 14px);   /* 12 /  13 /  14 */
-  --text-md:   clamp(13px, calc(13px + (16 - 13)   * ((100vw - 375px) / (1600 - 375))), 16px);   /* 13 /  15 /  16 */
-  --text-lg:   clamp(14px, calc(14px + (18 - 14)   * ((100vw - 375px) / (1600 - 375))), 18px);   /* 14 /  16 /  18 */
-  --text-xl:   clamp(16px, calc(16px + (21 - 16)   * ((100vw - 375px) / (1600 - 375))), 21px);   /* 16 /  18 /  21 */
-  --text-2xl:  clamp(18px, calc(18px + (24 - 18)   * ((100vw - 375px) / (1600 - 375))), 24px);   /* 18 /  21 /  24 */
-  --text-3xl:  clamp(20px, calc(20px + (28 - 20)   * ((100vw - 375px) / (1600 - 375))), 28px);   /* 20 /  24 /  28 */
-  --text-4xl:  clamp(22px, calc(22px + (32 - 22)   * ((100vw - 375px) / (1600 - 375))), 32px);   /* 22 /  27 /  32 */
-  --text-5xl:  clamp(24px, calc(24px + (36 - 24)   * ((100vw - 375px) / (1600 - 375))), 36px);   /* 24 /  30 /  36 */
-  --text-6xl:  clamp(28px, calc(28px + (42 - 28)   * ((100vw - 375px) / (1600 - 375))), 42px);   /* 28 /  35 /  42 */
-  --text-7xl:  clamp(32px, calc(32px + (48 - 32)   * ((100vw - 375px) / (1600 - 375))), 48px);   /* 32 /  40 /  48 */
-  --text-8xl:  clamp(36px, calc(36px + (64 - 36)   * ((100vw - 375px) / (1600 - 375))), 64px);   /* 36 /  50 /  64 */
-  --text-9xl:  clamp(40px, calc(40px + (72 - 40)   * ((100vw - 375px) / (1600 - 375))), 72px);   /* 40 /  56 /  72 */
-  --text-10xl: clamp(44px, calc(44px + (96 - 44)   * ((100vw - 375px) / (1600 - 375))), 96px);   /* 44 /  70 /  96 */
-  --text-11xl: clamp(48px, calc(48px + (128 - 48)  * ((100vw - 375px) / (1600 - 375))), 128px);  /* 48 /  88 / 128 */
-  --text-12xl: clamp(54px, calc(54px + (160 - 54)  * ((100vw - 375px) / (1600 - 375))), 160px);  /* 54 / 107 / 160 */
+  --text-2xs:  var(--mpds-font-size-2xs);   /*   8 /   8 /  10 */
+  --text-xs:   var(--mpds-font-size-xs);    /*  10 /  10 /  12 */
+  --text-sm:   var(--mpds-font-size-sm);    /*  12 /  12 /  14 */
+  --text-md:   var(--mpds-font-size-md);    /*  13 /  13 /  16 */
+  --text-lg:   var(--mpds-font-size-lg);    /*  14 /  14 /  18 */
+  --text-xl:   var(--mpds-font-size-xl);    /*  16 /  16 /  21 */
+  --text-2xl:  var(--mpds-font-size-2xl);   /*  18 /  18 /  24 */
+  --text-3xl:  var(--mpds-font-size-3xl);   /*  20 /  20 /  28 */
+  --text-4xl:  var(--mpds-font-size-4xl);   /*  22 /  22 /  32 */
+  --text-5xl:  var(--mpds-font-size-5xl);   /*  24 /  24 /  36 */
+  --text-6xl:  var(--mpds-font-size-6xl);   /*  26 /  28 /  42 */
+  --text-7xl:  var(--mpds-font-size-7xl);   /*  28 /  33 /  48 */
+  --text-8xl:  var(--mpds-font-size-8xl);   /*  32 /  43 /  64 */
+  --text-9xl:  var(--mpds-font-size-9xl);   /*  34 /  49 /  72 */
+  --text-10xl: var(--mpds-font-size-10xl);  /*  36 /  65 /  96 */
+  --text-11xl: var(--mpds-font-size-11xl);  /*  40 /  87 / 128 */
+  --text-12xl: var(--mpds-font-size-12xl);  /*  44 / 108 / 160 */
 
   /* Alias kept so existing `.size-base` / var(--text-base) markup keeps working. */
   --text-base: var(--text-md);
@@ -213,9 +223,9 @@ given a home in this set.
 }
 
 /*
- * The display stands on 10xl: 96 at the 1600 container, 70 on a tablet, 44 on
- * a phone -- the three sizes Site/Display has in the file, where the style is
- * bound to font-size-10xl.
+ * The display stands on 10xl, the step Site/Display is bound to in the file:
+ * 96 from a 2125 window up, 65 at 1440, 36 on a phone (MPDS 0.2.0; it was 96
+ * from 1600, and 44 on a phone, before the ramp went proportional).
  *
  * It stood on 9xl, 72, with a ramp above 1600 that took that one step on to
  * 90 by a 2000 window so the line would not look small on a large screen.

@@ -153,7 +153,33 @@ Grid
 ================
 */
   --gridGutter:var(--space-m);
-  --gridMargin:var(--space-m); 
+  /*
+   * The page margin: a step of the spacing ramp, plus a share of the window.
+   *
+   * The step is MPDS space-24, which is 16 on a phone -- so a phone's margin
+   * is that token and nothing else, and moves if the token does. From 375
+   * the window adds to it in a straight line, up to 238.5 at 2125. There the
+   * token is 24 and the two make 262.5: what is left either side of the 1600
+   * container at the width MPDS has everything at full size. So the
+   * container reaches its cap exactly as the margin stops growing, and past
+   * that the cap is what sets the margin.
+   *
+   * 238.5 is the one plain number, and it is 262.5 less the token's 24. It
+   * cannot be a token: the line needs a length per pixel of window, and CSS
+   * will not divide one length by another.
+   *
+   * It was space-m everywhere, which left a laptop's page wall to wall;
+   * then space-xl down to 1024 and space-m under it, which dropped by 70px
+   * across a single pixel of window; then a tween from 32, and from 24,
+   * both of which left a phone's column too narrow. A margin is a layout
+   * decision of this site's, so it is declared here rather than in MPDS.
+   *
+   *   375  16      1024  104      1700  200
+   *   768  70      1440  161      2125  262.5
+   */
+  --gridMargin: calc(
+    var(--mpds-space-24) + clamp(0px, (100vw - 375px) * 238.5 / 1750, 238.5px)
+  );
   /*
    * The wrapper fills the viewport less its margins and stops at this cap.
    * It is the one place the cap is set: every .container-width reads it, and
