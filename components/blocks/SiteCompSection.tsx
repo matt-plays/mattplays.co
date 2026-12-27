@@ -94,9 +94,12 @@ candidate away from becoming a visible fault, so the widths below are derived
 from the tokens the layout is built out of (styles/tokens.css) instead of
 being read off a screen:
 
-  gridMargin  24 + 238.5 * (100vw - 375) / 1750, held to 24..262.5
-              -- 13.63vw - 27.1 from 375 to 2125
-  container   min(100vw - 2 * gridMargin, 1600)  ->  72.74vw + 54.2 to 2125
+  gridMargin  space-24 + 238.5 * (100vw - 375) / 1750, the share held to
+              0..238.5. space-24 is 16 until a 1417 window and 1.1294vw
+              from there, so the margin is two straight lines:
+              13.63vw - 35.1 to 1417, 14.76vw - 51.1 from there to 2125
+  container   min(100vw - 2 * gridMargin, 1600)
+              ->  72.74vw + 70.2, then 70.48vw + 102.2
   col         (container + gutter) / columns, gutter 16
   columns     24, 12 under 1024, 6 under 768
 
@@ -106,9 +109,8 @@ expression covers both:
 
   stack = 2/3 * (container + 16) - 16
 
-The margin is one straight line from a phone to 2125, so above 768 the stack
-is too -- 48.49vw + 31 -- until the container reaches its cap there and the
-stack is a flat 1061.
+So above 768 the stack is 48.5vw + 41, then 46.99vw + 63 from 1417, until
+the container reaches its cap at 2125 and the stack is a flat 1061.
 
 Under 768 the grid is six columns and eight of them overflow it, so `min(100%)`
 wins and the stack is just the container. 100vw stays the answer there, the
@@ -117,34 +119,35 @@ what a phone takes either way.
 
 A pair divides the stack between its two slots by flex-grow, 696 to 314 of
 1010, after the gap between them comes out (space-m, space-s under 768). Each
-is therefore a fixed share of `stack - gap`. The gap is an MPDS step, which
-sits on its mobile size until about 1417 and grows with the window from
-there, so a pair has one more band than the stack does.
+is therefore a fixed share of `stack - gap`. The gap is an MPDS step too, on
+its mobile size until the same 1417 and growing with the window from there.
 
 Check these by measuring the rendered boxes, never by re-reading this comment.
 What they came out at, slot / tablet / phone, asked against measured:
 
   2200   1061 1061    698 698    315 315
-  1700    855  855    563 563    254 254
-  1280    652  652    427 427    193 193
-  1024    528  527    341 341    154 154
-   768    403  403    256 256    116 115
-   390    390  338    220 218     99  99
+  1700    862  862    567 567    256 256
+  1440    740  739    487 487    220 220
+  1280    662  662    434 434    196 196
+  1024    538  538    348 349    157 157
+   768    413  414    263 263    119 119
+   390    390  354    231 229    104 104
 */
 const SIZES = {
   desktop:
     "(max-width: 767px) 100vw," +
-    " (max-width: 2124px) calc(48.49vw + 31px)," +
+    " (max-width: 1416px) calc(48.5vw + 41px)," +
+    " (max-width: 2124px) calc(46.99vw + 63px)," +
     " 1061px",
   tablet:
-    "(max-width: 767px) calc(50.13vw + 24px)," +
-    " (max-width: 1416px) calc(33.41vw - 1px)," +
-    " (max-width: 2124px) calc(31.86vw + 21px)," +
+    "(max-width: 767px) calc(50.13vw + 35px)," +
+    " (max-width: 1416px) calc(33.42vw + 6px)," +
+    " (max-width: 2124px) calc(30.82vw + 43px)," +
     " 698px",
   mobile:
-    "(max-width: 767px) calc(22.61vw + 11px)," +
-    " (max-width: 1416px) 15.08vw," +
-    " (max-width: 2124px) calc(14.37vw + 10px)," +
+    "(max-width: 767px) calc(22.62vw + 16px)," +
+    " (max-width: 1416px) calc(15.08vw + 3px)," +
+    " (max-width: 2124px) calc(13.91vw + 20px)," +
     " 315px",
 };
 
