@@ -3240,7 +3240,9 @@ components/CheckList.tsx.
 .check-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  /* The file's space/space-16 between items and space/space-2xs beside the
+     marker: MPDS steps, so both scale with the type they sit in. */
+  gap: var(--mpds-space-16);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3249,7 +3251,7 @@ components/CheckList.tsx.
 .check-list__item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--mpds-space-2xs);
   margin: 0;
   padding: 0;
 }
