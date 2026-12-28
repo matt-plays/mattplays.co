@@ -83,7 +83,9 @@ const CHANGES = [
     "glance and gives you a jumping-off point for the deeper dives.",
   "Put the site on MPDS, my design system. One set of variables for color, " +
     "type, and spacing powers this site and every other site I build, so a " +
-    "change in Figma is a change everywhere.",
+    "change in Figma or code is a change everywhere.",
+  "Created the design and the code in parallel. The process was " +
+    "roundtrip-y and seamless—Figma to code and back again.",
   "Added interactive details, like the GitHub-style contribution graph on " +
     "the homepage. It’s connected to real data.",
   "Redesigned dozens of components to restyle the site block by block. Case " +
