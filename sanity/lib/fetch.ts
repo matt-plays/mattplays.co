@@ -2,6 +2,7 @@ import type { QueryParams } from "next-sanity";
 import { isEditing } from "@/lib/edit/session";
 import { client, draftsClient, previewingDrafts } from "./client";
 import { draftsReader } from "./editClient";
+import { keepTogether } from "@/lib/keepTogether";
 
 /**
  * Fetch wrapper that tags every request so the Sanity webhook
@@ -31,10 +32,14 @@ export async function sanityFetch<T>({
   if (draftsReader && (await isEditing())) {
     return draftsReader.fetch<T>(query, params, { cache: "no-store" });
   }
+  /* Read for the page from here on, not for editing: names that are two
+     words are held on one line (lib/keepTogether.ts). */
   if (previewingDrafts && draftsClient) {
-    return draftsClient.fetch<T>(query, params, { next: { revalidate: 0 } });
+    return keepTogether(await draftsClient.fetch<T>(query, params, { next: { revalidate: 0 } }));
   }
-  return client.fetch<T>(query, params, {
-    next: { tags },
-  });
+  return keepTogether(
+    await client.fetch<T>(query, params, {
+      next: { tags },
+    }),
+  );
 }

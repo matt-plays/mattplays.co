@@ -232,7 +232,7 @@ export const FIELDS = {
   footer_newsletter_label: line(
     "chrome",
     "Newsletter: label",
-    "Stay up to date with my monthly newsletter, “One Cool Thing”",
+    "Stay up to date with my semi-monthly newsletter",
     true,
   ),
   footer_newsletter_placeholder: line("chrome", "Newsletter: in the empty field", "Drop your email address here", true),
@@ -240,7 +240,7 @@ export const FIELDS = {
   footer_connect_title: line("chrome", "Links: first column", "Connect", true),
   footer_explore_title: line("chrome", "Links: second column", "Explore", true),
   footer_follow_title: line("chrome", "Links: third column", "Follow", true),
-  footer_signoff: line("chrome", "Sign-off", "made remotely in new england"),
+  footer_signoff: line("chrome", "Sign-off", "Made remotely in New England"),
 
   /* ---- Smaller pages ------------------------------------------------- */
   work_title: line("pages", "Work: page title", "Select work"),

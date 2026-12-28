@@ -1,3 +1,4 @@
+import { keepTogether } from "@/lib/keepTogether";
 import { createElement, type ReactNode } from "react";
 import { editRich, editText, type EditTarget } from "@/components/edit/editable";
 import { FIELDS, LISTS, SITE_COPY_ID, type FieldKey, type ListKey, type Rich } from "./registry";
@@ -51,23 +52,28 @@ export interface Copy {
 
 export function makeCopy(values: CopyValues | null | undefined, editing: boolean): Copy {
   const held = values ?? {};
+  /* Two-word names are held on one line when read for the page, and left as
+     they are stored when read for editing (lib/keepTogether.ts). */
+  const keep = <T,>(value: T): T => (editing ? value : keepTogether(value));
 
   const t = (key: FieldKey): string => {
     const value = held[key];
-    if (typeof value === "string" && value.trim()) return value;
+    if (typeof value === "string" && value.trim()) return keep(value);
     const fallback = FIELDS[key].value;
-    return typeof fallback === "string" ? fallback : "";
+    return typeof fallback === "string" ? keep(fallback) : "";
   };
 
   const rich = (key: FieldKey): Rich => {
     const fallback = FIELDS[key].value;
-    return fromBlocks(held[key]) ?? (typeof fallback === "string" ? [[{ text: fallback }]] : (fallback as Rich));
+    return keep(
+      fromBlocks(held[key]) ?? (typeof fallback === "string" ? [[{ text: fallback }]] : (fallback as Rich)),
+    );
   };
 
   const rows = <K extends ListKey>(key: K): Row<K>[] => {
     const value = held[key];
-    if (Array.isArray(value) && value.length) return value as Row<K>[];
-    return LISTS[key].rows as unknown as Row<K>[];
+    if (Array.isArray(value) && value.length) return keep(value as Row<K>[]);
+    return keep(LISTS[key].rows as unknown as Row<K>[]);
   };
 
   const e: Copy["e"] = (key, options) =>
