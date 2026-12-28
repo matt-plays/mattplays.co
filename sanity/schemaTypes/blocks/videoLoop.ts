@@ -1,5 +1,6 @@
 import { defineType } from "sanity";
 
+import { imageBorderField } from "../imageBorder";
 import { spaceAfterField } from "./spaceAfter";
 
 /**
@@ -21,16 +22,8 @@ export const videoLoop = defineType({
       initialValue: "full",
     },
     /* The same switch an image has, for the same reason: a loop of near-white
-       page scans dissolves into the page without a line round it. Off by
-       default -- see the image's own field in mediaGrid. */
-    {
-      name: "bordered",
-      type: "boolean",
-      title: "Border",
-      description:
-        "A hairline in border/default, for a loop whose own edges do not hold against the page.",
-      initialValue: false,
-    },
+       page scans dissolves into the page without a line round it. */
+    imageBorderField,
     spaceAfterField,
   ],
   preview: {

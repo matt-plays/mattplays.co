@@ -45,6 +45,8 @@ export interface ChangelogEntry {
     _type: "image";
     asset?: { _ref: string; _type: "reference" } | null;
     alt?: string | null;
+    /** The Border switch (sanity/schemaTypes/imageBorder.ts). */
+    bordered?: boolean | null;
   } | null;
   body?: PortableTextBlock[] | null;
 }

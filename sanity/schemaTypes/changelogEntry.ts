@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { imageBorderField } from "./imageBorder";
 
 export const changelogEntry = defineType({
   name: "changelogEntry",
@@ -17,7 +18,7 @@ export const changelogEntry = defineType({
       name: "image",
       type: "image",
       options: { hotspot: true },
-      fields: [{ name: "alt", type: "string", title: "Alt text" }],
+      fields: [{ name: "alt", type: "string", title: "Alt text" }, imageBorderField],
     }),
     defineField({ name: "body", type: "richText" }),
   ],

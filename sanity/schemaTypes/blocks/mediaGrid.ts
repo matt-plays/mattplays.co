@@ -1,5 +1,6 @@
 import { defineArrayMember, defineType } from "sanity";
 
+import { imageBorderField } from "../imageBorder";
 import { spaceAfterField } from "./spaceAfter";
 
 /**
@@ -37,21 +38,8 @@ export const mediaGrid = defineType({
           fields: [
             { name: "alt", type: "string", title: "Alt text" },
             { name: "rounded", type: "boolean", title: "Rounded corners", initialValue: true },
-            /*
-             * Off by default, and that is the point. A picture that reaches
-             * its own edges needs no line round it; one that fades to near
-             * white, or is a screenshot of a near-white interface, otherwise
-             * dissolves into the page. The file draws that line as
-             * border/default at stroke/default -- see styles/sections.css.
-             */
-            {
-              name: "bordered",
-              type: "boolean",
-              title: "Border",
-              description:
-                "A hairline in border/default, for a picture whose own edges do not hold against the page.",
-              initialValue: false,
-            },
+            /* The shared Border switch -- ../imageBorder.ts. */
+            imageBorderField,
             {
               name: "width",
               type: "string",
