@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import IconButton, { CheckIcon } from "@/components/IconButton";
+import { CheckIcon } from "@/components/IconButton";
 
 /**
- * CheckList -- a list of things done (Figma 3814:40396). Each item is a tick
- * in an extra-small recessed Icon Button, then its copy.
+ * CheckList -- a list of things done (Figma 3814:40396). Each item is a bare
+ * tick, then its copy.
  *
  * The tick is decoration: the list is still a <ul>, so it is still announced
  * as a list of however many items, and a tick read aloud before each would
@@ -16,9 +16,7 @@ export function CheckList({ children, className }: { children: ReactNode; classN
 export function CheckListItem({ children }: { children: ReactNode }) {
   return (
     <li className="check-list__item">
-      <IconButton decorative variant="recessed" size="xs" className="check-list__marker">
-        <CheckIcon />
-      </IconButton>
+      <CheckIcon className="check-list__marker" />
       <span className="check-list__text">{children}</span>
     </li>
   );

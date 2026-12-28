@@ -47,22 +47,25 @@ export function BrokenLinkIcon({ className = "icon-button__icon" }: { className?
 }
 
 /**
- * A tick, on the 18 grid the checked list draws it on (Figma 3814:40384): the
- * file's own path and its 1.5 square-capped stroke, in `currentColor`.
+ * A tick, on the 24 grid the checked list draws it on (Figma 3814:40384): the
+ * file's own path, square-capped, in `currentColor`. The stroke is 2 where
+ * the file draws 1.5: Matt asked for the heavier tick. It is
+ * not an Icon Button's icon -- the checked list sets it bare -- so it has no
+ * class unless it is given one.
  */
-export function CheckIcon({ className = "icon-button__icon" }: { className?: string } = {}) {
+export function CheckIcon({ className }: { className?: string } = {}) {
   return (
     <svg
       className={className}
-      viewBox="0 0 18 18"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={2}
       strokeLinecap="square"
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M4.5 10.6125L7.52406 13.5L13.5 5.25" />
+      <path d="M6 14.15L10.0321 18L18 7" />
     </svg>
   );
 }
@@ -72,22 +75,19 @@ export function CheckIcon({ className = "icon-button__icon" }: { className?: str
  * named to match components/Button.tsx instead, so the codebase keeps one
  * button vocabulary and both controls read from the same `--button-*` tokens.
  */
-type Variant = "solid" | "secondary" | "outline" | "recessed";
+type Variant = "solid" | "secondary" | "outline";
 
 /**
- * The control's three sizes, each a padding round an icon:
+ * The control's two sizes, each a padding round an icon:
  *
  *   md  12 round 20  = 44   the default, and the smallest touch target
  *   sm   8 round 16  = 32   Figma's Small: a row's own arrow or toggle
- *   xs   4 round 18  = 26   a marker in running copy (the checked list).
- *                           Those are its numbers beside 21px type; it is set
- *                           in ems, so it scales with the copy it sits in
  *
- * sm and xs are under the 44px touch target, so they belong on decoration and
- * on rows that are themselves the target -- not on a control that stands alone.
- * The numbers live in styles/components.css (.icon-button--sm / --xs).
+ * sm is under the 44px touch target, so it belongs on decoration and on rows
+ * that are themselves the target -- not on a control that stands alone. The
+ * numbers live in styles/components.css (.icon-button--sm).
  */
-export type IconButtonSize = "md" | "sm" | "xs";
+export type IconButtonSize = "md" | "sm";
 
 /** The classes for an icon button drawn by hand, on an element of its own. */
 export function iconButtonClass(
@@ -147,7 +147,7 @@ export type IconButtonProps = ButtonElementProps | AnchorElementProps | Decorati
  * 12px of padding around a 20px icon gives the 44px control the design draws,
  * which is also the smallest comfortable touch target. Both are fixed rather
  * than fluid: this control is sized by its icon, not by a text step. `size`
- * picks one of the two smaller pairs (see IconButtonSize).
+ * picks the smaller pair (see IconButtonSize).
  *
  * Colour is entirely semantic tokens, so every variant is correct in light and
  * dark without a mode branch here — the same arrangement as Button.
