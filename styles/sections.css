@@ -1423,12 +1423,12 @@ open section space instead.
 
 /*
  * The entry's copy is the text block's paragraph (THE TEXT BLOCK below):
- * Site/Body/Small, foreground/muted, on the same 725 measure. It was the
+ * Site/Body/Small, foreground/muted, on the same 68ch measure. It was the
  * blog's twelve columns in Site/Body/Medium and the page's own ink, which
  * made a changelog entry read louder than a case study's copy.
  */
 .changelog-entry__body {
-  max-width: 725px;
+  max-width: 68ch;
   color: var(--foreground-muted);
 }
 
@@ -3186,9 +3186,21 @@ spacer the export puts between the two, which is the file's 16.
  * The quote and the credits intro are still on the grid; this is the block
  * the file gives a measure to. It was 792 to begin with and has been pulled
  * in: a measure is set by how long a line reads well, not by a column count.
+ *
+ * In ch now, as the About copy's is: 68 characters, a little under the 71
+ * that 725 holds on a 1920 screen, where the copy is 16.26px and a ch of it
+ * 10.18 -- so 692 there. In pixels the line held more words on a laptop,
+ * where the copy is smaller and 725 was reached anyway, than on a large
+ * screen; in ch it narrows with the copy and holds the same words at both.
+ *
+ * The font size is the copy's (Site/Body/Small, `.text.size-lg`) so that the
+ * ch is the copy's too -- left alone the container inherits a display size
+ * and 68 of those is most of the page. The heading and the copy each set a
+ * size of their own, so nothing in the block is drawn at this one.
  */
 .textsection-container--measure {
-  max-width: 725px;
+  font-size: var(--text-lg);
+  max-width: 68ch;
   margin-inline: auto;
 }
 
