@@ -1,31 +1,30 @@
 /**
- * One-off: open a changelog entry for the 2026 rebuild.
+ * One-off: open the changelog entry for the 2026 redesign.
  *
- * The changelog's last entry is "Constant evolution", 27 January 2025. Since
- * then the site has been rebuilt from Webflow into Next.js and Sanity, which
- * is the largest thing that has happened to it and the one thing the
- * changelog does not mention. This opens that entry.
+ * "A fresh coat (and then some)": the title, the date and the picture of the
+ * new home page over the old one are the file's (Portfolio Core 2026,
+ * 3813:40296); the copy is the entry's second draft, about why the site was
+ * redrawn and what changed. It replaces the entry this
+ * script used to open, "New foundations", which told the same story as a move
+ * off Webflow and was never written to the dataset.
  *
- * It writes to the production dataset, so it needs a token with Editor
- * rights (SANITY_API_WRITE_TOKEN, as .env.example describes). Nothing here
- * is destructive:
+ * It writes to the production dataset. Nothing here is destructive:
  *
  *   - the entry is written as `drafts.`, which the site never queries, so it
  *     is only ever visible in the Studio until someone presses Publish
  *   - re-running replaces the same draft rather than making a second one
  *   - it touches no entry that already exists
  *
- * Run it from the repo root:
+ * Run it from the repo root, either with the Sanity CLI's own sign-in:
+ *
+ *   npx sanity exec scripts/content/seed-changelog-2026-rebuild.mjs --with-user-token
+ *
+ * or with a token that has Editor rights (.env.example):
  *
  *   SANITY_API_WRITE_TOKEN=... node scripts/content/seed-changelog-2026-rebuild.mjs
  *
- * The bullets below are drawn from the branch's own history, so they are
- * accurate about what shipped. The prose is Matt's: the entries before this
- * one open with a sentence or two in his voice and then list what changed,
- * and this follows that shape without pretending to be finished copy.
- *
- * The entry has no image. Every other entry has one, so it is worth adding a
- * still of the new home page in the Studio before publishing.
+ * The copy follows Matt's own highlights, in his voice. The picture is the frame's own image
+ * fill, kept beside this script's content in content/changelog/.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -42,62 +41,57 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const token = process.env.SANITY_API_WRITE_TOKEN;
-if (!token) {
-  console.error(
-    "No SANITY_API_WRITE_TOKEN. Make one with Editor rights at\n" +
-      "https://sanity.io/manage, then either put it in .env.local or pass it\n" +
-      "on the command line. See .env.example.",
-  );
-  process.exit(1);
-}
-
-const client = createClient({
+const config = {
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "nexjv4lx",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: "2026-07-15",
-  token,
   useCdn: false,
-});
+};
+
+/* A token if one is set; otherwise the client `sanity exec --with-user-token`
+   hands over, which is signed in as whoever ran it. */
+let client;
+if (process.env.SANITY_API_WRITE_TOKEN) {
+  client = createClient({ ...config, token: process.env.SANITY_API_WRITE_TOKEN });
+} else {
+  const { getCliClient } = await import("sanity/cli");
+  client = getCliClient(config);
+  if (!client.config().token) {
+    console.error(
+      "No way to write. Run this through\n" +
+        "  npx sanity exec scripts/content/seed-changelog-2026-rebuild.mjs --with-user-token\n" +
+        "or set SANITY_API_WRITE_TOKEN. See .env.example.",
+    );
+    process.exit(1);
+  }
+}
 
 const DRAFT_ID = "drafts.changelogEntry-2026-rebuild";
-const SLUG = "new-foundations";
+const SLUG = "a-fresh-coat-and-then-some";
+const IMAGE = path.join(ROOT, "content/changelog/a-fresh-coat-and-then-some.png");
 
-/* The opening, then what changed. One paragraph and then the list is the
-   shape every entry before this one takes. */
 const OPENING = [
-  "Long overdue. The site you're reading has been rebuilt from the ground " +
-    "up — off Webflow and onto Next.js and Sanity, redrawn page by page " +
-    "against a new Figma file and my own design system. It took the better " +
-    "part of a year and it's the piece of work I've learned the most from. " +
-    "Here's the shape of it:",
+  "I started this redesign for two reasons: to strengthen my positioning, " +
+    "and to show the full breadth of my work—from the timeless craft of my " +
+    "early career to the emerging tech I’m implementing now.",
+  "The idea was to veer closer to an art gallery. Basic colors, neutral " +
+    "type, plenty of room—and the work does the talking. Here’s what changed:",
 ];
 
 const CHANGES = [
-  "Rebuilt the site in Next.js 16 and React 19, with case studies, posts " +
-    "and this changelog living in Sanity. Layouts and components were drawn " +
-    "by hand in Figma first; the colophon has the full stack.",
-  "Put the whole site on MPDS, my design system — one set of semantic " +
-    "colour, type and spacing tokens shared between the Figma file and the " +
-    "stylesheets, so a change in one is a change in the other.",
-  "Added light and dark mode. Every surface, every rank of grey and every " +
-    "brand colour has a value for each, including the project colours that " +
-    "the case studies are painted in.",
-  "Rebuilt the home page: a hero that answers the pointer, the gallery " +
-    "snaking through its switchbacks, feature rows whose pictures scrub as " +
-    "you move across them, a contribution graph wired to GitHub, and a " +
-    "pre-footer ring of work that turns once every four minutes.",
-  "Gave case studies a hero that opens out of the grid to the full window " +
-    "and hands its colour to a sheet behind the page, so the colour stays " +
-    "while you read and leaves when the work does. Opening one from " +
-    "anywhere on the site fades through to that colour rather than to white.",
-  "Built the blog, the contact page and a style guide, and rebuilt the " +
-    "About page — bio, values, experience and press, all from the new file.",
-  "Took accessibility seriously throughout: colour that meets contrast in " +
-    "both modes, every piece of motion gated behind prefers-reduced-motion, " +
-    "and alt text written for all 200-odd case study images.",
-  "Published a markdown edition of the site for agents and anything else " +
-    "that would rather read plain text than a page.",
+  "Redesigned the homepage top-to-bottom. It highlights my work at a " +
+    "glance and gives you a jumping-off point for the deeper dives.",
+  "Put the site on MPDS, my design system. One set of variables for color, " +
+    "type, and spacing powers this site and every other site I build, so a " +
+    "change in Figma or code is a change everywhere.",
+  "Created the design and the code in parallel. The process was " +
+    "roundtrip-y and seamless—Figma to code and back again.",
+  "Added interactive details, like the GitHub-style contribution graph on " +
+    "the homepage. It’s connected to real data.",
+  "Redesigned dozens of components to restyle the site block by block. Case " +
+    "studies are built from those blocks now, so a new page is assembly " +
+    "instead of construction.",
+  "Added more stats and quotes to the case studies to reinforce the work.",
 ];
 
 let n = 0;
@@ -133,18 +127,32 @@ async function seed() {
     process.exit(1);
   }
 
+  /* Sanity keys an asset by its bytes, so uploading the same file again
+     hands back the asset that is already there. */
+  const asset = await client.assets.upload("image", fs.createReadStream(IMAGE), {
+    filename: path.basename(IMAGE),
+  });
+
   const doc = {
     _id: DRAFT_ID,
     _type: "changelogEntry",
-    title: "New foundations",
+    title: "A fresh coat (and then some)",
     slug: { _type: "slug", current: SLUG },
-    date: "2026-12-13",
+    date: "2026-12-22",
+    image: {
+      _type: "image",
+      asset: { _type: "reference", _ref: asset._id },
+      alt:
+        "The redesigned home page, headed “Making brands that look the part”, " +
+        "laid over the old one, headed “Design for Brands”.",
+      bordered: true,
+    },
     body: [...OPENING.map(para), ...CHANGES.map(bullet)],
   };
 
   await client.createOrReplace(doc);
-  console.log(`✓ Draft "${doc.title}" opened (${DRAFT_ID})`);
-  console.log("  Read it in the Studio, give it a cover, then Publish.");
+  console.log(`✓ Draft "${doc.title}" opened (${DRAFT_ID}), image ${asset._id}`);
+  console.log("  Read it in the Studio, then Publish.");
 }
 
 await seed();

@@ -47,14 +47,67 @@ export function BrokenLinkIcon({ className = "icon-button__icon" }: { className?
 }
 
 /**
+ * A tick, on the 18 grid the checked list draws it on (Figma 3814:40384): the
+ * file's own path and its 1.5 square-capped stroke, in `currentColor`.
+ */
+export function CheckIcon({ className = "icon-button__icon" }: { className?: string } = {}) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4.5 10.6125L7.52406 13.5L13.5 5.25" />
+    </svg>
+  );
+}
+
+/**
  * The Figma component's styles are Primary / Secondary / Outlined. They are
  * named to match components/Button.tsx instead, so the codebase keeps one
  * button vocabulary and both controls read from the same `--button-*` tokens.
  */
-type Variant = "solid" | "secondary" | "outline";
+type Variant = "solid" | "secondary" | "outline" | "recessed";
+
+/**
+ * The control's three sizes, each a padding round an icon:
+ *
+ *   md  12 round 20  = 44   the default, and the smallest touch target
+ *   sm   8 round 16  = 32   Figma's Small: a row's own arrow or toggle
+ *   xs   4 round 18  = 26   a marker in running copy (the checked list).
+ *                           Those are its numbers beside 21px type; it is set
+ *                           in ems, so it scales with the copy it sits in
+ *
+ * sm and xs are under the 44px touch target, so they belong on decoration and
+ * on rows that are themselves the target -- not on a control that stands alone.
+ * The numbers live in styles/components.css (.icon-button--sm / --xs).
+ */
+export type IconButtonSize = "md" | "sm" | "xs";
+
+/** The classes for an icon button drawn by hand, on an element of its own. */
+export function iconButtonClass(
+  variant: Variant = "solid",
+  size: IconButtonSize = "md",
+  className?: string,
+) {
+  return [
+    "icon-button",
+    `icon-button--${variant}`,
+    size === "md" ? null : `icon-button--${size}`,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
 type SharedProps = {
   variant?: Variant;
+  size?: IconButtonSize;
   /** The icon. Defaults to the up-right arrow the design ships it with. */
   children?: ReactNode;
   className?: string;
@@ -93,16 +146,15 @@ export type IconButtonProps = ButtonElementProps | AnchorElementProps | Decorati
  *
  * 12px of padding around a 20px icon gives the 44px control the design draws,
  * which is also the smallest comfortable touch target. Both are fixed rather
- * than fluid: this control is sized by its icon, not by a text step.
+ * than fluid: this control is sized by its icon, not by a text step. `size`
+ * picks one of the two smaller pairs (see IconButtonSize).
  *
  * Colour is entirely semantic tokens, so every variant is correct in light and
  * dark without a mode branch here — the same arrangement as Button.
  */
 export default function IconButton(props: IconButtonProps) {
-  const { variant = "solid", children, className } = props;
-  const cls = ["icon-button", `icon-button--${variant}`, className]
-    .filter(Boolean)
-    .join(" ");
+  const { variant = "solid", size = "md", children, className } = props;
+  const cls = iconButtonClass(variant, size, className);
   const icon = children ?? <ArrowUpRightIcon />;
 
   if (props.decorative) {
@@ -116,6 +168,7 @@ export default function IconButton(props: IconButtonProps) {
   if (props.href !== undefined) {
     const {
       variant: _v,
+      size: _s,
       children: _c,
       className: _cn,
       label,
@@ -131,6 +184,7 @@ export default function IconButton(props: IconButtonProps) {
 
   const {
     variant: _v,
+    size: _s,
     children: _c,
     className: _cn,
     label,

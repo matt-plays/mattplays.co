@@ -3,7 +3,7 @@ import Button from "@/components/Button";
 import Checkbox, { Chip } from "@/components/Checkbox";
 import CopyLink from "@/components/CopyLink";
 import FeatureRow from "@/components/FeatureRow";
-import IconButton from "@/components/IconButton";
+import IconButton, { CheckIcon } from "@/components/IconButton";
 import LineField from "@/components/LineField";
 import TextRow from "@/components/TextRow";
 
@@ -324,6 +324,10 @@ export default function StyleGuidePage() {
               <IconButton variant="outline" label="Outline icon button" />
               <IconButton variant="outline" label="As a link" href="#icon-buttons" />
               <IconButton variant="solid" label="Disabled icon button" disabled />
+              <IconButton variant="outline" size="sm" label="Small icon button" />
+              <IconButton decorative variant="recessed" size="xs">
+                <CheckIcon />
+              </IconButton>
             </div>
           </section>
 

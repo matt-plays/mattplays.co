@@ -866,17 +866,10 @@ so its height is never measured or written down.
   margin: 0;
 }
 
-/* Icon Button, Small: 8 round a 16 icon. */
+/* Both are the Small Icon Button (.icon-button--sm, styles/components.css). */
 .accordion__toggle,
 .list-row__go {
   margin-left: var(--gutter);
-  padding: 8px;
-}
-
-.accordion__toggle .icon-button__icon,
-.list-row__go .icon-button__icon {
-  width: 16px;
-  height: 16px;
 }
 
 /* The toggle is decoration on a row that is the button, so the row's hover
@@ -1410,25 +1403,32 @@ open section space instead.
 .changelog-entry__content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-s);
   min-width: 0;
 }
 
+/* The frame: it has the radius, so the Border switch's line (.image-border,
+   below) has a corner to follow. */
 .changelog-entry__image {
-  display: block;
-  width: 100%;
-  height: auto;
+  overflow: hidden;
   border-radius: var(--radius-sm);
 }
 
+.changelog-entry__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /*
- * The entry's copy is the text block's paragraph (THE TEXT BLOCK below):
- * Site/Body/Small, foreground/muted, on the same 68ch measure. It was the
- * blog's twelve columns in Site/Body/Medium and the page's own ink, which
- * made a changelog entry read louder than a case study's copy.
+ * The entry's copy (3813:40304): Site/Body/Medium in foreground/muted, on
+ * the text measure (--measure-text, styles/tokens.css) -- paragraphs and the
+ * checked list alike. The file draws the paragraph on fourteen columns and
+ * the list on sixteen; a measure is set by how long a line reads well, not
+ * by a column count.
  */
 .changelog-entry__body {
-  max-width: 68ch;
+  max-width: var(--measure-text);
   color: var(--foreground-muted);
 }
 
@@ -1440,12 +1440,23 @@ open section space instead.
   margin-top: 1em;
 }
 
-.changelog-entry__body ul,
+.changelog-entry__body > :is(p, h2, h3, h4, blockquote, ol) {
+  text-wrap: pretty;
+}
+
+/* What changed stands a step clear of the prose round it. */
+.changelog-entry__body > .check-list:not(:first-child) {
+  margin-top: var(--space-s);
+}
+.changelog-entry__body > .check-list + * {
+  margin-top: var(--space-s);
+}
+
 .changelog-entry__body ol {
   padding-left: 1.25em;
 }
 
-.changelog-entry__body li + li {
+.changelog-entry__body ol li + li {
   margin-top: 0.25em;
 }
 
@@ -1621,11 +1632,19 @@ A picture that needs an edge
  * picture covers every bit of it -- which it did, silently, for as long as
  * the switch has existed. Nothing was wrong with the switch.
  */
+/*
+ * .image-border is the same line under a name of its own, for a frame that
+ * is neither of the case study's two: put it on whatever wraps the picture
+ * and carries its radius. components/ImageBorder.ts turns the Sanity switch
+ * into it.
+ */
+.image-border,
 .image-wrapper--bordered,
 .image-fullviewport-container--bordered {
   position: relative;
 }
 
+.image-border::after,
 .image-wrapper--bordered::after,
 .image-fullviewport-container--bordered::after {
   content: "";
@@ -3200,7 +3219,7 @@ spacer the export puts between the two, which is the file's 16.
  */
 .textsection-container--measure {
   font-size: var(--text-lg);
-  max-width: 68ch;
+  max-width: var(--measure-text);
   margin-inline: auto;
 }
 

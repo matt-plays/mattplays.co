@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
+import { CheckList, CheckListItem } from "@/components/CheckList";
 import { urlFor } from "@/sanity/lib/image";
 
 /**
@@ -121,10 +122,26 @@ const editorialComponents: PortableTextComponents = {
   },
 };
 
+/*
+ * `checked` is the default with its bulleted lists drawn as checked ones --
+ * the changelog's "what changed". A numbered list is still numbered: its
+ * order is the point of it.
+ */
+const checkedComponents: PortableTextComponents = {
+  ...components,
+  list: {
+    bullet: ({ children }) => <CheckList>{children}</CheckList>,
+  },
+  listItem: {
+    bullet: ({ children }) => <CheckListItem>{children}</CheckListItem>,
+  },
+};
+
 const VARIANTS = {
   default: components,
   plain: plainComponents,
   editorial: editorialComponents,
+  checked: checkedComponents,
 } as const;
 
 export default function RichText({

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRightIcon, BrokenLinkIcon } from "@/components/IconButton";
+import { ArrowUpRightIcon, BrokenLinkIcon, iconButtonClass } from "@/components/IconButton";
 
 /**
  * ListSection — the shell the 2026 About page is built from (2811:5723 and
@@ -205,7 +205,7 @@ export function PressRow({ source, label, note, href, gone, edit }: PressRowProp
       <div className="list-row list-row--press list-row--gone">
         {content}
         <span
-          className="icon-button icon-button--outline list-row__go"
+          className={iconButtonClass("outline", "sm", "list-row__go")}
           role="img"
           aria-label="Link no longer available"
         >
@@ -226,7 +226,7 @@ export function PressRow({ source, label, note, href, gone, edit }: PressRowProp
       {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
     >
       {content}
-      <span className="icon-button icon-button--outline list-row__go" aria-hidden="true">
+      <span className={iconButtonClass("outline", "sm", "list-row__go")} aria-hidden="true">
         <ArrowUpRightIcon />
       </span>
     </a>

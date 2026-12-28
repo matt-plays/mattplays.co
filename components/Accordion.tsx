@@ -81,7 +81,7 @@ export default function Accordion({ items, defaultOpen = 0 }: AccordionProps) {
                   </svg>
                 </span>
                 <span className="site-subhead accordion__title">{item.title}</span>
-                <span className="icon-button icon-button--outline accordion__toggle" aria-hidden="true">
+                <span className="icon-button icon-button--outline icon-button--sm accordion__toggle" aria-hidden="true">
                   <svg
                     className="icon-button__icon"
                     viewBox="0 0 16 16"
