@@ -1215,6 +1215,15 @@ wall. The 2-up Asymm's places already have theirs.
   border-radius: 0;
 }
 
+/* The 2-up grid (components/blocks/MediaGrid): two pictures side by side,
+   and one over the other from a tablet down, where half the width is too
+   little picture. The gap between the two is the gap it had beside them. */
+@media screen and (max-width: 1023px) {
+  .image-grid-2-upgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* 2-up Asymm (2509:9248): a 4:3 on fourteen columns, centred against a
    column of two on the other ten -- a 4:3 the full ten, and a square on
    seven under it. */
@@ -2979,10 +2988,25 @@ read.
   text-wrap: balance;
 }
 
+/*
+ * The line is always two lines. "This feels more like a beginning" is a
+ * little under 15em set on one, and fits on one wherever the frame is wide
+ * enough; held to 10em it cannot, and text-wrap: balance then splits it into
+ * two near-even halves instead of leaving a word over. In ems so the break
+ * falls in the same place at every size of the type. A line too short to
+ * reach 10em ("What's next?") stays on one, as it has to.
+ */
+.prefooter-cta__headline:not(.prefooter-cta__rebus) {
+  max-width: 10em;
+}
+
 .prefooter-cta__actions {
   flex: none;
   display: flex;
   gap: var(--button-group-space);
+  /* At the right-hand end, now that the line no longer grows to push them
+     there. */
+  margin-left: auto;
   /* Seated on the line's baseline rather than its box, as the file has it. */
   padding-bottom: 0.81cqw;
 }
@@ -3111,6 +3135,7 @@ read.
   }
 
   .prefooter-cta__actions {
+    margin-left: 0;
     padding-bottom: 0;
   }
 }
@@ -3272,6 +3297,62 @@ written, and sections.css is read after the export.
  */
 .creditgrid-label {
   margin: 0;
+}
+
+/*
+ * The spacing, as the file has it (CreditGrid, 2792:5820):
+ *
+ *   four across, the gutter between them and space-48 between rows
+ *   space-48 between an intro and the credits
+ *   space-2xs between a label and its names
+ *   space-4 between one name and the next (the file has space-8; Matt
+ *     asked for the tighter step)
+ *
+ * The grid is its own four columns rather than spans of the page's: the
+ * export put each credit on three of twelve with the page's wide gap, which
+ * is where the columns' spacing went wrong. Two across from 1024 down, as
+ * it was.
+ */
+.creditgrid .grid-globalgrid.iscreditgrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--mpds-space-48);
+}
+
+.creditgrid .grid-globalgrid + .grid-globalgrid.iscreditgrid {
+  margin-top: var(--mpds-space-48);
+}
+
+.creditgrid-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mpds-space-2xs);
+  min-width: 0;
+}
+
+/* The sketch page (app/(site)/hero-sketch) still writes the export's markup:
+   an id on each credit that spans it across three columns, and a spacer
+   under the label. Both are answered here so it lays out as the block does. */
+.creditgrid .iscreditgrid > .creditgrid-item {
+  grid-area: auto !important;
+}
+
+.creditgrid-item > .spacer-xs {
+  display: none;
+}
+
+.creditgrid-name {
+  display: block;
+}
+
+.creditgrid-name + .creditgrid-name {
+  margin-top: var(--mpds-space-4);
+}
+
+@media screen and (max-width: 1024px) {
+  .creditgrid .grid-globalgrid.iscreditgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .site-body-sm.creditgrid-list,

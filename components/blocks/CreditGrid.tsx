@@ -7,33 +7,30 @@ import type { CreditGridBlock } from "./types";
 import { ClosingSpacer } from "./ClosingSpacer";
 
 /**
- * Closing credits section (Webflow's `.creditgrid` with `.iscreditgrid`).
- * Credit values store multi-name lists as newline-separated strings; the
- * export rendered them with <br>. The item/spacer `w-node` id pairs come from
- * the export component and repeat every four items (all map to the same
- * 3-column span in the ported CSS).
+ * Closing credits section (Figma CreditGrid, 2792:5820; Webflow's
+ * `.creditgrid` with `.iscreditgrid`). Credit values store multi-name lists
+ * as newline-separated strings. The layout and every gap are in
+ * styles/sections.css (The credits grid).
  */
-const ITEM_IDS: [string, string][] = [
-  [
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f432-a4c9f42e",
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f435-a4c9f42e",
-  ],
-  [
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f43d-a4c9f42e",
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f440-a4c9f42e",
-  ],
-  [
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f447-a4c9f42e",
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f44a-a4c9f42e",
-  ],
-  [
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f451-a4c9f42e",
-    "w-node-_66c135a1-4002-6b20-e532-9653a4c9f454-a4c9f42e",
-  ],
-];
 
-function Lines({ value }: { value: string }) {
+/**
+ * A name to a line. Read, each name is its own block, so a small gap
+ * can stand between them. Edited, they are one run of text broken with <br>,
+ * which is what the editor reads lines back from.
+ */
+function Lines({ value, editing }: { value: string; editing: boolean }) {
   const lines = value.split("\n");
+  if (!editing) {
+    return (
+      <>
+        {lines.map((line, i) => (
+          <span key={i} className="creditgrid-name">
+            {line}
+          </span>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       {lines.map((line, i) => (
@@ -84,17 +81,17 @@ export default function CreditGrid({ block, edit }: { block: CreditGridBlock; ed
           ) : null}
           {credits.length ? (
             <div className="w-layout-grid grid-globalgrid iscreditgrid">
-              {credits.map((credit, i) => {
-                const [itemId, spacerId] = ITEM_IDS[i % ITEM_IDS.length];
+              {credits.map((credit) => {
                 return (
-                  <div key={credit._key} id={itemId} className="creditgrid-item">
+                  <div key={credit._key} className="creditgrid-item">
                     <div
                       className="site-title-xs creditgrid-label"
                       {...editText(edit, [...at, "credits", credit._key, "label"], { placeholder: "Label" })}
                     >
-                      {credit.label}
+                      {/* As the block's own headline is: a capital first
+                          letter on the way to the page, whatever was typed. */}
+                      {credit.label ? withCapitalFirstLetter(credit.label) : credit.label}
                     </div>
-                    <div id={spacerId} className="spacer-xs"></div>
                     {/* A name to a line, and Return makes the next line. A
                         credit that is a link keeps its link: the words are
                         edited inside it. */}
@@ -107,10 +104,10 @@ export default function CreditGrid({ block, edit }: { block: CreditGridBlock; ed
                     >
                       {credit.url ? (
                         <a href={credit.url} target="_blank" rel="noopener noreferrer">
-                          <Lines value={credit.value ?? ""} />
+                          <Lines value={credit.value ?? ""} editing={Boolean(edit)} />
                         </a>
                       ) : (
-                        <Lines value={credit.value ?? ""} />
+                        <Lines value={credit.value ?? ""} editing={Boolean(edit)} />
                       )}
                     </div>
                   </div>

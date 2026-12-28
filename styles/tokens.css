@@ -249,6 +249,32 @@ Grid
   }
 }
 
+/*
+ * Spacing on a small screen. MPDS takes every step to two thirds of its
+ * desktop size there, the same share from top to bottom, which leaves the
+ * big steps far too big for a phone: the step sections close on was 139 of a
+ * screen 375 wide. Type does not scale that way -- its ramp gives up more
+ * the larger the step, 96 to 36 where 16 only goes to 13 -- and this does
+ * the same for space, by standing the four largest steps on smaller
+ * primitives. The three small ones stay where MPDS has them.
+ *
+ *                desktop   MPDS small   here
+ *   --space-l       80         53        43   (space-64)
+ *   --space-xl     128         85        64   (space-96)
+ *   --space-2xl    208        139        96   (space-144)
+ *   --space-3xl    336        224       128   (space-192)
+ *
+ * 1023 and down, which is where MPDS's own small-screen values begin.
+ */
+@media screen and (max-width: 1023px) {
+  :root {
+    --space-l:   var(--mpds-space-64);
+    --space-xl:  var(--mpds-space-96);
+    --space-2xl: var(--mpds-space-144);
+    --space-3xl: var(--mpds-space-192);
+  }
+}
+
 @media screen and (max-width: 767px) {
   :root {
     --grid-columns: 6;
