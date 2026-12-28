@@ -72,8 +72,8 @@ const IMAGE = path.join(ROOT, "content/changelog/a-fresh-coat-and-then-some.png"
 
 const OPENING = [
   "I started this redesign for two reasons: to strengthen my positioning, " +
-    "and to make this site more reflective of the ethos and mission behind " +
-    "my design practice.",
+    "and to show the full breadth of my work—from the timeless craft of my " +
+    "early career to the emerging tech I’m implementing now.",
   "The idea was to veer closer to an art gallery. Basic colors, neutral " +
     "type, plenty of room—and the work does the talking. Here’s what changed:",
 ];
