@@ -84,8 +84,8 @@ const CHANGES = [
   "Put the site on MPDS, my design system. One set of variables for color, " +
     "type, and spacing powers this site and every other site I build, so a " +
     "change in Figma is a change everywhere.",
-  "Added interactive details. See the contribution graph on the homepage? " +
-    "It’s GitHub-style, and it’s connected to real data.",
+  "Added interactive details, like the GitHub-style contribution graph on " +
+    "the homepage. It’s connected to real data.",
   "Redesigned dozens of components to restyle the site block by block. Case " +
     "studies are built from those blocks now, so a new page is assembly " +
     "instead of construction.",
