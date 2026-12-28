@@ -86,7 +86,7 @@ const CHANGES = [
     "change in Figma is a change everywhere.",
   "Added interactive details. See the contribution graph on the homepage? " +
     "It’s GitHub-style, and it’s connected to real data.",
-  "Redesigned 80-some components to restyle the site block by block. Case " +
+  "Redesigned dozens of components to restyle the site block by block. Case " +
     "studies are built from those blocks now, so a new page is assembly " +
     "instead of construction.",
   "Added more stats and quotes to the case studies to reinforce the work.",
