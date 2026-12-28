@@ -27,6 +27,12 @@ wrong size; prefer a primitive over arithmetic on a step.
   --space-xl:  var(--mpds-space-xl);
   --space-2xl: var(--mpds-space-2xl);
   --space-3xl: var(--mpds-space-3xl);
+/* The longest a line of running copy gets: 68 characters of whatever type it
+   is set on. In ch so the measure narrows with the copy and holds the same
+   words at every size. Set it on the element that carries the copy's font
+   size, or the ch is somebody else's. The text block and the changelog's
+   copy are both on it. */
+  --measure-text: 68ch;
 /* The gap between buttons that sit together as a group. The file's
    site/button-group-space, which is space/space-8. */
   --button-group-space: var(--mpds-space-8);

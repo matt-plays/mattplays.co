@@ -1421,11 +1421,14 @@ open section space instead.
 }
 
 /*
- * The entry's copy (3813:40304): Site/Body/Medium in foreground/muted. A
- * paragraph keeps to fourteen of the sixteen columns; the checked list under
- * it runs the full sixteen.
+ * The entry's copy (3813:40304): Site/Body/Medium in foreground/muted, on
+ * the text measure (--measure-text, styles/tokens.css) -- paragraphs and the
+ * checked list alike. The file draws the paragraph on fourteen columns and
+ * the list on sixteen; a measure is set by how long a line reads well, not
+ * by a column count.
  */
 .changelog-entry__body {
+  max-width: var(--measure-text);
   color: var(--foreground-muted);
 }
 
@@ -1438,7 +1441,6 @@ open section space instead.
 }
 
 .changelog-entry__body > :is(p, h2, h3, h4, blockquote, ol) {
-  max-width: calc(14 * var(--col) - var(--gutter));
   text-wrap: pretty;
 }
 
@@ -1469,11 +1471,6 @@ open section space instead.
   .changelog-entry__grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-s);
-  }
-
-  /* One column: the copy has the whole width, as the picture does. */
-  .changelog-entry__body > :is(p, h2, h3, h4, blockquote, ol) {
-    max-width: none;
   }
 }
 
@@ -3222,7 +3219,7 @@ spacer the export puts between the two, which is the file's 16.
  */
 .textsection-container--measure {
   font-size: var(--text-lg);
-  max-width: 68ch;
+  max-width: var(--measure-text);
   margin-inline: auto;
 }
 
