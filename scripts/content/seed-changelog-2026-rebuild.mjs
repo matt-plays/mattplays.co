@@ -1,9 +1,10 @@
 /**
  * One-off: open the changelog entry for the 2026 redesign.
  *
- * "A fresh coat (and then some)", as drawn in the file (Portfolio Core 2026,
- * 3813:40296): the title, the date, the picture of the new home page over the
- * old one, an opening paragraph and what changed. It replaces the entry this
+ * "A fresh coat (and then some)": the title, the date and the picture of the
+ * new home page over the old one are the file's (Portfolio Core 2026,
+ * 3813:40296); the copy is the entry's second draft, about why the site was
+ * redrawn and what changed. It replaces the entry this
  * script used to open, "New foundations", which told the same story as a move
  * off Webflow and was never written to the dataset.
  *
@@ -22,7 +23,7 @@
  *
  *   SANITY_API_WRITE_TOKEN=... node scripts/content/seed-changelog-2026-rebuild.mjs
  *
- * The copy is Matt's, from the file. The picture is the frame's own image
+ * The copy follows Matt's own highlights, in his voice. The picture is the frame's own image
  * fill, kept beside this script's content in content/changelog/.
  */
 import fs from "node:fs";
@@ -70,22 +71,25 @@ const SLUG = "a-fresh-coat-and-then-some";
 const IMAGE = path.join(ROOT, "content/changelog/a-fresh-coat-and-then-some.png");
 
 const OPENING = [
-  "I started a redesign branch on November 7 thinking I’d tidy up a few " +
-    "pages. 232 commits later, there isn’t much left that I haven’t touched. " +
-    "The bones are the same—big type, big pictures, plenty of room—but every " +
-    "page has been redrawn against a new design file. Here’s the short version:",
+  "I started this redesign for two reasons: to strengthen my positioning, " +
+    "and to make this site more reflective of the ethos and mission behind " +
+    "my design practice.",
+  "The idea was to veer closer to an art gallery. Basic colors, neutral " +
+    "type, plenty of room—and the work does the talking. Here’s what changed:",
 ];
 
 const CHANGES = [
-  "Redrew the homepage. The work now snakes down the page in switchbacks, " +
-    "feature pictures scrub as your pointer moves across ’em, and a ring of " +
-    "projects closes things out.",
-  "Rebuilt on Next.js and Sanity. Every block in a case study is a real " +
-    "component with its own properties now, so a new page is assembly " +
+  "Redesigned the homepage top-to-bottom. It highlights my work at a " +
+    "glance and gives you a jumping-off point for the deeper dives.",
+  "Put the site on MPDS, my design system. One set of variables for color, " +
+    "type, and spacing powers this site and every other site I build, so a " +
+    "change in Figma is a change everywhere.",
+  "Added interactive details. See the contribution graph on the homepage? " +
+    "It’s GitHub-style, and it’s connected to real data.",
+  "Redesigned 80-some components to restyle the site block by block. Case " +
+    "studies are built from those blocks now, so a new page is assembly " +
     "instead of construction.",
-  "The contribution graph on the homepage bulges toward your pointer now. " +
-    "The squares nearest it swell, the gaps between them hold, and the line " +
-    "underneath keeps up.",
+  "Added more stats and quotes to the case studies to reinforce the work.",
 ];
 
 let n = 0;
