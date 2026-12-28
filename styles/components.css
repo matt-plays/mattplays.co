@@ -3256,11 +3256,12 @@ components/CheckList.tsx.
   padding: 0;
 }
 
-/* The marker rides a little high on the first line, however long the item
-   runs: the file sets it 2 down on a 34 line, and this keeps that share. */
+/* The marker sits on the first line, however long the item runs. In ems, so
+   it keeps its place as the type scales: the file's 2 on a 34 line is about
+   0.1em and read a smidge high, and dead centre of the line is 0.19em. */
 .check-list__marker {
   align-self: flex-start;
-  margin-top: calc(1lh * 2 / 34);
+  margin-top: 0.16em;
 }
 
 .check-list__text {
