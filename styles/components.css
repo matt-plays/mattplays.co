@@ -924,14 +924,15 @@ links they were a texture behind the words, so they come off the clay.
 }
 
 .footer__list-title {
-  margin: 0 0 var(--mpds-space-20);
+  margin: 0 0 var(--mpds-space-12);
+  color: var(--content-primary);
 }
 
 /* The ported sheet colours every <ul> slate; these take the footer's ink. */
 .footer__list ul {
   display: flex;
   flex-direction: column;
-  gap: var(--mpds-space-12);
+  gap: var(--mpds-space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -949,6 +950,23 @@ links they were a texture behind the words, so they come off the clay.
   display: block;
   width: fit-content;
   transition: color 200ms ease;
+}
+
+/* Muted at rest (Site/Body/Extra Small in foreground/muted), so the pointer
+   brings a link up to the page's ink where it used to take it down. One that
+   is not open yet holds the muted it has. */
+/* Named through the list, to outrank `.footer a { color: inherit }` and the
+   rules above that take a link down to muted under the pointer. */
+.footer__list .footer__link {
+  color: var(--foreground-muted);
+}
+
+.footer__list .footer__link:hover {
+  color: var(--content-primary);
+}
+
+.footer__list .footer__link--soon:hover {
+  color: var(--foreground-muted);
 }
 
 .footer__signoff {
@@ -3107,5 +3125,74 @@ the halo stays at its resting size and the dot is the file's static dot.
 @media (prefers-reduced-motion: reduce) {
   .status-line__halo {
     animation: none;
+  }
+}
+
+/*
+The live sentence, on one line (components/StatusTicker). The window is all
+the room the dot leaves and shows one line of it; the track is the sentence,
+which does not wrap. Where the sentence fits, that is all there is to it.
+
+Where it does not, the window says so (data-ticker) and the track holds the
+sentence twice, each closed with a full stop and a space, and moves left by exactly one
+of them -- half its own width -- so the second copy arrives where the first
+began and the turn has no seam. The two edges fade, so words come in and go
+out rather than being cut by a line that is not drawn.
+
+It stops under the pointer, for whoever wants to read it standing still.
+*/
+.status-line__window {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.status-line__track {
+  display: inline-flex;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.status-line__window[data-ticker] {
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+}
+
+/* Running, the sentence is closed with a full stop and followed by one
+   ordinary space, so the next copy reads as the next sentence and there is
+   no hole in the line as it comes round. The space is a non-breaking one:
+   an ordinary space at the end of the item would be collapsed away. */
+.status-line__window[data-ticker] .status-line__text::after {
+  content: ".\00a0";
+}
+
+.status-line__window[data-ticker] .status-line__track {
+  animation: status-ticker var(--ticker-seconds, 12s) linear infinite;
+}
+
+.status-line__window[data-ticker]:hover .status-line__track {
+  animation-play-state: paused;
+}
+
+@keyframes status-ticker {
+  to {transform: translateX(-50%);}
+}
+
+/* Less motion asked for: the line stays where it is and is cut with an
+   ellipsis. The second copy is still in the track, so it is put away. */
+@media (prefers-reduced-motion: reduce) {
+  .status-line__window[data-ticker] {
+    mask-image: none;
+  }
+  .status-line__window[data-ticker] .status-line__track {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: none;
+  }
+  .status-line__window[data-ticker] .status-line__text::after {
+    content: none;
+  }
+  .status-line__window[data-ticker] .status-line__text + .status-line__text {
+    display: none;
   }
 }

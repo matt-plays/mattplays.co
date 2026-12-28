@@ -368,6 +368,18 @@ with it rather than being left behind as a class nothing sets.
 }
 
 /*
+ * The About statement's own measure. The file draws it 927 wide at 48, which
+ * is 19.3125 of its own size, and that is what makes it three lines. Said in
+ * em it stays three lines as the type shrinks with the window; held to the
+ * width of the copy under it, a laptop's smaller statement ran to two long
+ * lines instead. It is on the statement alone, so the two columns of copy
+ * keep all the room the portrait leaves them.
+ */
+.about-bio__copy .statement {
+  max-width: 19.3125em;
+}
+
+/*
 ================
 About hero  (Hero/About, 3109:7564)
 ================
@@ -415,7 +427,8 @@ and what follows the bio comes up the page by that much.
  */
 .about-bio__copy {
   /* A measure, not a count of columns: all the room the portrait leaves, up
-     to the 927 the file draws it at (3644:29629). */
+     to the 927 the file draws it at (3644:29629). The statement has a
+     narrower measure of its own; see below. */
   flex: 1 1 0;
   max-width: 927px;
   min-width: 0;
@@ -428,6 +441,11 @@ and what follows the bio comes up the page by that much.
 .about-bio__body {
   column-count: 2;
   column-gap: var(--space-s);
+  /* Each column stops at 40 characters: two of them and the gap between.
+     40ch is the 448 the file draws a column at when the copy is 18px, and
+     in ch it narrows with the copy, so a line holds the same words on a
+     laptop's 14px as it does on a large screen. */
+  max-width: calc(2 * 40ch + var(--space-s));
 }
 
 /*
@@ -460,12 +478,9 @@ and what follows the bio comes up the page by that much.
   margin-left: -4px;
 }
 
-/* Under a six-column portrait the sentence usually takes two lines, and left
-   to itself it leaves a word or two alone on the second. Balanced, the two
-   are near enough the same length. */
-.about-bio__status {
-  text-wrap: balance;
-}
+/* Under a six-column portrait the sentence is often wider than the portrait.
+   It used to take two lines, balanced; it keeps to one now, and runs as a
+   ticker when it is too long for it (components/StatusTicker). */
 
 .about-bio__portrait {
   aspect-ratio: 2 / 3;
@@ -3216,6 +3231,21 @@ written, and sections.css is read after the export.
 .mono.size-sm.creditgrid-list,
 .mono.size-sm.creditgrid-list a {
   color: var(--content-primary);
+}
+
+/*
+ * The file's .CreditGrid-Item (2509:9347) as it is now: the label in
+ * Site/Title/xs in the page's ink, the names under it in Site/Body/Small,
+ * muted. The rule above is what the list was while it was mono, and is still
+ * what the sketch page draws.
+ */
+.creditgrid-label {
+  margin: 0;
+}
+
+.site-body-sm.creditgrid-list,
+.site-body-sm.creditgrid-list a {
+  color: var(--foreground-muted);
 }
 
 /*

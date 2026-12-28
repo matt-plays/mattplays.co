@@ -89,7 +89,7 @@ export default function CreditGrid({ block, edit }: { block: CreditGridBlock; ed
                 return (
                   <div key={credit._key} id={itemId} className="creditgrid-item">
                     <div
-                      className="overline size-xs"
+                      className="site-title-xs creditgrid-label"
                       {...editText(edit, [...at, "credits", credit._key, "label"], { placeholder: "Label" })}
                     >
                       {credit.label}
@@ -99,7 +99,7 @@ export default function CreditGrid({ block, edit }: { block: CreditGridBlock; ed
                         credit that is a link keeps its link: the words are
                         edited inside it. */}
                     <div
-                      className="mono size-sm creditgrid-list"
+                      className="site-body-sm creditgrid-list"
                       {...editText(edit && !credit.url ? edit : undefined, [...at, "credits", credit._key, "value"], {
                         lines: true,
                         placeholder: "Names",

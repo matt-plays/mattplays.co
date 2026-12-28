@@ -80,7 +80,7 @@ export function followLinks(socials?: SocialLink[] | null): NavLinkItem[] {
 
 function TextLink({ link }: { link: ListLink }) {
   const href = link.href ?? "#";
-  const className = "site-label footer__link";
+  const className = "site-body-xs footer__link";
   /*
    * Not open yet, said the way the nav and the footer's own names say it
    * (components/Nav, components/Footer): the name with nowhere to go, and
@@ -127,11 +127,12 @@ function TextLink({ link }: { link: ListLink }) {
   );
 }
 
-/** Footer List (3139:15563): a caps title over a column of small links. */
+/** Footer List (3139:15563): a title in Body/Small over a column of muted
+    links in Body/Extra Small. */
 export function LinkList({ title, links }: { title: ReactNode; links: ListLink[] }) {
   return (
     <div className="footer__list">
-      <h2 className="site-label-caps footer__list-title">{title}</h2>
+      <h2 className="site-body-sm footer__list-title">{title}</h2>
       <ul>
         {links.map((link) => (
           <li key={link.label}>
@@ -174,7 +175,7 @@ export function Newsletter({ id = "email_address", copy }: { id?: string; copy: 
     <div className="footer__newsletter">
       {/* The span is what is edited, not the label: a label that is itself
           an editing region sends every click on it to the field instead. */}
-      <label className="site-label" htmlFor={id}>
+      <label className="site-body-xs" htmlFor={id}>
         {copy.span("footer_newsletter_label")}
       </label>
       <form action={NEWSLETTER_ACTION} method="post" className="footer__form">

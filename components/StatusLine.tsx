@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { weatherNow } from "@/lib/weather";
 import { nowPlaying } from "@/lib/spotify";
+import StatusTicker from "@/components/StatusTicker";
 
 /**
  * The live status line (Hero/About > Status Line, 3644:29636): a dot, and one
@@ -96,7 +97,11 @@ export default async function StatusLine({ className, children }: StatusLineProp
       <span className="status-line__dot" aria-hidden="true">
         <span className="status-line__halo" />
       </span>
-      {text}
+      {/* The live sentence is as long as the artist's name, so it is held to
+          one line and runs as a ticker where it does not fit
+          (components/StatusTicker). A sentence of the page's own is written
+          to its place and wraps as it always has. */}
+      {children ? text : <StatusTicker>{text}</StatusTicker>}
     </p>
   );
 }

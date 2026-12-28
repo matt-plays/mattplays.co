@@ -93,7 +93,7 @@ export default async function Footer({ socials }: FooterProps) {
               alt=""
               className="footer__arrow"
             />
-            <p className="site-label-caps footer__tagline" {...copy.e("footer_signoff")}>
+            <p className="site-body-sm footer__tagline" {...copy.e("footer_signoff")}>
               {copy.t("footer_signoff")}
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
