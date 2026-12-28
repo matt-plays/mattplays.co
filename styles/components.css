@@ -201,16 +201,19 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
  * numbers and nothing else.
  *
  *   sm   8 round 16 = 32   Figma's Small
- *   xs   4 round 18 = 26   the checked list's marker (3814:40383)
+ *   xs   4 round 18 = 26   the checked list's marker (3814:40383), at 21px
+ *                          type; set in ems, so it follows the type
  */
 .icon-button--sm {
   --icon-button-pad: 8px;
   --icon-button-icon: 16px;
 }
 
+/* In ems, because this one sits in running copy and has to keep its share of
+   the line as the type scales: the file draws 4 round 18 beside 21px type. */
 .icon-button--xs {
-  --icon-button-pad: 4px;
-  --icon-button-icon: 18px;
+  --icon-button-pad: calc(4em / 21);
+  --icon-button-icon: calc(18em / 21);
   /* The file draws this one without a stroke, and at 26 a hairline of
      nothing would make it 27. */
   border-width: 0;

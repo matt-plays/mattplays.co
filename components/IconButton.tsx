@@ -79,7 +79,9 @@ type Variant = "solid" | "secondary" | "outline" | "recessed";
  *
  *   md  12 round 20  = 44   the default, and the smallest touch target
  *   sm   8 round 16  = 32   Figma's Small: a row's own arrow or toggle
- *   xs   4 round 18  = 26   a marker in running copy (the checked list)
+ *   xs   4 round 18  = 26   a marker in running copy (the checked list).
+ *                           Those are its numbers beside 21px type; it is set
+ *                           in ems, so it scales with the copy it sits in
  *
  * sm and xs are under the 44px touch target, so they belong on decoration and
  * on rows that are themselves the target -- not on a control that stands alone.
