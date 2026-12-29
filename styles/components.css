@@ -196,27 +196,13 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
 }
 
 /*
- * The two smaller sizes (IconButtonSize in components/IconButton.tsx). Each
- * is a padding round an icon, as the default is, so a size is those two
- * numbers and nothing else.
- *
- *   sm   8 round 16 = 32   Figma's Small
- *   xs   4 round 18 = 26   the checked list's marker (3814:40383), at 21px
- *                          type; set in ems, so it follows the type
+ * The smaller size (IconButtonSize in components/IconButton.tsx). It is a
+ * padding round an icon, as the default is, so a size is those two numbers
+ * and nothing else: 8 round 16 = 32, Figma's Small.
  */
 .icon-button--sm {
   --icon-button-pad: 8px;
   --icon-button-icon: 16px;
-}
-
-/* In ems, because this one sits in running copy and has to keep its share of
-   the line as the type scales: the file draws 4 round 18 beside 21px type. */
-.icon-button--xs {
-  --icon-button-pad: calc(4em / 21);
-  --icon-button-icon: calc(18em / 21);
-  /* The file draws this one without a stroke, and at 26 a hairline of
-     nothing would make it 27. */
-  border-width: 0;
 }
 
 .icon-button:focus-visible {
@@ -256,14 +242,6 @@ Figma's styles are Primary / Secondary / Outlined; they are solid / secondary
   background-color: transparent;
   color: var(--ink-on-brand, var(--button-outline-fg));
   border-color: var(--button-outline-border);
-}
-
-/* A marker rather than a control: surface/recessed under muted ink, and no
-   answer to the pointer, because nothing happens when it is pressed. */
-.icon-button--recessed {
-  background-color: var(--surface-recessed);
-  color: var(--foreground-muted);
-  cursor: inherit;
 }
 
 /*
@@ -3197,15 +3175,15 @@ It stops under the pointer, for whoever wants to read it standing still.
 ================
 Checked list  (3814:40396)
 ================
-A list of things done: each item a tick in an extra-small recessed Icon
-Button, then its copy. The list takes the type of whatever it sits in.
+A list of things done: each item a bare tick, then its copy. The list takes
+the type of whatever it sits in, and the tick is sized from it in ems.
 components/CheckList.tsx.
 */
 .check-list {
   display: flex;
   flex-direction: column;
-  /* The file's space/space-16 between items and space/space-2xs beside the
-     marker: MPDS steps, so both scale with the type they sit in. */
+  /* The file's space/space-16 between items and space/space-8 beside the
+     tick: MPDS steps, so both scale with the type they sit in. */
   gap: var(--mpds-space-16);
   margin: 0;
   padding: 0;
@@ -3215,17 +3193,28 @@ components/CheckList.tsx.
 .check-list__item {
   display: flex;
   align-items: flex-start;
-  gap: var(--mpds-space-2xs);
+  gap: var(--mpds-space-8);
   margin: 0;
   padding: 0;
 }
 
-/* The marker sits on the first line, however long the item runs. In ems, so
-   it keeps its place as the type scales: the file's 2 on a 34 line is about
-   0.1em and read a smidge high, and dead centre of the line is 0.19em. */
+/*
+ * The tick: 24 beside 21px type, 4 down from the top of its line, all in ems
+ * so it keeps its share as the type scales. The file has it 3 down; one more
+ * sits its foot on the baseline, overshooting a touch as a round letter does.
+ *
+ * Pulled left so the stroke itself, not the icon's box, starts where the
+ * copy and the picture above it do. The stroke's leftmost point is 4.59 into
+ * the 24 box (the path starts at 6, less the square cap of a 2 stroke), so
+ * that much comes off. The file takes off a round 4.
+ */
 .check-list__marker {
-  align-self: flex-start;
-  margin-top: 0.16em;
+  flex: none;
+  display: block;
+  width: calc(24em / 21);
+  height: calc(24em / 21);
+  margin-top: calc(4em / 21);
+  margin-left: calc(-4.59em / 21);
 }
 
 .check-list__text {
