@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/ogImage";
 import { notFound } from "next/navigation";
 import BlogPostHero from "@/components/BlogPostHero";
 import PostCard from "@/components/PostCard";
@@ -78,9 +79,9 @@ export async function generateMetadata({
       publishedTime: post.date ?? undefined,
       images: image
         ? [{ url: urlFor(image).width(1200).height(630).auto("format").url() }]
-        : undefined,
+        : [DEFAULT_OG_IMAGE],
     },
-    twitter: { title: post.title },
+    twitter: { card: "summary_large_image", title: post.title },
   };
 }
 

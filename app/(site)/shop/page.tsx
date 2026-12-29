@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Shop",
-  openGraph: { title: "Shop" },
-  twitter: { title: "Shop" },
 };
 
 export default function ShopPage() {

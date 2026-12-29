@@ -10,8 +10,6 @@ import type { BlogPostCard } from "@/sanity/lib/types";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Writing on brand design, design systems, and working in the open.",
-  openGraph: { title: "Blog" },
-  twitter: { title: "Blog" },
 };
 
 /**

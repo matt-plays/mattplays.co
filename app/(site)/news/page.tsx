@@ -3,8 +3,6 @@ import BodyClass from "@/components/BodyClass";
 
 export const metadata: Metadata = {
   title: "Icon Snowskates",
-  openGraph: { title: "Icon Snowskates" },
-  twitter: { title: "Icon Snowskates" },
 };
 
 export default function NewsPage() {
