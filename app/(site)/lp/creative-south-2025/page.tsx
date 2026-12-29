@@ -7,8 +7,6 @@ import { allProjectsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Creative South 2025",
-  openGraph: { title: "Creative South 2025" },
-  twitter: { title: "Creative South 2025" },
 };
 
 export default async function CreativeSouth2025Page() {

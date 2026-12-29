@@ -9,8 +9,6 @@ import TextRow from "@/components/TextRow";
 
 export const metadata: Metadata = {
   title: "Style Guide",
-  openGraph: { title: "Style Guide" },
-  twitter: { title: "Style Guide" },
 };
 
 /*

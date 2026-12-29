@@ -9,8 +9,6 @@ import { allProjectsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "Work",
-  openGraph: { title: "Work" },
-  twitter: { title: "Work" },
 };
 
 /**

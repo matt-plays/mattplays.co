@@ -3,8 +3,6 @@ import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Not Found",
-  openGraph: { title: "Not Found" },
-  twitter: { title: "Not Found" },
 };
 
 export default function NotFound() {

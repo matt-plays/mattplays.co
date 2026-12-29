@@ -15,8 +15,6 @@ import { allProjectsQuery } from "@/sanity/lib/queries";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Matt Plays about brand identity, art direction, and web design.",
-  openGraph: { title: "Contact" },
-  twitter: { title: "Contact" },
 };
 
 /**

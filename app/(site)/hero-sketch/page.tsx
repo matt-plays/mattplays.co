@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "hero-sketch",
-  openGraph: { title: "hero-sketch" },
-  twitter: { title: "hero-sketch" },
 };
 
 const postArtImages = [
